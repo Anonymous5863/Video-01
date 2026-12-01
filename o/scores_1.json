@@ -1,0 +1,117 @@
+{
+ "1": {
+  "best": 0,
+  "takes": [
+   {
+    "k": 0,
+    "wer": 0.0,
+    "expr": 4.8,
+    "gap": 0.3,
+    "dur": 3.69,
+    "score": 1.655,
+    "hyp": " A crane swings a steel ball back and lets it go."
+   },
+   {
+    "k": 1,
+    "wer": 0.0,
+    "expr": 3.01,
+    "gap": 0.33,
+    "dur": 3.38,
+    "score": 0.81,
+    "hyp": " A crane swings a steel ball back and lets it go."
+   }
+  ]
+ },
+ "21": {
+  "best": 0,
+  "takes": [
+   {
+    "k": 0,
+    "wer": 0.0,
+    "expr": 6.31,
+    "gap": 0.39,
+    "dur": 8.01,
+    "score": 2.446,
+    "hyp": " The walled city, it said, would stay Chinese.  Its officials could remain right in the middle of British territory."
+   },
+   {
+    "k": 1,
+    "wer": 0.0,
+    "expr": 5.59,
+    "gap": 0.37,
+    "dur": 7.47,
+    "score": 2.21,
+    "hyp": " The walled city, it said, would stay Chinese.  Its officials could remain right in the middle of British territory."
+   }
+  ]
+ },
+ "41": {
+  "best": 0,
+  "takes": [
+   {
+    "k": 0,
+    "wer": 0.0,
+    "expr": 6.66,
+    "gap": 0.46,
+    "dur": 9.65,
+    "score": 2.592,
+    "hyp": " opium dens, heroin, gambling halls, brothels, all of it in the open, a short walk from one  of the busiest cities in Asia."
+   },
+   {
+    "k": 1,
+    "wer": 0.217,
+    "expr": 6.88,
+    "gap": 0.53,
+    "dur": 9.7,
+    "score": 0.064,
+    "hyp": " opium vents, heroin, dandling holes, brothels, all of it in the open, a short walk from one  of the busiest cities here."
+   }
+  ]
+ },
+ "61": {
+  "best": 0,
+  "takes": [
+   {
+    "k": 0,
+    "wer": 0.0,
+    "expr": 5.09,
+    "gap": 0.45,
+    "dur": 2.88,
+    "score": 1.157,
+    "hyp": " Now, imagine walking inside."
+   },
+   {
+    "k": 1,
+    "wer": 0.0,
+    "expr": 4.57,
+    "gap": 0.37,
+    "dur": 2.59,
+    "score": 1.106,
+    "hyp": " Now, imagine walking inside."
+   }
+  ]
+ },
+ "81": {
+  "best": 1,
+  "takes": [
+   {
+    "k": 0,
+    "wer": 0.292,
+    "expr": 5.93,
+    "gap": 0.35,
+    "dur": 9.99,
+    "score": -1.318,
+    "hyp": " In 1984, Britain and China finally signed a bill.  In 1997, all of Hong Kong would go back to China."
+   },
+   {
+    "k": 1,
+    "wer": 0.25,
+    "expr": 4.83,
+    "gap": 0.37,
+    "dur": 9.87,
+    "score": -1.24,
+    "hyp": " In 1984 Britain and China finally signed a deal. In 1997 all of Hong Kong would go back to China."
+   }
+  ]
+ }
+}
