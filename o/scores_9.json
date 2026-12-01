@@ -1,0 +1,117 @@
+{
+ "9": {
+  "best": 1,
+  "takes": [
+   {
+    "k": 0,
+    "wer": 0.0,
+    "expr": 4.86,
+    "gap": 0.32,
+    "dur": 6.71,
+    "score": 1.925,
+    "hyp": " no government would fully claim it. No one paid tax. No one drew up a single plan."
+   },
+   {
+    "k": 1,
+    "wer": 0.0,
+    "expr": 5.72,
+    "gap": 0.35,
+    "dur": 6.03,
+    "score": 2.106,
+    "hyp": " no government would fully claim it. No one paid tax. No one drew up a single plan."
+   }
+  ]
+ },
+ "29": {
+  "best": 0,
+  "takes": [
+   {
+    "k": 0,
+    "wer": 0.071,
+    "expr": 5.99,
+    "gap": 0.3,
+    "dur": 10.26,
+    "score": 1.407,
+    "hyp": " The Japanese army needed stone to extend the runway at Kaitak Airport, so they took the  walled city apart, block by block, and carried its walls away."
+   },
+   {
+    "k": 1,
+    "wer": 0.071,
+    "expr": 4.44,
+    "gap": 0.39,
+    "dur": 10.4,
+    "score": 0.806,
+    "hyp": " The Japanese army needed stone to extend the runway at Kaitak Airport, so they took the  walled city apart, block by block, and carried its walls away."
+   }
+  ]
+ },
+ "49": {
+  "best": 0,
+  "takes": [
+   {
+    "k": 0,
+    "wer": 0.0,
+    "expr": 2.96,
+    "gap": 0.13,
+    "dur": 1.98,
+    "score": 0.892,
+    "hyp": " The city had started to grow."
+   },
+   {
+    "k": 1,
+    "wer": 0.0,
+    "expr": 0.0,
+    "gap": 0.13,
+    "dur": 2.02,
+    "score": -0.257,
+    "hyp": " The city had started to grow."
+   }
+  ]
+ },
+ "69": {
+  "best": 1,
+  "takes": [
+   {
+    "k": 0,
+    "wer": 0.0,
+    "expr": 6.46,
+    "gap": 0.25,
+    "dur": 3.48,
+    "score": 2.373,
+    "hyp": " And yet, this is the part that surprises almost everyone."
+   },
+   {
+    "k": 1,
+    "wer": 0.0,
+    "expr": 7.38,
+    "gap": 0.46,
+    "dur": 3.9,
+    "score": 2.762,
+    "hyp": " And yet, this is the part that surprises almost everyone."
+   }
+  ]
+ },
+ "89": {
+  "best": 1,
+  "takes": [
+   {
+    "k": 0,
+    "wer": 0.0,
+    "expr": 6.54,
+    "gap": 0.13,
+    "dur": 2.86,
+    "score": 1.968,
+    "hyp": " It took more than a year to tear it all down."
+   },
+   {
+    "k": 1,
+    "wer": 0.0,
+    "expr": 7.05,
+    "gap": 0.17,
+    "dur": 2.8,
+    "score": 2.12,
+    "hyp": " It took more than a year to tear it all down."
+   }
+  ]
+ }
+}
