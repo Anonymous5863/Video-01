@@ -49,7 +49,7 @@ uniform vec3 u_win1, u_win2; uniform vec4 u_maprect;
 out vec4 frag;
 """ + COMMON + r"""
 float shadowf(){ vec3 p=v_lpos.xyz/v_lpos.w*.5+.5; if(p.x<0.||p.x>1.||p.y<0.||p.y>1.||p.z>1.) return 1.;
-  float s=0.; vec2 ts=vec2(1./2048.); p.z-=0.0015;
+  float s=0.; vec2 ts=vec2(1./float(textureSize(u_shadow,0).x)); p.z-=0.0012;
   for(int x=-1;x<=1;x++) for(int y=-1;y<=1;y++) s+=texture(u_shadow, vec3(p.xy+vec2(x,y)*ts*1.2, p.z));
   return s/9.; }
 void main(){
@@ -59,7 +59,7 @@ void main(){
   vec3 o=v_obj; vec3 on=v_on;
   if(mat<0.5){ // plain with grime
     float camd=length(v_wpos-u_campos);
-    if(camd<300.) base*=(0.62+0.5*fbm3(vec2(v_wpos.x+v_wpos.z, v_wpos.y*0.6)*0.9+seed*10.))*(0.85+0.2*vnoise(v_wpos.xz*3.1));
+    if(camd<600.) base*=(0.62+0.5*fbm3(vec2(v_wpos.x+v_wpos.z, v_wpos.y*0.6)*0.9+seed*10.))*(0.85+0.2*vnoise(v_wpos.xz*3.1));
     else base*=0.85;
   } else if(mat<1.5){ // facade
     if(on.y>0.5){ base*=0.55+0.35*fbm3(v_wpos.xz*0.25+seed*7.); base*=vec3(0.95,0.93,0.9); }
@@ -73,7 +73,7 @@ void main(){
       float fl=hash(vec2(cell.y, seed*91.));
       base*=mix(vec3(1.),vec3(0.85,0.9,0.95)+0.15*vec3(fl,fract(fl*7.),fract(fl*13.)),0.5);
       float camd=length(v_wpos-u_campos);
-      if(camd<450.){ float streak=vnoise(vec2(u*1.8, v*0.04+seed*5.)); float grime=fbm3(vec2(u*0.15,v*0.12)+seed*3.);
+      if(camd<900.){ float streak=vnoise(vec2(u*1.8, v*0.04+seed*5.)); float grime=fbm3(vec2(u*0.15,v*0.12)+seed*3.);
       base*=(0.55+0.5*grime)*(0.8+0.25*streak); } else base*=0.82;
       base*=mix(0.55,1.,smoothstep(0.,0.08,f.y));
       bool groundf = cell.y<1.;
@@ -337,7 +337,8 @@ class Renderer:
         for name,(P,N) in {'cube':mesh_cube(),'cyl':mesh_cyl(),'sphere':mesh_sphere(),'prism':mesh_prism(),'cone':mesh_cone()}.items():
             s.add_mesh(name,P,N); s.meshes[name+'_d']=s.meshes[name]
         # shadow
-        s.shadow_tex=c.depth_texture((2048,2048)); s.shadow_tex.compare_func='<='; s.shadow_tex.filter=(moderngl.LINEAR,moderngl.LINEAR)
+        SM=int(__import__('os').environ.get('SHADOW',2048)); s.SM=SM
+        s.shadow_tex=c.depth_texture((SM,SM)); s.shadow_tex.compare_func='<='; s.shadow_tex.filter=(moderngl.LINEAR,moderngl.LINEAR)
         s.shadow_fbo=c.framebuffer(depth_attachment=s.shadow_tex)
         # hdr msaa
         s.samples=samples

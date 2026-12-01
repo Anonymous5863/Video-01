@@ -7,6 +7,9 @@ import worlds as W, worlds2 as W2, worlds3 as W3, shots as SH, shots_v2 as SV, m
 from shots import merge, dyn, EMPTY_D, ease, smooth
 
 FPS=int(os.environ.get('FPS',30))
+SS=float(os.environ.get('SS',1.0)); MB=int(os.environ.get('MB',1))
+RW,RH=int(1920*SS)//2*2,int(1080*SS)//2*2
+import cv2
 SPECS=SV.S()
 ENC=['-c:v','libx264','-preset','veryfast','-crf','19','-pix_fmt','yuv420p','-g','60']
 
@@ -38,6 +41,9 @@ def render_mg(shot,idx,out,first):
     ff.stdin.close(); ff.wait()
     if ff.returncode==0: os.replace(out+'.tmp.mp4',out)
 
+def ovr(img):
+    return img if (RW,RH)==(1920,1080) or img is None else img.resize((RW,RH),Image.LANCZOS)
+
 def set_dyn(R,groups):
     d=dyn(groups)
     for k in EMPTY_D: R.update_group(k,d.get(k,EMPTY_D[k]),True)
@@ -53,14 +59,16 @@ def render_3d(R,ws,shot,idx,out,first,last):
     R.set_scene(merge(groups,EMPTY_D))
     R.set_overlay(None,0); R.set_overlay(None,1)
     chap=shot.get('chapter_card'); is_title=key=='title'; cardT=3.6 if chap else 0
-    if is_title: R.set_overlay(SH.ov_title(shot['text']),0)
-    elif chap: R.set_overlay(SH.ov_chapter(*chap),0)
+    if is_title: R.set_overlay(ovr(SH.ov_title(shot['text'])),0)
+    elif chap: R.set_overlay(ovr(SH.ov_chapter(*chap)),0)
     st=spec.get('stamp'); ov1=None
-    if st: R.set_overlay(SH.ov_stamp(st[0],st[1]),1); ov1='stamp'
+    if st: R.set_overlay(ovr(SH.ov_stamp(st[0],st[1])),1); ov1='stamp'
     year_shown=None; rng=np.random.default_rng(idx)
     PV=os.environ.get('PREVIEW'); ff=None if PV else ffopen(out+'.tmp.mp4')
     for fi in ([int(nfr*0.6)] if PV else range(nfr)):
-        tg=(f0+fi)/FPS; tl=tg-start; u=tl/max(dur,1e-6)
+      acc=None
+      for sb in range(MB):
+        tg=(f0+fi+((sb+0.5)/MB-0.5)*0.5)/FPS; tl=max(0.0,tg-start); u=tl/max(dur,1e-6)
         cam=mvf(u); E=dict(E0); post=dict(spec.get('post',{})); dl=[]; dg={}
         if cam.get('tgt') is None:
             s0,s1=spec['plane']; pp,_=SH.plane_at(s0+(s1-s0)*u); cam['tgt']=(pp[0],pp[1]+3,pp[2])
@@ -94,7 +102,7 @@ def render_3d(R,ws,shot,idx,out,first,last):
         elif spec.get('grow'):
             a,b,y0,y1=spec['grow']; p=a+(b-a)*ease(u); rebuild=ws.kwc(round(p,3))
             yr=int(round(y0+(y1-y0)*ease(u)))
-            if yr!=year_shown: R.set_overlay(SH.ov_year(yr),0); year_shown=yr
+            if yr!=year_shown: R.set_overlay(ovr(SH.ov_year(yr)),0); year_shown=yr
             post['ovla']=1.0
         elif spec.get('demol'):
             a,b=spec['demol']; p=a+(b-a)*u; rebuild=ws.kwc(1.0,demol=round(p,3))
@@ -128,8 +136,13 @@ def render_3d(R,ws,shot,idx,out,first,last):
         if ov1=='stamp':
             s0=cardT+0.6; post['ovl2a']=min(1,max(0,(tl-s0)/0.6))*min(1,max(0,(s0+5.0-tl)/0.6))
         buf=R.render(cam,E,t=tg,lights=L,post=post)
-        if PV: Image.frombytes('RGB',(1920,1080),buf).resize((960,540)).save(out.replace('.mp4','.jpg'),quality=85); return
-        ff.stdin.write(buf)
+        fr=np.frombuffer(buf,np.uint8).reshape(RH,RW,3).astype(np.float32)
+        acc=fr if acc is None else acc+fr
+      fr=acc/MB
+      if (RW,RH)!=(1920,1080): fr=cv2.resize(fr,(1920,1080),interpolation=cv2.INTER_AREA)
+      buf=np.clip(fr+0.5,0,255).astype(np.uint8).tobytes()
+      if PV: Image.frombytes('RGB',(1920,1080),buf).save(out.replace('.mp4','.jpg'),quality=92); return
+      ff.stdin.write(buf)
     ff.stdin.close(); ff.wait()
     if ff.returncode==0: os.replace(out+'.tmp.mp4',out)
 
@@ -146,7 +159,7 @@ def main():
         if s['key'] in SV.MGKEYS: render_mg(s,i,out,i==0)
         else:
             if R is None:
-                R=Renderer(samples=0); ws=SH.Worlds(R)
+                R=Renderer(w=RW,h=RH,samples=0); ws=SH.Worlds(R)
             render_3d(R,ws,s,i,out,i==0,i==len(shots)-1)
         print(f"[{i}] {s['key']} {time.time()-t:.0f}s",flush=True)
 
