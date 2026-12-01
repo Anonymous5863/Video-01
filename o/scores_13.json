@@ -1,0 +1,117 @@
+{
+ "13": {
+  "best": 0,
+  "takes": [
+   {
+    "k": 0,
+    "wer": 0.077,
+    "expr": 5.26,
+    "gap": 0.53,
+    "dur": 8.3,
+    "score": 0.841,
+    "hyp": " To understand it, we need to go back to the 18es, to the edge of the most powerful empire  on Earth, and the newest one."
+   },
+   {
+    "k": 1,
+    "wer": 0.115,
+    "expr": 5.0,
+    "gap": 0.36,
+    "dur": 8.33,
+    "score": 0.285,
+    "hyp": " To understand it, we need to go back to the 18 needs, to the age of the most powerful  Empire on Earth, and the newest one."
+   }
+  ]
+ },
+ "33": {
+  "best": 1,
+  "takes": [
+   {
+    "k": 0,
+    "wer": 0.067,
+    "expr": 5.8,
+    "gap": 0.49,
+    "dur": 7.14,
+    "score": 1.259,
+    "hyp": " Soon the empty ruins filled up with shacks, wood, team, cardboard, whatever people could carry."
+   },
+   {
+    "k": 1,
+    "wer": 0.0,
+    "expr": 5.05,
+    "gap": 0.43,
+    "dur": 8.01,
+    "score": 1.589,
+    "hyp": " Soon, the empty ruins filled up with shacks, wood, tin, cardboard, whatever people could  carry."
+   }
+  ]
+ },
+ "53": {
+  "best": 0,
+  "takes": [
+   {
+    "k": 0,
+    "wer": 0.056,
+    "expr": 5.9,
+    "gap": 0.31,
+    "dur": 8.16,
+    "score": 1.506,
+    "hyp": " Builders threw up towers with no architects, no permits and no inspections.  A story here, two more there."
+   },
+   {
+    "k": 1,
+    "wer": 0.056,
+    "expr": 4.6,
+    "gap": 0.34,
+    "dur": 8.99,
+    "score": 0.84,
+    "hyp": " Builders threw up towers with no architects, no permits, and no inspections.  A story here, two more there."
+   }
+  ]
+ },
+ "73": {
+  "best": 1,
+  "takes": [
+   {
+    "k": 0,
+    "wer": 0.429,
+    "expr": 6.71,
+    "gap": 0.45,
+    "dur": 3.01,
+    "score": -2.571,
+    "hyp": " Poor Stone, everyone knew their neighbours."
+   },
+   {
+    "k": 1,
+    "wer": 0.286,
+    "expr": 6.07,
+    "gap": 0.39,
+    "dur": 3.56,
+    "score": -1.362,
+    "hyp": " Paul stayed open. Everyone knew their neighbors."
+   }
+  ]
+ },
+ "93": {
+  "best": 0,
+  "takes": [
+   {
+    "k": 0,
+    "wer": 0.24,
+    "expr": 6.67,
+    "gap": 0.49,
+    "dur": 8.6,
+    "score": -0.313,
+    "hyp": " A small, old building with a tiled roof, the Yachamun, the office of the Qing officials  who were stationed here in 1847."
+   },
+   {
+    "k": 1,
+    "wer": 0.24,
+    "expr": 6.23,
+    "gap": 0.66,
+    "dur": 9.71,
+    "score": -0.466,
+    "hyp": " A small old building with a tiled roof, the Yahun, the office of the Qing officials who  were stationed here in 1847."
+   }
+  ]
+ }
+}
