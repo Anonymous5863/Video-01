@@ -11,6 +11,7 @@ concurrency:
   cancel-in-progress: true
 jobs:
   render:
+    if: ${{ github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[render]') }}
     runs-on: ubuntu-24.04
     timeout-minutes: 120
     strategy:
