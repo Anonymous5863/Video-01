@@ -1,0 +1,117 @@
+{
+ "4": {
+  "best": 0,
+  "takes": [
+   {
+    "k": 0,
+    "wer": 0.333,
+    "expr": 5.05,
+    "gap": 0.21,
+    "dur": 4.06,
+    "score": -2.338,
+    "hyp": " but inside that block lived 33,000 people."
+   },
+   {
+    "k": 1,
+    "wer": 0.444,
+    "expr": 5.41,
+    "gap": 0.21,
+    "dur": 3.2,
+    "score": -3.17,
+    "hyp": " But inside that block lived 33,000."
+   }
+  ]
+ },
+ "24": {
+  "best": 0,
+  "takes": [
+   {
+    "k": 0,
+    "wer": 0.0,
+    "expr": 5.85,
+    "gap": 0.46,
+    "dur": 6.24,
+    "score": 2.212,
+    "hyp": " But they never got China to sign it away, and China never stopped saying it was theirs."
+   },
+   {
+    "k": 1,
+    "wer": 0.0,
+    "expr": 4.23,
+    "gap": 0.45,
+    "dur": 6.66,
+    "score": 1.66,
+    "hyp": " but they never got China to sign it away, and China never stopped saying it was theirs."
+   }
+  ]
+ },
+ "44": {
+  "best": 0,
+  "takes": [
+   {
+    "k": 0,
+    "wer": 0.0,
+    "expr": 6.72,
+    "gap": 0.12,
+    "dur": 2.48,
+    "score": 2.506,
+    "hyp": " But here's what the legend leaves out."
+   },
+   {
+    "k": 1,
+    "wer": 0.0,
+    "expr": 6.31,
+    "gap": 0.12,
+    "dur": 2.24,
+    "score": 2.191,
+    "hyp": " But here's what the legend leaves out."
+   }
+  ]
+ },
+ "64": {
+  "best": 0,
+  "takes": [
+   {
+    "k": 0,
+    "wer": 0.091,
+    "expr": 6.45,
+    "gap": 0.47,
+    "dur": 8.54,
+    "score": 1.445,
+    "hyp": " There's no rubbish collection either, so people throw it into the gaps between the buildings,  where it piles up, story after story."
+   },
+   {
+    "k": 1,
+    "wer": 0.091,
+    "expr": 6.38,
+    "gap": 0.4,
+    "dur": 8.1,
+    "score": 1.337,
+    "hyp": " There's no rubbish collection either, so people throw it into the gaps between the buildings,  where it piles up, story after story."
+   }
+  ]
+ },
+ "84": {
+  "best": 0,
+  "takes": [
+   {
+    "k": 0,
+    "wer": 0.0,
+    "expr": 5.27,
+    "gap": 0.44,
+    "dur": 11.14,
+    "score": 1.945,
+    "hyp": " Residents were offered compensation and many took it, but for many, the money wasn't enough  to buy anything nearby, some had never lived anywhere else."
+   },
+   {
+    "k": 1,
+    "wer": 0.24,
+    "expr": 5.57,
+    "gap": 0.47,
+    "dur": 14.22,
+    "score": -1.181,
+    "hyp": " Residents were offered compensation and many took it, but for many the money wasn't enough  to buy anything nearby. Some had never lived anywhere else. Some had never lived anywhere else."
+   }
+  ]
+ }
+}
