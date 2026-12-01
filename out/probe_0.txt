@@ -1,0 +1,12 @@
+job 0
+4
+               total        used        free      shared  buff/cache   available
+Mem:              15           0          13           0           0          14
+CPU(s):                                  4
+Model name:                              Intel(R) Xeon(R) 6975P-C
+by-path
+card0
+/home/runner/work/_temp/3ebea044-67e9-4baa-b97b-a190d4d56b85.sh: line 2: nvidia-smi: command not found
+Tue Dec  1 21:27:14 UTC 2026
+llvmpipe (LLVM 20.1.2, 256 bits)
+ok 0.0021364688873291016
