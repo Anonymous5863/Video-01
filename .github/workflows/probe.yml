@@ -34,11 +34,11 @@ jobs:
           c.finish(); print('ok',time.time()-t)
           " >> out/probe_${{ matrix.idx }}.txt 2>&1
       - name: push result
+        shell: bash {0}
         run: |
+          set -x
           git config user.name probe-bot; git config user.email probe@example.com
-          git fetch origin results || true
-          git checkout -B results origin/results 2>/dev/null || git checkout --orphan results
-          git rm -rq --cached . 2>/dev/null || true
-          git add out/probe_${{ matrix.idx }}.txt
+          git checkout --orphan r-probe-${{ matrix.idx }}
+          git rm -rq --cached . ; git add out/
           git commit -qm "probe ${{ matrix.idx }}"
-          for i in 1 2 3 4 5; do git pull -q --rebase origin results 2>/dev/null; git push -q origin results && break; sleep $((RANDOM%5+1)); done
+          git push -f origin HEAD:refs/heads/r-probe-${{ matrix.idx }}
