@@ -1,0 +1,117 @@
+{
+ "6": {
+  "best": 1,
+  "takes": [
+   {
+    "k": 0,
+    "wer": 0.125,
+    "expr": 5.89,
+    "gap": 0.33,
+    "dur": 6.59,
+    "score": 0.814,
+    "hyp": " Bound at ground level, it was always night.  The sun hadn't touched the streets in decades."
+   },
+   {
+    "k": 1,
+    "wer": 0.062,
+    "expr": 4.87,
+    "gap": 0.26,
+    "dur": 6.25,
+    "score": 1.162,
+    "hyp": " Down at ground level, it was always night.  The sun hadn't touched the streets in decades."
+   }
+  ]
+ },
+ "26": {
+  "best": 0,
+  "takes": [
+   {
+    "k": 0,
+    "wer": 0.056,
+    "expr": 6.63,
+    "gap": 0.49,
+    "dur": 8.25,
+    "score": 1.782,
+    "hyp": " For 40 years, nobody cared.  Tourists came to look at the old walls, grass grew between the stones."
+   },
+   {
+    "k": 1,
+    "wer": 0.167,
+    "expr": 5.68,
+    "gap": 0.38,
+    "dur": 8.22,
+    "score": 0.073,
+    "hyp": " For 40 years, nobody cared.  Tourists came to the old walls.  Grass grew between the stones."
+   }
+  ]
+ },
+ "46": {
+  "best": 0,
+  "takes": [
+   {
+    "k": 0,
+    "wer": 0.457,
+    "expr": 5.74,
+    "gap": 0.36,
+    "dur": 15.62,
+    "score": -3.442,
+    "hyp": " In 1973 and 1974, the police finally struck back, more than 3,500 raids in two years,  over 2,500 arrests, nearly two tons of drug seized."
+   },
+   {
+    "k": 1,
+    "wer": 0.429,
+    "expr": 4.91,
+    "gap": 0.42,
+    "dur": 16.61,
+    "score": -3.524,
+    "hyp": " In 1973 and 1973 and 1974, the police finally struck back.  More than 3,500 raids in two years, over 2,500 arrests, nearly two tons of drugs seized."
+   }
+  ]
+ },
+ "66": {
+  "best": 1,
+  "takes": [
+   {
+    "k": 0,
+    "wer": 0.0,
+    "expr": 4.73,
+    "gap": 0.13,
+    "dur": 3.22,
+    "score": 1.723,
+    "hyp": " That's more than a million people per square kilometre."
+   },
+   {
+    "k": 1,
+    "wer": 0.0,
+    "expr": 4.7,
+    "gap": 0.13,
+    "dur": 3.3,
+    "score": 1.752,
+    "hyp": " That's more than a million people per square kilometre."
+   }
+  ]
+ },
+ "86": {
+  "best": 1,
+  "takes": [
+   {
+    "k": 0,
+    "wer": 0.308,
+    "expr": 4.22,
+    "gap": 0.12,
+    "dur": 4.75,
+    "score": -2.019,
+    "hyp": " By 1992, the last residence had been forced out by police."
+   },
+   {
+    "k": 1,
+    "wer": 0.308,
+    "expr": 6.08,
+    "gap": 0.22,
+    "dur": 4.41,
+    "score": -1.386,
+    "hyp": " By 1992, the last residence had been forced out by police."
+   }
+  ]
+ }
+}
