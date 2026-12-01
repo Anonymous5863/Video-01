@@ -1,0 +1,117 @@
+{
+ "3": {
+  "best": 1,
+  "takes": [
+   {
+    "k": 0,
+    "wer": 0.103,
+    "expr": 4.67,
+    "gap": 0.33,
+    "dur": 11.47,
+    "score": 0.609,
+    "hyp": " From the air, it didn't look like a city.  It looked like a single block of concrete.  A fortress, 14 stories higher, with no gaps, no streets, no sky."
+   },
+   {
+    "k": 1,
+    "wer": 0.069,
+    "expr": 5.54,
+    "gap": 0.33,
+    "dur": 11.51,
+    "score": 1.378,
+    "hyp": " From the air, it didn't look like a city.  It looked like a single block of concrete,  a fortress, 14 stories high, with no gaps, no streets,  no sky."
+   }
+  ]
+ },
+ "23": {
+  "best": 0,
+  "takes": [
+   {
+    "k": 0,
+    "wer": 0.0,
+    "expr": 5.03,
+    "gap": 0.27,
+    "dur": 5.83,
+    "score": 1.839,
+    "hyp": " Within a year, British troops marched in and threw the Chinese officials out."
+   },
+   {
+    "k": 1,
+    "wer": 0.0,
+    "expr": 4.65,
+    "gap": 0.22,
+    "dur": 5.0,
+    "score": 1.804,
+    "hyp": " Within a year, British troops marched in and threw the Chinese officials out."
+   }
+  ]
+ },
+ "43": {
+  "best": 1,
+  "takes": [
+   {
+    "k": 0,
+    "wer": 0.0,
+    "expr": 5.48,
+    "gap": 0.61,
+    "dur": 6.57,
+    "score": 1.72,
+    "hyp": " Police went in only in large groups and often not at all."
+   },
+   {
+    "k": 1,
+    "wer": 0.0,
+    "expr": 5.99,
+    "gap": 0.27,
+    "dur": 5.2,
+    "score": 2.276,
+    "hyp": " Police went in only in large groups, and often not at all."
+   }
+  ]
+ },
+ "63": {
+  "best": 0,
+  "takes": [
+   {
+    "k": 0,
+    "wer": 0.0,
+    "expr": 4.9,
+    "gap": 0.41,
+    "dur": 9.22,
+    "score": 1.9,
+    "hyp": " There are no water mains, instead there are wells, sunk deep beneath the city, and pumps  lifting water up to tanks on the roofs."
+   },
+   {
+    "k": 1,
+    "wer": 0.0,
+    "expr": 4.86,
+    "gap": 0.36,
+    "dur": 9.01,
+    "score": 1.851,
+    "hyp": " There are no water mains, instead there are wells, sunk deep beneath the city, and pumps  lifting water up to tanks on the roofs."
+   }
+  ]
+ },
+ "83": {
+  "best": 0,
+  "takes": [
+   {
+    "k": 0,
+    "wer": 0.158,
+    "expr": 5.42,
+    "gap": 0.42,
+    "dur": 8.77,
+    "score": -0.025,
+    "hyp": " In January 1987, the government announced the walled city would be demolished, and this  time, China agreed."
+   },
+   {
+    "k": 1,
+    "wer": 0.211,
+    "expr": 5.95,
+    "gap": 0.54,
+    "dur": 9.9,
+    "score": -0.625,
+    "hyp": " In January 1987, the government announced the war city would be demolished and this time China agreed."
+   }
+  ]
+ }
+}
