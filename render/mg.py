@@ -444,7 +444,41 @@ def shot_ratio(t,dur,phase=1):
     blit(img,'PEOPLE PER SQUARE KILOMETRE',W/2,170,fade_in(t,0.2),size=22,wght=500)
     return finish(img,t)
 
-MG={'m_world':shot_world,'m_1842':shot_1842,'m_1842b':shot_1842b,'m_1898':shot_1898,'doc_a':lambda t,d:shot_doc(t,d,0),'doc_b':lambda t,d:shot_doc(t,d,1),
+def shot_pitches(t,dur):
+    img=np.zeros((H,W,3),np.float32)+np.array([12,14,18],np.float32)
+    # walled city footprint ~210x120 m vs 4 pitches 105x68 m (2x2 grid = 210x136)
+    sc=3.2; cx,cy=W/2,H/2+10
+    a=ease(min(1,max(0,(t-0.3)/1.2)))
+    x0,y0=cx-105*sc,cy-60*sc
+    ov=np.zeros((H,W),np.float32)
+    cv2.rectangle(ov,(int(x0),int(y0)),(int(x0+210*sc),int(y0+120*sc)),1.0,-1)
+    img+= np.array([215,110,80],np.float32)*ov[...,None]*0.55*a
+    k=ease(min(1,max(0,(t-1.5)/1.6)))
+    for i in range(2):
+        for j in range(2):
+            px=cx-105*sc+i*105*sc; py=cy-68*sc+j*68*sc
+            if k>0:
+                pts=np.array([[px,py],[px+105*sc,py],[px+105*sc,py+68*sc],[px,py+68*sc]])
+                cv2.polylines(img,[np.round(pts*16).astype(np.int32)],True,(235,232,224),2,cv2.LINE_AA,4)
+                cv2.line(img,(int(px+52.5*sc),int(py)),(int(px+52.5*sc),int(py+68*sc)),(160,160,155),1,cv2.LINE_AA)
+                cv2.circle(img,(int(px+52.5*sc),int(py+34*sc)),int(9.15*sc),(160,160,155),1,cv2.LINE_AA)
+    blit(img,'THE WALLED CITY',cx,y0-40,a,size=24,wght=500)
+    blit(img,'FOUR FOOTBALL PITCHES',cx,cy+68*sc+50,k,size=20,wght=500)
+    return finish(img,t)
+
+def shot_doc_macro(t,dur):
+    P,rects=paper(); PH,PW=P.shape[:2]
+    u=easeio(t/dur); s=0.95+0.35*u
+    cx=rects[0][0]+260+u*500; cy=rects[0][1]+50+u*40
+    M=cv2.getRotationMatrix2D((cx,cy),-1.5+1.0*u,s); M[0,2]+=W/2-cx; M[1,2]+=H/2-cy
+    img=cv2.warpAffine(P,M,(W,H),flags=cv2.INTER_LINEAR)
+    yy,xx=np.ogrid[0:H,0:W]; r=np.sqrt(((xx-W/2)/W)**2+((yy-H/2)/H)**2)
+    img=img*(1.12-0.9*r)[...,None]
+    bl=cv2.GaussianBlur(img,(0,0),7); dd=np.clip((np.abs(yy-H/2)/H-0.12)*4,0,1)[...,None]
+    img=img*(1-dd)+bl*dd
+    return finish(img,t,grain=6)
+
+MG={'k_counter':shot_counter,'k_scale':shot_pitches,'k_answer':shot_doc_macro,'m_world':shot_world,'m_1842':shot_1842,'m_1842b':shot_1842b,'m_1898':shot_1898,'doc_a':lambda t,d:shot_doc(t,d,0),'doc_b':lambda t,d:shot_doc(t,d,1),
     'm_split':lambda t,d:shot_split(t,d,0),'m_split2':lambda t,d:shot_split(t,d,1),'m_1941':shot_1941,'m_canton':shot_canton,
-    'm_1984':lambda t,d:shot_1984(t,d,0),'m_1984b':lambda t,d:shot_1984(t,d,1),'m_1984c':lambda t,d:shot_1984(t,d,2),
+    'm_1984':lambda t,d:shot_1984(t,d,1),'m_1984b':lambda t,d:shot_1984(t,d,1),'m_1984c':lambda t,d:shot_1984(t,d,2),
     'c_counter':shot_counter,'density':shot_popchart,'density2':shot_bignum,'density3':lambda t,d:shot_ratio(t,d,0),'density4':lambda t,d:shot_ratio(t,d,1)}

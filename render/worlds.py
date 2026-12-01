@@ -197,13 +197,22 @@ def kwc_city(g_stage=1.0, demol=None, lot_lit=None, seed=7, details=True, signs=
         for face in range(4):
             nx,nz=[(1,0),(-1,0),(0,1),(0,-1)][face]
             span=d if nx else w
-            for k in range(int(span*F/40)):
+            for fl_ in range(1,F):   # floor ledges
+                if nx: g.add('cube',(cx+nx*(w/2+0.07),fl_*2.9-0.06,cz),(0.14,0.12,d+0.12),tuple(np.array(L['col'])*0.82),0,seed=0.31)
+                else: g.add('cube',(cx,fl_*2.9-0.06,cz+nz*(d/2+0.07)),(w+0.12,0.12,0.14),tuple(np.array(L['col'])*0.82),0,seed=0.32)
+            for k in range(int(span*F/15) if F>=2 else 0):
                 fl=rng.integers(1,F); along=rng.uniform(-span/2,span/2)*0.8
                 px=cx+nx*(w/2+0.35)+(0 if nx else along); pz=cz+nz*(d/2+0.35)+(along if nx else 0)
                 if rng.random()<0.6:
                     g.add('cube',(px,fl*2.9+0.5,pz),(0.7 if nx else 2.0,1.9,2.0 if nx else 0.7),(0.32,0.33,0.32),0)
                 else:
                     g.add('cube',(px,fl*2.9+0.4,pz),(0.6 if nx else 0.9,0.6,0.9 if nx else 0.6),(0.7,0.7,0.68),0)
+                if rng.random()<0.25:   # laundry pole with cloth
+                    lp=1.6; ex=nx*(w/2+lp/2+0.3); ez=nz*(d/2+lp/2+0.3)
+                    g.add('cube',(cx+ex+(0 if nx else along),fl*2.9+1.9,cz+ez+(along if nx else 0)),(lp if nx else 0.04,0.04,0.04 if nx else lp),(0.3,0.3,0.3),0,seed=0.33)
+                    for q in range(3):
+                        off=(q-1)*0.45
+                        g.add('cube',(cx+ex+(off*nx if nx else along+off),fl*2.9+1.45,cz+ez+(along+off if nx else off*nz)),(0.03 if nx else 0.38,0.85,0.38 if nx else 0.03),tuple(rng.uniform(0.25,0.9,3)),0,seed=0.34)
         # signs on outward faces
         if signs and L['edge']>0.8 and F>=3:
             for k in range(rng.integers(1,4)):
@@ -214,7 +223,7 @@ def kwc_city(g_stage=1.0, demol=None, lot_lit=None, seed=7, details=True, signs=
                     nx=np.sign(cx); px=cx+nx*(w/2+0.9); pz=cz+rng.uniform(-d/2,d/2)*0.8
                     g.add('cube',(px,3+rng.random()*5,pz),(0.18,3.4,0.9),(1,1,1),5,emit=2.2,ext=sign_ext(rng.integers(64)))
     # ground of the city
-    g.add('cube',(0,-0.3,0),(KW+6,0.36,KD+6),(0.18,0.17,0.16),2)
+    g.add('cube',(0,-0.3,0),(KW+6,0.36,KD+6),(0.18,0.17,0.16),2,seed=0.5)
     return g
 
 def surroundings(seed=11, era=1985, radius=1250, skip_rect=(-165,-110,165,110), tall=0.0):

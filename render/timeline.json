@@ -1,478 +1,448 @@
 [
  {
-  "key": "c_wreck",
-  "start": 1.8,
+  "key": "k_black",
+  "start": 1.6,
   "lines": [
    {
-    "file": "v2/vo/000.wav",
-    "start": 1.8,
-    "dur": 7.68,
-    "text": "On the twenty-third of March, 1993, a wrecking ball swung into the side of a building in Hong Kong."
+    "file": "vo_est/000.wav",
+    "start": 1.6,
+    "dur": 1.9384615384615382,
+    "text": "Hong Kong. March, 1993."
    }
   ],
   "chapter": null,
-  "end": 9.9,
-  "dur": 8.1
+  "end": 4.238461538461538,
+  "dur": 2.6384615384615375
  },
  {
-  "key": "c_facade",
-  "start": 9.9,
+  "key": "k_crane",
+  "start": 4.238461538461538,
   "lines": [
    {
-    "file": "v2/vo/001.wav",
-    "start": 9.9,
-    "dur": 5.44,
-    "text": "And the people watching knew they were seeing the end of something that should never have existed."
+    "file": "vo_est/001.wav",
+    "start": 4.238461538461538,
+    "dur": 4.630769230769231,
+    "text": "A crane swings a steel ball back... and lets it go."
    }
   ],
   "chapter": null,
-  "end": 15.760000000000002,
-  "dur": 5.860000000000001
+  "end": 9.319230769230769,
+  "dur": 5.080769230769231
  },
  {
-  "key": "c_aerial",
-  "start": 15.760000000000002,
+  "key": "k_impact",
+  "start": 9.319230769230769,
   "lines": [
    {
-    "file": "v2/vo/002.wav",
-    "start": 15.760000000000002,
-    "dur": 10.496,
-    "text": "It wasn't one building. It was three hundred and fifty of them, fused into a single block of concrete so dense that sunlight never reached the streets inside."
+    "file": "vo_est/002.wav",
+    "start": 9.319230769230769,
+    "dur": 6.1692307692307695,
+    "text": "And with that, one of the strangest places humans have ever built begins to die."
    }
   ],
   "chapter": null,
-  "end": 26.676000000000002,
-  "dur": 10.916
+  "end": 15.938461538461539,
+  "dur": 6.61923076923077
  },
  {
-  "key": "c_counter",
-  "start": 26.676000000000002,
+  "key": "k_aerial",
+  "start": 15.938461538461539,
   "lines": [
    {
-    "file": "v2/vo/003.wav",
-    "start": 26.676000000000002,
-    "dur": 5.952,
-    "text": "Thirty-three thousand people lived here. On a piece of land smaller than four football pitches."
+    "file": "vo_est/003.wav",
+    "start": 15.938461538461539,
+    "dur": 11.553846153846154,
+    "text": "From the air, it didn't look like a city. It looked like a single block of concrete. A fortress, fourteen storeys high, with no gaps, no streets, no sky."
    }
   ],
   "chapter": null,
-  "end": 33.048,
-  "dur": 6.372
+  "end": 27.942307692307693,
+  "dur": 12.003846153846155
  },
  {
-  "key": "c_alley",
-  "start": 33.048,
+  "key": "k_counter",
+  "start": 27.942307692307693,
   "lines": [
    {
-    "file": "v2/vo/004.wav",
-    "start": 33.048,
-    "dur": 4.288,
-    "text": "No architects. No building codes. No police. No taxes."
+    "file": "vo_est/004.wav",
+    "start": 27.942307692307693,
+    "dur": 3.4769230769230766,
+    "text": "But inside that block lived thirty-three thousand people."
    }
   ],
   "chapter": null,
-  "end": 37.756,
-  "dur": 4.707999999999998
+  "end": 31.86923076923077,
+  "dur": 3.926923076923078
  },
  {
-  "key": "c_dentist",
-  "start": 37.756,
+  "key": "k_scale",
+  "start": 31.86923076923077,
   "lines": [
    {
-    "file": "v2/vo/005.wav",
-    "start": 37.756,
-    "dur": 4.608,
-    "text": "Dentists with no licences pulled teeth under the glare of a bare bulb."
+    "file": "vo_est/005.wav",
+    "start": 31.86923076923077,
+    "dur": 4.246153846153846,
+    "text": "On a patch of land smaller than four football pitches."
    }
   ],
   "chapter": null,
-  "end": 42.784,
-  "dur": 5.027999999999999
+  "end": 36.565384615384616,
+  "dur": 4.696153846153845
  },
  {
-  "key": "c_factory",
-  "start": 42.784,
+  "key": "k_alley",
+  "start": 36.565384615384616,
   "lines": [
    {
-    "file": "v2/vo/006.wav",
-    "start": 42.784,
-    "dur": 4.032,
-    "text": "Factories boiled fish balls in rooms that had never seen daylight."
+    "file": "vo_est/006.wav",
+    "start": 36.565384615384616,
+    "dur": 6.553846153846154,
+    "text": "Down at ground level, it was always night. The sun hadn't touched these streets in decades."
    }
   ],
   "chapter": null,
-  "end": 47.236,
-  "dur": 4.451999999999998
+  "end": 43.56923076923077,
+  "dur": 7.003846153846155
  },
  {
-  "key": "c_roofjet",
-  "start": 47.236,
+  "key": "k_roofjet",
+  "start": 43.56923076923077,
   "lines": [
    {
-    "file": "v2/vo/007.wav",
-    "start": 47.236,
-    "dur": 6.8053333333333335,
-    "text": "And up on the roof, children played while jumbo jets roared past, close enough to rattle the windows."
+    "file": "vo_est/007.wav",
+    "start": 43.56923076923077,
+    "dur": 10.784615384615385,
+    "text": "And above it all, every few minutes, a jumbo jet came screaming in to land. So low it felt like you could reach up and touch it."
    }
   ],
   "chapter": null,
-  "end": 54.46133333333333,
-  "dur": 7.225333333333332
+  "end": 54.80384615384615,
+  "dur": 11.234615384615381
  },
  {
-  "key": "c_orbit",
-  "start": 54.46133333333333,
+  "key": "k_police",
+  "start": 54.80384615384615,
   "lines": [
    {
-    "file": "v2/vo/008.wav",
-    "start": 54.46133333333333,
-    "dur": 7.082666666666666,
-    "text": "For almost a hundred years, this was a place that no government on Earth would fully take responsibility for."
+    "file": "vo_est/008.wav",
+    "start": 54.80384615384615,
+    "dur": 3.092307692307692,
+    "text": "For decades, the police barely went in."
    }
   ],
   "chapter": null,
-  "end": 61.964,
-  "dur": 7.50266666666667
+  "end": 58.34615384615385,
+  "dur": 3.542307692307695
  },
  {
-  "key": "c_split",
-  "start": 61.964,
+  "key": "k_nobody",
+  "start": 58.34615384615385,
   "lines": [
    {
-    "file": "v2/vo/009.wav",
-    "start": 61.964,
-    "dur": 4.8,
-    "text": "The British called it a disgrace. The Chinese called it sovereign territory."
+    "file": "vo_est/009.wav",
+    "start": 58.34615384615385,
+    "dur": 6.938461538461539,
+    "text": "No government would fully claim it. No one paid tax. No one drew up a single plan."
    }
   ],
   "chapter": null,
-  "end": 67.184,
-  "dur": 5.219999999999999
+  "end": 65.73461538461538,
+  "dur": 7.388461538461534
  },
  {
-  "key": "c_dark",
-  "start": 67.184,
+  "key": "k_question",
+  "start": 65.73461538461538,
   "lines": [
    {
-    "file": "v2/vo/010.wav",
-    "start": 67.184,
-    "dur": 3.029333333333333,
-    "text": "The people who lived inside called it something else."
+    "file": "vo_est/010.wav",
+    "start": 65.73461538461538,
+    "dur": 7.323076923076923,
+    "text": "So how does that happen? How does a piece of a modern city just... fall off the map?"
    }
   ],
   "chapter": null,
-  "end": 70.63333333333333,
-  "dur": 3.4493333333333283
+  "end": 73.8576923076923,
+  "dur": 8.123076923076923
  },
  {
-  "key": "c_name",
-  "start": 70.63333333333333,
+  "key": "k_answer",
+  "start": 73.8576923076923,
   "lines": [
    {
-    "file": "v2/vo/011.wav",
-    "start": 70.63333333333333,
-    "dur": 2.2613333333333334,
-    "text": "Hak Nam. The City of Darkness."
+    "file": "vo_est/011.wav",
+    "start": 73.8576923076923,
+    "dur": 6.1692307692307695,
+    "text": "The answer is one sentence. Written by diplomats, in 1898. And it was an accident."
    }
   ],
   "chapter": null,
-  "end": 73.31466666666665,
-  "dur": 2.6813333333333276
+  "end": 80.47692307692307,
+  "dur": 6.619230769230768
+ },
+ {
+  "key": "k_name",
+  "start": 80.47692307692307,
+  "lines": [
+   {
+    "file": "vo_est/012.wav",
+    "start": 80.47692307692307,
+    "dur": 4.246153846153846,
+    "text": "The people who lived there had a name for it."
+   }
+  ],
+  "chapter": null,
+  "end": 85.17307692307692,
+  "dur": 4.696153846153848
  },
  {
   "key": "title",
-  "start": 73.31466666666665,
+  "start": 85.17307692307692,
   "lines": [],
   "text": "THE CITY OF DARKNESS",
   "chapter": null,
-  "end": 80.81466666666665,
-  "dur": 7.5
+  "end": 92.17307692307692,
+  "dur": 7.0
  },
  {
   "key": "m_world",
-  "start": 81.81466666666665,
+  "start": 92.97307692307692,
   "lines": [
    {
-    "file": "v2/vo/012.wav",
-    "start": 85.41466666666665,
-    "dur": 8.597333333333333,
-    "text": "To understand how a place like this could exist, we need to go back almost two hundred years, to a quiet corner of southern China."
+    "file": "vo_est/013.wav",
+    "start": 96.57307692307691,
+    "dur": 10.015384615384615,
+    "text": "To understand it, we need to go back to the 1800s. To the edge of the most powerful empire on Earth... and the newest one."
    }
   ],
   "chapter": [
    1,
-   "The Fort"
+   "The Sentence"
   ],
   "chapter_card": [
    1,
-   "The Fort"
+   "The Sentence"
   ],
-  "end": 94.43199999999999,
-  "dur": 12.617333333333335
- },
- {
-  "key": "coast",
-  "start": 94.43199999999999,
-  "lines": [
-   {
-    "file": "v2/vo/013.wav",
-    "start": 94.43199999999999,
-    "dur": 9.984,
-    "text": "For centuries, this stretch of the Kowloon peninsula was almost empty. A lonely coastal watch post, and a station guarding the trade in salt."
-   }
-  ],
-  "chapter": null,
-  "end": 104.83599999999998,
-  "dur": 10.403999999999996
+  "end": 107.03846153846152,
+  "dur": 14.065384615384602
  },
  {
   "key": "m_1842",
-  "start": 104.83599999999998,
+  "start": 107.03846153846152,
   "lines": [
    {
-    "file": "v2/vo/014.wav",
-    "start": 104.83599999999998,
-    "dur": 8.298666666666668,
-    "text": "Then, in 1842, China lost the First Opium War, and was forced to hand Hong Kong Island to the British."
+    "file": "vo_est/014.wav",
+    "start": 107.03846153846152,
+    "dur": 6.553846153846154,
+    "text": "In 1842, Britain won the First Opium War, and took Hong Kong Island as its prize."
    }
   ],
   "chapter": null,
-  "end": 113.55466666666665,
-  "dur": 8.718666666666664
+  "end": 114.04230769230767,
+  "dur": 7.003846153846155
  },
  {
   "key": "m_1842b",
-  "start": 113.55466666666665,
+  "start": 114.04230769230767,
   "lines": [
    {
-    "file": "v2/vo/015.wav",
-    "start": 113.55466666666665,
-    "dur": 3.84,
-    "text": "Suddenly, a rival empire was sitting just across the water."
+    "file": "vo_est/015.wav",
+    "start": 114.04230769230767,
+    "dur": 5.7846153846153845,
+    "text": "China's Qing dynasty now had a rival empire sitting just across the water. Watching."
    }
   ],
   "chapter": null,
-  "end": 117.81466666666665,
-  "dur": 4.260000000000005
+  "end": 120.27692307692305,
+  "dur": 6.234615384615381
  },
  {
   "key": "fort_build",
-  "start": 117.81466666666665,
+  "start": 120.27692307692305,
   "lines": [
    {
-    "file": "v2/vo/016.wav",
-    "start": 117.81466666666665,
-    "dur": 4.16,
-    "text": "So in 1847, the Qing dynasty built a fort."
+    "file": "vo_est/016.wav",
+    "start": 120.27692307692305,
+    "dur": 3.4769230769230766,
+    "text": "So in 1847, the Qing built a fortress."
    }
   ],
   "chapter": null,
-  "end": 122.39466666666665,
-  "dur": 4.579999999999998
+  "end": 124.20384615384613,
+  "dur": 3.9269230769230745
  },
  {
   "key": "fort_wall",
-  "start": 122.39466666666665,
+  "start": 124.20384615384613,
   "lines": [
    {
-    "file": "v2/vo/017.wav",
-    "start": 122.39466666666665,
-    "dur": 7.616,
-    "text": "Thick granite walls. A small garrison of soldiers and officials, keeping watch on the British across the harbour."
+    "file": "vo_est/017.wav",
+    "start": 124.20384615384613,
+    "dur": 6.1692307692307695,
+    "text": "Thick granite walls. Watchtowers. A garrison of soldiers and officials, keeping watch on the British."
    }
   ],
   "chapter": null,
-  "end": 130.43066666666664,
-  "dur": 8.035999999999987
+  "end": 130.8230769230769,
+  "dur": 6.619230769230782
  },
  {
   "key": "fort_close",
-  "start": 130.43066666666664,
+  "start": 130.8230769230769,
   "lines": [
    {
-    "file": "v2/vo/018.wav",
-    "start": 130.43066666666664,
-    "dur": 6.165333333333334,
-    "text": "On paper, it was a fortress. In reality, it was a sleepy little town with a wall around it."
+    "file": "vo_est/018.wav",
+    "start": 130.8230769230769,
+    "dur": 6.553846153846154,
+    "text": "For half a century, that's all it was. A small walled town on a quiet hillside."
    }
   ],
   "chapter": null,
-  "end": 137.01599999999996,
-  "dur": 6.585333333333324
+  "end": 137.82692307692307,
+  "dur": 7.003846153846155
  },
  {
   "key": "m_1898",
-  "start": 137.01599999999996,
+  "start": 137.82692307692307,
   "lines": [
    {
-    "file": "v2/vo/019.wav",
-    "start": 137.01599999999996,
-    "dur": 13.802666666666667,
-    "text": "Then came 1898. Britain wanted more land, and China was in no position to refuse. The two sides signed a lease. The New Territories would belong to Britain for ninety-nine years."
+    "file": "vo_est/019.wav",
+    "start": 137.82692307692307,
+    "dur": 11.553846153846154,
+    "text": "Then, in 1898, Britain asked for more. A huge stretch of land to the north, on a ninety-nine year lease. A weakened China had little choice but to sign."
    }
   ],
   "chapter": null,
-  "end": 151.23866666666663,
-  "dur": 14.222666666666669
+  "end": 149.83076923076922,
+  "dur": 12.003846153846155
  },
  {
   "key": "doc_a",
-  "start": 151.23866666666663,
+  "start": 149.83076923076922,
   "lines": [
    {
-    "file": "v2/vo/020.wav",
-    "start": 151.23866666666663,
-    "dur": 3.84,
-    "text": "But buried in that agreement was a single, strange exception."
+    "file": "vo_est/020.wav",
+    "start": 149.83076923076922,
+    "dur": 5.015384615384615,
+    "text": "But hidden in the text of that agreement was a single sentence."
    }
   ],
   "chapter": null,
-  "end": 155.49866666666662,
-  "dur": 4.259999999999991
+  "end": 155.29615384615383,
+  "dur": 5.4653846153846075
  },
  {
   "key": "doc_b",
-  "start": 155.49866666666662,
+  "start": 155.29615384615383,
   "lines": [
    {
-    "file": "v2/vo/021.wav",
-    "start": 155.49866666666662,
-    "dur": 11.776,
-    "text": "The walled city, sitting right in the middle of the leased land, was left out. Chinese officials would be allowed to stay, as long as they didn't interfere with the defence of Hong Kong."
+    "file": "vo_est/021.wav",
+    "start": 155.29615384615383,
+    "dur": 7.707692307692308,
+    "text": "The walled city, it said, would stay Chinese. Its officials could remain, right in the middle of British territory."
    }
   ],
   "chapter": null,
-  "end": 167.69466666666662,
-  "dur": 12.195999999999998
- },
- {
-  "key": "fort_people",
-  "start": 167.69466666666662,
-  "lines": [
-   {
-    "file": "v2/vo/022.wav",
-    "start": 167.69466666666662,
-    "dur": 5.354666666666667,
-    "text": "At the time, around seven hundred people lived inside. Nobody thought it mattered."
-   }
-  ],
-  "chapter": null,
-  "end": 173.46933333333328,
-  "dur": 5.774666666666661
+  "end": 163.45384615384614,
+  "dur": 8.157692307692315
  },
  {
   "key": "fort_dusk",
-  "start": 173.46933333333328,
+  "start": 163.45384615384614,
   "lines": [
    {
-    "file": "v2/vo/023.wav",
-    "start": 173.46933333333328,
-    "dur": 5.546666666666667,
-    "text": "It would turn out to be one of the strangest legal accidents of the twentieth century."
+    "file": "vo_est/022.wav",
+    "start": 163.45384615384614,
+    "dur": 5.4,
+    "text": "On paper, it was a tiny exception. Seven hundred people. A few acres."
    }
   ],
   "chapter": null,
-  "end": 179.43599999999995,
-  "dur": 5.966666666666669
+  "end": 169.30384615384614,
+  "dur": 5.849999999999994
  },
  {
   "key": "fort_troops",
-  "start": 179.43599999999995,
+  "start": 169.30384615384614,
   "lines": [
    {
-    "file": "v2/vo/024.wav",
-    "start": 179.43599999999995,
-    "dur": 9.066666666666666,
-    "text": "Within a year, Britain changed its mind. In 1899, British troops marched in, and the Chinese officials were expelled."
+    "file": "vo_est/023.wav",
+    "start": 169.30384615384614,
+    "dur": 5.4,
+    "text": "Within a year, British troops marched in and threw the Chinese officials out."
    }
   ],
   "chapter": null,
-  "end": 188.92266666666663,
-  "dur": 9.486666666666679
+  "end": 175.15384615384613,
+  "dur": 5.849999999999994
  },
  {
   "key": "m_split",
-  "start": 188.92266666666663,
+  "start": 175.15384615384613,
   "lines": [
    {
-    "file": "v2/vo/025.wav",
-    "start": 188.92266666666663,
-    "dur": 11.413333333333334,
-    "text": "But China never accepted it. Not the Qing. Not the Republic. Not, later, the People's Republic. Every one of them insisted the walled city was still Chinese."
+    "file": "vo_est/024.wav",
+    "start": 175.15384615384613,
+    "dur": 6.938461538461539,
+    "text": "But they never got China to sign it away. And China never stopped saying it was theirs."
    }
   ],
   "chapter": null,
-  "end": 200.75599999999997,
-  "dur": 11.833333333333343
+  "end": 182.54230769230767,
+  "dur": 7.3884615384615415
  },
  {
   "key": "m_split2",
-  "start": 200.75599999999997,
+  "start": 182.54230769230767,
   "lines": [
    {
-    "file": "v2/vo/026.wav",
-    "start": 200.75599999999997,
-    "dur": 4.352,
-    "text": "Britain controlled the land around it. China claimed the land itself."
+    "file": "vo_est/025.wav",
+    "start": 182.54230769230767,
+    "dur": 6.553846153846154,
+    "text": "So now one small square of land belonged to two empires... and was ruled by neither."
    }
   ],
   "chapter": null,
-  "end": 205.52799999999996,
-  "dur": 4.771999999999991
+  "end": 189.54615384615383,
+  "dur": 7.003846153846155
  },
  {
   "key": "fort_quiet",
-  "start": 205.52799999999996,
+  "start": 189.54615384615383,
   "lines": [
    {
-    "file": "v2/vo/027.wav",
-    "start": 205.52799999999996,
-    "dur": 6.101333333333334,
-    "text": "And so the walled city sat in limbo. No one fully governed it. And no one would give it up."
+    "file": "vo_est/026.wav",
+    "start": 189.54615384615383,
+    "dur": 7.323076923076923,
+    "text": "For forty years, nobody cared. Tourists came to look at the old walls. Grass grew between the stones."
    }
   ],
   "chapter": null,
-  "end": 212.0493333333333,
-  "dur": 6.521333333333331
- },
- {
-  "key": "fort_quiet2",
-  "start": 212.0493333333333,
-  "lines": [
-   {
-    "file": "v2/vo/028.wav",
-    "start": 212.0493333333333,
-    "dur": 8.426666666666666,
-    "text": "For a while, that didn't matter. It became a sleepy curiosity, a place tourists visited to see a little piece of old China."
-   }
-  ],
-  "chapter": null,
-  "end": 220.89599999999996,
-  "dur": 8.846666666666664
+  "end": 197.31923076923076,
+  "dur": 7.773076923076928
  },
  {
   "key": "fort_storm",
-  "start": 220.89599999999996,
+  "start": 197.31923076923076,
   "lines": [
    {
-    "file": "v2/vo/029.wav",
-    "start": 220.89599999999996,
-    "dur": 1.6213333333333333,
-    "text": "And then, the war came."
+    "file": "vo_est/027.wav",
+    "start": 197.31923076923076,
+    "dur": 4.630769230769231,
+    "text": "Then the world went to war. And the walls came down."
    }
   ],
   "chapter": null,
-  "end": 223.9373333333333,
-  "dur": 3.041333333333341
+  "end": 203.2,
+  "dur": 5.880769230769232
  },
  {
   "key": "m_1941",
-  "start": 223.9373333333333,
+  "start": 203.2,
   "lines": [
    {
-    "file": "v2/vo/030.wav",
-    "start": 227.5373333333333,
-    "dur": 4.288,
+    "file": "vo_est/028.wav",
+    "start": 206.79999999999998,
+    "dur": 3.092307692307692,
     "text": "In December 1941, Japan invaded Hong Kong."
    }
   ],
@@ -484,228 +454,183 @@
    2,
    "The Loophole"
   ],
-  "end": 232.2453333333333,
-  "dur": 8.307999999999993
+  "end": 210.34230769230768,
+  "dur": 7.142307692307696
  },
  {
   "key": "walls_fall",
-  "start": 232.2453333333333,
+  "start": 210.34230769230768,
   "lines": [
    {
-    "file": "v2/vo/031.wav",
-    "start": 232.2453333333333,
-    "dur": 11.306666666666667,
-    "text": "The occupying army needed stone to expand the nearby Kai Tak airport. So they tore down the walled city's granite walls, block by block, and carried them away."
+    "file": "vo_est/029.wav",
+    "start": 210.34230769230768,
+    "dur": 11.169230769230769,
+    "text": "The Japanese army needed stone to extend the runway at Kai Tak airport. So they took the walled city apart, block by block, and carried its walls away."
    }
   ],
   "chapter": null,
-  "end": 243.97199999999995,
-  "dur": 11.72666666666666
+  "end": 221.96153846153845,
+  "dur": 11.619230769230768
  },
  {
   "key": "fort_nowalls",
-  "start": 243.97199999999995,
+  "start": 221.96153846153845,
   "lines": [
    {
-    "file": "v2/vo/032.wav",
-    "start": 243.97199999999995,
-    "dur": 4.544,
-    "text": "When the war ended, the walls were gone. But the loophole was still there."
+    "file": "vo_est/030.wav",
+    "start": 221.96153846153845,
+    "dur": 6.553846153846154,
+    "text": "When the war ended in 1945, the walls were gone. But the sentence was still there."
    }
   ],
   "chapter": null,
-  "end": 248.93599999999995,
-  "dur": 4.963999999999999
+  "end": 228.9653846153846,
+  "dur": 7.003846153846155
  },
  {
   "key": "refugees",
-  "start": 248.93599999999995,
+  "start": 228.9653846153846,
   "lines": [
    {
-    "file": "v2/vo/033.wav",
-    "start": 248.93599999999995,
-    "dur": 12.672,
-    "text": "In 1945, China slid back into civil war. Hundreds of thousands of refugees flooded across the border into Hong Kong, desperate for somewhere, anywhere, to live."
+    "file": "vo_est/031.wav",
+    "start": 228.9653846153846,
+    "dur": 9.246153846153847,
+    "text": "Then came a second catastrophe. Civil war tore China apart, and hundreds of thousands of people fled south into Hong Kong. With nothing."
    }
   ],
   "chapter": null,
-  "end": 262.02799999999996,
-  "dur": 13.092000000000013
+  "end": 238.66153846153844,
+  "dur": 9.696153846153834
  },
  {
   "key": "shacks_grow",
-  "start": 262.02799999999996,
+  "start": 238.66153846153844,
   "lines": [
    {
-    "file": "v2/vo/034.wav",
-    "start": 262.02799999999996,
-    "dur": 4.1386666666666665,
-    "text": "And there was one patch of land the British were reluctant to touch."
+    "file": "vo_est/032.wav",
+    "start": 238.66153846153844,
+    "dur": 6.1692307692307695,
+    "text": "And they discovered the one patch of ground where the British didn't want to go."
    }
   ],
   "chapter": null,
-  "end": 266.58666666666664,
-  "dur": 4.5586666666666815
+  "end": 245.2807692307692,
+  "dur": 6.619230769230768
  },
  {
   "key": "shacks_close",
-  "start": 266.58666666666664,
+  "start": 245.2807692307692,
   "lines": [
    {
-    "file": "v2/vo/035.wav",
-    "start": 266.58666666666664,
-    "dur": 6.613333333333333,
-    "text": "Squatters poured into the old city. They built shacks out of wood, tin, and whatever else they could find."
+    "file": "vo_est/033.wav",
+    "start": 245.2807692307692,
+    "dur": 6.1692307692307695,
+    "text": "Soon, the empty ruins filled up with shacks. Wood, tin, cardboard. Whatever people could carry."
    }
   ],
   "chapter": null,
-  "end": 273.62,
-  "dur": 7.03333333333336
+  "end": 251.89999999999998,
+  "dur": 6.619230769230768
  },
  {
   "key": "riot",
-  "start": 273.62,
+  "start": 251.89999999999998,
   "lines": [
    {
-    "file": "v2/vo/036.wav",
-    "start": 273.62,
-    "dur": 6.250666666666667,
-    "text": "In January 1948, the Hong Kong government sent officials in to clear them out."
+    "file": "vo_est/034.wav",
+    "start": 251.89999999999998,
+    "dur": 5.015384615384615,
+    "text": "In January 1948, the British finally sent men in to clear it."
    }
   ],
   "chapter": null,
-  "end": 280.29066666666665,
-  "dur": 6.670666666666648
+  "end": 257.3653846153846,
+  "dur": 5.4653846153846075
  },
  {
   "key": "riot2",
-  "start": 280.29066666666665,
+  "start": 257.3653846153846,
   "lines": [
    {
-    "file": "v2/vo/037.wav",
-    "start": 280.29066666666665,
-    "dur": 6.101333333333334,
-    "text": "It backfired. Residents fought back. A riot broke out. And the news crossed the border."
+    "file": "vo_est/035.wav",
+    "start": 257.3653846153846,
+    "dur": 4.630769230769231,
+    "text": "The squatters fought back. Stones, fists, fire. A riot broke out."
    }
   ],
   "chapter": null,
-  "end": 286.812,
-  "dur": 6.521333333333359
+  "end": 262.44615384615383,
+  "dur": 5.080769230769249
  },
  {
   "key": "m_canton",
-  "start": 286.812,
+  "start": 262.44615384615383,
   "lines": [
    {
-    "file": "v2/vo/038.wav",
-    "start": 286.812,
-    "dur": 4.373333333333333,
-    "text": "In Canton, furious crowds set fire to the British consulate."
+    "file": "vo_est/036.wav",
+    "start": 262.44615384615383,
+    "dur": 6.938461538461539,
+    "text": "And in Canton, more than a hundred kilometres away, an angry crowd burned down the British consulate."
    }
   ],
   "chapter": null,
-  "end": 291.60533333333336,
-  "dur": 4.793333333333351
+  "end": 269.83461538461535,
+  "dur": 7.388461538461513
  },
  {
   "key": "shacks_dusk",
-  "start": 291.60533333333336,
+  "start": 269.83461538461535,
   "lines": [
    {
-    "file": "v2/vo/039.wav",
-    "start": 291.60533333333336,
-    "dur": 5.994666666666666,
-    "text": "Britain had learned its lesson. Touching the walled city could set off an international incident."
+    "file": "vo_est/037.wav",
+    "start": 269.83461538461535,
+    "dur": 4.630769230769231,
+    "text": "Suddenly, a few acres of shacks had become an international crisis."
    }
   ],
   "chapter": null,
-  "end": 298.02000000000004,
-  "dur": 6.414666666666676
- },
- {
-  "key": "shacks_dusk2",
-  "start": 298.02000000000004,
-  "lines": [
-   {
-    "file": "v2/vo/040.wav",
-    "start": 298.02000000000004,
-    "dur": 4.352,
-    "text": "So the British made a decision that would shape everything that came next."
-   }
-  ],
-  "chapter": null,
-  "end": 302.79200000000003,
-  "dur": 4.771999999999991
+  "end": 274.9153846153846,
+  "dur": 5.080769230769249
  },
  {
   "key": "shacks_black",
-  "start": 302.79200000000003,
+  "start": 274.9153846153846,
   "lines": [
    {
-    "file": "v2/vo/041.wav",
-    "start": 302.79200000000003,
-    "dur": 1.4506666666666668,
-    "text": "They stopped trying."
+    "file": "vo_est/038.wav",
+    "start": 274.9153846153846,
+    "dur": 3.4769230769230766,
+    "text": "So Britain made a choice. It looked away."
    }
   ],
   "chapter": null,
-  "end": 304.6626666666667,
-  "dur": 1.8706666666666933
+  "end": 278.84230769230766,
+  "dur": 3.9269230769230603
  },
  {
   "key": "shacks_night",
-  "start": 304.6626666666667,
+  "start": 278.84230769230766,
   "lines": [
    {
-    "file": "v2/vo/042.wav",
-    "start": 304.6626666666667,
-    "dur": 7.616,
-    "text": "From then on, Hong Kong's laws technically applied inside the walled city. But they were almost never enforced."
+    "file": "vo_est/039.wav",
+    "start": 278.84230769230766,
+    "dur": 5.4,
+    "text": "And when no one is watching a place... someone else always takes over."
    }
   ],
   "chapter": null,
-  "end": 312.6986666666667,
-  "dur": 8.036000000000001
- },
- {
-  "key": "shacks_night2",
-  "start": 312.6986666666667,
-  "lines": [
-   {
-    "file": "v2/vo/043.wav",
-    "start": 312.6986666666667,
-    "dur": 3.456,
-    "text": "Inside this one block, nobody was really watching."
-   }
-  ],
-  "chapter": null,
-  "end": 316.5746666666667,
-  "dur": 3.8759999999999764
- },
- {
-  "key": "shacks_night3",
-  "start": 316.5746666666667,
-  "lines": [
-   {
-    "file": "v2/vo/044.wav",
-    "start": 316.5746666666667,
-    "dur": 3.989333333333333,
-    "text": "And when nobody is watching... someone else always moves in."
-   }
-  ],
-  "chapter": null,
-  "end": 321.98400000000004,
-  "dur": 5.409333333333336
+  "end": 285.4923076923077,
+  "dur": 6.650000000000034
  },
  {
   "key": "lowrise",
-  "start": 321.98400000000004,
+  "start": 285.4923076923077,
   "lines": [
    {
-    "file": "v2/vo/045.wav",
-    "start": 325.58400000000006,
-    "dur": 4.032,
-    "text": "By the 1950s, the walled city belonged to the triads."
+    "file": "vo_est/040.wav",
+    "start": 289.0923076923077,
+    "dur": 6.553846153846154,
+    "text": "By the 1950s, the walled city belonged to the triads. Hong Kong's most powerful criminal gangs."
    }
   ],
   "chapter": [
@@ -716,842 +641,632 @@
    3,
    "The Triads"
   ],
-  "end": 330.03600000000006,
-  "dur": 8.052000000000021
- },
- {
-  "key": "lowrise2",
-  "start": 330.03600000000006,
-  "lines": [
-   {
-    "file": "v2/vo/046.wav",
-    "start": 330.03600000000006,
-    "dur": 10.645333333333333,
-    "text": "Hong Kong's organised crime syndicates had found the perfect base. A place the police rarely entered, in the heart of one of the busiest cities in Asia."
-   }
-  ],
-  "chapter": null,
-  "end": 341.1013333333334,
-  "dur": 11.065333333333342
+  "end": 296.09615384615387,
+  "dur": 10.603846153846177
  },
  {
   "key": "alley_red",
-  "start": 341.1013333333334,
+  "start": 296.09615384615387,
   "lines": [
    {
-    "file": "v2/vo/047.wav",
-    "start": 341.1013333333334,
-    "dur": 4.693333333333333,
-    "text": "Opium dens. Heroin dens. Illegal gambling halls. Brothels."
+    "file": "vo_est/041.wav",
+    "start": 296.09615384615387,
+    "dur": 9.246153846153847,
+    "text": "Opium dens. Heroin. Gambling halls. Brothels. All of it in the open, a short walk from one of the busiest cities in Asia."
    }
   ],
   "chapter": null,
-  "end": 346.21466666666674,
-  "dur": 5.113333333333344
- },
- {
-  "key": "alley_red2",
-  "start": 346.21466666666674,
-  "lines": [
-   {
-    "file": "v2/vo/048.wav",
-    "start": 346.21466666666674,
-    "dur": 4.906666666666666,
-    "text": "Restaurants serving dog meat, which was banned everywhere else in Hong Kong."
-   }
-  ],
-  "chapter": null,
-  "end": 351.5413333333334,
-  "dur": 5.326666666666654
+  "end": 305.7923076923077,
+  "dur": 9.696153846153834
  },
  {
   "key": "alley_maze",
-  "start": 351.5413333333334,
+  "start": 305.7923076923077,
   "lines": [
    {
-    "file": "v2/vo/049.wav",
-    "start": 351.5413333333334,
-    "dur": 4.309333333333333,
-    "text": "The alleys formed a maze. Outsiders got lost within minutes."
+    "file": "vo_est/042.wav",
+    "start": 305.7923076923077,
+    "dur": 6.553846153846154,
+    "text": "The alleys were a labyrinth. If you didn't know the way, you could wander for hours."
    }
   ],
   "chapter": null,
-  "end": 356.2706666666667,
-  "dur": 4.729333333333329
+  "end": 312.79615384615386,
+  "dur": 7.003846153846155
  },
  {
-  "key": "alley_maze2",
-  "start": 356.2706666666667,
+  "key": "raid",
+  "start": 312.79615384615386,
   "lines": [
    {
-    "file": "v2/vo/050.wav",
-    "start": 356.2706666666667,
-    "dur": 4.373333333333333,
-    "text": "Police only went in in large groups. If they went in at all."
+    "file": "vo_est/043.wav",
+    "start": 312.79615384615386,
+    "dur": 5.015384615384615,
+    "text": "Police went in only in large groups. And often, not at all."
    }
   ],
   "chapter": null,
-  "end": 361.0640000000001,
-  "dur": 4.793333333333351
- },
- {
-  "key": "lowrise3",
-  "start": 361.0640000000001,
-  "lines": [
-   {
-    "file": "v2/vo/051.wav",
-    "start": 361.0640000000001,
-    "dur": 4.8,
-    "text": "This was the era that gave the walled city its reputation. And its name."
-   }
-  ],
-  "chapter": null,
-  "end": 366.2840000000001,
-  "dur": 5.220000000000027
+  "end": 318.26153846153846,
+  "dur": 5.4653846153846075
  },
  {
   "key": "cross_homes",
-  "start": 366.2840000000001,
+  "start": 318.26153846153846,
   "lines": [
    {
-    "file": "v2/vo/052.wav",
-    "start": 366.2840000000001,
-    "dur": 2.304,
+    "file": "vo_est/044.wav",
+    "start": 318.26153846153846,
+    "dur": 3.092307692307692,
     "text": "But here's what the legend leaves out."
    }
   ],
   "chapter": null,
-  "end": 369.0080000000001,
-  "dur": 2.7239999999999895
+  "end": 321.80384615384617,
+  "dur": 3.542307692307702
  },
  {
   "key": "cross_homes2",
-  "start": 369.0080000000001,
+  "start": 321.80384615384617,
   "lines": [
    {
-    "file": "v2/vo/053.wav",
-    "start": 369.0080000000001,
-    "dur": 9.450666666666667,
-    "text": "Most of the people inside were not criminals. They were refugees. Factory workers. Families who simply couldn't afford to live anywhere else."
+    "file": "vo_est/045.wav",
+    "start": 321.80384615384617,
+    "dur": 8.476923076923077,
+    "text": "Most of the people living there weren't criminals. They were refugees. Factory workers. Families who simply had nowhere else to go."
    }
   ],
   "chapter": null,
-  "end": 378.8786666666668,
-  "dur": 9.870666666666693
- },
- {
-  "key": "cross_homes3",
-  "start": 378.8786666666668,
-  "lines": [
-   {
-    "file": "v2/vo/054.wav",
-    "start": 378.8786666666668,
-    "dur": 4.1386666666666665,
-    "text": "They lived alongside the gangs, because they had no other choice."
-   }
-  ],
-  "chapter": null,
-  "end": 383.43733333333347,
-  "dur": 4.5586666666666815
- },
- {
-  "key": "raid",
-  "start": 383.43733333333347,
-  "lines": [
-   {
-    "file": "v2/vo/055.wav",
-    "start": 383.43733333333347,
-    "dur": 5.973333333333334,
-    "text": "Then, in the 1970s, Hong Kong finally turned its attention to the walled city."
-   }
-  ],
-  "chapter": null,
-  "end": 389.8306666666668,
-  "dur": 6.393333333333317
+  "end": 330.7307692307692,
+  "dur": 8.92692307692306
  },
  {
   "key": "raid2",
-  "start": 389.8306666666668,
+  "start": 330.7307692307692,
   "lines": [
    {
-    "file": "v2/vo/056.wav",
-    "start": 389.8306666666668,
-    "dur": 13.76,
-    "text": "In 1973 and 1974, police carried out more than three thousand five hundred raids. Over two thousand five hundred people were arrested. Nearly two tonnes of drugs were seized."
+    "file": "vo_est/046.wav",
+    "start": 330.7307692307692,
+    "dur": 12.323076923076924,
+    "text": "In 1973 and 1974, the police finally struck back. More than three thousand five hundred raids in two years. Over two thousand five hundred arrests. Nearly two tonnes of drugs seized."
    }
   ],
   "chapter": null,
-  "end": 404.0106666666668,
-  "dur": 14.180000000000007
+  "end": 343.50384615384615,
+  "dur": 12.773076923076928
  },
  {
   "key": "raid_after",
-  "start": 404.0106666666668,
+  "start": 343.50384615384615,
   "lines": [
    {
-    "file": "v2/vo/057.wav",
-    "start": 404.0106666666668,
-    "dur": 4.288,
-    "text": "The triads never fully disappeared. But their grip began to slip."
+    "file": "vo_est/047.wav",
+    "start": 343.50384615384615,
+    "dur": 4.246153846153846,
+    "text": "The gangs never fully left. But they lost their grip."
    }
   ],
   "chapter": null,
-  "end": 408.7186666666668,
-  "dur": 4.708000000000027
+  "end": 348.2,
+  "dur": 4.696153846153834
  },
  {
   "key": "raid_after2",
-  "start": 408.7186666666668,
+  "start": 348.2,
   "lines": [
    {
-    "file": "v2/vo/058.wav",
-    "start": 408.7186666666668,
-    "dur": 5.354666666666667,
-    "text": "And while everyone was watching the gangs, something else was happening to the walled city."
+    "file": "vo_est/048.wav",
+    "start": 348.2,
+    "dur": 5.4,
+    "text": "And while the world watched the gangs... something far stranger had been happening."
    }
   ],
   "chapter": null,
-  "end": 414.4933333333335,
-  "dur": 5.77466666666669
+  "end": 354.05,
+  "dur": 5.850000000000023
  },
  {
   "key": "raid_after3",
-  "start": 414.4933333333335,
+  "start": 354.05,
   "lines": [
    {
-    "file": "v2/vo/059.wav",
-    "start": 414.4933333333335,
-    "dur": 1.2586666666666666,
-    "text": "It was growing."
+    "file": "vo_est/049.wav",
+    "start": 354.05,
+    "dur": 2.7076923076923074,
+    "text": "The city had started to grow."
    }
   ],
   "chapter": null,
-  "end": 417.1720000000002,
-  "dur": 2.678666666666686
+  "end": 358.0076923076923,
+  "dur": 3.957692307692298
  },
  {
   "key": "grow_a",
-  "start": 417.1720000000002,
+  "start": 358.0076923076923,
   "lines": [
    {
-    "file": "v2/vo/060.wav",
-    "start": 420.7720000000002,
-    "dur": 5.1626666666666665,
-    "text": "In the 1950s, the walled city was still mostly shacks and small houses."
+    "file": "vo_est/050.wav",
+    "start": 361.60769230769233,
+    "dur": 5.4,
+    "text": "Because the walled city had one problem. It could never get any bigger."
    }
   ],
   "chapter": [
    4,
-   "Growing Up"
+   "The Monster"
   ],
   "chapter_card": [
    4,
-   "Growing Up"
+   "The Monster"
   ],
-  "end": 426.3546666666669,
-  "dur": 9.182666666666705
+  "end": 367.45769230769235,
+  "dur": 9.450000000000045
  },
  {
   "key": "grow_a2",
-  "start": 426.3546666666669,
+  "start": 367.45769230769235,
   "lines": [
    {
-    "file": "v2/vo/061.wav",
-    "start": 426.3546666666669,
-    "dur": 7.530666666666667,
-    "text": "But people kept arriving, and the city had nowhere to spread. Its borders were fixed. Every square metre was taken."
+    "file": "vo_est/051.wav",
+    "start": 367.45769230769235,
+    "dur": 6.1692307692307695,
+    "text": "Its borders were fixed. Every square metre was already taken. And still, people kept coming."
    }
   ],
   "chapter": null,
-  "end": 434.3053333333336,
-  "dur": 7.950666666666677
+  "end": 374.07692307692315,
+  "dur": 6.619230769230796
  },
  {
   "key": "grow_a3",
-  "start": 434.3053333333336,
+  "start": 374.07692307692315,
   "lines": [
    {
-    "file": "v2/vo/062.wav",
-    "start": 434.3053333333336,
-    "dur": 3.2426666666666666,
-    "text": "So it did the only thing it could. It grew upward."
+    "file": "vo_est/052.wav",
+    "start": 374.07692307692315,
+    "dur": 3.861538461538461,
+    "text": "So it grew in the only direction left. Up."
    }
   ],
   "chapter": null,
-  "end": 437.96800000000025,
-  "dur": 3.6626666666666665
+  "end": 378.3884615384616,
+  "dur": 4.3115384615384755
  },
  {
   "key": "grow_b",
-  "start": 437.96800000000025,
+  "start": 378.3884615384616,
   "lines": [
    {
-    "file": "v2/vo/063.wav",
-    "start": 437.96800000000025,
-    "dur": 6.485333333333333,
-    "text": "Local developers threw up concrete towers. No architects. No permits. No inspections."
+    "file": "vo_est/053.wav",
+    "start": 378.3884615384616,
+    "dur": 7.323076923076923,
+    "text": "Builders threw up towers with no architects, no permits and no inspections. A storey here. Two more there."
    }
   ],
   "chapter": null,
-  "end": 444.87333333333356,
-  "dur": 6.905333333333317
+  "end": 386.16153846153856,
+  "dur": 7.773076923076928
  },
  {
   "key": "grow_b2",
-  "start": 444.87333333333356,
+  "start": 386.16153846153856,
   "lines": [
    {
-    "file": "v2/vo/064.wav",
-    "start": 444.87333333333356,
-    "dur": 7.381333333333333,
-    "text": "New buildings were stacked onto old foundations, squeezed together, sometimes leaning on each other for support."
+    "file": "vo_est/054.wav",
+    "start": 386.16153846153856,
+    "dur": 5.7846153846153845,
+    "text": "Each one built on top of the last. Leaning on its neighbours for support."
    }
   ],
   "chapter": null,
-  "end": 452.6746666666669,
-  "dur": 7.801333333333332
+  "end": 392.39615384615394,
+  "dur": 6.234615384615381
  },
  {
   "key": "fused",
-  "start": 452.6746666666669,
+  "start": 392.39615384615394,
   "lines": [
    {
-    "file": "v2/vo/065.wav",
-    "start": 452.6746666666669,
-    "dur": 5.696,
-    "text": "Over time, around three hundred and fifty buildings fused into one solid mass."
+    "file": "vo_est/055.wav",
+    "start": 392.39615384615394,
+    "dur": 6.1692307692307695,
+    "text": "Until around three hundred and fifty buildings had fused into one. A single living structure."
    }
   ],
   "chapter": null,
-  "end": 458.7906666666669,
-  "dur": 6.1159999999999854
+  "end": 399.01538461538473,
+  "dur": 6.619230769230796
  },
  {
   "key": "stairwell",
-  "start": 458.7906666666669,
+  "start": 399.01538461538473,
   "lines": [
    {
-    "file": "v2/vo/066.wav",
-    "start": 458.7906666666669,
-    "dur": 8.256,
-    "text": "Staircases in one building opened into the hallways of another. You could cross the entire city without ever touching the ground."
+    "file": "vo_est/056.wav",
+    "start": 399.01538461538473,
+    "dur": 11.938461538461539,
+    "text": "You could walk from one side of the city to the other without ever touching the ground. Through stairwells, across rooftops, down corridors that ran straight through other people's buildings."
    }
   ],
   "chapter": null,
-  "end": 467.46666666666687,
-  "dur": 8.675999999999988
+  "end": 411.40384615384625,
+  "dur": 12.388461538461513
  },
  {
   "key": "kaitak",
-  "start": 467.46666666666687,
+  "start": 411.40384615384625,
   "lines": [
    {
-    "file": "v2/vo/067.wav",
-    "start": 467.46666666666687,
-    "dur": 2.6666666666666665,
-    "text": "But there was one rule that everyone obeyed."
+    "file": "vo_est/057.wav",
+    "start": 411.40384615384625,
+    "dur": 4.630769230769231,
+    "text": "And there was only one law that every single builder obeyed."
    }
   ],
   "chapter": null,
-  "end": 470.5533333333335,
-  "dur": 3.0866666666666447
+  "end": 416.4846153846155,
+  "dur": 5.080769230769249
  },
  {
   "key": "kaitak2",
-  "start": 470.5533333333335,
+  "start": 416.4846153846155,
   "lines": [
    {
-    "file": "v2/vo/068.wav",
-    "start": 470.5533333333335,
-    "dur": 12.437333333333333,
-    "text": "Just to the south-east lay Kai Tak, one of the most difficult airports in the world to land at. Jets on their final approach roared low over Kowloon, right past the walled city."
+    "file": "vo_est/058.wav",
+    "start": 416.4846153846155,
+    "dur": 5.015384615384615,
+    "text": "It wasn't written by the police. It was written by the aeroplanes."
    }
   ],
   "chapter": null,
-  "end": 483.4106666666668,
-  "dur": 12.857333333333315
+  "end": 421.9500000000001,
+  "dur": 5.4653846153846075
  },
  {
   "key": "flat_top",
-  "start": 483.4106666666668,
+  "start": 421.9500000000001,
   "lines": [
    {
-    "file": "v2/vo/069.wav",
-    "start": 483.4106666666668,
-    "dur": 6.912,
-    "text": "So the buildings stopped at around fourteen storeys. Any higher, and they would have been in the path of the planes."
+    "file": "vo_est/059.wav",
+    "start": 421.9500000000001,
+    "dur": 9.246153846153847,
+    "text": "Kai Tak's runway sat just to the south-east. Any building over about fourteen storeys would have been in the path of landing jets."
    }
   ],
   "chapter": null,
-  "end": 490.7426666666668,
-  "dur": 7.331999999999994
+  "end": 431.64615384615394,
+  "dur": 9.696153846153834
  },
  {
   "key": "flat_top2",
-  "start": 490.7426666666668,
+  "start": 431.64615384615394,
   "lines": [
    {
-    "file": "v2/vo/070.wav",
-    "start": 490.7426666666668,
-    "dur": 10.069333333333333,
-    "text": "That's why the walled city looks the way it does. A sheer cliff of concrete, almost perfectly flat on top, as if someone had sliced it with a knife."
+    "file": "vo_est/060.wav",
+    "start": 431.64615384615394,
+    "dur": 10.784615384615385,
+    "text": "So the city stopped growing at exactly that height. And that's why, from a distance, it looked like someone had sliced the top off with a knife."
    }
   ],
   "chapter": null,
-  "end": 501.23200000000014,
-  "dur": 10.48933333333332
+  "end": 442.8807692307693,
+  "dur": 11.234615384615381
  },
  {
   "key": "alley_walk",
-  "start": 501.23200000000014,
+  "start": 442.8807692307693,
   "lines": [
    {
-    "file": "v2/vo/071.wav",
-    "start": 501.23200000000014,
-    "dur": 2.6026666666666665,
-    "text": "And inside... it was another world."
+    "file": "vo_est/061.wav",
+    "start": 442.8807692307693,
+    "dur": 1.9384615384615382,
+    "text": "Now... imagine walking inside."
    }
   ],
   "chapter": null,
-  "end": 504.2546666666668,
-  "dur": 3.02266666666668
+  "end": 445.51923076923083,
+  "dur": 2.638461538461513
  },
  {
   "key": "alley_walk2",
-  "start": 504.2546666666668,
+  "start": 445.51923076923083,
   "lines": [
    {
-    "file": "v2/vo/072.wav",
-    "start": 504.2546666666668,
-    "dur": 10.88,
-    "text": "The alleys were sometimes barely wider than a person's shoulders. Sunlight never reached the ground. Even at noon, the streets were lit by bare fluorescent tubes."
+    "file": "vo_est/062.wav",
+    "start": 445.51923076923083,
+    "dur": 13.476923076923077,
+    "text": "The alleys are barely wider than your shoulders. Above you, hundreds of pipes and cables hide the sky. Water drips on you constantly. And the only light is the hum of bare fluorescent tubes."
    }
   ],
   "chapter": null,
-  "end": 515.5546666666668,
-  "dur": 11.299999999999955
- },
- {
-  "key": "alley_up",
-  "start": 515.5546666666668,
-  "lines": [
-   {
-    "file": "v2/vo/073.wav",
-    "start": 515.5546666666668,
-    "dur": 4.309333333333333,
-    "text": "Overhead hung a tangled ceiling of pipes and electrical cables."
-   }
-  ],
-  "chapter": null,
-  "end": 520.2840000000001,
-  "dur": 4.729333333333329
- },
- {
-  "key": "drip",
-  "start": 520.2840000000001,
-  "lines": [
-   {
-    "file": "v2/vo/074.wav",
-    "start": 520.2840000000001,
-    "dur": 1.8773333333333333,
-    "text": "And it never stopped dripping."
-   }
-  ],
-  "chapter": null,
-  "end": 522.5813333333334,
-  "dur": 2.297333333333313
+  "end": 459.4461538461539,
+  "dur": 13.92692307692306
  },
  {
   "key": "roof_tanks",
-  "start": 522.5813333333334,
+  "start": 459.4461538461539,
   "lines": [
    {
-    "file": "v2/vo/075.wav",
-    "start": 522.5813333333334,
-    "dur": 10.837333333333333,
-    "text": "Fresh water came from wells dug deep beneath the city, pumped up to tanks on the rooftops. For years, much of the electricity was simply stolen from the grid."
+    "file": "vo_est/063.wav",
+    "start": 459.4461538461539,
+    "dur": 9.63076923076923,
+    "text": "There are no water mains. Instead, there are wells, sunk deep beneath the city, and pumps lifting water up to tanks on the roofs."
    }
   ],
   "chapter": null,
-  "end": 533.8386666666668,
-  "dur": 11.25733333333335
+  "end": 469.52692307692314,
+  "dur": 10.08076923076925
  },
  {
   "key": "lightwell",
-  "start": 533.8386666666668,
+  "start": 469.52692307692314,
   "lines": [
    {
-    "file": "v2/vo/076.wav",
-    "start": 533.8386666666668,
-    "dur": 5.013333333333334,
-    "text": "Rubbish piled up in the gaps between buildings, on ledges no one could reach."
+    "file": "vo_est/064.wav",
+    "start": 469.52692307692314,
+    "dur": 8.861538461538462,
+    "text": "There's no rubbish collection either. So people throw it into the gaps between the buildings, where it piles up, storey after storey."
    }
   ],
   "chapter": null,
-  "end": 539.272,
-  "dur": 5.43333333333328
- },
- {
-  "key": "counter",
-  "start": 539.272,
-  "lines": [
-   {
-    "file": "v2/vo/077.wav",
-    "start": 539.272,
-    "dur": 2.048,
-    "text": "And still, the people kept coming."
-   }
-  ],
-  "chapter": null,
-  "end": 541.74,
-  "dur": 2.467999999999961
+  "end": 478.8384615384616,
+  "dur": 9.311538461538476
  },
  {
   "key": "density",
-  "start": 541.74,
+  "start": 478.8384615384616,
   "lines": [
    {
-    "file": "v2/vo/078.wav",
-    "start": 541.74,
-    "dur": 6.933333333333334,
-    "text": "In 1987, a government survey counted around thirty-three thousand people living inside."
+    "file": "vo_est/065.wav",
+    "start": 478.8384615384616,
+    "dur": 6.553846153846154,
+    "text": "And by 1987, according to the government's own survey, thirty-three thousand people were living like this."
    }
   ],
   "chapter": null,
-  "end": 549.0933333333334,
-  "dur": 7.353333333333353
+  "end": 485.84230769230777,
+  "dur": 7.003846153846155
  },
  {
   "key": "density2",
-  "start": 549.0933333333334,
+  "start": 485.84230769230777,
   "lines": [
    {
-    "file": "v2/vo/079.wav",
-    "start": 549.0933333333334,
-    "dur": 3.925333333333333,
-    "text": "That's roughly one point two million people per square kilometre."
+    "file": "vo_est/066.wav",
+    "start": 485.84230769230777,
+    "dur": 3.861538461538461,
+    "text": "That's more than a million people per square kilometre."
    }
   ],
   "chapter": null,
-  "end": 553.4386666666667,
-  "dur": 4.345333333333315
+  "end": 490.15384615384625,
+  "dur": 4.3115384615384755
  },
  {
   "key": "density3",
-  "start": 553.4386666666667,
+  "start": 490.15384615384625,
   "lines": [
    {
-    "file": "v2/vo/080.wav",
-    "start": 553.4386666666667,
-    "dur": 6.08,
-    "text": "Manhattan, one of the most crowded places in the Western world, has around twenty-eight thousand."
+    "file": "vo_est/067.wav",
+    "start": 490.15384615384625,
+    "dur": 3.092307692307692,
+    "text": "For comparison, Manhattan has about twenty-eight thousand."
    }
   ],
   "chapter": null,
-  "end": 559.9386666666667,
-  "dur": 6.5
+  "end": 493.69615384615395,
+  "dur": 3.542307692307702
  },
  {
   "key": "density4",
-  "start": 559.9386666666667,
+  "start": 493.69615384615395,
   "lines": [
    {
-    "file": "v2/vo/081.wav",
-    "start": 559.9386666666667,
-    "dur": 3.264,
-    "text": "The walled city was more than forty times denser."
+    "file": "vo_est/068.wav",
+    "start": 493.69615384615395,
+    "dur": 7.323076923076923,
+    "text": "The walled city was forty times more crowded. One of the most crowded places humans have ever lived."
    }
   ],
   "chapter": null,
-  "end": 564.6226666666666,
-  "dur": 4.683999999999969
+  "end": 502.2692307692309,
+  "dur": 8.57307692307694
  },
  {
   "key": "morning",
-  "start": 564.6226666666666,
+  "start": 502.2692307692309,
   "lines": [
    {
-    "file": "v2/vo/082.wav",
-    "start": 568.2226666666667,
-    "dur": 2.112,
-    "text": "And yet, here's the strangest part."
+    "file": "vo_est/069.wav",
+    "start": 505.8692307692309,
+    "dur": 4.246153846153846,
+    "text": "And yet, this is the part that surprises almost everyone."
    }
   ],
   "chapter": [
    5,
-   "Life Inside"
+   "The People"
   ],
   "chapter_card": [
    5,
-   "Life Inside"
+   "The People"
   ],
-  "end": 570.7546666666667,
-  "dur": 6.132000000000062
+  "end": 510.56538461538474,
+  "dur": 8.296153846153857
  },
  {
   "key": "morning2",
-  "start": 570.7546666666667,
+  "start": 510.56538461538474,
   "lines": [
    {
-    "file": "v2/vo/083.wav",
-    "start": 570.7546666666667,
-    "dur": 2.2613333333333334,
-    "text": "People lived ordinary lives here."
+    "file": "vo_est/070.wav",
+    "start": 510.56538461538474,
+    "dur": 3.092307692307692,
+    "text": "For the people inside, it was home."
    }
   ],
   "chapter": null,
-  "end": 573.436,
-  "dur": 2.6813333333333276
+  "end": 514.1076923076924,
+  "dur": 3.542307692307702
  },
  {
   "key": "factory",
-  "start": 573.436,
+  "start": 514.1076923076924,
   "lines": [
    {
-    "file": "v2/vo/084.wav",
-    "start": 573.436,
-    "dur": 15.061333333333334,
-    "text": "By the 1980s, the walled city had hundreds of small factories. Workshops making textiles, plastics and metal parts. Kitchens producing fish balls and noodles, supplying restaurants all over Hong Kong."
+    "file": "vo_est/071.wav",
+    "start": 514.1076923076924,
+    "dur": 7.323076923076923,
+    "text": "There were hundreds of tiny factories, running all day. Food made here was sold all over Hong Kong."
    }
   ],
   "chapter": null,
-  "end": 588.9173333333333,
-  "dur": 15.481333333333282
+  "end": 521.8807692307694,
+  "dur": 7.773076923076928
  },
  {
   "key": "classroom",
-  "start": 588.9173333333333,
+  "start": 521.8807692307694,
   "lines": [
    {
-    "file": "v2/vo/085.wav",
-    "start": 588.9173333333333,
-    "dur": 3.6906666666666665,
-    "text": "There were schools and kindergartens. Temples and churches."
+    "file": "vo_est/072.wav",
+    "start": 521.8807692307694,
+    "dur": 6.553846153846154,
+    "text": "There were schools. Temples. Churches. Children grew up here and never thought of it as strange."
    }
   ],
   "chapter": null,
-  "end": 593.028,
-  "dur": 4.110666666666702
- },
- {
-  "key": "dentists",
-  "start": 593.028,
-  "lines": [
-   {
-    "file": "v2/vo/086.wav",
-    "start": 593.028,
-    "dur": 1.6853333333333333,
-    "text": "And there were the dentists."
-   }
-  ],
-  "chapter": null,
-  "end": 595.1333333333333,
-  "dur": 2.1053333333333057
- },
- {
-  "key": "dentists2",
-  "start": 595.1333333333333,
-  "lines": [
-   {
-    "file": "v2/vo/087.wav",
-    "start": 595.1333333333333,
-    "dur": 10.218666666666667,
-    "text": "Rows of them lined the streets along the edge of the city. Many had trained in mainland China, and their qualifications weren't recognised in Hong Kong."
-   }
-  ],
-  "chapter": null,
-  "end": 605.772,
-  "dur": 10.638666666666722
- },
- {
-  "key": "clinic",
-  "start": 605.772,
-  "lines": [
-   {
-    "file": "v2/vo/088.wav",
-    "start": 605.772,
-    "dur": 7.594666666666667,
-    "text": "Inside the walled city, that didn't matter. They could practise cheaply, and patients came from all across the colony."
-   }
-  ],
-  "chapter": null,
-  "end": 613.7866666666667,
-  "dur": 8.014666666666699
- },
- {
-  "key": "clinic2",
-  "start": 613.7866666666667,
-  "lines": [
-   {
-    "file": "v2/vo/089.wav",
-    "start": 613.7866666666667,
-    "dur": 5.034666666666666,
-    "text": "Doctors worked the same way. Unlicensed. Affordable. And always busy."
-   }
-  ],
-  "chapter": null,
-  "end": 619.2413333333334,
-  "dur": 5.45466666666664
+  "end": 528.8846153846155,
+  "dur": 7.003846153846098
  },
  {
   "key": "apartment",
-  "start": 619.2413333333334,
+  "start": 528.8846153846155,
   "lines": [
    {
-    "file": "v2/vo/090.wav",
-    "start": 619.2413333333334,
-    "dur": 9.386666666666667,
-    "text": "Families lived in apartments as small as a single room. Rent was cheap, doors were often left open, and everyone knew their neighbours."
+    "file": "vo_est/073.wav",
+    "start": 528.8846153846155,
+    "dur": 3.092307692307692,
+    "text": "Doors stayed open. Everyone knew their neighbours."
    }
   ],
   "chapter": null,
-  "end": 629.048,
-  "dur": 9.806666666666615
+  "end": 532.4269230769231,
+  "dur": 3.542307692307645
  },
  {
   "key": "apartment2",
-  "start": 629.048,
+  "start": 532.4269230769231,
   "lines": [
    {
-    "file": "v2/vo/091.wav",
-    "start": 629.048,
-    "dur": 6.037333333333334,
-    "text": "Residents formed their own associations to deal with water, electricity, and disputes."
+    "file": "vo_est/074.wav",
+    "start": 532.4269230769231,
+    "dur": 7.323076923076923,
+    "text": "With no government to rely on, residents ran things themselves. Water, electricity, disputes. They built their own rules."
    }
   ],
   "chapter": null,
-  "end": 635.5053333333333,
-  "dur": 6.457333333333281
- },
- {
-  "key": "apartment3",
-  "start": 635.5053333333333,
-  "lines": [
-   {
-    "file": "v2/vo/092.wav",
-    "start": 635.5053333333333,
-    "dur": 3.456,
-    "text": "In a place without a government, people built their own."
-   }
-  ],
-  "chapter": null,
-  "end": 639.3813333333333,
-  "dur": 3.8759999999999764
+  "end": 540.2,
+  "dur": 7.773076923076928
  },
  {
   "key": "roof_day",
-  "start": 639.3813333333333,
+  "start": 540.2,
   "lines": [
    {
-    "file": "v2/vo/093.wav",
-    "start": 639.3813333333333,
-    "dur": 3.6266666666666665,
-    "text": "For children, the best place in the whole city was the roof."
+    "file": "vo_est/075.wav",
+    "start": 540.2,
+    "dur": 4.630769230769231,
+    "text": "And when it all got too much, there was the roof."
    }
   ],
   "chapter": null,
-  "end": 643.4279999999999,
-  "dur": 4.046666666666624
+  "end": 545.2807692307692,
+  "dur": 5.080769230769192
  },
  {
   "key": "roof_day2",
-  "start": 643.4279999999999,
+  "start": 545.2807692307692,
   "lines": [
    {
-    "file": "v2/vo/094.wav",
-    "start": 643.4279999999999,
-    "dur": 9.066666666666666,
-    "text": "Up there was the only open sky for thousands of people. A forest of television antennas, water tanks, and laundry lines."
+    "file": "vo_est/076.wav",
+    "start": 545.2807692307692,
+    "dur": 10.784615384615385,
+    "text": "The only open sky for thirty thousand people. Kids flew kites between the antennas. They ran from one building to the next, fourteen storeys above the ground."
    }
   ],
   "chapter": null,
-  "end": 652.9146666666666,
-  "dur": 9.486666666666679
- },
- {
-  "key": "roof_kite",
-  "start": 652.9146666666666,
-  "lines": [
-   {
-    "file": "v2/vo/095.wav",
-    "start": 652.9146666666666,
-    "dur": 5.653333333333333,
-    "text": "Kids flew kites, played games, and ran across the rooftops from one building to the next."
-   }
-  ],
-  "chapter": null,
-  "end": 658.9879999999999,
-  "dur": 6.07333333333338
+  "end": 556.5153846153846,
+  "dur": 11.234615384615381
  },
  {
   "key": "roof_jet",
-  "start": 658.9879999999999,
+  "start": 556.5153846153846,
   "lines": [
    {
-    "file": "v2/vo/096.wav",
-    "start": 658.9879999999999,
-    "dur": 7.1466666666666665,
-    "text": "And every few minutes, the sky would fill with thunder, as another jet came screaming down towards Kai Tak."
+    "file": "vo_est/077.wav",
+    "start": 556.5153846153846,
+    "dur": 6.1692307692307695,
+    "text": "And every few minutes, the whole roof would shake as another jet came thundering overhead."
    }
   ],
   "chapter": null,
-  "end": 666.5546666666667,
-  "dur": 7.56666666666672
+  "end": 563.1346153846154,
+  "dur": 6.6192307692307395
  },
  {
   "key": "roof_sunset",
-  "start": 666.5546666666667,
+  "start": 563.1346153846154,
   "lines": [
    {
-    "file": "v2/vo/097.wav",
-    "start": 666.5546666666667,
-    "dur": 5.184,
-    "text": "Ask former residents about it, and many give an answer that surprises people."
+    "file": "vo_est/078.wav",
+    "start": 563.1346153846154,
+    "dur": 7.323076923076923,
+    "text": "Ask the people who lived there, and many don't describe the darkness, or the crime, or the dirt."
    }
   ],
   "chapter": null,
-  "end": 672.1586666666667,
-  "dur": 5.604000000000042
+  "end": 570.9076923076923,
+  "dur": 7.773076923076928
  },
  {
   "key": "roof_sunset2",
-  "start": 672.1586666666667,
+  "start": 570.9076923076923,
   "lines": [
    {
-    "file": "v2/vo/098.wav",
-    "start": 672.1586666666667,
-    "dur": 3.264,
-    "text": "Yes, it was dark. It was crowded. It was dirty."
+    "file": "vo_est/079.wav",
+    "start": 570.9076923076923,
+    "dur": 6.938461538461539,
+    "text": "They describe the community. A place where people looked after each other, because no one else would."
    }
   ],
   "chapter": null,
-  "end": 675.8426666666667,
-  "dur": 3.683999999999969
+  "end": 578.2961538461539,
+  "dur": 7.38846153846157
  },
  {
   "key": "roof_sunset3",
-  "start": 675.8426666666667,
+  "start": 578.2961538461539,
   "lines": [
    {
-    "file": "v2/vo/099.wav",
-    "start": 675.8426666666667,
-    "dur": 7.978666666666666,
-    "text": "But many remember a real sense of community. A place where people looked out for each other, because nobody else would."
+    "file": "vo_est/080.wav",
+    "start": 578.2961538461539,
+    "dur": 3.861538461538461,
+    "text": "Which is why what happened next hurt so much."
    }
   ],
   "chapter": null,
-  "end": 685.2413333333334,
-  "dur": 9.398666666666713
+  "end": 583.4076923076923,
+  "dur": 5.11153846153843
  },
  {
   "key": "m_1984",
-  "start": 685.2413333333334,
+  "start": 583.4076923076923,
   "lines": [
    {
-    "file": "v2/vo/100.wav",
-    "start": 688.8413333333334,
-    "dur": 3.1146666666666665,
-    "text": "But by the 1980s, the clock was ticking."
+    "file": "vo_est/081.wav",
+    "start": 587.0076923076923,
+    "dur": 8.092307692307692,
+    "text": "In 1984, Britain and China finally signed a deal. In 1997, all of Hong Kong would go back to China."
    }
   ],
   "chapter": [
@@ -1562,198 +1277,153 @@
    6,
    "The End"
   ],
-  "end": 692.3760000000001,
-  "dur": 7.134666666666703
- },
- {
-  "key": "m_1984b",
-  "start": 692.3760000000001,
-  "lines": [
-   {
-    "file": "v2/vo/101.wav",
-    "start": 692.3760000000001,
-    "dur": 9.770666666666667,
-    "text": "In 1984, Britain and China signed the Joint Declaration. In 1997, all of Hong Kong would return to China."
-   }
-  ],
-  "chapter": null,
-  "end": 702.5666666666667,
-  "dur": 10.19066666666663
+  "end": 595.55,
+  "dur": 12.142307692307668
  },
  {
   "key": "m_1984c",
-  "start": 702.5666666666667,
+  "start": 595.55,
   "lines": [
    {
-    "file": "v2/vo/102.wav",
-    "start": 702.5666666666667,
-    "dur": 7.722666666666667,
-    "text": "And suddenly, the question of who owned the walled city no longer mattered. Both sides could finally agree on something."
+    "file": "vo_est/082.wav",
+    "start": 595.55,
+    "dur": 10.784615384615385,
+    "text": "And suddenly, the old argument about the walled city didn't matter any more. For the first time in nearly a century, both sides wanted the same thing."
    }
   ],
   "chapter": null,
-  "end": 710.7093333333333,
-  "dur": 8.142666666666628
+  "end": 606.7846153846153,
+  "dur": 11.234615384615381
  },
  {
   "key": "overcast",
-  "start": 710.7093333333333,
+  "start": 606.7846153846153,
   "lines": [
    {
-    "file": "v2/vo/103.wav",
-    "start": 710.7093333333333,
-    "dur": 10.24,
-    "text": "In January 1987, the Hong Kong government announced that the walled city would be demolished. This time, China didn't object."
+    "file": "vo_est/083.wav",
+    "start": 606.7846153846153,
+    "dur": 6.938461538461539,
+    "text": "In January 1987, the government announced the walled city would be demolished. And this time, China agreed."
    }
   ],
   "chapter": null,
-  "end": 721.3693333333333,
-  "dur": 10.659999999999968
+  "end": 614.1730769230769,
+  "dur": 7.38846153846157
  },
  {
   "key": "overcast2",
-  "start": 721.3693333333333,
+  "start": 614.1730769230769,
   "lines": [
    {
-    "file": "v2/vo/104.wav",
-    "start": 721.3693333333333,
-    "dur": 7.04,
-    "text": "Residents were offered compensation. In total, around two point seven billion Hong Kong dollars."
+    "file": "vo_est/084.wav",
+    "start": 614.1730769230769,
+    "dur": 10.015384615384615,
+    "text": "Residents were offered compensation, and many took it. But for many, the money wasn't enough to buy anything nearby. Some had never lived anywhere else."
    }
   ],
   "chapter": null,
-  "end": 728.8293333333334,
-  "dur": 7.460000000000036
- },
- {
-  "key": "overcast3",
-  "start": 728.8293333333334,
-  "lines": [
-   {
-    "file": "v2/vo/105.wav",
-    "start": 728.8293333333334,
-    "dur": 8.469333333333333,
-    "text": "Many accepted. Others refused. Some had lived there their entire lives, and the money wasn't enough to buy anything nearby."
-   }
-  ],
-  "chapter": null,
-  "end": 737.7186666666666,
-  "dur": 8.889333333333298
+  "end": 624.6384615384616,
+  "dur": 10.465384615384664
  },
  {
   "key": "emptying",
-  "start": 737.7186666666666,
+  "start": 624.6384615384616,
   "lines": [
    {
-    "file": "v2/vo/106.wav",
-    "start": 737.7186666666666,
-    "dur": 5.76,
-    "text": "Over the next few years, the city emptied out. Floor by floor. Window by window."
+    "file": "vo_est/085.wav",
+    "start": 624.6384615384616,
+    "dur": 4.246153846153846,
+    "text": "Slowly, the city emptied. Floor by floor. Light by light."
    }
   ],
   "chapter": null,
-  "end": 743.8986666666666,
-  "dur": 6.17999999999995
+  "end": 629.3346153846154,
+  "dur": 4.696153846153834
  },
  {
   "key": "emptying2",
-  "start": 743.8986666666666,
+  "start": 629.3346153846154,
   "lines": [
    {
-    "file": "v2/vo/107.wav",
-    "start": 743.8986666666666,
-    "dur": 4.8213333333333335,
-    "text": "By 1992, the last holdouts had been removed by police."
+    "file": "vo_est/086.wav",
+    "start": 629.3346153846154,
+    "dur": 4.630769230769231,
+    "text": "By 1992, the last residents had been forced out by police."
    }
   ],
   "chapter": null,
-  "end": 749.14,
-  "dur": 5.241333333333387
+  "end": 634.4153846153846,
+  "dur": 5.080769230769192
  },
  {
   "key": "alley_empty",
-  "start": 749.14,
+  "start": 634.4153846153846,
   "lines": [
    {
-    "file": "v2/vo/108.wav",
-    "start": 749.14,
-    "dur": 4.736,
-    "text": "For a brief moment, the most crowded place on Earth fell completely silent."
+    "file": "vo_est/087.wav",
+    "start": 634.4153846153846,
+    "dur": 5.4,
+    "text": "For a brief moment, the most crowded place on Earth was completely silent."
    }
   ],
   "chapter": null,
-  "end": 754.2959999999999,
-  "dur": 5.155999999999949
- },
- {
-  "key": "alley_empty2",
-  "start": 754.2959999999999,
-  "lines": [
-   {
-    "file": "v2/vo/109.wav",
-    "start": 754.2959999999999,
-    "dur": 8.874666666666666,
-    "text": "Photographers and filmmakers came to document it before it vanished. Its corridors were empty. Its signs still hung in the dark."
-   }
-  ],
-  "chapter": null,
-  "end": 763.5906666666666,
-  "dur": 9.294666666666672
+  "end": 640.2653846153846,
+  "dur": 5.850000000000023
  },
  {
   "key": "wreck",
-  "start": 763.5906666666666,
+  "start": 640.2653846153846,
   "lines": [
    {
-    "file": "v2/vo/110.wav",
-    "start": 763.5906666666666,
-    "dur": 5.205333333333333,
-    "text": "Then, on the twenty-third of March, 1993, the wrecking ball arrived."
+    "file": "vo_est/088.wav",
+    "start": 640.2653846153846,
+    "dur": 5.015384615384615,
+    "text": "And then, on the twenty-third of March, 1993... the wrecking ball arrived."
    }
   ],
   "chapter": null,
-  "end": 769.2159999999999,
-  "dur": 5.6253333333332876
+  "end": 645.7307692307693,
+  "dur": 5.465384615384664
  },
  {
   "key": "demolition",
-  "start": 769.2159999999999,
+  "start": 645.7307692307693,
   "lines": [
    {
-    "file": "v2/vo/111.wav",
-    "start": 769.2159999999999,
-    "dur": 2.7093333333333334,
-    "text": "It took more than a year to bring it all down."
+    "file": "vo_est/089.wav",
+    "start": 645.7307692307693,
+    "dur": 4.630769230769231,
+    "text": "It took more than a year to tear it all down."
    }
   ],
   "chapter": null,
-  "end": 772.3453333333332,
-  "dur": 3.1293333333333067
+  "end": 650.8115384615385,
+  "dur": 5.080769230769192
  },
  {
   "key": "demolition2",
-  "start": 772.3453333333332,
+  "start": 650.8115384615385,
   "lines": [
    {
-    "file": "v2/vo/112.wav",
-    "start": 772.3453333333332,
-    "dur": 3.050666666666667,
-    "text": "By April 1994, it was gone."
+    "file": "vo_est/090.wav",
+    "start": 650.8115384615385,
+    "dur": 3.092307692307692,
+    "text": "By April 1994, there was nothing left."
    }
   ],
   "chapter": null,
-  "end": 776.8159999999999,
-  "dur": 4.470666666666716
+  "end": 655.1538461538461,
+  "dur": 4.3423076923076
  },
  {
   "key": "park",
-  "start": 776.8159999999999,
+  "start": 655.1538461538461,
   "lines": [
    {
-    "file": "v2/vo/113.wav",
-    "start": 780.4159999999999,
-    "dur": 3.456,
-    "text": "Today, where the walled city once stood, there is a park."
+    "file": "vo_est/091.wav",
+    "start": 658.7538461538461,
+    "dur": 5.4,
+    "text": "Today, where the walled city stood, there's a park. Quiet gardens. Ponds. Pathways."
    }
   ],
   "chapter": [
@@ -1764,172 +1434,142 @@
    7,
    "What Remains"
   ],
-  "end": 784.2919999999999,
-  "dur": 7.475999999999999
- },
- {
-  "key": "park2",
-  "start": 784.2919999999999,
-  "lines": [
-   {
-    "file": "v2/vo/114.wav",
-    "start": 784.2919999999999,
-    "dur": 10.602666666666666,
-    "text": "Kowloon Walled City Park opened in 1995. Gardens, ponds, and quiet pathways, in the style of a traditional Chinese garden."
-   }
-  ],
-  "chapter": null,
-  "end": 795.3146666666665,
-  "dur": 11.022666666666623
+  "end": 664.6038461538461,
+  "dur": 9.450000000000045
  },
  {
   "key": "yamen",
-  "start": 795.3146666666665,
+  "start": 664.6038461538461,
   "lines": [
    {
-    "file": "v2/vo/115.wav",
-    "start": 795.3146666666665,
-    "dur": 3.3493333333333335,
-    "text": "But in the middle of it, there's something you might not expect."
+    "file": "vo_est/092.wav",
+    "start": 664.6038461538461,
+    "dur": 5.7846153846153845,
+    "text": "But walk to the very centre, and you'll find something that shouldn't be there."
    }
   ],
   "chapter": null,
-  "end": 799.0839999999998,
-  "dur": 3.769333333333293
+  "end": 670.8384615384615,
+  "dur": 6.234615384615381
  },
  {
   "key": "yamen2",
-  "start": 799.0839999999998,
+  "start": 670.8384615384615,
   "lines": [
    {
-    "file": "v2/vo/116.wav",
-    "start": 799.0839999999998,
-    "dur": 7.616,
-    "text": "A small, old building with a tiled roof. The yamen, the office of the Qing officials who were once stationed here."
+    "file": "vo_est/093.wav",
+    "start": 670.8384615384615,
+    "dur": 8.861538461538462,
+    "text": "A small, old building with a tiled roof. The yamen. The office of the Qing officials who were stationed here in 1847."
    }
   ],
   "chapter": null,
-  "end": 807.1199999999998,
-  "dur": 8.035999999999945
+  "end": 680.15,
+  "dur": 9.311538461538476
  },
  {
   "key": "yamen3",
-  "start": 807.1199999999998,
+  "start": 680.15,
   "lines": [
    {
-    "file": "v2/vo/117.wav",
-    "start": 807.1199999999998,
-    "dur": 8.341333333333333,
-    "text": "Through everything, the war, the refugees, the triads, and the towers, it survived, hidden at the very heart of the city."
+    "file": "vo_est/094.wav",
+    "start": 680.15,
+    "dur": 5.7846153846153845,
+    "text": "It survived the war. The refugees. The gangs. The towers that swallowed it whole."
    }
   ],
   "chapter": null,
-  "end": 815.8813333333331,
-  "dur": 8.761333333333369
+  "end": 686.3846153846154,
+  "dur": 6.234615384615381
  },
  {
   "key": "yamen4",
-  "start": 815.8813333333331,
+  "start": 686.3846153846154,
   "lines": [
    {
-    "file": "v2/vo/118.wav",
-    "start": 815.8813333333331,
-    "dur": 3.968,
+    "file": "vo_est/095.wav",
+    "start": 686.3846153846154,
+    "dur": 4.246153846153846,
     "text": "When the concrete finally came down... it was still standing."
    }
   ],
   "chapter": null,
-  "end": 820.2693333333332,
-  "dur": 4.388000000000034
+  "end": 691.0807692307692,
+  "dur": 4.696153846153834
  },
  {
   "key": "legacy",
-  "start": 820.2693333333332,
+  "start": 691.0807692307692,
   "lines": [
    {
-    "file": "v2/vo/119.wav",
-    "start": 820.2693333333332,
-    "dur": 3.584,
-    "text": "The walled city is gone. But in a way, it never left."
+    "file": "vo_est/096.wav",
+    "start": 691.0807692307692,
+    "dur": 4.246153846153846,
+    "text": "The walled city is gone. But it never really left."
    }
   ],
   "chapter": null,
-  "end": 824.2733333333332,
-  "dur": 4.004000000000019
+  "end": 695.776923076923,
+  "dur": 4.696153846153834
  },
  {
   "key": "legacy2",
-  "start": 824.2733333333332,
+  "start": 695.776923076923,
   "lines": [
    {
-    "file": "v2/vo/120.wav",
-    "start": 824.2733333333332,
-    "dur": 8.277333333333333,
-    "text": "It lives on in films, comics and video games, a blueprint for almost every crowded, neon-lit vision of the future."
+    "file": "vo_est/097.wav",
+    "start": 695.776923076923,
+    "dur": 10.4,
+    "text": "It's in the films, the comics and the video games we grew up with. Almost every crowded, neon-soaked vision of the future borrows something from it."
    }
   ],
   "chapter": null,
-  "end": 832.9706666666665,
-  "dur": 8.69733333333329
- },
- {
-  "key": "legacy3",
-  "start": 832.9706666666665,
-  "lines": [
-   {
-    "file": "v2/vo/121.wav",
-    "start": 832.9706666666665,
-    "dur": 4.330666666666667,
-    "text": "Because people still find it hard to believe a place like that was real."
-   }
-  ],
-  "chapter": null,
-  "end": 837.7213333333332,
-  "dur": 4.750666666666689
+  "end": 706.626923076923,
+  "dur": 10.850000000000023
  },
  {
   "key": "final",
-  "start": 837.7213333333332,
+  "start": 706.626923076923,
   "lines": [
    {
-    "file": "v2/vo/122.wav",
-    "start": 837.7213333333332,
-    "dur": 9.941333333333333,
-    "text": "A city built without a plan. Run without a government. Home to tens of thousands of people, on a plot of land smaller than four football pitches."
+    "file": "vo_est/098.wav",
+    "start": 706.626923076923,
+    "dur": 8.092307692307692,
+    "text": "Because a city built with no plan, no government and no sky, where thirty-three thousand people made a life anyway..."
    }
   ],
   "chapter": null,
-  "end": 848.0826666666665,
-  "dur": 10.361333333333278
+  "end": 715.5192307692307,
+  "dur": 8.892307692307668
  },
  {
   "key": "final2",
-  "start": 848.0826666666665,
+  "start": 715.5192307692307,
   "lines": [
    {
-    "file": "v2/vo/123.wav",
-    "start": 848.0826666666665,
-    "dur": 1.9413333333333334,
-    "text": "It was never meant to exist."
+    "file": "vo_est/099.wav",
+    "start": 715.5192307692307,
+    "dur": 1.9384615384615382,
+    "text": "...sounds like science fiction."
    }
   ],
   "chapter": null,
-  "end": 850.4439999999997,
-  "dur": 2.3613333333332776
+  "end": 718.1576923076923,
+  "dur": 2.63846153846157
  },
  {
   "key": "final3",
-  "start": 850.4439999999997,
+  "start": 718.1576923076923,
   "lines": [
    {
-    "file": "v2/vo/124.wav",
-    "start": 850.4439999999997,
-    "dur": 4.778666666666667,
-    "text": "But for almost a century, in the gap between two empires... it did."
+    "file": "vo_est/100.wav",
+    "start": 718.1576923076923,
+    "dur": 5.4,
+    "text": "It wasn't. It was real. And it all started with a single sentence."
    }
   ],
   "chapter": null,
-  "end": 859.5426666666664,
-  "dur": 9.098666666666645
+  "end": 727.5076923076923,
+  "dur": 9.350000000000023
  }
 ]

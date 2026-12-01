@@ -3,10 +3,11 @@ HERE=os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0,HERE)
 os.environ.setdefault('VROOT',HERE)
 from PIL import Image
 from engine import Renderer, NF
-import worlds as W, worlds2 as W2, worlds3 as W3, shots as SH, shots_v2 as SV, mg
+import worlds as W, worlds2 as W2, worlds3 as W3, shots as SH, shots_v3 as SV, mg
 from shots import merge, dyn, EMPTY_D, ease, smooth
 
 FPS=int(os.environ.get('FPS',30))
+GPOST=dict(ssao=float(os.environ.get('SSAO',0.6)),rays=float(os.environ.get('RAYS',0.35)),grain=0.016,ca=0.006)
 SS=float(os.environ.get('SS',1.0)); MB=int(os.environ.get('MB',1))
 RW,RH=int(1920*SS)//2*2,int(1080*SS)//2*2
 import cv2
@@ -69,7 +70,7 @@ def render_3d(R,ws,shot,idx,out,first,last):
       acc=None
       for sb in range(MB):
         tg=(f0+fi+((sb+0.5)/MB-0.5)*0.5)/FPS; tl=max(0.0,tg-start); u=tl/max(dur,1e-6)
-        cam=mvf(u); E=dict(E0); post=dict(spec.get('post',{})); dl=[]; dg={}
+        cam=mvf(u); E=dict(E0); post=dict(GPOST); post.update(spec.get('post',{})); dl=[]; dg={}
         if cam.get('tgt') is None:
             s0,s1=spec['plane']; pp,_=SH.plane_at(s0+(s1-s0)*u); cam['tgt']=(pp[0],pp[1]+3,pp[2])
         if 'plane' in spec:
@@ -85,8 +86,16 @@ def render_3d(R,ws,shot,idx,out,first,last):
             for k in range(4):
                 g.add('cube',(58+k*3,42.8,26),(2.6,0.9,0.05),[(0.8,0.8,0.78),(0.3,0.4,0.6),(0.7,0.3,0.3),(0.85,0.85,0.7)][k],0,rot=(0.2,math.sin(tg*2+k)*0.15),seed=0.2+0.1*k)
             dg=merge(dg,g.out())
+        if spec.get('impact'):
+            k=max(0.0,u-0.38)
+            if k>0:
+                amp=0.6*math.exp(-k*9)
+                cam['eye']=tuple(cam['eye'][i]+amp*math.sin(tg*(37+i*11)) for i in range(3))
+                E['dust']=(-104,16,40,min(0.9,k*6)); E['dustcol']=(0.58,0.55,0.5)
         if spec.get('crane'):
-            g,ball=W3.crane(tg); dg=merge(dg,g.out())
+            ct=(tl-0.38*dur)+math.asin(0.6)/1.25 if spec.get('impact') else tg
+            if spec.get('impact') and u>0.38: ct=math.asin(0.6)/1.25+0.25*(1-math.exp(-(tl-0.38*dur)*3))
+            g,ball=W3.crane(ct); dg=merge(dg,g.out())
             if ball[0]>-108: E['dust']=(-106,ball[1],ball[2],0.35); E['dustcol']=(0.55,0.53,0.5)
         rebuild=None
         if spec.get('build'):

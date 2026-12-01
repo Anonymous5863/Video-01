@@ -50,7 +50,7 @@ def fort_world(walls=1.0, shacks=0.0, inside=1.0, outside=1.0, seed=5, wall_fall
     for i in range(70):
         x=rng.uniform(-900,900); z=rng.uniform(-700,450); fw=rng.uniform(30,90); fd=rng.uniform(20,60); c=rng.uniform(0.75,1.2); yw=rng.uniform(-0.2,0.2)
         if abs(x)<170 and abs(z)<110: continue
-        g.add('cube',(x,-0.45,z),(fw,0.5+0.01*(i%7),fd),tuple(np.array((0.24,0.28,0.16))*c),7,rot=(yw,0),seed=(i*0.137)%1)
+        g.add('cube',(x,-0.45,z),(fw,0.5+0.04*(i%7),fd),tuple(np.array((0.24,0.28,0.16))*c),7,rot=(yw,0),seed=(i*0.137)%1)
     g.add('cube',(0,-1.6,1700),(9000,1.0,2400),(0.05,0.075,0.09),4)
     t=4.0; hgt=5.5
     segs=[]
@@ -137,10 +137,10 @@ def troops_group(t, n_rows=6, n_cols=8):
 
 def park_world(seed=9):
     rng=np.random.default_rng(seed); g=G()
-    g.add('cube',(0,-0.3,0),(KW,0.3,KD),(0.2,0.3,0.16),7)
+    g.add('cube',(0,-0.27,0),(KW,0.3,KD),(0.2,0.3,0.16),7,seed=0.5)
     # paths
     for (x,z,w,d) in [(0,0,4,KD),(0,-30,KW-20,4),(0,30,KW-20,4),(-60,0,4,KD-20),(60,0,4,KD-20)]:
-        g.add('cube',(x,-0.05,z),(w,0.1,d),(0.55,0.53,0.48),9)
+        g.add('cube',(x,-0.02,z),(w,0.1,d),(0.55,0.53,0.48),9,seed=0.5)
     g.add('cube',(-70,-0.25,25),(40,0.3,26),(0.05,0.08,0.09),4)
     g.add('cube',(70,-0.25,-20),(30,0.3,30),(0.05,0.08,0.09),4)
     for px,pz in [(-45,20),(48,-35),(80,30)]:

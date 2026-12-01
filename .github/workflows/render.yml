@@ -13,7 +13,13 @@ jobs:
   render:
     if: ${{ github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[render]') }}
     runs-on: ubuntu-24.04
-    timeout-minutes: 120
+    timeout-minutes: 340
+    env:
+      SS: '1.5'
+      MB: '2'
+      SHADOW: '4096'
+      SSAO: '0.6'
+      RAYS: '0.35'
     strategy:
       fail-fast: false
       max-parallel: 20

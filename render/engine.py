@@ -23,7 +23,10 @@ mat3 rotm(vec2 r){ float cy=cos(r.x), sy=sin(r.x), cp=cos(r.y), sp=sin(r.y);
   mat3 Ry=mat3(cy,0.,-sy, 0.,1.,0., sy,0.,cy); mat3 Rx=mat3(1.,0.,0., 0.,cp,sp, 0.,-sp,cp); return Ry*Rx; }
 void main(){ mat3 R=rotm(i_rot); vec3 o=in_pos*i_size; vec3 w=R*o+i_pos;
   v_wpos=w; v_obj=o; v_on=in_norm; v_wn=normalize(R*(in_norm/max(i_size,vec3(1e-4)))); v_col=i_col; v_mat=i_mat; v_ext=i_ext; v_size=i_size;
-  v_lpos=u_lvp*vec4(w,1.); gl_Position=u_vp*vec4(w,1.); if(i_mat.x>=90.) gl_Position=vec4(2.,2.,2.,1.); }
+  v_lpos=u_lvp*vec4(w,1.); gl_Position=u_vp*vec4(w,1.);
+  float top=i_pos.y+i_size.y;
+  if(i_size.y<0.9 && top<0.6 && i_size.x>1.5) gl_Position.z-=(top+0.7)*0.00035*gl_Position.w;
+  if(i_mat.x>=90.) gl_Position=vec4(2.,2.,2.,1.); }
 """
 
 SVS = r"""
@@ -79,7 +82,7 @@ void main(){
       bool groundf = cell.y<1.;
       bool win = (!groundf) && f.x>wf&&f.x<1.-wf&&f.y>wh+0.05&&f.y<0.82 && v<v_size.y-1.0;
       if(groundf && f.y>0.1 && f.y<0.85 && f.x>0.08 && f.x<0.92){ // shopfront
-        float shut=step(0.5,fract(f.y*22.)); base=vec3(0.16,0.165,0.17)*(0.7+0.3*shut);
+        float shut=0.5+0.5*sin(f.y*40.); base=vec3(0.16,0.165,0.17)*(0.85+0.15*shut);
         if(h<0.35*u_lit*litm*2.){ base=vec3(0.04); em=mix(u_win1,u_win2,h2)*mix(vec3(1.),vec3(1.,0.6,0.4),step(0.5,h2))*0.32*(0.6+0.4*hash(cell+1.3)); }
       }
       if(win){
@@ -195,12 +198,20 @@ void main(){ float w[5]=float[](0.227,0.194,0.121,0.054,0.016); vec3 c=texture(t
 """
 POST = r"""
 #version 330
-in vec2 uv; uniform sampler2D hdr, b1, b2, ovl, ovl2, dofT; uniform float dof, focus, frange; uniform float exposure, bloom, grain, vig, sat, fade, time, ovla, ovl2a, rain, ca, contrast;
+in vec2 uv; uniform sampler2D hdr, b1, b2, ovl, ovl2, dofT; uniform float dof, focus, frange; uniform float ssao, rays; uniform vec2 sunuv; uniform vec3 raycol; uniform float exposure, bloom, grain, vig, sat, fade, time, ovla, ovl2a, rain, ca, contrast;
 uniform vec3 lift, gain; out vec4 f;
 """ + COMMON + r"""
 vec3 aces(vec3 x){ return clamp((x*(2.51*x+0.03))/(x*(2.43*x+0.59)+0.14),0.,1.); }
 void main(){ vec2 u=vec2(uv.x,1.-uv.y); vec2 cc=u-0.5; float r2=dot(cc,cc);
   vec3 c; c.r=texture(hdr,u-cc*ca*r2).r; c.g=texture(hdr,u).g; c.b=texture(hdr,u+cc*ca*r2).b;
+  if(ssao>0.){ float dc=texture(hdr,u).a; float occ=0.; float rad=clamp(5.0/max(dc,0.5),0.002,0.03);
+    for(int i=0;i<16;i++){ float a=float(i)*2.39996+hash(u*997.)*6.283; float r=rad*(0.25+0.75*fract(float(i)*0.618+hash(u*311.)));
+      vec2 o=vec2(cos(a),sin(a)*1.7778)*r; float ds=texture(hdr,u+o).a; float dz=dc-ds;
+      occ+=smoothstep(0.02*dc,0.25*dc+0.3,dz)*(1.-smoothstep(0.6*dc+2.,1.2*dc+6.,dz)); }
+    occ/=16.; c*=1.-ssao*occ; }
+  if(rays>0.){ vec2 dlt=(sunuv-u)/48.; vec2 p=u; float il=1.; vec3 acc=vec3(0.);
+    for(int i=0;i<48;i++){ p+=dlt; vec4 s=texture(hdr,clamp(p,0.,1.)); float sky=step(5000.,s.a); acc+=sky*min(s.rgb,vec3(4.))*il; il*=0.965; }
+    c+=acc/48.*rays*raycol; }
   if(dof>0.){ float dd=texture(hdr,u).a; float coc=clamp(abs(dd-focus)/(max(dd,0.1)*frange),0.,1.)*dof; c=mix(c,texture(dofT,u).rgb,coc); }
   c+=(texture(b1,u).rgb*0.6+texture(b2,u).rgb*0.8)*bloom;
   if(rain>0.){ vec2 p=u*vec2(220.,3.5)+vec2(u.y*18.,time*-9.); vec2 i=floor(p); float h=hash(i); vec2 fr=fract(p);
@@ -420,7 +431,7 @@ class Renderer:
     def render(s,cam,env,t=0.0,lights=(),post=None):
         c=s.ctx; P=env
         eye=np.array(cam['eye'],'f4'); tgt=np.array(cam['tgt'],'f4')
-        proj=perspective(cam.get('fov',45),s.w/s.h,cam.get('near',0.3),cam.get('far',9000))
+        near=cam.get('near',min(max(0.05,abs(float(eye[1]))*0.02),8.0)); proj=perspective(cam.get('fov',45),s.w/s.h,near,cam.get('far',7000))
         view=lookat(eye,tgt,cam.get('up',(0,1,0)))
         vp=proj@view
         sund=np.array(P['sundir'],'f4'); sund/=np.linalg.norm(sund)
@@ -478,6 +489,8 @@ class Renderer:
         for _ in range(2):
             s.b2bf.use(); s.b2a.use(0); s.blur['dir'].value=(1.5/sz[0],0); s.qvao['blur'].render(vertices=3)
             s.b2af.use(); s.b2b.use(0); s.blur['dir'].value=(0,1.5/sz[1]); s.qvao['blur'].render(vertices=3)
+        sp4=vp@np.array([*(eye+sund*3000.0),1.0],'f4')
+        sunuv=(float(sp4[0]/sp4[3]*0.5+0.5),float(sp4[1]/sp4[3]*0.5+0.5)) if sp4[3]>0 else (-5.0,-5.0)
         po2=dict(P.get('post',{})); po2.update(po)
         if po2.get('dof',0)>0:
             s.daf.use(); s.hdr_t.use(0); s.blur['t'].value=0; s.blur['dir'].value=(0,0); s.qvao['blur'].render(vertices=3)
@@ -487,7 +500,8 @@ class Renderer:
         s.ldr.use(); pp=s.post
         s.hdr_t.use(0); s.b1a.use(1); s.b2a.use(2); s.ovl.use(3); s.ovl2.use(4); s.da.use(6)
         for k,v in [('hdr',0),('b1',1),('b2',2),('ovl',3),('ovl2',4),('dofT',6)]: pp[k].value=v
-        defaults=dict(dof=0.0,focus=10.0,frange=0.5,exposure=1.0,bloom=0.6,grain=0.022,vig=0.55,sat=0.85,fade=1.0,ovla=0.,ovl2a=0.,rain=0.,ca=0.012,contrast=0.15,lift=(0.012,0.016,0.022),gain=(1.0,0.99,0.97))
+        defaults=dict(ssao=0.0,rays=0.0,sunuv=(0.5,0.5),raycol=(1.0,0.9,0.75),dof=0.0,focus=10.0,frange=0.5,exposure=1.0,bloom=0.6,grain=0.022,vig=0.55,sat=0.85,fade=1.0,ovla=0.,ovl2a=0.,rain=0.,ca=0.012,contrast=0.15,lift=(0.012,0.016,0.022),gain=(1.0,0.99,0.97))
+        defaults['sunuv']=sunuv
         defaults.update(P.get('post',{})); defaults.update(po)
         for k,v in defaults.items():
             pp[k].value=tuple(v) if isinstance(v,(tuple,list)) else float(v)
