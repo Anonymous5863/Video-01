@@ -1,0 +1,117 @@
+{
+ "10": {
+  "best": 1,
+  "takes": [
+   {
+    "k": 0,
+    "wer": 0.056,
+    "expr": 5.38,
+    "gap": 0.42,
+    "dur": 5.44,
+    "score": 1.065,
+    "hyp": " So how does that happen? How does a piece of a modern city just fall off the mat?"
+   },
+   {
+    "k": 1,
+    "wer": 0.0,
+    "expr": 4.5,
+    "gap": 0.45,
+    "dur": 5.47,
+    "score": 1.386,
+    "hyp": " So how does that happen? How does a piece of a modern city just fall off the map?"
+   }
+  ]
+ },
+ "30": {
+  "best": 0,
+  "takes": [
+   {
+    "k": 0,
+    "wer": 0.167,
+    "expr": 6.48,
+    "gap": 0.55,
+    "dur": 6.97,
+    "score": 0.555,
+    "hyp": " When the war ended in 1945, the walls were gone, but the sentence was still there."
+   },
+   {
+    "k": 1,
+    "wer": 0.167,
+    "expr": 5.64,
+    "gap": 0.32,
+    "dur": 5.72,
+    "score": -0.004,
+    "hyp": " When the war ended in 1945, the walls were gone, but the sentence was still there."
+   }
+  ]
+ },
+ "50": {
+  "best": 1,
+  "takes": [
+   {
+    "k": 0,
+    "wer": 0.077,
+    "expr": 6.09,
+    "gap": 0.57,
+    "dur": 4.74,
+    "score": 1.374,
+    "hyp": " Because the wall city had one problem, it could never get any bigger."
+   },
+   {
+    "k": 1,
+    "wer": 0.077,
+    "expr": 6.47,
+    "gap": 0.61,
+    "dur": 4.81,
+    "score": 1.549,
+    "hyp": " Because the Ward City had one problem, it could never get any bigger."
+   }
+  ]
+ },
+ "70": {
+  "best": 1,
+  "takes": [
+   {
+    "k": 0,
+    "wer": 0.286,
+    "expr": 6.3,
+    "gap": 0.28,
+    "dur": 2.59,
+    "score": -1.024,
+    "hyp": " For the people in sight, it was home."
+   },
+   {
+    "k": 1,
+    "wer": 0.0,
+    "expr": 7.06,
+    "gap": 0.29,
+    "dur": 2.35,
+    "score": 2.537,
+    "hyp": " For the people inside, it was home."
+   }
+  ]
+ },
+ "90": {
+  "best": 1,
+  "takes": [
+   {
+    "k": 0,
+    "wer": 0.333,
+    "expr": 3.87,
+    "gap": 0.33,
+    "dur": 3.81,
+    "score": -2.714,
+    "hyp": " By April 1994, there was nothing left."
+   },
+   {
+    "k": 1,
+    "wer": 0.333,
+    "expr": 4.88,
+    "gap": 0.33,
+    "dur": 3.96,
+    "score": -2.367,
+    "hyp": " By April 1994, there was nothing left."
+   }
+  ]
+ }
+}
