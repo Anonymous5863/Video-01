@@ -1,0 +1,117 @@
+{
+ "8": {
+  "best": 1,
+  "takes": [
+   {
+    "k": 0,
+    "wer": 0.0,
+    "expr": 6.53,
+    "gap": 0.19,
+    "dur": 2.54,
+    "score": 2.47,
+    "hyp": " For decades, the police barely went in."
+   },
+   {
+    "k": 1,
+    "wer": 0.0,
+    "expr": 6.87,
+    "gap": 0.24,
+    "dur": 2.73,
+    "score": 2.707,
+    "hyp": " For decades, the police barely went in."
+   }
+  ]
+ },
+ "28": {
+  "best": 1,
+  "takes": [
+   {
+    "k": 0,
+    "wer": 0.333,
+    "expr": 5.87,
+    "gap": 0.25,
+    "dur": 5.27,
+    "score": -2.401,
+    "hyp": " In December 1941, Japan invaded Hong Kong."
+   },
+   {
+    "k": 1,
+    "wer": 0.333,
+    "expr": 6.92,
+    "gap": 0.36,
+    "dur": 4.98,
+    "score": -1.897,
+    "hyp": " In December 1941, Japan invaded Hong Kong."
+   }
+  ]
+ },
+ "48": {
+  "best": 0,
+  "takes": [
+   {
+    "k": 0,
+    "wer": 0.0,
+    "expr": 5.91,
+    "gap": 0.28,
+    "dur": 4.92,
+    "score": 2.283,
+    "hyp": " And while the world watched the gangs, something far stranger had been happening."
+   },
+   {
+    "k": 1,
+    "wer": 0.0,
+    "expr": 5.47,
+    "gap": 0.32,
+    "dur": 4.92,
+    "score": 2.105,
+    "hyp": " And while the world watched the gangs, something far stranger had been happening."
+   }
+  ]
+ },
+ "68": {
+  "best": 0,
+  "takes": [
+   {
+    "k": 0,
+    "wer": 0.056,
+    "expr": 5.69,
+    "gap": 0.83,
+    "dur": 7.21,
+    "score": 1.608,
+    "hyp": " The walled city was 40 times more crowded.  One of the most crowded places humans have ever lived."
+   },
+   {
+    "k": 1,
+    "wer": 0.167,
+    "expr": 6.13,
+    "gap": 0.33,
+    "dur": 6.37,
+    "score": 0.269,
+    "hyp": " The Wall City was 40 times more crowded.  One of the most crowded places humans had ever lived."
+   }
+  ]
+ },
+ "88": {
+  "best": 0,
+  "takes": [
+   {
+    "k": 0,
+    "wer": 0.333,
+    "expr": 6.1,
+    "gap": 0.3,
+    "dur": 5.77,
+    "score": -1.716,
+    "hyp": " And then, on the 23rd of March, 1993, the wrecking ball arrived."
+   },
+   {
+    "k": 1,
+    "wer": 0.333,
+    "expr": 5.21,
+    "gap": 0.38,
+    "dur": 6.67,
+    "score": -2.29,
+    "hyp": " And then, on the 23rd of March, 1993, the wrecking ball arrived."
+   }
+  ]
+ }
+}
