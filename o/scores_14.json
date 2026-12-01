@@ -1,0 +1,117 @@
+{
+ "14": {
+  "best": 1,
+  "takes": [
+   {
+    "k": 0,
+    "wer": 0.167,
+    "expr": 5.36,
+    "gap": 0.29,
+    "dur": 7.14,
+    "score": 0.073,
+    "hyp": " In 1842, Britain won the First Opium War and took Hong Kong Island as its prize."
+   },
+   {
+    "k": 1,
+    "wer": 0.167,
+    "expr": 6.23,
+    "gap": 0.29,
+    "dur": 6.53,
+    "score": 0.429,
+    "hyp": " In 1842, Britain won the First Opium War and took Hong Kong Island as its prize."
+   }
+  ]
+ },
+ "34": {
+  "best": 1,
+  "takes": [
+   {
+    "k": 0,
+    "wer": 0.214,
+    "expr": 4.98,
+    "gap": 0.24,
+    "dur": 5.12,
+    "score": -0.601,
+    "hyp": " In January 1948, the British finally sent men in to clear it."
+   },
+   {
+    "k": 1,
+    "wer": 0.214,
+    "expr": 6.35,
+    "gap": 0.27,
+    "dur": 4.89,
+    "score": -0.125,
+    "hyp": " In January 98, the British finally sent men in to clear it."
+   }
+  ]
+ },
+ "54": {
+  "best": 0,
+  "takes": [
+   {
+    "k": 0,
+    "wer": 0.0,
+    "expr": 5.33,
+    "gap": 0.29,
+    "dur": 5.04,
+    "score": 1.976,
+    "hyp": " each one built on top of the last, leaning on its neighbours for support."
+   },
+   {
+    "k": 1,
+    "wer": 0.0,
+    "expr": 4.72,
+    "gap": 0.33,
+    "dur": 5.29,
+    "score": 1.803,
+    "hyp": " each one built on top of the last, leaning on its neighbours for support."
+   }
+  ]
+ },
+ "74": {
+  "best": 0,
+  "takes": [
+   {
+    "k": 0,
+    "wer": 0.0,
+    "expr": 6.6,
+    "gap": 0.46,
+    "dur": 8.73,
+    "score": 2.353,
+    "hyp": " With no government to rely on, residents ran things themselves.  Water, electricity, disputes, they built their own rules."
+   },
+   {
+    "k": 1,
+    "wer": 0.0,
+    "expr": 6.38,
+    "gap": 0.31,
+    "dur": 9.25,
+    "score": 2.175,
+    "hyp": " With no government to rely on, residents ran things themselves.  Water, electricity, disputes, they built their own rules."
+   }
+  ]
+ },
+ "94": {
+  "best": 1,
+  "takes": [
+   {
+    "k": 0,
+    "wer": 0.071,
+    "expr": 6.73,
+    "gap": 0.39,
+    "dur": 6.12,
+    "score": 1.704,
+    "hyp": " They survived the war, the refugees, the gangs, the towers that swallowed it whole."
+   },
+   {
+    "k": 1,
+    "wer": 0.0,
+    "expr": 6.92,
+    "gap": 0.32,
+    "dur": 5.71,
+    "score": 2.736,
+    "hyp": " It survived the war, the refugees, the gangs, the towers that swallowed it whole."
+   }
+  ]
+ }
+}
