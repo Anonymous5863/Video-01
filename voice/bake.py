@@ -21,3 +21,4 @@ elif eng=='orpheus':
             out+=[s,np.zeros(int(sr*0.7))]
         save(v,np.concatenate(out),sr)
 print(eng,'done',time.time()-t0,flush=True)
+# retry 1796166999
