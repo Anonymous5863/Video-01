@@ -1,0 +1,140 @@
+{
+ "0": {
+  "best": 1,
+  "takes": [
+   {
+    "k": 0,
+    "wer": 0.5,
+    "expr": 6.13,
+    "gap": 1.48,
+    "dur": 4.81,
+    "score": -6.605,
+    "hyp": " Hong Kong March, 1993"
+   },
+   {
+    "k": 1,
+    "wer": 0.5,
+    "expr": 5.83,
+    "gap": 0.98,
+    "dur": 4.12,
+    "score": -4.992,
+    "hyp": " Hong Kong March, 1993"
+   }
+  ]
+ },
+ "20": {
+  "best": 0,
+  "takes": [
+   {
+    "k": 0,
+    "wer": 0.0,
+    "expr": 6.84,
+    "gap": 0.2,
+    "dur": 4.66,
+    "score": 2.692,
+    "hyp": " but hidden in the text of that agreement was a single sentence."
+   },
+   {
+    "k": 1,
+    "wer": 0.0,
+    "expr": 5.68,
+    "gap": 0.23,
+    "dur": 4.32,
+    "score": 2.115,
+    "hyp": " But hidden in the text of that agreement was a single sentence."
+   }
+  ]
+ },
+ "40": {
+  "best": 0,
+  "takes": [
+   {
+    "k": 0,
+    "wer": 0.118,
+    "expr": 6.19,
+    "gap": 0.69,
+    "dur": 8.91,
+    "score": 0.656,
+    "hyp": " By the 1950s, the walled city belonged to the triads.  Hong Kong's most powerful criminal gangs."
+   },
+   {
+    "k": 1,
+    "wer": 0.176,
+    "expr": 5.81,
+    "gap": 0.43,
+    "dur": 7.41,
+    "score": 0.079,
+    "hyp": " By the 1950s, the Wall City belonged to the triads, Hong Kong's most powerful criminal gangs."
+   }
+  ]
+ },
+ "60": {
+  "best": 0,
+  "takes": [
+   {
+    "k": 0,
+    "wer": 0.0,
+    "expr": 5.68,
+    "gap": 0.49,
+    "dur": 9.58,
+    "score": 2.092,
+    "hyp": " so the city stopped growing at exactly that height.  And that's why from a distance it looked like someone had sliced the top off with a knife."
+   },
+   {
+    "k": 1,
+    "wer": 0.111,
+    "expr": 5.59,
+    "gap": 0.44,
+    "dur": 7.73,
+    "score": 0.403,
+    "hyp": " so the city stopped growing at exactly that height.  And that's why, from a distance,  it looked like someone had sliced it with a knife."
+   }
+  ]
+ },
+ "80": {
+  "best": 1,
+  "takes": [
+   {
+    "k": 0,
+    "wer": 0.111,
+    "expr": 2.85,
+    "gap": 0.16,
+    "dur": 3.15,
+    "score": -0.396,
+    "hyp": " which is why what happened next hurts so much."
+   },
+   {
+    "k": 1,
+    "wer": 0.111,
+    "expr": 4.88,
+    "gap": 0.15,
+    "dur": 3.36,
+    "score": 0.512,
+    "hyp": " which is why what happened next hurts so much."
+   }
+  ]
+ },
+ "100": {
+  "best": 0,
+  "takes": [
+   {
+    "k": 0,
+    "wer": 0.0,
+    "expr": 6.45,
+    "gap": 0.43,
+    "dur": 6.09,
+    "score": 2.346,
+    "hyp": " It wasn't, it was real and it all started with a single sentence."
+   },
+   {
+    "k": 1,
+    "wer": 0.0,
+    "expr": 6.32,
+    "gap": 0.3,
+    "dur": 6.33,
+    "score": 2.236,
+    "hyp": " It wasn't, it was real, and it all started with a single sentence."
+   }
+  ]
+ }
+}
