@@ -1,0 +1,117 @@
+{
+ "16": {
+  "best": 0,
+  "takes": [
+   {
+    "k": 0,
+    "wer": 0.4,
+    "expr": 6.22,
+    "gap": 0.17,
+    "dur": 3.83,
+    "score": -2.402,
+    "hyp": " So, in 1847, the Qing built a fortress."
+   },
+   {
+    "k": 1,
+    "wer": 0.4,
+    "expr": 4.35,
+    "gap": 0.26,
+    "dur": 3.96,
+    "score": -3.206,
+    "hyp": " So in 1847 the Qing built a fortress."
+   }
+  ]
+ },
+ "36": {
+  "best": 1,
+  "takes": [
+   {
+    "k": 0,
+    "wer": 0.235,
+    "expr": 5.72,
+    "gap": 0.35,
+    "dur": 6.86,
+    "score": -0.55,
+    "hyp": " and in Canton more than 100km away, an angry crowd burns down the British consulate."
+   },
+   {
+    "k": 1,
+    "wer": 0.176,
+    "expr": 6.46,
+    "gap": 0.32,
+    "dur": 7.69,
+    "score": 0.282,
+    "hyp": " and in Canton, more than 100km away, an angry crowd burned down the British consulate."
+   }
+  ]
+ },
+ "56": {
+  "best": 1,
+  "takes": [
+   {
+    "k": 0,
+    "wer": 0.0,
+    "expr": 5.56,
+    "gap": 0.33,
+    "dur": 11.61,
+    "score": 2.176,
+    "hyp": " You could walk from one side of the city to the other without ever touching the ground,  through stairwells, across rooftops, down corridors that ran straight through other people's buildings."
+   },
+   {
+    "k": 1,
+    "wer": 0.0,
+    "expr": 5.89,
+    "gap": 0.39,
+    "dur": 12.17,
+    "score": 2.336,
+    "hyp": " You could walk from one side of the city to the other without ever touching the ground,  through stairwells, across rooftops, down corridors that ran straight through other people's buildings."
+   }
+  ]
+ },
+ "76": {
+  "best": 0,
+  "takes": [
+   {
+    "k": 0,
+    "wer": 0.148,
+    "expr": 6.32,
+    "gap": 0.59,
+    "dur": 10.86,
+    "score": 0.744,
+    "hyp": " The only open sky for 30,000 people, kids flew kites between the antennas.  They ran from one building to the next, 14 stories above the ground."
+   },
+   {
+    "k": 1,
+    "wer": 0.148,
+    "expr": 5.88,
+    "gap": 0.41,
+    "dur": 10.55,
+    "score": 0.538,
+    "hyp": " The only open sky for 30,000 people, kids flew kites between the antennas, they ran from  one building to the next, 14 stories above the ground."
+   }
+  ]
+ },
+ "96": {
+  "best": 0,
+  "takes": [
+   {
+    "k": 0,
+    "wer": 0.0,
+    "expr": 6.69,
+    "gap": 0.4,
+    "dur": 3.85,
+    "score": 2.619,
+    "hyp": " The walled city is gone, but it never really left."
+   },
+   {
+    "k": 1,
+    "wer": 0.0,
+    "expr": 6.12,
+    "gap": 0.48,
+    "dur": 4.37,
+    "score": 2.313,
+    "hyp": " The walled city is gone, but it never really left."
+   }
+  ]
+ }
+}
