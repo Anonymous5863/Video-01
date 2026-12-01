@@ -1,0 +1,117 @@
+{
+ "12": {
+  "best": 1,
+  "takes": [
+   {
+    "k": 0,
+    "wer": 0.3,
+    "expr": 6.99,
+    "gap": 0.11,
+    "dur": 2.32,
+    "score": -1.624,
+    "hyp": " The PDF there had a name for it."
+   },
+   {
+    "k": 1,
+    "wer": 0.0,
+    "expr": 6.22,
+    "gap": 0.11,
+    "dur": 2.68,
+    "score": 1.885,
+    "hyp": " The people who lived there had a name for it."
+   }
+  ]
+ },
+ "32": {
+  "best": 0,
+  "takes": [
+   {
+    "k": 0,
+    "wer": 0.0,
+    "expr": 5.85,
+    "gap": 0.12,
+    "dur": 4.61,
+    "score": 1.946,
+    "hyp": " and they discovered the one patch of ground where the British didn't want to go."
+   },
+   {
+    "k": 1,
+    "wer": 0.0,
+    "expr": 5.86,
+    "gap": 0.14,
+    "dur": 4.31,
+    "score": 1.847,
+    "hyp": " and they discovered the one patch of ground where the British didn't want to go."
+   }
+  ]
+ },
+ "52": {
+  "best": 1,
+  "takes": [
+   {
+    "k": 0,
+    "wer": 0.0,
+    "expr": 2.39,
+    "gap": 0.66,
+    "dur": 3.58,
+    "score": 0.947,
+    "hyp": " So, it grew in the only direction left.  Up."
+   },
+   {
+    "k": 1,
+    "wer": 0.0,
+    "expr": 3.96,
+    "gap": 0.26,
+    "dur": 3.04,
+    "score": 1.332,
+    "hyp": " So it grew in the only direction left.  Up."
+   }
+  ]
+ },
+ "72": {
+  "best": 1,
+  "takes": [
+   {
+    "k": 0,
+    "wer": 0.0,
+    "expr": 5.77,
+    "gap": 0.52,
+    "dur": 6.74,
+    "score": 2.231,
+    "hyp": " There were schools, temples, churches. Children grew up here and never thought of it as strange."
+   },
+   {
+    "k": 1,
+    "wer": 0.0,
+    "expr": 6.62,
+    "gap": 0.42,
+    "dur": 6.71,
+    "score": 2.578,
+    "hyp": " There were schools, temples, churches, children grew up here and never thought of it as strange."
+   }
+  ]
+ },
+ "92": {
+  "best": 0,
+  "takes": [
+   {
+    "k": 0,
+    "wer": 0.0,
+    "expr": 6.35,
+    "gap": 0.29,
+    "dur": 4.28,
+    "score": 2.136,
+    "hyp": " But walk to the very centre and you'll find something that shouldn't be there."
+   },
+   {
+    "k": 1,
+    "wer": 0.0,
+    "expr": 5.55,
+    "gap": 0.16,
+    "dur": 4.37,
+    "score": 1.846,
+    "hyp": " but walk to the very centre and you'll find something that shouldn't be there."
+   }
+  ]
+ }
+}
