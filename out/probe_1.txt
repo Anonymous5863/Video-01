@@ -1,0 +1,11 @@
+job 1
+4
+               total        used        free      shared  buff/cache   available
+Mem:              15           0          14           0           0          14
+CPU(s):                                  4
+Model name:                              AMD EPYC 9V74 80-Core Processor
+card1
+/home/runner/work/_temp/9c5f9a85-a6fa-40c7-ae95-6684aa1766e0.sh: line 2: nvidia-smi: command not found
+Tue Dec  1 21:27:09 UTC 2026
+llvmpipe (LLVM 20.1.2, 256 bits)
+ok 0.001493692398071289
