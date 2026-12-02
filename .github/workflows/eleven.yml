@@ -28,6 +28,7 @@ jobs:
           # restore earlier takes + cache so nothing is ever paid for twice
           if git fetch -q origin voice-$SLUG 2>/dev/null; then git checkout -q FETCH_HEAD -- videos/$SLUG/narr 2>/dev/null || true; fi
           python3 tools/eleven.py $MODE $SLUG $IDS; echo "exit $?" > /tmp/exit; cat /tmp/exit
+          if [ "$MODE" = narrate ] || [ "$MODE" = retake ]; then pip install -q faster-whisper num2words && python3 tools/voice_qa.py $SLUG; fi
       - name: save takes
         if: always()
         shell: bash {0}

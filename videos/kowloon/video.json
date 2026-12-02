@@ -1,7 +1,20 @@
 {
  "title": "City of Darkness: The Kowloon Walled City",
- "voice": {"model": "eleven_v4", "fallback_model": "eleven_v3", "voice_id": "JBFqnCBsd6RMkjVDRZzb",
-           "voice_settings": {"stability": 0.45, "similarity_boost": 0.8, "style": 0.25, "use_speaker_boost": true}},
+ "voice": {
+  "model": "eleven_v4",
+  "fallback_model": "eleven_v3",
+  "voice_id": "4dZr8J4CBeokyRkTRpoN",
+  "voice_settings": {
+   "stability": 0.45,
+   "similarity_boost": 0.8,
+   "style": 0.25,
+   "use_speaker_boost": true
+  },
+  "voice_name": "Peter Harwood - British Audiobook Storyteller"
+ },
  "render_jobs": "videos/kowloon/shots.json",
- "music": ["Scott Buckley (CC BY 4.0)", "Kevin MacLeod (CC BY 4.0)"]
+ "music": [
+  "Scott Buckley (CC BY 4.0)",
+  "Kevin MacLeod (CC BY 4.0)"
+ ]
 }
