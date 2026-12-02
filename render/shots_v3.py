@@ -30,5 +30,6 @@ def S():
     s['apartment2']=dict(world=s['apartment']['world'], env='interior', apart=True, post=DOF(2.2,0.35,0.6), moves=[mv((1.5,1.7,2.6),(-0.2,1.0,-0.6),(1.15,1.6,2.2),(-0.3,1.0,-0.8),58)])
     for k in ('final','final3'): s[k]['post']=dict(s[k].get('post',{}),exposure=1.45)
     s['k_question']['post']=dict(exposure=1.3)
+    s['raid_after3']=dict(world=lambda ws: city(ws,0.7), env='dawn', moves=[mv((0,14,108),(0,30,0),(0,16,96),(0,34,0),38)])
     return s
 MGKEYS=SV.MGKEYS+['k_counter','k_scale','k_answer']

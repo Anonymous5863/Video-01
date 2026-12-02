@@ -8,7 +8,7 @@ from shots import merge, dyn, EMPTY_D, ease, smooth
 
 FPS=int(os.environ.get('FPS',30))
 GPOST=dict(ssao=float(os.environ.get('SSAO',0.6)),rays=float(os.environ.get('RAYS',0.35)),grain=0.016,ca=0.006)
-SS=float(os.environ.get('SS',1.0)); MB=int(os.environ.get('MB',1))
+SS=float(os.environ.get('SS',1.0)); MB=int(os.environ.get('MB',1)); SHUT=float(os.environ.get('SHUT',0.5))
 RW,RH=int(1920*SS)//2*2,int(1080*SS)//2*2
 import cv2
 SPECS=SV.S()
@@ -31,9 +31,9 @@ def render_mg(shot,idx,out,first):
     chap=shot.get('chapter_card'); cardT=3.6 if chap else 0
     ov=SH.ov_chapter(*chap) if chap else None
     PV=os.environ.get('PREVIEW'); ff=None if PV else ffopen(out+'.tmp.mp4'); fn=mg.MG[key]
-    for fi in ([int(nfr*0.6)] if PV else range(nfr)):
+    for fi in ([int(nfr*0.6)] if PV else prange(nfr)):
         tl=fi/FPS
-        img=fn(max(0,tl-cardT),max(dur-cardT,1)).astype(np.float32)
+        img=sum(fn(max(0,tl-cardT+(j-1)*0.25/FPS),max(dur-cardT,1)).astype(np.float32) for j in range(3))/3
         if chap and tl<cardT:
             a=card_alpha(tl,cardT); img*=1-0.75*min(1,(cardT-tl)/1.0); img=comp(img,ov,a)
         if first: img*=min(1,tl/1.2)
@@ -48,6 +48,11 @@ def ovr(img):
 def set_dyn(R,groups):
     d=dyn(groups)
     for k in EMPTY_D: R.update_group(k,d.get(k,EMPTY_D[k]),True)
+
+def prange(nfr):
+    p=os.environ.get('PART')
+    if not p: return range(nfr)
+    k,n=map(int,p.split('/')); return range(nfr*k//n, nfr*(k+1)//n)
 
 def render_3d(R,ws,shot,idx,out,first,last):
     key=shot['key']; spec=SPECS[key]
@@ -66,10 +71,10 @@ def render_3d(R,ws,shot,idx,out,first,last):
     if st: R.set_overlay(ovr(SH.ov_stamp(st[0],st[1])),1); ov1='stamp'
     year_shown=None; rng=np.random.default_rng(idx)
     PV=os.environ.get('PREVIEW'); ff=None if PV else ffopen(out+'.tmp.mp4')
-    for fi in ([int(nfr*0.6)] if PV else range(nfr)):
+    for fi in ([int(nfr*0.6)] if PV else prange(nfr)):
       acc=None
       for sb in range(MB):
-        tg=(f0+fi+((sb+0.5)/MB-0.5)*0.5)/FPS; tl=max(0.0,tg-start); u=tl/max(dur,1e-6)
+        tg=(f0+fi+((sb+0.5)/MB-0.5)*SHUT)/FPS; tl=max(0.0,tg-start); u=tl/max(dur,1e-6)
         cam=mvf(u); E=dict(E0); post=dict(GPOST); post.update(spec.get('post',{})); dl=[]; dg={}
         if cam.get('tgt') is None:
             s0,s1=spec['plane']; pp,_=SH.plane_at(s0+(s1-s0)*u); cam['tgt']=(pp[0],pp[1]+3,pp[2])
@@ -163,6 +168,7 @@ def main():
     for i,s in enumerate(shots):
         if sel and s['key'] not in sel: continue
         out=f"{outdir}/{i:03d}_{s['key']}.mp4"
+        if os.environ.get('PART'): out=out.replace('.mp4',f"_p{os.environ['PART'].split('/')[0]}.mp4")
         if os.path.exists(out) and not os.environ.get('PREVIEW'): continue
         t=time.time()
         if s['key'] in SV.MGKEYS: render_mg(s,i,out,i==0)
