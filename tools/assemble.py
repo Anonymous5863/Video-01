@@ -40,7 +40,8 @@ class Reader:
             ok, f = s.cap.read(); s.i += 1
             if ok: s.last = f
             else: break
-        return s.last if s.last is not None else np.zeros((H, W, 3), np.uint8)
+        f = s.last if s.last is not None else np.zeros((H, W, 3), np.uint8)
+        return f if f.shape[:2] == (H, W) else cv2.resize(f, (W, H), interpolation=cv2.INTER_AREA)
 
 
 def text_layer(lines):
@@ -71,14 +72,18 @@ for k in keys:
         segs.append(dict(t0=t, t1=t + 7.0, clip=EDL['stings']['0'], title=True)); t += 7.0
 total = t + 3.0
 segs.append(dict(t0=t, t1=total, clip=None, end=True))
+if os.environ.get('LIMIT_SEC'): total = min(total, float(os.environ['LIMIT_SEC']))
 print(f'timeline: {total/60:.2f} min, {len(segs)} picture segments, {len(narr)} narration lines')
 json.dump(dict(total=total, segs=segs, narr=narr), open(OUT.rsplit('.', 1)[0] + '_timeline.json', 'w'), indent=1)
+with open(OUT.rsplit('.', 1)[0] + '_chapters.txt', 'w') as fch:
+    fch.write('00:00 Cold open\n')
+    for c in sorted(sting_at): fch.write(f'{int(sting_at[c] // 60):02d}:{int(sting_at[c] % 60):02d} {CH_TITLES[c]}\n')
 missing = sorted({s['clip'] for s in segs if s['clip'] and not clip_path(s['clip'])})
 if missing: print('MISSING CLIPS (shown as black):', missing)
 
 # ---------------------------------------------------------------- picture
 ff = subprocess.Popen(['ffmpeg', '-y', '-v', 'error', '-f', 'rawvideo', '-pix_fmt', 'bgr24', '-s', f'{W}x{H}', '-r', str(FPS), '-i', '-',
-                       '-c:v', 'libx264', '-preset', 'slow', '-crf', '17', '-pix_fmt', 'yuv420p', '/tmp/picture.mp4'], stdin=subprocess.PIPE)
+                       '-c:v', 'libx264', '-preset', os.environ.get('PRESET', 'slow'), '-crf', '17', '-pix_fmt', 'yuv420p', '/tmp/picture.mp4'], stdin=subprocess.PIPE)
 readers = {}; overlays = {}
 def rd(cid):
     p = clip_path(cid) if cid else None
@@ -132,8 +137,10 @@ starts = [0.0] + [sting_at[c] for c in sorted(sting_at)]
 for ci, st in enumerate(starts):
     f = cues.get(str(ci))
     if not f or not os.path.exists(os.path.join(MUSIC, f)): continue
-    m = load(os.path.join(MUSIC, f)); en = starts[ci + 1] + 3.0 if ci + 1 < len(starts) else total
+    en = min(starts[ci + 1] + 3.0 if ci + 1 < len(starts) else total, total)
     L = int((en - st) * SR); i0 = int(st * SR)
+    if L <= int(3.2 * SR): continue
+    m = load(os.path.join(MUSIC, f))
     reps = int(math.ceil(L / len(m))); m = np.concatenate([m] * reps)[:L]
     fade = np.ones(L, np.float32); k3 = int(3 * SR); fade[:k3] = np.linspace(0, 1, k3) if ci else 1; fade[-k3:] = np.minimum(fade[-k3:], np.linspace(1, 0, k3))
     music[i0:i0 + L] += (m * fade[:, None])[:max(0, N - i0)]
@@ -163,7 +170,9 @@ for s in segs:
         if re.search(pat, key):
             fs = sfx_for(q)
             if not fs: continue
-            a = load(fs[hash(key) % len(fs)]); i0 = int(s['t0'] * SR); L = int((s['t1'] - s['t0']) * SR)
+            i0 = int(s['t0'] * SR); L = min(int((s['t1'] - s['t0']) * SR), N - i0)
+            if L <= SR // 4: continue
+            a = load(fs[sum(map(ord, key)) % len(fs)])
             if q == 'explosion': i0 += int(4.0 * SR)
             a = np.concatenate([a] * int(math.ceil(L / max(1, len(a)))))[:L]; f = min(L // 4, int(0.4 * SR))
             if f > 0: a[:f] *= np.linspace(0, 1, f)[:, None]; a[-f:] *= np.linspace(1, 0, f)[:, None]
@@ -171,6 +180,7 @@ for s in segs:
 def put(q, t0, gain, maxlen=None, pick=0):
     fs = sfx_for(q)
     if not fs: return
+    if int(t0 * SR) >= N or t0 < 0: return
     a = load(fs[pick % len(fs)]);
     if maxlen: a = a[:int(maxlen * SR)]; f = min(len(a) // 4, int(0.3 * SR)); a[-f:] *= np.linspace(1, 0, f)[:, None]
     i0 = int(t0 * SR); fx[i0:i0 + len(a)] += a[:max(0, N - i0)] * gain
