@@ -1,0 +1,24 @@
+Error in sitecustomize; set PYTHONVERBOSE for traceback:
+ModuleNotFoundError: No module named 'wrapt'
+00:00.934  cycles           | WARNING HIPEW initialization failed: Error opening HIP dynamic library
+DEVICE OPTIX:Tesla T4
+00:30.121  cycles           | ERROR Unable to load denoiser weights: Could not open optix denoiser weights file /usr/share/nvidia/nvoptix.bin
+00:30.121  cycles           | ERROR Failed to create OptiX denoiser
+00:30.121  cycles           | ERROR Refer to the Cycles GPU rendering documentation for possible solutions:
+                            | https://docs.blender.org/manual/en/latest/render/cycles/gpu_rendering.html
+                            | 
+00:30.121  cycles           | ERROR GPU denoiser creation has failed.
+Error: Failed to create OptiX denoiser
+Error: Failed to create OptiX denoiser
+Traceback (most recent call last):
+  File "/kaggle/tmp/code/gpu/bshot.py", line 147, in <module>
+    main()
+    ~~~~^^
+  File "/kaggle/tmp/code/gpu/bshot.py", line 142, in main
+    r = render_job(j, out, dev, (k, nw) if split_frames else None); log.append(r); print('DONE', json.dumps(r), flush=True)
+  File "/kaggle/tmp/code/gpu/bshot.py", line 112, in render_job
+    bpy.ops.render.render(write_still=True); tr = time.time() - ti
+    ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+RuntimeError: Error: Failed to create OptiX denoiser
+Error: Failed to create OptiX denoiser
+

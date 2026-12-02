@@ -1,0 +1,92 @@
+[{"stream_name":"stdout","time":0.844721216,"data":"+ nvidia-smi -L || true\n"}
+,{"stream_name":"stdout","time":0.881904412,"data":"GPU 0: Tesla T4 (UUID: GPU-c6a2e636-57b9-311c-1fe8-3c9106933fc9)\n"}
+,{"stream_name":"stdout","time":0.881922887,"data":"GPU 1: Tesla T4 (UUID: GPU-832f9ac9-e124-948c-d59a-be45e9f7ff53)\n"}
+,{"stream_name":"stdout","time":0.89412601,"data":"+ pip install -q uv\n"}
+,{"stream_name":"stdout","time":7.381702617,"data":"+ uv venv -q --allow-existing --python 3.13 /kaggle/tmp/venv\n"}
+,{"stream_name":"stdout","time":7.532429736,"data":"+ uv pip install -q --python /kaggle/tmp/venv/bin/python bpy==5.3.0 numpy opencv-python-headless OpenEXR moderngl pillow imageio-ffmpeg\n"}
+,{"stream_name":"stdout","time":14.29330109,"data":"+ /kaggle/tmp/venv/bin/python -c \"import numpy, cv2, OpenEXR, bpy; print('bpy', bpy.app.version_string, 'numpy', numpy.__version__)\"\n"}
+,{"stream_name":"stderr","time":14.340403994,"data":"Error in sitecustomize; set PYTHONVERBOSE for traceback:\n"}
+,{"stream_name":"stderr","time":14.340430511,"data":"ModuleNotFoundError: No module named 'wrapt'\n"}
+,{"stream_name":"stdout","time":15.983923441,"data":"bpy 5.3.0 numpy 2.5.5\n"}
+,{"stream_name":"stdout","time":16.074036744,"data":"+ rm -rf /kaggle/tmp/code /kaggle/tmp/assets\n"}
+,{"stream_name":"stdout","time":16.078449355,"data":"+ git clone -q --filter=blob:none https://github.com/Anonymous5863/Video-01 /kaggle/tmp/code \u0026\u0026 git -C /kaggle/tmp/code checkout -q 8d4c0e57d20d0c206743d26b878a6f6fd226dc50\n"}
+,{"stream_name":"stdout","time":18.052463945,"data":"+ git clone -q --depth 1 --single-branch -b assets https://github.com/Anonymous5863/Video-01 /kaggle/tmp/assets\n"}
+,{"stream_name":"stdout","time":35.286440094,"data":"setup 34 s\n"}
+,{"stream_name":"stdout","time":55.327030992,"data":"[gpu0] Error in sitecustomize; set PYTHONVERBOSE for traceback:\n"}
+,{"stream_name":"stdout","time":55.327069785,"data":"[gpu0] ModuleNotFoundError: No module named 'wrapt'\n"}
+,{"stream_name":"stdout","time":55.327075065,"data":"[gpu0] 00:00.934  cycles           | WARNING HIPEW initialization failed: Error opening HIP dynamic library\n"}
+,{"stream_name":"stdout","time":55.327080058,"data":"[gpu0] DEVICE OPTIX:Tesla T4\n"}
+,{"stream_name":"stdout","time":55.327153981,"data":"[gpu1] Error in sitecustomize; set PYTHONVERBOSE for traceback:\n"}
+,{"stream_name":"stdout","time":55.327163119,"data":"[gpu1] ModuleNotFoundError: No module named 'wrapt'\n"}
+,{"stream_name":"stdout","time":55.327167732,"data":"[gpu1] 00:00.935  cycles           | WARNING HIPEW initialization failed: Error opening HIP dynamic library\n"}
+,{"stream_name":"stdout","time":55.327172491,"data":"[gpu1] DEVICE OPTIX:Tesla T4\n"}
+,{"stream_name":"stdout","time":75.327751358,"data":"[gpu0] Error: Failed to create OptiX denoiser\n"}
+,{"stream_name":"stdout","time":75.327789537,"data":"[gpu0] Error: Failed to create OptiX denoiser\n"}
+,{"stream_name":"stdout","time":75.327795076,"data":"[gpu0] Traceback (most recent call last):\n"}
+,{"stream_name":"stdout","time":75.327799522,"data":"[gpu0]     r = render_job(j, out, dev, (k, nw) if split_frames else None); log.append(r); print('DONE', json.dumps(r), flush=True)\n"}
+,{"stream_name":"stdout","time":75.327804108,"data":"[gpu0] RuntimeError: Error: Failed to create OptiX denoiser\n"}
+,{"stream_name":"stdout","time":75.327808662,"data":"[gpu0] Error: Failed to create OptiX denoiser\n"}
+,{"stream_name":"stdout","time":75.327816597,"data":"[gpu1] Error: Failed to create OptiX denoiser\n"}
+,{"stream_name":"stdout","time":75.327819562,"data":"[gpu1] Error: Failed to create OptiX denoiser\n"}
+,{"stream_name":"stdout","time":75.327822491,"data":"[gpu1] Traceback (most recent call last):\n"}
+,{"stream_name":"stdout","time":75.327847349,"data":"[gpu1]     r = render_job(j, out, dev, (k, nw) if split_frames else None); log.append(r); print('DONE', json.dumps(r), flush=True)\n"}
+,{"stream_name":"stdout","time":75.32785017,"data":"[gpu1] RuntimeError: Error: Failed to create OptiX denoiser\n"}
+,{"stream_name":"stdout","time":75.327852523,"data":"[gpu1] Error: Failed to create OptiX denoiser\n"}
+,{"stream_name":"stdout","time":75.328053133,"data":"Error in sitecustomize; set PYTHONVERBOSE for traceback:\n"}
+,{"stream_name":"stdout","time":75.328061807,"data":"ModuleNotFoundError: No module named 'wrapt'\n"}
+,{"stream_name":"stdout","time":75.328065837,"data":"00:00.934  cycles           | WARNING HIPEW initialization failed: Error opening HIP dynamic library\n"}
+,{"stream_name":"stdout","time":75.328069868,"data":"DEVICE OPTIX:Tesla T4\n"}
+,{"stream_name":"stdout","time":75.328073392,"data":"00:30.121  cycles           | ERROR Unable to load denoiser weights: Could not open optix denoiser weights file /usr/share/nvidia/nvoptix.bin\n"}
+,{"stream_name":"stdout","time":75.328077579,"data":"00:30.121  cycles           | ERROR Failed to create OptiX denoiser\n"}
+,{"stream_name":"stdout","time":75.328081332,"data":"00:30.121  cycles           | ERROR Refer to the Cycles GPU rendering documentation for possible solutions:\n"}
+,{"stream_name":"stdout","time":75.328085245,"data":"                            | https://docs.blender.org/manual/en/latest/render/cycles/gpu_rendering.html\n"}
+,{"stream_name":"stdout","time":75.328089108,"data":"                            | \n"}
+,{"stream_name":"stdout","time":75.328092972,"data":"00:30.121  cycles           | ERROR GPU denoiser creation has failed.\n"}
+,{"stream_name":"stdout","time":75.32809685,"data":"Error: Failed to create OptiX denoiser\n"}
+,{"stream_name":"stdout","time":75.328100507,"data":"Error: Failed to create OptiX denoiser\n"}
+,{"stream_name":"stdout","time":75.32810397,"data":"Traceback (most recent call last):\n"}
+,{"stream_name":"stdout","time":75.328107652,"data":"  File \"/kaggle/tmp/code/gpu/bshot.py\", line 147, in \u003cmodule\u003e\n"}
+,{"stream_name":"stdout","time":75.32811253,"data":"    main()\n"}
+,{"stream_name":"stdout","time":75.328115735,"data":"    ~~~~^^\n"}
+,{"stream_name":"stdout","time":75.328118995,"data":"  File \"/kaggle/tmp/code/gpu/bshot.py\", line 142, in main\n"}
+,{"stream_name":"stdout","time":75.328122821,"data":"    r = render_job(j, out, dev, (k, nw) if split_frames else None); log.append(r); print('DONE', json.dumps(r), flush=True)\n"}
+,{"stream_name":"stdout","time":75.328126484,"data":"  File \"/kaggle/tmp/code/gpu/bshot.py\", line 112, in render_job\n"}
+,{"stream_name":"stdout","time":75.32812998,"data":"    bpy.ops.render.render(write_still=True); tr = time.time() - ti\n"}
+,{"stream_name":"stdout","time":75.328133281,"data":"    ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stdout","time":75.328136593,"data":"RuntimeError: Error: Failed to create OptiX denoiser\n"}
+,{"stream_name":"stdout","time":75.328139853,"data":"Error: Failed to create OptiX denoiser\n"}
+,{"stream_name":"stdout","time":75.328143082,"data":"\n"}
+,{"stream_name":"stdout","time":75.328146243,"data":"\n"}
+,{"stream_name":"stdout","time":75.328156778,"data":"Error in sitecustomize; set PYTHONVERBOSE for traceback:\n"}
+,{"stream_name":"stdout","time":75.32816487,"data":"ModuleNotFoundError: No module named 'wrapt'\n"}
+,{"stream_name":"stdout","time":75.328167396,"data":"00:00.935  cycles           | WARNING HIPEW initialization failed: Error opening HIP dynamic library\n"}
+,{"stream_name":"stdout","time":75.328169933,"data":"DEVICE OPTIX:Tesla T4\n"}
+,{"stream_name":"stdout","time":75.328193107,"data":"00:29.391  cycles           | ERROR Unable to load denoiser weights: Could not open optix denoiser weights file /usr/share/nvidia/nvoptix.bin\n"}
+,{"stream_name":"stdout","time":75.328198558,"data":"00:29.391  cycles           | ERROR Failed to create OptiX denoiser\n"}
+,{"stream_name":"stdout","time":75.328202592,"data":"00:29.391  cycles           | ERROR Refer to the Cycles GPU rendering documentation for possible solutions:\n"}
+,{"stream_name":"stdout","time":75.328206408,"data":"                            | https://docs.blender.org/manual/en/latest/render/cycles/gpu_rendering.html\n"}
+,{"stream_name":"stdout","time":75.328214026,"data":"                            | \n"}
+,{"stream_name":"stdout","time":75.328217367,"data":"00:29.391  cycles           | ERROR GPU denoiser creation has failed.\n"}
+,{"stream_name":"stdout","time":75.32822074,"data":"Error: Failed to create OptiX denoiser\n"}
+,{"stream_name":"stdout","time":75.328223972,"data":"Error: Failed to create OptiX denoiser\n"}
+,{"stream_name":"stdout","time":75.328227203,"data":"Traceback (most recent call last):\n"}
+,{"stream_name":"stdout","time":75.328230509,"data":"  File \"/kaggle/tmp/code/gpu/bshot.py\", line 147, in \u003cmodule\u003e\n"}
+,{"stream_name":"stdout","time":75.328234032,"data":"    main()\n"}
+,{"stream_name":"stdout","time":75.328237231,"data":"    ~~~~^^\n"}
+,{"stream_name":"stdout","time":75.328240362,"data":"  File \"/kaggle/tmp/code/gpu/bshot.py\", line 142, in main\n"}
+,{"stream_name":"stdout","time":75.328244307,"data":"    r = render_job(j, out, dev, (k, nw) if split_frames else None); log.append(r); print('DONE', json.dumps(r), flush=True)\n"}
+,{"stream_name":"stdout","time":75.32824831,"data":"  File \"/kaggle/tmp/code/gpu/bshot.py\", line 112, in render_job\n"}
+,{"stream_name":"stdout","time":75.32825191,"data":"    bpy.ops.render.render(write_still=True); tr = time.time() - ti\n"}
+,{"stream_name":"stdout","time":75.328255647,"data":"    ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stdout","time":75.328259623,"data":"RuntimeError: Error: Failed to create OptiX denoiser\n"}
+,{"stream_name":"stdout","time":75.328263515,"data":"Error: Failed to create OptiX denoiser\n"}
+,{"stream_name":"stdout","time":75.328267285,"data":"\n"}
+,{"stream_name":"stdout","time":75.328270997,"data":"\n"}
+,{"stream_name":"stdout","time":75.328304472,"data":"codes [1, 1] total 74 s\n"}
+,{"stream_name":"stderr","time":77.439899372,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":77.439929934,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":77.679712831,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":77.67973517,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":78.552378312,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
+,{"stream_name":"stderr","time":79.460323382,"data":"[NbConvertApp] Writing 292418 bytes to __results__.html\n"}
+]
