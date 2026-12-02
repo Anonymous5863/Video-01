@@ -83,9 +83,18 @@ def set_cam(ob, eye, tgt, fov):
 
 
 def ffmpeg():
+    """Guaranteed encoder: system ffmpeg, else bundled imageio-ffmpeg, else install it on the spot."""
     f = shutil.which('ffmpeg')
     if f: return f
-    import imageio_ffmpeg; return imageio_ffmpeg.get_ffmpeg_exe()
+    try:
+        import imageio_ffmpeg
+    except ImportError:
+        subprocess.run([sys.executable, '-m', 'pip', 'install', '-q', 'imageio-ffmpeg'], check=True)
+        import imageio_ffmpeg
+    return imageio_ffmpeg.get_ffmpeg_exe()
+
+
+assert ffmpeg(), 'no ffmpeg available'
 
 
 def render_plate_job(job, out, dev, part=None):

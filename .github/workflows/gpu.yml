@@ -118,8 +118,9 @@ jobs:
           python3 gpu/split.py gpu/run.json "${{ needs.plan.outputs.on }}" github /tmp/jobs.json
           N=$(python3 -c "import json;print(json.load(open('gpu/run.json'))['github_runners'])")
           python3 -c "import json,sys;sys.exit(0 if json.load(open('/tmp/jobs.json')) else 9)" || { echo "no jobs for the github tier"; exit 0; }
-          sudo apt-get install -y -q ffmpeg > /dev/null
-          pip install -q bpy==5.3.0 numpy opencv-python-headless OpenEXR moderngl pillow
+          sudo apt-get update -q > /dev/null 2>&1; sudo apt-get install -y -q ffmpeg > /dev/null 2>&1 || echo "apt ffmpeg failed; using bundled"
+          pip install -q bpy==5.3.0 numpy opencv-python-headless OpenEXR moderngl pillow imageio-ffmpeg
+          python3 -c "import shutil,imageio_ffmpeg;print('ffmpeg:',shutil.which('ffmpeg') or imageio_ffmpeg.get_ffmpeg_exe())"
           git clone -q --depth 1 --single-branch -b assets https://github.com/${{ github.repository }} /tmp/assets
           KWC_SPLIT=frames ASSETS=/tmp/assets/out python3 gpu/bshot.py /tmp/jobs.json /tmp/gout/github "${{ matrix.idx }}" "$N"; echo "exit $?"
           rm -rf /tmp/gout/github/*_frames; ls -la /tmp/gout/github
@@ -138,7 +139,7 @@ jobs:
         run: |
           B=$(python3 -c "import json;print(json.load(open('gpu/run.json'))['branch'])")
           [ -d /tmp/all ] || { echo "nothing to publish"; exit 0; }
-          sudo apt-get install -y -q ffmpeg > /dev/null; python3 gpu/join_parts.py /tmp/all
+          sudo apt-get update -q > /dev/null 2>&1; sudo apt-get install -y -q ffmpeg > /dev/null 2>&1; python3 gpu/join_parts.py /tmp/all
           find /tmp/all -size +95M -print -delete
           git config user.name gpu-bot; git config user.email gpu@example.com
           git checkout -q --orphan "$B"; git rm -rq --cached . ; rm -rf out; cp -r /tmp/all out
