@@ -39,6 +39,18 @@ def set_denoiser(sc, dev, gpu=True):
     except Exception: pass
     try: sc.cycles.denoising_use_gpu = bool(gpu and dev != 'CPU')
     except Exception: pass
+    # the denoiser sees albedo + normal (edges and texture survive at far fewer samples), highest prefilter quality
+    for a, v in (('denoising_input_passes', 'RGB_ALBEDO_NORMAL'), ('denoising_prefilter', 'ACCURATE'), ('denoising_quality', 'HIGH')):
+        try: setattr(sc.cycles, a, v)
+        except Exception: pass
+    # fireflies cost the most samples: tame them at the source
+    sc.cycles.sample_clamp_indirect = max(sc.cycles.sample_clamp_indirect, 0) or 10.0; sc.cycles.blur_glossy = 0.6
+    sc.cycles.caustics_reflective = False; sc.cycles.caustics_refractive = False
+    if dev == 'CPU' and os.environ.get('KWC_GUIDING') == '1':   # path guiding: measured no gain in our alleys (+16% time), opt-in only
+        try:
+            sc.cycles.use_guiding = True; sc.cycles.use_surface_guiding = True; sc.cycles.use_volume_guiding = True
+            sc.cycles.guiding_training_samples = 128
+        except Exception: pass
 
 
 def safe_render(sc, dev):
@@ -167,10 +179,15 @@ def render_plate_job(job, out, dev, part=None):
     phase = os.environ.get('KWC_PHASE', '')
     Wp, Hp = int(W * ps * ov), int(H * ps * ov)
     if phase == 'B' and not os.path.exists(plate_exr):
+        gaps = missing_rows(job['key'], Hp)
+        if gaps:                                   # self-heal: a strip went missing (crash/timeout) -> render just those rows here
+            print(f"{job['key']}: healing rows {gaps}", flush=True); build_world(job); heal = os.path.join(out, 'heal'); os.makedirs(heal, exist_ok=True)
+            for (g0, g1) in gaps: render_rows(job, g0, g1, Hp, heal, dev, e0, t0c, f0, W, H, ps, ov)
+            os.environ['KWC_TILES'] = os.environ.get('KWC_TILES', '.') + os.pathsep + heal
         stitch_plate(job['key'], Hp, plate_exr)
     if phase == 'A':
         k, T = part; pad = 32
-        k = (k + job.get('_plate_index', 0)) % T          # load balancing: strip rotates with the plate index
+        if not os.environ.get('KWC_QUEUE'): k = (k + job.get('_plate_index', 0)) % T   # static split: rotate strips per plate
         r0, r1 = Hp * k // T, Hp * (k + 1) // T; r0p, r1p = max(0, r0 - pad), min(Hp, r1 + pad)
         ob = B.camera(e0, t0c, f0, res=(int(W * ps), int(H * ps)), overscan=ov); ob.data.clip_start = job.get('near', 0.05); apply_dof(ob, job)
         sc.render.use_motion_blur = False; sc.view_layers[0].use_pass_z = True
@@ -255,14 +272,60 @@ def make_rain(job):
     return rain.Rain(centre=c, extent=rj.get('extent', (140, 70, 140)), n=rj.get('n', 120000), seed=rj.get('seed', 1))
 
 
+def _tiles(key):
+    import glob
+    out = []
+    for d in os.environ.get('KWC_TILES', '.').split(os.pathsep):
+        out += glob.glob(os.path.join(d, '**', f'{key}_tile_*.exr'), recursive=True)
+    return out
+
+
+def missing_rows(key, Hp):
+    import re
+    cov = np.zeros(Hp, bool)
+    for t in _tiles(key):
+        m = re.search(r'_tile_(\d+)_(\d+)_(\d+)_(\d+)\.exr$', t)
+        if m: cov[int(m.group(2)):int(m.group(3))] = True
+    gaps, i = [], 0
+    while i < Hp:
+        if not cov[i]:
+            j = i
+            while j < Hp and not cov[j]: j += 1
+            gaps.append((i, j)); i = j
+        else: i += 1
+    return gaps
+
+
+def render_rows(job, r0, r1, Hp, out, dev, e0, t0c, f0, W, H, ps, ov, pad=32):
+    sc = bpy.context.scene; r0p, r1p = max(0, r0 - pad), min(Hp, r1 + pad)
+    ob = B.camera(e0, t0c, f0, res=(int(W * ps), int(H * ps)), overscan=ov); ob.data.clip_start = job.get('near', 0.05); apply_dof(ob, job)
+    sc.render.use_motion_blur = False; sc.view_layers[0].use_pass_z = True
+    sc.cycles.samples = job.get('samples', 512); sc.cycles.use_adaptive_sampling = True; sc.cycles.adaptive_threshold = job.get('noise', 0.01); sc.cycles.seed = 3
+    set_denoiser(sc, dev)
+    sc.render.use_border = True; sc.render.use_crop_to_border = True
+    sc.render.border_min_x, sc.render.border_max_x = 0.0, 1.0; sc.render.border_min_y, sc.render.border_max_y = 1 - r1p / Hp, 1 - r0p / Hp
+    ims = sc.render.image_settings
+    try: ims.media_type = 'MULTI_LAYER_IMAGE'
+    except Exception: pass
+    try: ims.file_format = 'OPEN_EXR_MULTILAYER'
+    except Exception: ims.file_format = 'OPEN_EXR'
+    ims.color_depth = '16'
+    try: ims.exr_codec = 'ZIP'
+    except Exception: pass
+    sc.render.filepath = os.path.join(out, f"{job['key']}_tile_{900 + r0 // 8:03d}_{r0}_{r1}_{r0p}.exr"); safe_render(sc, dev); sc.render.use_border = False
+
+
 def stitch_plate(key, Hp, plate_exr):
     """Join the padded strips rendered across the farm into one plate (beauty + depth), dropping the padding."""
     import glob, re, OpenEXR
-    tiles = sorted(glob.glob(os.path.join(os.environ.get('KWC_TILES', '.'), '**', f'{key}_tile_*.exr'), recursive=True))
+    tiles = sorted(_tiles(key))
     if not tiles: raise SystemExit(f'no tiles for {key}')
     rgb_rows, z_rows, got = [], [], 0
-    for t in sorted(tiles, key=lambda p: int(re.search(r'_tile_(\d+)_', p).group(1))):
+    seen = np.zeros(Hp, bool)
+    for t in sorted(tiles, key=lambda p: int(re.search(r'_tile_\d+_(\d+)_', p).group(1))):
         k, r0, r1, r0p = map(int, re.search(r'_tile_(\d+)_(\d+)_(\d+)_(\d+)\.exr$', t).groups())
+        if seen[r0:r1].any(): continue                  # duplicate (a stolen tile rendered twice): keep the first
+        seen[r0:r1] = True
         rgb, z, _ = X.beauty_depth(t); a = r0 - r0p
         rgb_rows.append(rgb[a:a + (r1 - r0)]); z_rows.append(z[a:a + (r1 - r0)]); got += r1 - r0
     if got != Hp: raise SystemExit(f'{key}: stitched {got} rows, expected {Hp} (missing tiles?)')
@@ -363,6 +426,21 @@ def render_job(job, out, dev, part=None):
     return dict(key=job['key'], frames=n, build_s=round(tb, 1), frame_s=round(float(np.mean(times)), 2) if times else 0, render_s=round(float(np.mean(rtimes)), 2) if rtimes else 0, mb=job.get('mb_mode', 'post'), device=dev)
 
 
+def run_queue(jobs, out, dev, k, nw):
+    """Phase A through the shared work-stealing queue (see tilequeue.py)."""
+    import tilequeue as Q
+    q = Q.Queue(os.environ['KWC_QUEUE'], f'gh{k}'); groups = Q.plan(jobs, nw, GEO_KEYS); log = []; t0 = time.time()
+    print(f'queue: {sum(map(len, groups))} tiles in {len(groups)} geometry groups', flush=True)
+    for name in q.iterate(groups, k, nw):
+        ji, i, N = map(int, name.split('.')); j = jobs[ji]; ts = time.time()
+        if WORLD_CACHE.get('geo') != tuple(json.dumps(j.get(x), sort_keys=True) for x in GEO_KEYS) or j.get('world') not in ('kwc', 'kwc_full', 'props', 'demolition'):
+            B.reset(); WORLD_CACHE.clear()
+        build_world(j); dev = setup_gpu()
+        r = render_job(j, out, dev, (i, N)); r['tile'] = name; r['tile_s'] = round(time.time() - ts, 1); log.append(r)
+        print('DONE', json.dumps(r), flush=True); json.dump(log, open(os.path.join(out, f'log_{k}.json'), 'w'), indent=1)
+    print(f'queue finished: won {q.won} tiles, lost {q.lost} races, {time.time()-t0:.0f}s', flush=True)
+
+
 def main():
     jobs = json.load(open(sys.argv[1])); out = sys.argv[2]; os.makedirs(out, exist_ok=True)
     k, nw = (int(sys.argv[3]), int(sys.argv[4])) if len(sys.argv) > 4 else (0, 1)
@@ -380,6 +458,8 @@ def main():
     else:
         mine = [j for i, j in enumerate(jobs) if i % nw == k]
     B.reset(); dev = setup_gpu(); print('DEVICE', dev, flush=True)
+    if phase == 'A' and os.environ.get('KWC_QUEUE'):
+        return run_queue(jobs, out, dev, k, nw)
     if os.environ.get('KWC_REQUIRE_GPU') == '1' and dev == 'CPU':
         print('GPU expected but Cycles found none: refusing to burn GPU quota on CPU', flush=True); sys.exit(5)
     log = []

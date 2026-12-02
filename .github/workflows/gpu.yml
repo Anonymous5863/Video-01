@@ -123,7 +123,9 @@ jobs:
           pip install -q bpy==5.3.0 numpy opencv-python-headless OpenEXR moderngl pillow imageio-ffmpeg
           python3 -c "import shutil,imageio_ffmpeg;print('ffmpeg:',shutil.which('ffmpeg') or imageio_ffmpeg.get_ffmpeg_exe())"
           git clone -q --depth 1 --single-branch -b assets https://github.com/${{ github.repository }} /tmp/assets
-          KWC_PHASE=A KWC_SPLIT=frames ASSETS=/tmp/assets/out python3 gpu/bshot.py /tmp/jobs.json /tmp/gout/github "${{ matrix.idx }}" "$N"; echo "exit $?"
+          git config user.name farm-bot; git config user.email farm@example.com
+          Q=""; python3 -c "import json,sys;sys.exit(0 if json.load(open('gpu/run.json')).get('queue',True) else 1)" && Q="${{ github.run_id }}-${{ github.run_attempt }}"
+          KWC_QUEUE="$Q" KWC_PHASE=A KWC_SPLIT=frames ASSETS=/tmp/assets/out python3 gpu/bshot.py /tmp/jobs.json /tmp/gout/github "${{ matrix.idx }}" "$N"; echo "exit $?"
           rm -rf /tmp/gout/github/*_frames; ls /tmp/gout/github | head -50
       - uses: actions/upload-artifact@v4
         if: always()
@@ -151,7 +153,8 @@ jobs:
           sudo apt-get update -q > /dev/null 2>&1; sudo apt-get install -y -q ffmpeg > /dev/null 2>&1
           pip install -q bpy==5.3.0 numpy opencv-python-headless OpenEXR moderngl pillow imageio-ffmpeg
           ls /tmp/tiles | wc -l
-          KWC_PHASE=B KWC_TILES=/tmp/tiles ASSETS=/tmp/none python3 gpu/bshot.py /tmp/jobs.json /tmp/gout/anim "${{ matrix.idx }}" "$N"; echo "exit $?"
+          git clone -q --depth 1 --single-branch -b assets https://github.com/${{ github.repository }} /tmp/assets   # self-healing may need to render rows
+          KWC_PHASE=B KWC_TILES=/tmp/tiles ASSETS=/tmp/assets/out python3 gpu/bshot.py /tmp/jobs.json /tmp/gout/anim "${{ matrix.idx }}" "$N"; echo "exit $?"
           rm -rf /tmp/gout/anim/*_frames /tmp/gout/anim/*_plate.exr; ls /tmp/gout/anim | head -40
       - uses: actions/upload-artifact@v4
         if: always()
@@ -173,5 +176,6 @@ jobs:
           sudo apt-get update -q > /dev/null 2>&1; sudo apt-get install -y -q ffmpeg > /dev/null 2>&1; python3 gpu/join_parts.py /tmp/all
           find /tmp/all -size +95M -print -delete
           git config user.name gpu-bot; git config user.email gpu@example.com
+          (cd gpu && python3 -c "import tilequeue as Q;print('released', Q.cleanup('${{ github.run_id }}-${{ github.run_attempt }}'), 'queue claims')") || true
           git checkout -q --orphan "$B"; git rm -rq --cached . ; rm -rf out; cp -r /tmp/all out
           git add out && git commit -qm "gpu results" && git push -f origin HEAD:refs/heads/$B
