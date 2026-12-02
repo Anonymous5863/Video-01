@@ -1,0 +1,10 @@
+name: rp-scan
+on: workflow_dispatch
+jobs:
+  scan:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install -q pillow && python3 fetch/rp_scan.py
+      - uses: actions/upload-artifact@v4
+        with: {name: rp-previews, path: /tmp/rpview, retention-days: 1}
