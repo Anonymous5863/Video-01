@@ -11,7 +11,7 @@ Script format (videos/<slug>/script.md):
   [shot_key] Narration line.
   [shot_key] Another line.     (lines without [key] continue the previous shot)
 """
-import os, sys, json, re, hashlib, base64, subprocess, time, urllib.request, urllib.error
+import os, sys, json, re, hashlib, base64, subprocess, time, urllib.request, urllib.error, urllib.parse
 import numpy as np
 
 API = 'https://api.elevenlabs.io/v1'
@@ -162,9 +162,79 @@ def audition(slug):
     print('credits left:', credits()[0])
 
 
+def analyse(mp3):
+    """Pitch profile of a voice: median F0 (deep = low) and spread in semitones (monotone-but-alive = ~1.5-3)."""
+    import librosa
+    a = decode(mp3)[:SR * 20]
+    f0, vf, _ = librosa.pyin(a, fmin=55, fmax=300, sr=SR, frame_length=2048)
+    f0 = f0[vf & ~np.isnan(f0)]
+    if len(f0) < 20: return None
+    st = 12 * np.log2(f0 / np.median(f0))
+    return dict(f0=round(float(np.median(f0)), 1), spread=round(float(np.std(st)), 2))
+
+
+def score(p):
+    deep = -abs(np.log2(p['f0'] / 92.0)) * 12 / 3       # target ~92 Hz: deep male narrator
+    tone = -abs(p['spread'] - 2.2)                       # steady delivery, but not robotic
+    return round(float(deep + tone + 0.15 * np.log10(1 + p.get('usage', 0))), 3)
+
+
+def fetch(url):
+    with urllib.request.urlopen(url, timeout=60) as r: return r.read()
+
+
+def voices(slug):
+    """Free stage: rank preview clips. Paid stage: top 4 read the cold open (~200 chars each)."""
+    cfg = cfg_for(slug); out = f'videos/{slug}/narr/voices'; os.makedirs(out, exist_ok=True)
+    left0, tier = credits(); print('credits left:', left0, tier, flush=True)
+    cands = {}
+    st, d = call('GET', '/voices')
+    for v in d.get('voices', []) if st == 200 else []:
+        if v.get('labels', {}).get('gender', 'male') == 'male' and v.get('preview_url'):
+            cands[v['voice_id']] = dict(name=v['name'], id=v['voice_id'], owner=None, preview=v['preview_url'],
+                                        desc=str(v.get('labels', {})), usage=0)
+    for q in ['documentary', 'deep narrator', 'narration', 'storyteller', 'deep calm', 'history']:
+        qs = urllib.parse.urlencode(dict(page_size=40, gender='male', search=q, sort='usage_character_count_7d', language='en'))
+        st, d = call('GET', f'/shared-voices?{qs}')
+        if st != 200: print('shared-voices', st, d.get('error', '')[:200]); continue
+        for v in d.get('voices', []):
+            if v.get('preview_url') and v['voice_id'] not in cands:
+                cands[v['voice_id']] = dict(name=v['name'], id=v['voice_id'], owner=v.get('public_owner_id'), preview=v['preview_url'],
+                                            desc=(v.get('description') or '')[:120], accent=v.get('accent'), age=v.get('age'),
+                                            usage=v.get('usage_character_count_7d') or 0)
+    print(len(cands), 'candidate voices; analysing free previews', flush=True)
+    ranked = []
+    for c in cands.values():
+        try:
+            p = analyse(fetch(c['preview']))
+        except Exception as e:
+            print('  skip', c['name'], e); continue
+        if p: c.update(p); c['score'] = score(c); ranked.append(c)
+    ranked.sort(key=lambda c: -c['score'])
+    json.dump(ranked, open(f'{out}/ranking.json', 'w'), indent=1)
+    for c in ranked[:12]: print(f"  {c['score']:6.2f}  {c['name'][:28]:28s} f0={c['f0']}Hz spread={c['spread']}st {c.get('accent')} | {c['desc'][:70]}")
+    lines = parse(slug)[0]['lines']; text = ' '.join(l['text'] for l in lines[:2])
+    print('audition text', len(text), 'chars:', text, flush=True)
+    picks = ranked[:int(os.environ.get('N_AUDITION', 4))]
+    for i, c in enumerate(picks):
+        vid = c['id']
+        if c['owner']:  # shared library voice: add it to the account so the API can use it (free)
+            st, d = call('POST', f"/voices/add/{c['owner']}/{vid}", dict(new_name=c['name'][:40]))
+            print('  add', c['name'], st, d.get('error', '')[:150]); vid = d.get('voice_id', vid) if st == 200 else vid
+        mp3, _ = tts(text, dict(cfg, voice_id=vid))
+        fn = f"{out}/{i + 1}_{re.sub(r'[^A-Za-z0-9]+', '_', c['name'])[:30]}.mp3"; open(fn, 'wb').write(mp3)
+        c['file'] = fn; c['use_id'] = vid; print('  wrote', fn, flush=True)
+    json.dump(picks, open(f'{out}/picks.json', 'w'), indent=1)
+    left1, _ = credits()
+    if left0 is not None and left1 is not None:
+        print(f'audition cost {left0 - left1} credits for {len(text) * len(picks)} characters -> {(left0 - left1) / max(1, len(text) * len(picks)):.2f} credits/char; left {left1}')
+
+
 if __name__ == '__main__':
     if not KEY: sys.exit('ELEVENLABS_API_KEY is not set')
     mode, slug = sys.argv[1], sys.argv[2]
     if mode == 'audition': audition(slug)
+    elif mode == 'voices': voices(slug)
+    elif mode == 'credits': print('credits left:', credits())
     elif mode == 'narrate': narrate(slug)
     elif mode == 'retake': narrate(slug, only=set(sys.argv[3:]))
