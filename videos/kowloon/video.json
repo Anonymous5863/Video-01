@@ -16,5 +16,18 @@
  "music": [
   "Scott Buckley (CC BY 4.0)",
   "Kevin MacLeod (CC BY 4.0)"
+ ],
+ "music_cues": {
+  "0": "sb_intervention.mp3",
+  "1": "sb_the-old-ones.mp3",
+  "2": "sb_the-encounter.mp3",
+  "3": "sb_emergent.mp3",
+  "4": "sb_nightfall.mp3"
+ },
+ "credits": [
+  "Music: \"Intervention\", \"The Old Ones\", \"The Encounter\", \"Emergent\", \"Nightfall\" by Scott Buckley (www.scottbuckley.com.au), licensed CC BY 4.0",
+  "Sound effects: BigSoundBank (CC0)",
+  "Narration voice: ElevenLabs",
+  "Coastline data: GSHHG (Wessel & Smith); Natural Earth"
  ]
 }
