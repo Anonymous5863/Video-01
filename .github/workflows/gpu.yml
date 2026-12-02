@@ -45,8 +45,22 @@ jobs:
           KT: ${{ secrets.KAGGLE_API_TOKEN }}
           MSG: ${{ github.event.head_commit.message }}
         run: |
-          export KAGGLE_USERNAME="$KU"; [ -n "$KK" ] && export KAGGLE_KEY="$KK"; [ -n "$KT" ] && export KAGGLE_API_TOKEN="$KT"
           pip install -q kaggle
+          export KAGGLE_USERNAME="$(echo "$KU" | tr -d '[:space:]')"
+          KK="$(echo "$KK" | tr -d '[:space:]')"; KT="$(echo "$KT" | tr -d '[:space:]')"
+          ok() { kaggle kernels list --mine --page-size 1 > /tmp/auth.txt 2>&1; }
+          M=""
+          for TOK in "$KT" "$KK"; do
+            [ -n "$TOK" ] || continue
+            unset KAGGLE_KEY; export KAGGLE_API_TOKEN="$TOK"; if ok; then M="api-token"; break; fi
+            unset KAGGLE_API_TOKEN; export KAGGLE_KEY="$TOK"; if ok; then M="legacy-key"; break; fi
+            unset KAGGLE_KEY; mkdir -p ~/.kaggle; printf '%s' "$TOK" > ~/.kaggle/access_token; chmod 600 ~/.kaggle/access_token
+            if ok; then M="token-file"; break; fi; rm -f ~/.kaggle/access_token
+          done
+          if [ -z "$M" ]; then echo "::error::Kaggle rejected every auth method"; tail -5 /tmp/auth.txt; exit 1; fi
+          echo "kaggle auth OK via $M"
+          WHO=$(kaggle config view 2>/dev/null | grep -i "username" | awk '{print $NF}'); echo "config username: ${WHO:-?} | secret username length ${#KAGGLE_USERNAME}"
+          [ -z "$KAGGLE_USERNAME" ] && [ -n "$WHO" ] && export KAGGLE_USERNAME="$WHO"
           python3 gpu/split.py gpu/run.json "${{ needs.plan.outputs.on }}" kaggle /tmp/jobs.json
           N=$(python3 -c "import json;print(json.load(open('gpu/run.json'))['kaggle_kernels'])")
           A=$(python3 -c "import json;print(json.load(open('gpu/run.json'))['kaggle_accel'])")
