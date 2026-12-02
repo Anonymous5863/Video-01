@@ -1,8 +1,14 @@
 """Download GSHHG full-resolution shorelines and crop the Hong Kong / Pearl River Delta region to GeoJSON."""
 import urllib.request, zipfile, io, json, os, shapefile
-URL = 'https://www.ngdc.noaa.gov/mgg/shorelines/data/gshhg/latest/gshhg-shp-2.3.7.zip'
+URLS = ['https://www.soest.hawaii.edu/pwessel/gshhg/gshhg-shp-2.3.7.zip',
+        'https://www.ngdc.noaa.gov/mgg/shorelines/data/gshhg/latest/gshhg-shp-2.3.7.zip',
+        'https://www.ngdc.noaa.gov/mgg/shorelines/data/gshhg/oldversions/version2.3.7/gshhg-shp-2.3.7.zip']
 BB = (112.8, 21.6, 115.2, 23.6)   # lon0, lat0, lon1, lat1
-data = urllib.request.urlopen(URL, timeout=600).read(); print('downloaded', len(data) // 2**20, 'MB')
+data = None
+for URL in URLS:
+    try: data = urllib.request.urlopen(URL, timeout=600).read(); print('downloaded', URL, len(data) // 2**20, 'MB'); break
+    except Exception as e: print('mirror failed', URL, e)
+if data is None: raise SystemExit('no GSHHG mirror reachable')
 z = zipfile.ZipFile(io.BytesIO(data)); os.makedirs('/tmp/g', exist_ok=True)
 for n in z.namelist():
     if '/f/' in n.replace('\\', '/') and ('GSHHS_f_L1' in n or 'GSHHS_f_L2' in n): z.extract(n, '/tmp/g')
