@@ -29,3 +29,13 @@ def finish(rgb,z,env,fog=None,exposure=1.0,bloom=0.35,grade=None,vig=0.35,t=0.0,
         rng=np.random.default_rng(seed); g=cv2.GaussianBlur(rng.standard_normal((H,W)).astype(np.float32),(0,0),0.6)
         out=out+g[...,None]*grain
     return np.clip(out*255+0.5,0,255).astype(np.uint8)
+
+def vector_blur(rgb, vec, shutter=0.5, steps=12):
+    """Per-pixel motion blur along Cycles motion vectors (shutter in frames). Gather-style, no holes."""
+    H, W = rgb.shape[:2]; img = rgb[..., :3].astype(np.float32)
+    yy, xx = np.mgrid[0:H, 0:W].astype(np.float32)
+    acc = np.zeros_like(img)
+    for i in range(steps):
+        t = (i / (steps - 1) - 0.5) * shutter
+        acc += cv2.remap(img, xx + vec[..., 0] * t, yy + vec[..., 1] * t, cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE)
+    out = rgb.copy(); out[..., :3] = acc / steps; return out

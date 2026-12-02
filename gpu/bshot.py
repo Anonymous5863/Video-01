@@ -31,22 +31,7 @@ def setup_gpu(want=None):
     return used
 
 
-def ease(u, mode='inout'):
-    if mode == 'linear': return u
-    if mode == 'out': return 1 - (1 - u) ** 3
-    return u * u * u * (u * (u * 6 - 15) + 10)  # smootherstep: no jerk at either end
-
-
-def lerp(a, b, u): return [a[i] + (b[i] - a[i]) * u for i in range(3)]
-
-
-def cam_at(job, u):
-    keys = job['cam']
-    if len(keys) == 1: return keys[0]
-    uu = ease(u, job.get('ease', 'inout')) * (len(keys) - 1)
-    i = min(int(uu), len(keys) - 2); f = uu - i
-    a, b = keys[i], keys[i + 1]
-    return lerp(a[0], b[0], f), lerp(a[1], b[1], f), a[2] + (b[2] - a[2]) * f
+from campath import ease, lerp, cam_at
 
 
 WORLD_CACHE = {}
@@ -62,7 +47,9 @@ def build_world(job):
             s = W.surroundings(); W.bay_and_airport(s); B.add_groups(s.out(), 'sur')
             Pm, N, hf = W.terrain_mesh(); B.add_groups({}, 't', terrain_mesh=(Pm, N))
     else:
-        raise ValueError('unknown world ' + w)
+        import scenes
+        if w not in scenes.SCENES: raise ValueError('unknown world ' + w)
+        scenes.SCENES[w](job); WORLD_CACHE['key'] = key; return
     B.world(job['env'])
     WORLD_CACHE['key'] = key
 
@@ -99,7 +86,13 @@ def render_job(job, out, dev, part=None):
     sc.render.use_persistent_data = True
     sc.cycles.samples = job.get('samples', 128); sc.cycles.max_bounces = 6
     sc.cycles.use_adaptive_sampling = True; sc.cycles.adaptive_threshold = job.get('noise', 0.02)
+    if dev.startswith('OPTIX'):
+        for attr, val in (('denoiser', 'OPTIX'), ('denoising_use_gpu', True)):
+            try: setattr(sc.cycles, attr, val)
+            except Exception as e: print('denoise', attr, e)
     sc.view_layers[0].use_pass_z = True
+    vec_blur = job.get('mblur', 0.5) > 0 and job.get('mb_mode', 'post') == 'post'
+    if vec_blur: sc.render.use_motion_blur = False; sc.view_layers[0].use_pass_vector = True
     ims = sc.render.image_settings
     try: ims.media_type = 'MULTI_LAYER_IMAGE'
     except Exception: pass
@@ -108,7 +101,7 @@ def render_job(job, out, dev, part=None):
     ims.color_depth = '16'; ims.exr_codec = 'DWAA'
     fr = os.path.join(out, job['key'] + '_frames'); os.makedirs(fr, exist_ok=True)
     pp = job.get('post', {}); fog = pp.get('fog'); fog = (tuple(fog[0]), fog[1], 0) if fog else None
-    times = []
+    times = []; rtimes = []
     lo, hi = 0, n; tag = ''
     if part:
         k, m = part; lo, hi = n * k // m, n * (k + 1) // m; tag = f'.p{k:03d}'
@@ -116,20 +109,23 @@ def render_job(job, out, dev, part=None):
     for i in range(lo, hi):
         ti = time.time(); sc.frame_set(i + 1)
         exr = os.path.join(fr, 'f.exr'); sc.render.filepath = exr
-        bpy.ops.render.render(write_still=True)
+        bpy.ops.render.render(write_still=True); tr = time.time() - ti
         rgb, z, _ = X.beauty_depth(exr)
+        if vec_blur:
+            vec = X.vectors(exr)
+            if vec is not None: rgb = P.vector_blur(rgb, vec, job.get('mblur', 0.5))
         if i == 0 and job.get('plate', True) and not tag: shutil.copy(exr, os.path.join(out, job['key'] + '_plate.exr'))
         img = P.finish(rgb, z, job['env'], fog=fog, exposure=pp.get('exposure', 1.0), bloom=pp.get('bloom', 0.35),
                        vig=pp.get('vig', 0.35), grain=pp.get('grain', 0.012), seed=i)
         import cv2; cv2.imwrite(os.path.join(fr, f'{i:05d}.png'), img[..., ::-1])
-        times.append(time.time() - ti)
-        print(f"{job['key']} frame {i+1}/{n} {times[-1]:.1f}s", flush=True)
+        times.append(time.time() - ti); rtimes.append(tr)
+        print(f"{job['key']} frame {i+1}/{n} {times[-1]:.1f}s (render {tr:.1f}s, post {times[-1]-tr:.1f}s)", flush=True)
     tmp = os.path.join(out, job['key'] + tag + '.tmp.mp4')
     subprocess.run([ffmpeg(), '-y', '-v', 'error', '-framerate', str(fps), '-start_number', str(lo), '-i', os.path.join(fr, '%05d.png'),
                     '-c:v', 'libx264', '-preset', 'slow', '-crf', '14', '-pix_fmt', 'yuv420p', tmp], check=True)
     os.replace(tmp, os.path.join(out, job['key'] + tag + '.mp4'))
     if not job.get('keep_frames'): shutil.rmtree(fr)
-    return dict(key=job['key'], frames=n, build_s=round(tb, 1), frame_s=round(float(np.mean(times)), 2) if times else 0, device=dev)
+    return dict(key=job['key'], frames=n, build_s=round(tb, 1), frame_s=round(float(np.mean(times)), 2) if times else 0, render_s=round(float(np.mean(rtimes)), 2) if rtimes else 0, mb=job.get('mb_mode', 'post'), device=dev)
 
 
 def main():
