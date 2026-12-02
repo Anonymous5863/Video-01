@@ -346,7 +346,7 @@ def render_job(job, out, dev, part=None):
     W, H = job.get('res', [1920, 1080]); fps = job.get('fps', 30)
     n = max(1, int(round(job.get('dur', 4.0) * fps)))
     ob = B.camera((0, 10, 10), (0, 0, 0), 40, res=(W, H))
-    ob.data.clip_start = job.get('near', 0.05)
+    ob.data.clip_start = job.get('near', 0.05); apply_dof(ob, job)
     # keyframe the whole move so Cycles motion blur sees real camera velocity
     for i in range(n):
         e, t, f = cam_at(job, i / max(1, n - 1))
