@@ -1,0 +1,37 @@
+name: narration
+on:
+  push:
+    branches: [main]
+    paths: ['narr/**', '.github/workflows/narr.yml']
+permissions:
+  contents: write
+jobs:
+  narr:
+    if: ${{ contains(github.event.head_commit.message, '[narr]') }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 150
+    strategy:
+      fail-fast: false
+      matrix:
+        idx: [0]
+    steps:
+      - uses: actions/checkout@v4
+      - name: deps
+        run: |
+          pip install -q llama-cpp-python --extra-index-url https://abetlen.github.io/llama-cpp-python/whl/cpu
+          pip install -q orpheus-cpp faster-whisper jiwer librosa soundfile num2words
+      - name: generate
+        working-directory: narr
+        env:
+          LINES: redo.json
+          TAG: _redo
+        run: python3 gen.py 0 1 2
+      - name: push
+        if: always()
+        shell: bash {0}
+        run: |
+          mkdir -p /tmp/o; cp narr/out/* /tmp/o/ 2>/dev/null
+          git config user.name narr-bot; git config user.email narr@example.com
+          git checkout --orphan nredo; git rm -rq --cached .
+          mkdir -p o && cp /tmp/o/* o/ 2>/dev/null; git add o; git commit -qm narr --allow-empty
+          git push -f origin HEAD:refs/heads/nredo

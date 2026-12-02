@@ -1,0 +1,38 @@
+name: voice-bake
+on:
+  push:
+    branches: [main]
+    paths: ['voice/bake*', '.github/workflows/voice.yml']
+permissions:
+  contents: write
+jobs:
+  bake:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      matrix:
+        eng: [orpheus]
+    steps:
+      - uses: actions/checkout@v4
+      - name: deps
+        shell: bash {0}
+        run: |
+          pip install -q soundfile numpy
+          if [ "${{ matrix.eng }}" = chatterbox ]; then
+            pip install -q torch torchaudio --index-url https://download.pytorch.org/whl/cpu && pip install -q chatterbox-tts
+          else
+            pip install -q llama-cpp-python --extra-index-url https://abetlen.github.io/llama-cpp-python/whl/cpu && pip install -q orpheus-cpp
+          fi
+      - name: generate
+        working-directory: voice
+        run: python3 bake.py ${{ matrix.eng }}
+      - name: push
+        if: always()
+        shell: bash {0}
+        run: |
+          mkdir -p /tmp/o; cp voice/out/*.wav /tmp/o/ 2>/dev/null
+          git config user.name voice-bot; git config user.email voice@example.com
+          git checkout --orphan bake-${{ matrix.eng }}; git rm -rq --cached .
+          mkdir -p o && cp /tmp/o/*.wav o/ 2>/dev/null; git add o; git commit -qm bake --allow-empty
+          git push -f origin HEAD:refs/heads/bake-${{ matrix.eng }}
