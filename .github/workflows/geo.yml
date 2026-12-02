@@ -1,0 +1,20 @@
+name: geo-data
+on:
+  push:
+    branches: [main]
+permissions:
+  contents: write
+jobs:
+  geo:
+    if: contains(github.event.head_commit.message, '[geo]')
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - shell: bash {0}
+        run: |
+          pip install -q pyshp
+          cd geo && python3 fetch_coast.py || exit 1
+          cp out/hk_coast_f.geojson /tmp/
+          cd .. && git config user.name geo-bot && git config user.email g@x
+          git checkout -q --orphan geo-data && git rm -rq --cached . && rm -rf geodata && mkdir geodata && cp /tmp/hk_coast_f.geojson geodata/
+          git add geodata && git commit -qm geo && git push -qf origin HEAD:refs/heads/geo-data
