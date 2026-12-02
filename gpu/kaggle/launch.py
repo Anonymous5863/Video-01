@@ -13,6 +13,7 @@ ap.add_argument('--queue-min', type=float, default=12)
 ap.add_argument('--wait-min', type=float, default=330)
 ap.add_argument('--collect-only', action='store_true')
 ap.add_argument('--prefix', default='kwc-render')
+ap.add_argument('--datasets', default='', help='comma list of dataset names (owner optional) to attach, e.g. kwc-people')
 ap.add_argument('--slugs', default='', help='collect these kernel slugs (comma list) instead of the job buckets')
 a = ap.parse_args()
 user = os.environ['KAGGLE_USERNAME']
@@ -43,7 +44,7 @@ def push(i, b, ai=0):
         code = tpl.replace('__REPO__', repo).replace('__SHA__', sha).replace('__JOBS__', json.dumps(b))
         open(f'{d}/render.py', 'w').write(code)
         json.dump(dict(id=slugs[i], title=f'{a.prefix}-{i}', code_file='render.py', language='python', kernel_type='script',
-                       is_private=True, enable_gpu=True, enable_internet=True, dataset_sources=[], competition_sources=[],
+                       is_private=True, enable_gpu=True, enable_internet=True, dataset_sources=[x if '/' in x else f'{user}/{x}' for x in a.datasets.split(',') if x], competition_sources=[],
                        kernel_sources=[]), open(f'{d}/kernel-metadata.json', 'w'))
         out = k('kernels', 'push', '-p', d, '--accelerator', accels[ai], check=False)
         acc_i[i] = ai

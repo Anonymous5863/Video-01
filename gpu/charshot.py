@@ -38,9 +38,10 @@ def build(cfg, state):
     return mid, face
 
 
-def plate(cfg, state, k, T):
+def plate(cfg, state, k, T, dev='CPU'):
     import bpy
     mid, face = build(cfg, state); sc = bpy.context.scene
+    if dev != 'CPU': sc.cycles.device = 'GPU'
     Hp = sc.render.resolution_y; pad = 24
     r0, r1 = Hp * k // T, Hp * (k + 1) // T; r0p, r1p = max(0, r0 - pad), min(Hp, r1 + pad)
     sc.render.use_border = True; sc.render.use_crop_to_border = True
@@ -67,7 +68,7 @@ def stitch(cfg, state):
     return np.concatenate([r[1] for r in rows]), np.concatenate([r[2] for r in rows])
 
 
-def film(cfg, outdir):
+def film(cfg, outdir, ffmpeg_bin='ffmpeg'):
     import plate2d, post4 as P, cv2
     W, H = cfg['res']; fps = cfg.get('fps', 30); n = int(round(cfg['dur'] * fps)); ov = cfg.get('overscan', 1.1)
     fov = math.degrees(2 * math.atan(36 * H / W / 2 / cfg['lens'])); pf = math.degrees(2 * math.atan(math.tan(math.radians(fov) / 2) * ov))
@@ -89,8 +90,8 @@ def film(cfg, outdir):
             out8 = P.finish(img, np.where(dep <= 0, 1e10, dep), cfg.get('env', 'interior'), fog=None, exposure=e_state,
                             bloom=cfg.get('bloom', 0.3), grade=g, vig=cfg.get('vig', 0.42), grain=cfg.get('grain', 0.014), seed=i)
             cv2.imwrite(os.path.join(fr, f'{i:05d}.png'), out8[..., ::-1])
-        tmp = os.path.join(outdir, f"{cfg['key']}{'' if state == 'neutral' else '_red'}.tmp.mp4")
-        subprocess.run(['ffmpeg', '-y', '-v', 'error', '-framerate', str(fps), '-i', os.path.join(fr, '%05d.png'), '-c:v', 'libx264',
+        tmp = os.path.join(outdir, f"{cfg['key']}{'' if state == 'neutral' else '_red'}_hq.tmp.mp4")
+        subprocess.run([ffmpeg_bin, '-y', '-v', 'error', '-framerate', str(fps), '-i', os.path.join(fr, '%05d.png'), '-c:v', 'libx264',
                         '-preset', 'slow', '-crf', '14', '-pix_fmt', 'yuv420p', tmp], check=True)
         os.replace(tmp, tmp.replace('.tmp.mp4', '.mp4')); print('wrote', tmp.replace('.tmp.mp4', '.mp4'), flush=True)
 

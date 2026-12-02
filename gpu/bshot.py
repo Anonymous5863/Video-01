@@ -273,8 +273,17 @@ def stitch_plate(key, Hp, plate_exr):
     hdr.write(plate_exr); print(f'{key}: stitched {len(tiles)} strips -> {rgb.shape[1]}x{rgb.shape[0]} plate', flush=True)
 
 
+def render_char_job(job, out, dev):
+    import charshot
+    cfg = dict(job['char'], key=job['key'], out=os.path.join(out, job['key'] + '_tiles'))
+    for st in ('neutral', 'red'):
+        charshot.plate(cfg, st, 0, 1, dev=dev)
+    charshot.film(cfg, out, ffmpeg_bin=ffmpeg()); return dict(key=job['key'], mode='char', device=dev)
+
+
 def render_job(job, out, dev, part=None):
     if job.get('mode') == 'mg': return render_mg_job(job, out)
+    if job.get('mode') == 'char': return render_char_job(job, out, dev)
     if job.get('mode') == 'plate': return render_plate_job(job, out, dev, part)
     t0 = time.time(); build_world(job); tb = time.time() - t0
     sc = bpy.context.scene
@@ -375,7 +384,7 @@ def main():
         print('GPU expected but Cycles found none: refusing to burn GPU quota on CPU', flush=True); sys.exit(5)
     log = []
     for j in mine:
-        if j.get('mode') == 'mg':
+        if j.get('mode') in ('mg', 'char'):
             r = render_job(j, out, dev); log.append(r); print('DONE', json.dumps(r), flush=True)
             json.dump(log, open(os.path.join(out, f'log_{k}.json'), 'w'), indent=1); continue
         if not (phase == 'B' and j.get('mode') == 'plate'):

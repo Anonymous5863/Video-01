@@ -17,7 +17,7 @@ FONT_T = os.path.join(ROOT, 'render', 'fonts', 'PlayfairDisplay%5Bwght%5D.ttf');
 CH_TITLES = CFG.get('chapters', ['', 'The Loophole', 'The Triads', 'The Monster', 'The End'])
 CH_HOOKS = CFG.get('hooks', ['', 'Why did two empires leave one fort alone?', 'Who really ran the City of Darkness?',
                              'How do 33,000 people fit on four football pitches?', 'What happens when the argument ends?'])
-RED_REVEALS = CFG.get('red_reveals', {'032': 0.30, '037': 0.62})   # line key -> fraction into the line where it turns
+RED_REVEALS = CFG.get('red_reveals', {'032': 0.30, '037': 0.72})   # line key -> fraction into the line where it turns
 REVEAL_HOLD = set(CFG.get('reveal_lines', ['004', '012', '015', '022', '029', '033', '036', '038', '040', '046', '050', '057', '059', '066', '070', '075']))
 
 # ---------------------------------------------------------------- clips
@@ -132,10 +132,15 @@ for fi in range(NF):
         if rk not in red_t: continue
         tr, tend, _ = red_t[rk]
         if tr - 0.05 <= tt <= tend:
-            a = min(1.0, max(0.0, (tt - tr) / 1.0)) * min(1.0, max(0.0, (tend - tt) / 0.6))
-            lum = img @ np.array([0.114, 0.587, 0.299], np.float32)
-            red = np.stack([lum * 0.05, lum * 0.12, lum * 1.35 + 6], -1)               # BGR: crush to blood red, lift the reds
-            img = img * (1 - a) + red * a
+            rv = clip_path(s['clip'] + '_red') if s.get('clip') else None
+            if rv and tt >= tr:                                                          # a truly relit plate exists: cut to it on the glitch
+                if rv not in readers: readers[rv] = Reader(rv)
+                img = seg_frame(dict(s, clip=s['clip'] + '_red'), tt).astype(np.float32)
+            else:
+                a = min(1.0, max(0.0, (tt - tr) / 1.0)) * min(1.0, max(0.0, (tend - tt) / 0.6))
+                lum = img @ np.array([0.114, 0.587, 0.299], np.float32)
+                red = np.stack([lum * 0.05, lum * 0.12, lum * 1.35 + 6], -1)           # BGR: crush to blood red, lift the reds
+                img = img * (1 - a) + red * a
             if abs(tt - tr) < 0.14:                                                      # 4 frames of RGB-split glitch on the hit
                 sh = 18 if int(tt * FPS) % 2 else -12
                 img = np.dstack([np.roll(img[..., 0], sh, 1), img[..., 1], np.roll(img[..., 2], -sh, 1)])
