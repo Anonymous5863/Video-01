@@ -18,7 +18,10 @@ sh('nvidia-smi -L || true')
 # Python 3.13 + the official Blender 5.3 module, matching the repo's local pipeline exactly
 sh('pip install -q uv')
 sh(f'uv venv -q --allow-existing --python 3.13 {TMP}/venv')
-sh(f'VIRTUAL_ENV={TMP}/venv uv pip install -q bpy==5.3.0 numpy opencv-python-headless OpenEXR moderngl pillow imageio-ffmpeg')
+CLEAN = {k: v for k, v in os.environ.items() if not k.startswith(('PYTHON', 'VIRTUAL_ENV', 'UV_', 'PIP_', 'CONDA'))}
+CLEAN['PYTHONNOUSERSITE'] = '1'
+sh(f'uv pip install -q --python {TMP}/venv/bin/python bpy==5.3.0 numpy opencv-python-headless OpenEXR moderngl pillow imageio-ffmpeg', env=CLEAN)
+sh(f'{TMP}/venv/bin/python -c "import numpy, cv2, OpenEXR, bpy; print(\'bpy\', bpy.app.version_string, \'numpy\', numpy.__version__)"', env=CLEAN)
 sh(f'rm -rf {TMP}/code {TMP}/assets')
 sh(f'git clone -q --filter=blob:none https://github.com/{REPO} {TMP}/code && git -C {TMP}/code checkout -q {SHA}')
 sh(f'git clone -q --depth 1 --single-branch -b assets https://github.com/{REPO} {TMP}/assets')
@@ -28,7 +31,7 @@ print('setup', round(time.time() - t0), 's', flush=True)
 # one Blender process per GPU so both T4s stay saturated
 found = len([l for l in subprocess.run('nvidia-smi -L', shell=True, capture_output=True, text=True).stdout.splitlines() if l.startswith('GPU')])
 ngpu = max(1, found)
-env = dict(os.environ, ASSETS=f'{TMP}/assets/out', KWC_PKG=f'{TMP}/code/render', KWC_REQUIRE_GPU='1' if found else '0')
+env = dict(CLEAN, ASSETS=f'{TMP}/assets/out', KWC_PKG=f'{TMP}/code/render', KWC_REQUIRE_GPU='1' if found else '0')
 procs = []
 for g in range(ngpu):
     e = dict(env, CUDA_VISIBLE_DEVICES=str(g))
