@@ -52,6 +52,9 @@ while len(done) < len(active) and time.time() - t0 < a.wait_min * 60:
     for i in active:
         if i in done: continue
         s = k('kernels', 'status', slugs[i], check=False).lower()
+        lg = subprocess.run(['kaggle', 'kernels', 'logs', slugs[i]], capture_output=True, text=True).stdout
+        tail = [l for l in lg.splitlines() if 'frame' in l or 'DONE' in l or 'DEVICE' in l or 'rror' in l or 'setup' in l][-3:]
+        print(f'  [{slugs[i]}] {round((time.time()-t0)/60,1)} min', *tail, sep='\n    ', flush=True)
         if 'complete' in s or 'error' in s or 'cancel' in s:
             od = os.path.join(a.out, f'k{i}'); os.makedirs(od, exist_ok=True)
             k('kernels', 'output', slugs[i], '-p', od, check=False)

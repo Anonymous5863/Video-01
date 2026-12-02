@@ -38,9 +38,17 @@ for g in range(ngpu):
     log = open(f'{OUT}/worker_{g}.log', 'w')
     procs.append(subprocess.Popen([f'{TMP}/venv/bin/python', f'{TMP}/code/gpu/bshot.py', f'{TMP}/jobs.json', OUT, str(g), str(ngpu)],
                                   env=e, stdout=log, stderr=subprocess.STDOUT))
+pos = [0] * ngpu
+while any(p.poll() is None for p in procs):
+    time.sleep(20)
+    for g in range(ngpu):
+        txt = open(f'{OUT}/worker_{g}.log').read(); new = txt[pos[g]:]; pos[g] = len(txt)
+        for line in new.splitlines():
+            if 'frame' in line or 'DONE' in line or 'DEVICE' in line or 'Error' in line or 'Traceback' in line:
+                print(f'[gpu{g}]', line, flush=True)
 codes = [p.wait() for p in procs]
 for g in range(ngpu):
-    print(open(f'{OUT}/worker_{g}.log').read()[-3000:])
+    print(open(f'{OUT}/worker_{g}.log').read()[-1500:])
 json.dump(dict(codes=codes, gpus=ngpu, total_s=round(time.time() - t0)), open(f'{OUT}/status.json', 'w'))
 print('codes', codes, 'total', round(time.time() - t0), 's')
 open(f'{OUT}/DONE', 'w').write(str(codes))
