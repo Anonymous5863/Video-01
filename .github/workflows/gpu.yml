@@ -48,6 +48,7 @@ jobs:
           KK: ${{ secrets.KAGGLE_KEY }}
           KT: ${{ secrets.KAGGLE_API_TOKEN }}
           MSG: ${{ github.event.head_commit.message }}
+          GH_PUSH_TOKEN: ${{ github.token }}
         run: |
           pip install -q kaggle
           export KAGGLE_USERNAME="$(echo "$KU" | tr -d '[:space:]')"

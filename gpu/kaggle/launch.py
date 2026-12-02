@@ -49,16 +49,32 @@ if not a.collect_only:
     for i, b in enumerate(buckets):
         if b: push(i, b, i % len(accels))   # each kernel asks a different GPU pool first: whichever has capacity starts
 
+def publish_status(lines):
+    """Live status: force-push a tiny file to branch live-status so progress is visible while jobs run."""
+    try:
+        d = '/tmp/live'; os.makedirs(d, exist_ok=True)
+        open(f'{d}/kaggle.txt', 'w').write(time.strftime('%H:%M:%S UTC\n', time.gmtime()) + '\n'.join(lines) + '\n')
+        tok = os.environ.get('GH_PUSH_TOKEN'); repo_url = f'https://x-access-token:{tok}@github.com/{repo}' if tok else None
+        if not repo_url: return
+        cmds = f"cd {d} && (git init -q 2>/dev/null; git checkout -q -B live-status) && git add kaggle.txt && " \
+               f"git -c user.name=bot -c user.email=bot@x commit -qm s --allow-empty && git push -qf {repo_url} live-status"
+        subprocess.run(cmds, shell=True, capture_output=True, timeout=60)
+    except Exception as e:
+        print('status push failed', e)
+
+
 done = set(); t0 = time.time(); os.makedirs(a.out, exist_ok=True)
 active = [i for i, b in enumerate(buckets) if b]
 while len(done) < len(active) and time.time() - t0 < a.wait_min * 60:
     time.sleep(60 if not a.collect_only else 0)
+    status_lines = []
     for i in active:
         if i in done: continue
         s = k('kernels', 'status', slugs[i], check=False).lower()
         lg = subprocess.run(['kaggle', 'kernels', 'logs', slugs[i]], capture_output=True, text=True).stdout
         tail = [l for l in lg.splitlines() if 'frame' in l or 'DONE' in l or 'DEVICE' in l or 'rror' in l or 'setup' in l][-3:]
         print(f'  [{slugs[i]}] {round((time.time()-t0)/60,1)} min', *tail, sep='\n    ', flush=True)
+        status_lines.append(f'{slugs[i].split("/")[-1]} on {accels[acc_i.get(i, 0)]}: {s.strip().split("status")[-1].strip()} | ' + (tail[-1].strip()[-120:] if tail else ''))
         if 'queued' in s and not a.collect_only and time.time() - pushed_at.get(i, time.time()) > a.queue_min * 60:
             nxt = (acc_i.get(i, 0) + 1) % len(accels)
             print(f'  {slugs[i]} still queued on {accels[acc_i[i]]}: trying {accels[nxt]}', flush=True); push(i, buckets[i], nxt); continue
@@ -66,6 +82,7 @@ while len(done) < len(active) and time.time() - t0 < a.wait_min * 60:
             od = os.path.join(a.out, f'k{i}'); os.makedirs(od, exist_ok=True)
             k('kernels', 'output', slugs[i], '-p', od, check=False)
             done.add(i); print('collected', slugs[i], 'status:', s.strip(), flush=True)
+    publish_status(status_lines)
     if a.collect_only: break
 print('finished', sorted(done), 'of', active)
 sys.exit(0 if len(done) == len(active) else 3)
