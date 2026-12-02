@@ -46,6 +46,27 @@ def build_world(job):
         if w == 'kwc_full':
             s = W.surroundings(); W.bay_and_airport(s); B.add_groups(s.out(), 'sur')
             Pm, N, hf = W.terrain_mesh(); B.add_groups({}, 't', terrain_mesh=(Pm, N))
+    elif w in ('alley', 'fort', 'apartment', 'factory', 'classroom', 'props', 'demolition', 'park'):
+        import worlds2 as W2, worlds3 as W3
+        L = []
+        if w == 'alley':
+            g, L = W2.alley_world(job.get('kind', 'normal'), job.get('length', 140), seed=job.get('seed', 3), people=job.get('people', 0)); g = g.out()
+        elif w == 'fort':
+            g = W2.fort_world(**job.get('fort', {})).out(); B.add_groups(W.terrain_group().out(), 'terr')
+        elif w == 'apartment': g, L = W2.apartment_world(job.get('seed', 2)); g = g.out()
+        elif w == 'factory': g, L = W3.factory_room(job.get('seed', 2)); g = g.out()
+        elif w == 'classroom': g, L = W3.classroom(job.get('seed', 4)); g = g.out()
+        elif w == 'park': g = W2.park_world(job.get('seed', 9)).out()
+        else:
+            g = W.kwc_city(job.get('stage', 1.0), demol=job.get('demol')).out()
+            s2 = W.surroundings(); W.bay_and_airport(s2); B.add_groups(s2.out(), 'sur')
+            Pm, N, hf = W.terrain_mesh(); B.add_groups({}, 't', terrain_mesh=(Pm, N))
+            if w == 'props': pg, L = W3.street_props(); B.add_groups(pg.out(), 'props')
+        B.add_groups(g if isinstance(g, dict) else g.out(), w)
+        for (pos, rad, col, inten) in L:       # practical lights from the layout: (position, range, colour, intensity)
+            ld = bpy.data.lights.new('p', 'POINT'); ld.color = col; ld.energy = inten * rad * rad * job.get('light_gain', 12.0)
+            ld.shadow_soft_size = 0.15; ob = bpy.data.objects.new('p', ld); bpy.context.scene.collection.objects.link(ob)
+            ob.location = (pos[0], -pos[2], pos[1])
     else:
         import scenes
         if w not in scenes.SCENES: raise ValueError('unknown world ' + w)
