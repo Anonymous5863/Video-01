@@ -1,0 +1,23 @@
+name: human-assets
+on:
+  push:
+    branches: [main]
+    paths: [fetch/human.py]
+permissions:
+  contents: write
+jobs:
+  human:
+    if: contains(github.event.head_commit.message, '[human]')
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - shell: bash {0}
+        run: |
+          cd fetch && python3 human.py; cd ..
+          git clone -q --depth 1 --filter=blob:none --sparse https://github.com/makehumancommunity/makehuman.git /tmp/mh
+          (cd /tmp/mh && git sparse-checkout set makehuman/data/3dobjs makehuman/data/targets/macrodetails makehuman/data/targets/head makehuman/data/targets/eyes makehuman/data/targets/nose makehuman/data/targets/mouth makehuman/data/targets/expression makehuman/data/rigs makehuman/data/eyes makehuman/data/eyebrows makehuman/data/eyelashes makehuman/data/teeth)
+          mkdir -p /tmp/o && cp -r fetch/out/human /tmp/o/ && cp -r /tmp/mh/makehuman/data /tmp/o/human/mhdata
+          rm -rf /tmp/o/human/zips; find /tmp/o -size +95M -print -delete; du -sh /tmp/o; find /tmp/o -maxdepth 3 -type d | head -80
+          git config user.name a-bot && git config user.email a@x
+          git checkout -q --orphan human-assets && git rm -rq --cached . && rm -rf human && cp -r /tmp/o/human human
+          git add human && git commit -qm human && git push -qf origin HEAD:refs/heads/human-assets
