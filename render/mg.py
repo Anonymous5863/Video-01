@@ -106,7 +106,11 @@ def draw_map(cam,highlights=(),t=0.0,grat=True,lowres=None):
         if b[2]<vx0 or b[0]>vx1 or b[3]<vy0 or b[1]>vy1: continue
         q=cam.proj(p['xy'])
         if (np.ptp(q[:,0])<1.2 and np.ptp(q[:,1])<1.2): continue
-        if smooth and len(q) > 3: q = chaikin(q, 2 if cam.ppd > 200 else 1)
+        if len(q) > 3:
+            if not smooth:   # gridded high-res data: drop the stair-steps (simplify to 2.5 px), then round the corners
+                q = cv2.approxPolyDP(q.astype(np.float32).reshape(-1, 1, 2), 2.5, True).reshape(-1, 2).astype(np.float64)
+                if len(q) > 3: q = chaikin(q, 3)
+            else: q = chaikin(q, 2 if cam.ppd > 200 else 1)
         pts.append(np.round(q*16).astype(np.int32))
     if pts: cv2.fillPoly(mask,pts,255,lineType=cv2.LINE_AA,shift=4)
     m=mask.astype(np.float32)/255
@@ -555,7 +559,7 @@ def shot_lok(t, dur):
 def shot_kaitak(t, dur):
     u = easeio(t / dur); lon, lat, z = cam_lerp((114.175, 22.322, 7800), (114.185, 22.325, 9800), u); cam = Cam(lon, lat, z)
     img = draw_map(cam, t=t, grat=False)
-    thr = (114.1975, 22.3290); rend = (114.2212, 22.3078); chk = (114.1843, 22.3357)
+    thr = (114.1952, 22.3243); rend = (114.2146, 22.3057); chk = (114.1843, 22.3357)
     rw = np.array([cam.pt(*thr), cam.pt(*rend)]); cv2.line(img, tuple(np.int32(rw[0])), tuple(np.int32(rw[1])), (200, 200, 195), 9, cv2.LINE_AA)
     blit(img, 'KAI TAK · RUNWAY 13', *(rw.mean(0) + np.array([90, 40])), fade_in(t, 0.4), size=18, wght=500)
     xk, yk = cam.pt(*KWC); marker(img, xk, yk, t, (230, 90, 70), 8, alpha=fade_in(t, 0.6)); blit(img, 'THE WALLED CITY', xk + 20, yk + 52, fade_in(t, 0.8), size=18, wght=500)
