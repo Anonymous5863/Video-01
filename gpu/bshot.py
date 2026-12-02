@@ -155,6 +155,7 @@ def render_plate_job(job, out, dev, part=None):
         stitch_plate(job['key'], Hp, plate_exr)
     if phase == 'A':
         k, T = part; pad = 32
+        k = (k + job.get('_plate_index', 0)) % T          # load balancing: strip rotates with the plate index
         r0, r1 = Hp * k // T, Hp * (k + 1) // T; r0p, r1p = max(0, r0 - pad), min(Hp, r1 + pad)
         ob = B.camera(e0, t0c, f0, res=(int(W * ps), int(H * ps)), overscan=ov); ob.data.clip_start = job.get('near', 0.05)
         sc.render.use_motion_blur = False; sc.view_layers[0].use_pass_z = True
@@ -345,6 +346,7 @@ def main():
     phase = os.environ.get('KWC_PHASE', '')
     if phase == 'A':    # every worker: one strip of EVERY plate (geometry grouped so it's built once), then a slice of every animation
         plates = sorted([j for j in jobs if j.get('mode') == 'plate'], key=lambda j: tuple(json.dumps(j.get(x), sort_keys=True) for x in GEO_KEYS))
+        for pi, j in enumerate(plates): j['_plate_index'] = pi
         mine = plates + [j for j in jobs if j.get('mode') not in ('plate', 'mg')]
     elif phase == 'B':  # whole plates (stitch + camera move) and motion graphics, spread across workers
         whole = [j for j in jobs if j.get('mode') in ('plate', 'mg')]; mine = [j for i, j in enumerate(whole) if i % nw == k]
