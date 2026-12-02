@@ -13,22 +13,25 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        idx: [0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19]
+        idx: [0]
     steps:
       - uses: actions/checkout@v4
       - name: deps
         run: |
           pip install -q llama-cpp-python --extra-index-url https://abetlen.github.io/llama-cpp-python/whl/cpu
-          pip install -q orpheus-cpp faster-whisper jiwer librosa soundfile
+          pip install -q orpheus-cpp faster-whisper jiwer librosa soundfile num2words
       - name: generate
         working-directory: narr
-        run: python3 gen.py ${{ matrix.idx }} 20 2
+        env:
+          LINES: redo.json
+          TAG: _redo
+        run: python3 gen.py 0 1 4
       - name: push
         if: always()
         shell: bash {0}
         run: |
           mkdir -p /tmp/o; cp narr/out/* /tmp/o/ 2>/dev/null
           git config user.name narr-bot; git config user.email narr@example.com
-          git checkout --orphan n-${{ matrix.idx }}; git rm -rq --cached .
+          git checkout --orphan nredo; git rm -rq --cached .
           mkdir -p o && cp /tmp/o/* o/ 2>/dev/null; git add o; git commit -qm narr --allow-empty
-          git push -f origin HEAD:refs/heads/n-${{ matrix.idx }}
+          git push -f origin HEAD:refs/heads/nredo
