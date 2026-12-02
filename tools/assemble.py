@@ -25,7 +25,7 @@ def clip_path(cid):
     kind, key = cid.split(':', 1)
     names = [key] if kind == 'B' else ([key] if key.startswith('mg_') else ['mg_' + key])
     for n in names:
-        for pref in (n + '_hq', n):                        # GPU high-quality render wins if it exists
+        for pref in (n + '_uhq', n + '_hq', n):           # best available render wins: Kaggle GPU > farm hero > standard
             hits = glob.glob(os.path.join(CLIPS, '**', pref + '.mp4'), recursive=True)
             if hits: return hits[0]
     return None

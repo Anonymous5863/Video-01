@@ -363,7 +363,7 @@
    ],
    "bloom": 0.5
   },
-  "key": "t_opium_hq",
+  "key": "t_opium_uhq",
   "seed": 21,
   "kind": "red",
   "dur": 9.6,
@@ -1164,7 +1164,7 @@
    ],
    "bloom": 0.5
   },
-  "key": "p_goko_hq",
+  "key": "p_goko_uhq",
   "seed": 31,
   "cam": [
    [
@@ -1378,7 +1378,7 @@
    ],
    "bloom": 0.5
   },
-  "key": "p_stay_hq",
+  "key": "p_stay_uhq",
   "seed": 64,
   "cam": [
    [
@@ -1520,7 +1520,7 @@
    ],
    "bloom": 0.5
   },
-  "key": "g_alley2_hq",
+  "key": "g_alley2_uhq",
   "seed": 19,
   "cam": [
    [
@@ -1926,7 +1926,7 @@
    ],
    "bloom": 0.5
   },
-  "key": "e_bang_hq",
+  "key": "e_bang_uhq",
   "seed": 93,
   "cam": [
    [
@@ -1967,6 +1967,218 @@
   "dof": {
    "fstop": 2.8,
    "focus": 9.0
+  }
+ },
+ {
+  "key": "l_lok_office",
+  "mode": "char",
+  "tier": "github",
+  "char": {
+   "person": null,
+   "office_tex": "$OFFICE",
+   "haze": 0.045,
+   "dur": 8.9,
+   "eye0": [
+    0.58,
+    -2.55,
+    1.24
+   ],
+   "eye1": [
+    0.5,
+    -2.22,
+    1.2
+   ],
+   "tgt": [
+    0.18,
+    -0.55,
+    0.92
+   ],
+   "lens": 40,
+   "fstop": 2.8,
+   "res": [
+    1920,
+    1080
+   ],
+   "overscan": 1.12,
+   "samples": 192,
+   "noise": 0.008,
+   "env": "interior",
+   "red_exposure": 1.0,
+   "grade": {
+    "lift": [
+     0.012,
+     0.014,
+     0.016
+    ],
+    "gain": [
+     1.0,
+     0.98,
+     0.93
+    ],
+    "sat": 0.82
+   },
+   "grade_red": {
+    "lift": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "gain": [
+     1.0,
+     0.92,
+     0.9
+    ],
+    "sat": 1.35
+   },
+   "cams": {
+    "red": {
+     "eye0": [
+      0.4,
+      -1.8,
+      0.86
+     ],
+     "eye1": [
+      0.36,
+      -1.66,
+      0.86
+     ],
+     "tgt": [
+      0.0,
+      -0.05,
+      1.0
+     ],
+     "lens": 32,
+     "fstop": 4.0
+    }
+   },
+   "lamp_prop": "cone",
+   "focus": [
+    0.33,
+    -0.86,
+    0.8
+   ],
+   "smoke": [
+    {
+     "base": [
+      0.367,
+      -0.857,
+      0.795
+     ],
+     "height": 1.1,
+     "seed": 3,
+     "density": 160.0
+    }
+   ],
+   "chair_turn": 22,
+   "base": "l_lok",
+   "suffix": "_hq",
+   "plate_scale": 1.0
+  }
+ },
+ {
+  "key": "l_lok_office_k",
+  "mode": "char",
+  "tier": "kaggle",
+  "char": {
+   "person": null,
+   "office_tex": "$OFFICE",
+   "haze": 0.045,
+   "dur": 8.9,
+   "eye0": [
+    0.58,
+    -2.55,
+    1.24
+   ],
+   "eye1": [
+    0.5,
+    -2.22,
+    1.2
+   ],
+   "tgt": [
+    0.18,
+    -0.55,
+    0.92
+   ],
+   "lens": 40,
+   "fstop": 2.8,
+   "res": [
+    1920,
+    1080
+   ],
+   "overscan": 1.12,
+   "samples": 512,
+   "noise": 0.004,
+   "env": "interior",
+   "red_exposure": 1.0,
+   "grade": {
+    "lift": [
+     0.012,
+     0.014,
+     0.016
+    ],
+    "gain": [
+     1.0,
+     0.98,
+     0.93
+    ],
+    "sat": 0.82
+   },
+   "grade_red": {
+    "lift": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "gain": [
+     1.0,
+     0.92,
+     0.9
+    ],
+    "sat": 1.35
+   },
+   "cams": {
+    "red": {
+     "eye0": [
+      0.4,
+      -1.8,
+      0.86
+     ],
+     "eye1": [
+      0.36,
+      -1.66,
+      0.86
+     ],
+     "tgt": [
+      0.0,
+      -0.05,
+      1.0
+     ],
+     "lens": 32,
+     "fstop": 4.0
+    }
+   },
+   "lamp_prop": "cone",
+   "focus": [
+    0.33,
+    -0.86,
+    0.8
+   ],
+   "smoke": [
+    {
+     "base": [
+      0.367,
+      -0.857,
+      0.795
+     ],
+     "height": 1.1,
+     "seed": 3,
+     "density": 160.0
+    }
+   ],
+   "chair_turn": 22,
+   "base": "l_lok",
+   "suffix": "_uhq",
+   "plate_scale": 2.0
   }
  }
 ]

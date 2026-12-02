@@ -332,6 +332,12 @@ def stitch_plate(key, Hp, plate_exr):
 def render_char_job(job, out, dev):
     import charshot
     cfg = dict(job['char'], key=job['key'], out=os.path.join(out, job['key'] + '_tiles'))
+    if str(cfg.get('office_tex', '')).startswith('$OFFICE'):          # GitHub machines fetch the CC0 office set themselves
+        d = '/tmp/office'
+        if not os.path.isdir(d):
+            subprocess.run(['git', 'clone', '-q', '--depth', '1', '--single-branch', '-b', 'office-assets',
+                            f"https://github.com/{os.environ.get('GITHUB_REPOSITORY', 'Anonymous5863/Video-01')}", d], check=True)
+        cfg['office_tex'] = os.path.join(d, 'office', 'office_tex')
     for st in ('neutral', 'red'):
         charshot.plate(cfg, st, 0, 1, dev=dev)
     charshot.film(cfg, out, ffmpeg_bin=ffmpeg()); return dict(key=job['key'], mode='char', device=dev)
@@ -444,7 +450,7 @@ def main():
         for pi, j in enumerate(plates): j['_plate_index'] = pi
         mine = plates + [j for j in jobs if j.get('mode') not in ('plate', 'mg')]
     elif phase == 'B':  # whole plates (stitch + camera move) and motion graphics, spread across workers
-        whole = [j for j in jobs if j.get('mode') in ('plate', 'mg')]; mine = [j for i, j in enumerate(whole) if i % nw == k]
+        whole = [j for j in jobs if j.get('mode') in ('plate', 'mg', 'char')]; mine = [j for i, j in enumerate(whole) if i % nw == k]
     elif split_frames:  # animated shots: every worker renders a slice; plate shots: whole shot to one worker
         plates = [j for j in jobs if j.get('mode') in ('plate', 'mg')]; anim = [j for j in jobs if j.get('mode') not in ('plate', 'mg')]
         mine = [j for i, j in enumerate(plates) if i % nw == k] + anim

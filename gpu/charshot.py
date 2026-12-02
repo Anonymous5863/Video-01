@@ -106,7 +106,8 @@ def film(cfg, outdir, ffmpeg_bin='ffmpeg'):
             out8 = P.finish(img, np.where(dep <= 0, 1e10, dep), cfg.get('env', 'interior'), fog=None, exposure=e_state,
                             bloom=cfg.get('bloom', 0.3), grade=g, vig=cfg.get('vig', 0.42), grain=cfg.get('grain', 0.014), seed=i)
             cv2.imwrite(os.path.join(fr, f'{i:05d}.png'), out8[..., ::-1])
-        tmp = os.path.join(outdir, f"{cfg['key']}{'' if state == 'neutral' else '_red'}_hq.tmp.mp4")
+        base = cfg.get('base', cfg['key']); suf = cfg.get('suffix', '_hq')
+        tmp = os.path.join(outdir, f"{base}{'' if state == 'neutral' else '_red'}{suf}.tmp.mp4")
         subprocess.run([ffmpeg_bin, '-y', '-v', 'error', '-framerate', str(fps), '-i', os.path.join(fr, '%05d.png'), '-c:v', 'libx264',
                         '-preset', 'slow', '-crf', '14', '-pix_fmt', 'yuv420p', tmp], check=True)
         os.replace(tmp, tmp.replace('.tmp.mp4', '.mp4')); print('wrote', tmp.replace('.tmp.mp4', '.mp4'), flush=True)
