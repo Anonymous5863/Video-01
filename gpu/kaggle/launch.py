@@ -13,6 +13,7 @@ ap.add_argument('--queue-min', type=float, default=12)
 ap.add_argument('--wait-min', type=float, default=330)
 ap.add_argument('--collect-only', action='store_true')
 ap.add_argument('--prefix', default='kwc-render')
+ap.add_argument('--slugs', default='', help='collect these kernel slugs (comma list) instead of the job buckets')
 a = ap.parse_args()
 user = os.environ['KAGGLE_USERNAME']
 repo = os.environ.get('GITHUB_REPOSITORY', 'Anonymous5863/video-01')
@@ -24,6 +25,8 @@ buckets = [[] for _ in range(a.n)]; load = [0.0] * a.n
 for j in sorted(jobs, key=cost, reverse=True):
     i = load.index(min(load)); buckets[i].append(j); load[i] += cost(j)
 slugs = [f'{user}/{a.prefix}-{i}' for i in range(a.n)]
+if a.slugs:
+    slugs = [f'{user}/{x}' for x in a.slugs.split(',')]; buckets = [[{'key': x}] for x in slugs]; a.n = len(slugs)
 
 
 def k(*args, check=True):

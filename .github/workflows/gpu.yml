@@ -69,7 +69,7 @@ jobs:
           python3 gpu/split.py gpu/run.json "${{ needs.plan.outputs.on }}" kaggle /tmp/jobs.json
           N=$(python3 -c "import json;print(json.load(open('gpu/run.json'))['kaggle_kernels'])")
           A=$(python3 -c "import json;print(json.load(open('gpu/run.json'))['kaggle_accel'])")
-          EXTRA=""; case "$MSG" in *"[kcollect]"*) EXTRA="--collect-only";; esac
+          EXTRA=""; case "$MSG" in *"[kcollect]"*) EXTRA="--collect-only"; CS=$(python3 -c "import json;print(json.load(open('gpu/run.json')).get('collect_slugs',''))"); [ -n "$CS" ] && EXTRA="$EXTRA --slugs $CS";; esac
           PFX=$(python3 -c "import json;print(json.load(open('gpu/run.json')).get('kaggle_prefix','kwc-render'))")
           python3 gpu/kaggle/launch.py /tmp/jobs.json "$N" /tmp/gout/kaggle --accel "$A" --prefix "$PFX" $EXTRA; echo "launch exit $?"
           ls -laR /tmp/gout | head -60

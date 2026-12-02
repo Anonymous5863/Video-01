@@ -11,5 +11,6 @@
  "branch": "g-batch5",
  "github_runners": 38,
  "roundrobin": false,
- "kaggle_prefix": "kwc-b4"
+ "kaggle_prefix": "kwc-b4",
+ "collect_slugs": "kwc-render-1"
 }

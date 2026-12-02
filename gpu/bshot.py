@@ -34,6 +34,23 @@ def setup_gpu(want=None):
 from campath import ease, lerp, cam_at
 
 
+def set_denoiser(sc, dev, gpu=True):
+    try: sc.cycles.denoiser = 'OPENIMAGEDENOISE'
+    except Exception: pass
+    try: sc.cycles.denoising_use_gpu = bool(gpu and dev != 'CPU')
+    except Exception: pass
+
+
+def safe_render(sc, dev):
+    """Render; if the GPU denoiser can't be created on this driver, retry with CPU denoising."""
+    try:
+        bpy.ops.render.render(write_still=True)
+    except RuntimeError as e:
+        if 'denois' not in str(e).lower(): raise
+        print('GPU denoiser unavailable, using CPU denoiser:', e, flush=True); set_denoiser(sc, dev, gpu=False)
+        bpy.ops.render.render(write_still=True)
+
+
 WORLD_CACHE = {}
 def build_world(job):
     key = (job['world'], job.get('night', 0.25), job.get('gain', 1.0), job['env'])
@@ -111,9 +128,7 @@ def render_plate_job(job, out, dev, part=None):
         ob = B.camera(e0, t0c, f0, res=(int(W * ps), int(H * ps)), overscan=ov); ob.data.clip_start = job.get('near', 0.05)
         sc.render.use_motion_blur = False; sc.view_layers[0].use_pass_z = True
         sc.cycles.samples = job.get('samples', 512); sc.cycles.use_adaptive_sampling = True; sc.cycles.adaptive_threshold = job.get('noise', 0.01)
-        if dev.startswith('OPTIX'):
-            try: sc.cycles.denoiser = 'OPTIX'
-            except Exception: pass
+        set_denoiser(sc, dev)
         ims = sc.render.image_settings
         try: ims.media_type = 'MULTI_LAYER_IMAGE'
         except Exception: pass
@@ -123,7 +138,7 @@ def render_plate_job(job, out, dev, part=None):
         try: ims.exr_codec = 'ZIP'          # lossless half-float: small enough to publish, reusable for new camera moves
         except Exception: pass
         sc.render.filepath = plate_exr; tr = time.time()
-        bpy.ops.render.render(write_still=True); print(f"{job['key']} plate {int(W*ps*ov)}x{int(H*ps*ov)} in {time.time()-tr:.0f}s", flush=True)
+        safe_render(sc, dev); print(f"{job['key']} plate {int(W*ps*ov)}x{int(H*ps*ov)} in {time.time()-tr:.0f}s", flush=True)
     rgb, z, _ = X.beauty_depth(plate_exr); pl = plate2d.Plate(rgb.astype(np.float32), z, e0, t0c, pf)
     pp = job.get('post', {}); fog = pp.get('fog'); fog = (tuple(fog[0]), fog[1], 0) if fog else None
     fr = os.path.join(out, job['key'] + tag + '_frames'); os.makedirs(fr, exist_ok=True); times = []; holes = []
@@ -185,10 +200,7 @@ def render_job(job, out, dev, part=None):
     sc.render.use_persistent_data = True
     sc.cycles.samples = job.get('samples', 128); sc.cycles.max_bounces = 6
     sc.cycles.use_adaptive_sampling = True; sc.cycles.adaptive_threshold = job.get('noise', 0.02)
-    if dev.startswith('OPTIX'):
-        for attr, val in (('denoiser', 'OPTIX'), ('denoising_use_gpu', True)):
-            try: setattr(sc.cycles, attr, val)
-            except Exception as e: print('denoise', attr, e)
+    set_denoiser(sc, dev)
     sc.view_layers[0].use_pass_z = True
     vec_blur = job.get('mblur', 0.5) > 0 and job.get('mb_mode', 'post') == 'post'
     if vec_blur: sc.render.use_motion_blur = False; sc.view_layers[0].use_pass_vector = True
@@ -208,7 +220,7 @@ def render_job(job, out, dev, part=None):
     for i in range(lo, hi):
         ti = time.time(); sc.frame_set(i + 1)
         exr = os.path.join(fr, 'f.exr'); sc.render.filepath = exr
-        bpy.ops.render.render(write_still=True); tr = time.time() - ti
+        safe_render(sc, dev); tr = time.time() - ti
         rgb, z, _ = X.beauty_depth(exr)
         if vec_blur:
             vec = X.vectors(exr)
