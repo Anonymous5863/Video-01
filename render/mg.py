@@ -35,12 +35,28 @@ def load_geo():
                 arr=np.stack([x,y],1)
                 polys.append(dict(name=name,xy=arr,bb=(arr[:,0].min(),arr[:,1].min(),arr[:,0].max(),arr[:,1].max())))
         out.append(polys)
+    # full-resolution shoreline (GSHHG 'f', ~100 m) for regional close-ups, if fetched
+    fine = []
+    fp = f'{ROOT}/geo/hk_coast_f.geojson'
+    if os.path.exists(fp):
+        for f in json.load(open(fp))['features']:
+            if f['properties'].get('level') != 'land': continue
+            ring = np.array(f['geometry']['coordinates'][0], float)
+            x, y = merc(ring[:, 0], ring[:, 1]); arr = np.stack([x, y], 1)
+            fine.append(dict(name='fine', xy=arr, bb=(arr[:, 0].min(), arr[:, 1].min(), arr[:, 0].max(), arr[:, 1].max())))
+    out.append(fine)
     return out
+
+def chaikin(xy, it=2):
+    """Corner-cutting smoothing for closed rings: removes the angular look of coarse coastline data."""
+    for _ in range(it):
+        q = np.roll(xy, -1, 0); xy = np.concatenate([0.75 * xy + 0.25 * q, 0.25 * xy + 0.75 * q], 1).reshape(-1, 2)
+    return xy
 
 KWC=(114.1903,22.3322); CANTON=(113.264,23.129); TOKYO=(139.69,35.69)
 BOUNDARY_LAT=22.334
 def hk_parts():
-    lo,hi=load_geo()
+    lo,hi,_f=load_geo()
     parts=[p for p in hi if p['name']=='Hong Kong S.A.R.']
     # identify HK island (centroid near 114.18,22.26 in lon/lat)
     res={}
@@ -79,8 +95,9 @@ def draw_map(cam,highlights=(),t=0.0,grat=True,lowres=None):
     global BG
     if BG is None: BG=background()
     img=BG.copy()
-    lo,hi=load_geo()
-    polys=lo if cam.ppd<60 else hi
+    lo,hi,fine=load_geo()
+    polys=lo if cam.ppd<60 else (fine if (fine and cam.ppd>350) else hi)
+    smooth = polys is not fine
     vx0=cam.cx-(W/2)/cam.ppd; vx1=cam.cx+(W/2)/cam.ppd; vy0=cam.cy-(H/2)/cam.ppd; vy1=cam.cy+(H/2)/cam.ppd
     mask=np.zeros((H,W),np.uint8)
     pts=[]
@@ -89,6 +106,7 @@ def draw_map(cam,highlights=(),t=0.0,grat=True,lowres=None):
         if b[2]<vx0 or b[0]>vx1 or b[3]<vy0 or b[1]>vy1: continue
         q=cam.proj(p['xy'])
         if (np.ptp(q[:,0])<1.2 and np.ptp(q[:,1])<1.2): continue
+        if smooth and len(q) > 3: q = chaikin(q, 2 if cam.ppd > 200 else 1)
         pts.append(np.round(q*16).astype(np.int32))
     if pts: cv2.fillPoly(mask,pts,255,lineType=cv2.LINE_AA,shift=4)
     m=mask.astype(np.float32)/255
@@ -113,7 +131,7 @@ def draw_map(cam,highlights=(),t=0.0,grat=True,lowres=None):
     img+=np.array([30,44,52],np.float32)*glow[...,None]*0.5
     for (P,col,alpha,glowa) in highlights:
         hm=np.zeros((H,W),np.uint8)
-        qs=[np.round(cam.proj(pp['xy'])*16).astype(np.int32) for pp in P]
+        qs=[np.round((chaikin(cam.proj(pp['xy']), 2) if pp.get('name') != 'fine' else cam.proj(pp['xy']))*16).astype(np.int32) for pp in P]
         cv2.fillPoly(hm,qs,255,lineType=cv2.LINE_AA,shift=4)
         h=hm.astype(np.float32)/255*alpha
         c=np.array(col,np.float32)
@@ -248,7 +266,7 @@ def shot_split(t,dur,which=0):
     return finish(img,t)
 def shot_1941(t,dur):
     u=easeio(t/dur); lon,lat,z=cam_lerp((126,29,34),(123,28,40),u); cam=Cam(lon,lat,z)
-    lo,hi=load_geo(); jp=[p for p in lo if p['name']=='Japan']
+    lo,hi,_f=load_geo(); jp=[p for p in lo if p['name']=='Japan']
     img=draw_map(cam,highlights=[(jp,RED,fade_in(t,0.5,1.2),0.6)],t=t)
     x0,y0=cam.pt(*TOKYO); x1,y1=cam.pt(*KWC)
     k=ease(min(1,max(0,(t-1.2)/max(dur*0.5,1))))
