@@ -119,7 +119,10 @@ def render_plate_job(job, out, dev, part=None):
         except Exception: pass
         try: ims.file_format = 'OPEN_EXR_MULTILAYER'
         except Exception: ims.file_format = 'OPEN_EXR'
-        ims.color_depth = '32'; sc.render.filepath = plate_exr; tr = time.time()
+        ims.color_depth = '16'
+        try: ims.exr_codec = 'ZIP'          # lossless half-float: small enough to publish, reusable for new camera moves
+        except Exception: pass
+        sc.render.filepath = plate_exr; tr = time.time()
         bpy.ops.render.render(write_still=True); print(f"{job['key']} plate {int(W*ps*ov)}x{int(H*ps*ov)} in {time.time()-tr:.0f}s", flush=True)
     rgb, z, _ = X.beauty_depth(plate_exr); pl = plate2d.Plate(rgb.astype(np.float32), z, e0, t0c, pf)
     pp = job.get('post', {}); fog = pp.get('fog'); fog = (tuple(fog[0]), fog[1], 0) if fog else None
