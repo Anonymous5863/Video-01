@@ -131,13 +131,14 @@ def cage_material(name):
     bsdf.inputs['Metallic'].default_value=0.6
     geo=b.n('ShaderNodeNewGeometry'); sp=b.n('ShaderNodeSeparateXYZ'); b.ln(geo.outputs['Position'],sp.inputs[0])
     sn=b.n('ShaderNodeSeparateXYZ'); b.ln(geo.outputs['Normal'],sn.inputs[0])
-    ax=b.math('ABSOLUTE',sn.outputs[0]); ay=b.math('ABSOLUTE',sn.outputs[1])
-    # u runs along the face: Blender x for faces facing y, Blender y for faces facing x; v is height (z)
-    u=b.math('ADD',b.math('MULTIPLY',sp.outputs[0],b.math('SUBTRACT',1.0,ax)),b.math('MULTIPLY',sp.outputs[1],b.math('SUBTRACT',1.0,ay)))
-    v=b.math('ADD',sp.outputs[2],b.math('MULTIPLY',b.math('ADD',sp.outputs[0],sp.outputs[1]),b.math('LESS_THAN',b.math('ABSOLUTE',sn.outputs[2]),-1.0)))
-    bu=b.math('LESS_THAN',b.math('FRACT',b.math('MULTIPLY',u,7.0)),0.13); bv=b.math('LESS_THAN',b.math('FRACT',b.math('MULTIPLY',v,7.0)),0.13)
-    frame=b.math('GREATER_THAN',b.math('ABSOLUTE',sn.outputs[2]),0.5)          # top/bottom faces solid
-    wire=b.math('MAXIMUM',b.math('MAXIMUM',bu,bv),frame)
+    ax=b.math('ABSOLUTE',sn.outputs[0]); ay=b.math('ABSOLUTE',sn.outputs[1]); az=b.math('ABSOLUTE',sn.outputs[2])
+    # triplanar grid: each face uses the two axes lying in its plane, so every face (sides, top AND underside) is mesh
+    def grid(p_, q_):
+        gu=b.math('LESS_THAN',b.math('FRACT',b.math('MULTIPLY',p_,9.0)),0.07); gv=b.math('LESS_THAN',b.math('FRACT',b.math('MULTIPLY',q_,9.0)),0.07)
+        return b.math('MAXIMUM',gu,gv)
+    gx=grid(sp.outputs[1],sp.outputs[2]); gy=grid(sp.outputs[0],sp.outputs[2]); gz=grid(sp.outputs[0],sp.outputs[1])
+    isx=b.math('GREATER_THAN',ax,0.5); isy=b.math('GREATER_THAN',ay,0.5); isz=b.math('GREATER_THAN',az,0.5)
+    wire=b.math('MAXIMUM',b.math('MAXIMUM',b.math('MULTIPLY',isx,gx),b.math('MULTIPLY',isy,gy)),b.math('MULTIPLY',isz,gz))
     tr=b.n('ShaderNodeBsdfTransparent'); ms=b.n('ShaderNodeMixShader'); b.ln(wire,ms.inputs[0]); b.ln(tr.outputs[0],ms.inputs[1]); b.ln(bsdf.outputs[0],ms.inputs[2])
     for l in [l for l in b.L if l.to_node==b.out]: b.L.remove(l)
     b.ln(ms.outputs[0],b.out.inputs[0])

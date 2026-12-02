@@ -122,19 +122,49 @@ jobs:
           pip install -q bpy==5.3.0 numpy opencv-python-headless OpenEXR moderngl pillow imageio-ffmpeg
           python3 -c "import shutil,imageio_ffmpeg;print('ffmpeg:',shutil.which('ffmpeg') or imageio_ffmpeg.get_ffmpeg_exe())"
           git clone -q --depth 1 --single-branch -b assets https://github.com/${{ github.repository }} /tmp/assets
-          KWC_SPLIT=frames ASSETS=/tmp/assets/out python3 gpu/bshot.py /tmp/jobs.json /tmp/gout/github "${{ matrix.idx }}" "$N"; echo "exit $?"
-          rm -rf /tmp/gout/github/*_frames; ls -la /tmp/gout/github
+          KWC_PHASE=A KWC_SPLIT=frames ASSETS=/tmp/assets/out python3 gpu/bshot.py /tmp/jobs.json /tmp/gout/github "${{ matrix.idx }}" "$N"; echo "exit $?"
+          rm -rf /tmp/gout/github/*_frames; ls /tmp/gout/github | head -50
       - uses: actions/upload-artifact@v4
         if: always()
         with: {name: 'github-out-${{ matrix.idx }}', path: /tmp/gout, if-no-files-found: ignore}
+  animate:
+    needs: [plan, github]
+    if: always() && contains(needs.plan.outputs.on, 'github')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 300
+    strategy:
+      fail-fast: false
+      matrix:
+        idx: ${{ fromJSON(needs.plan.outputs.idx) }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.13'}
+      - uses: actions/download-artifact@v4
+        with: {pattern: 'github-out-*', path: /tmp/tiles, merge-multiple: true}
+      - name: stitch plates + camera moves + motion graphics
+        shell: bash {0}
+        run: |
+          python3 gpu/split.py gpu/run.json "${{ needs.plan.outputs.on }}" github /tmp/jobs.json
+          N=$(python3 -c "import json;print(json.load(open('gpu/run.json'))['github_runners'])")
+          sudo apt-get update -q > /dev/null 2>&1; sudo apt-get install -y -q ffmpeg > /dev/null 2>&1
+          pip install -q bpy==5.3.0 numpy opencv-python-headless OpenEXR moderngl pillow imageio-ffmpeg
+          ls /tmp/tiles | wc -l
+          KWC_PHASE=B KWC_TILES=/tmp/tiles ASSETS=/tmp/none python3 gpu/bshot.py /tmp/jobs.json /tmp/gout/anim "${{ matrix.idx }}" "$N"; echo "exit $?"
+          rm -rf /tmp/gout/anim/*_frames /tmp/gout/anim/*_plate.exr; ls /tmp/gout/anim | head -40
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: 'anim-out-${{ matrix.idx }}', path: /tmp/gout, if-no-files-found: ignore}
   publish:
-    needs: [plan, kaggle, lightning, github]
+    needs: [plan, kaggle, lightning, github, animate]
     if: always() && needs.plan.outputs.on != ''
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
       - uses: actions/download-artifact@v4
         with: {path: /tmp/all, merge-multiple: true}
+      - name: drop plate strips (only finished clips are published)
+        run: find /tmp/all -name '*_tile_*.exr' -delete; find /tmp/all -name '*.exr' -size +90M -delete; du -sh /tmp/all
       - shell: bash {0}
         run: |
           B=$(python3 -c "import json;print(json.load(open('gpu/run.json'))['branch'])")-${{ github.run_id }}

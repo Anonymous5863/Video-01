@@ -178,6 +178,21 @@ def alley_world(kind='normal', length=140, seed=3, people=6, pz=(-135,-64)):
             # wall-mounted boxes, meters
             for k in range(rng.integers(0,3)):
                 g.add('cube',(side*(w/2-0.11),rng.uniform(1.4,2.4),z-rng.uniform(0,seg)),(0.2,rng.uniform(0.2,0.6),rng.uniform(0.2,0.5)),(0.35,0.36,0.34),0)
+        # dense wall clutter on both sides (Walled City alleys were lined with it): caged windows, pipes, meters, boxes
+        for side in (-1, 1):
+            wx = side * (w / 2 - 0.02)
+            for k in range(int(seg / 1.3)):
+                zz = z - (k + 0.5) * seg / max(1, int(seg / 1.3))
+                for lvl in range(1, 5):                           # caged windows on the floors above the alley
+                    if rng.random() < 0.6:
+                        yy = lvl * 2.9 + 0.5
+                        g.add('cube', (wx - side * 0.18, yy, zz), (0.36, 1.3, 1.0), (0.3, 0.32, 0.3), 12, seed=rng.random())
+                        lit_w = rng.random() < 0.35   # window pane flush with the wall: warm lit glass or dark glass (never 'rusty metal')
+                        g.add('cube', (wx + side * 0.005, yy + 0.15, zz), (0.02, 1.0, 0.8), (1.0, 0.72, 0.45) if lit_w else (0.04, 0.045, 0.05), 3 if lit_w else 0, emit=0.6, seed=0.9)
+                if rng.random() < 0.5:                             # electricity meters / junction boxes at head height
+                    g.add('cube', (wx - side * 0.08, rng.uniform(1.6, 2.3), zz), (0.16, rng.uniform(0.3, 0.55), rng.uniform(0.25, 0.45)), tuple(rng.uniform(0.25, 0.5, 3)), 0, seed=rng.random())
+            for k in range(rng.integers(2, 5)):                    # vertical drain / water pipes running up the walls
+                g.add('cyl', (wx - side * rng.uniform(0.05, 0.15), 0, z - rng.uniform(0, seg)), (rng.uniform(0.04, 0.09), rng.uniform(6, 14), rng.uniform(0.04, 0.09)), (0.32, 0.3, 0.28) if rng.random() < 0.6 else (0.2, 0.25, 0.22), 0)
         # pipes along corridor (span segment)
         for k in range(rng.integers(3,7)):
             x=rng.uniform(-w/2+0.1,w/2-0.1); y=rng.uniform(2.5,4.2); r=rng.uniform(0.05,0.18)

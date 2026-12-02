@@ -52,9 +52,33 @@ def safe_render(sc, dev):
 
 
 WORLD_CACHE = {}
+GEO_KEYS = ('world', 'detail', 'stage', 'demol', 'kind', 'seed', 'length', 'fort', 'sky', 'ratio')
+def make_wet(job):
+    if not job.get('wet'): return
+    for m in bpy.data.materials:
+        if not m.use_nodes: continue
+        for n in m.node_tree.nodes:
+            if n.type == 'BSDF_PRINCIPLED':
+                try: n.inputs['Coat Weight'].default_value = 0.55 if 'ground' not in m.name else 0.9; n.inputs['Coat Roughness'].default_value = 0.04
+                except Exception: pass
+
+
+def relight(job):
+    """Same geometry, new lighting: rebuild materials, reassign by name, replace sky and sun."""
+    B.materials(night=job.get('night', 0.25), window_gain=job.get('gain', 1.0))
+    for ob in bpy.data.objects:
+        if ob.type == 'MESH' and ob.data.materials:
+            k = 'terrain' if ob.name.startswith('terrain') else ob.name.rsplit('_', 1)[-1]
+            if k in B.MATS: ob.data.materials[0] = B.MATS[k]
+        if ob.type == 'LIGHT' and ob.name.startswith('sun'): bpy.data.objects.remove(ob, do_unlink=True)
+    B.world(job['env']); make_wet(job)
 def build_world(job):
     key = (job['world'], job.get('night', 0.25), job.get('gain', 1.0), job['env'])
     if WORLD_CACHE.get('key') == key: return
+    geo = tuple(json.dumps(job.get(k), sort_keys=True) for k in GEO_KEYS)
+    if WORLD_CACHE.get('geo') == geo and job['world'] in ('kwc', 'kwc_full', 'props', 'demolition'):
+        relight(job); WORLD_CACHE['key'] = key; print('relit cached geometry for', job['key'], flush=True); return
+    WORLD_CACHE['geo'] = geo
     import worlds as W
     B.reset(); B.materials(night=job.get('night', 0.25), window_gain=job.get('gain', 1.0))
     w = job['world']
@@ -81,14 +105,14 @@ def build_world(job):
             if w == 'props': pg, L = W3.street_props(); B.add_groups(pg.out(), 'props')
         B.add_groups(g if isinstance(g, dict) else g.out(), w)
         for (pos, rad, col, inten) in L:       # practical lights from the layout: (position, range, colour, intensity)
-            ld = bpy.data.lights.new('p', 'POINT'); ld.color = col; ld.energy = inten * rad * rad * job.get('light_gain', 12.0)
+            ld = bpy.data.lights.new('p', 'POINT'); ld.color = col; ld.energy = inten * rad * rad * job.get('light_gain', 2.0)
             ld.shadow_soft_size = 0.15; ob = bpy.data.objects.new('p', ld); bpy.context.scene.collection.objects.link(ob)
             ob.location = (pos[0], -pos[2], pos[1])
     else:
         import scenes
         if w not in scenes.SCENES: raise ValueError('unknown world ' + w)
-        scenes.SCENES[w](job); WORLD_CACHE['key'] = key; return
-    B.world(job['env'])
+        scenes.SCENES[w](job); make_wet(job); WORLD_CACHE['key'] = key; return
+    B.world(job['env']); make_wet(job)
     WORLD_CACHE['key'] = key
 
 
@@ -117,13 +141,40 @@ assert ffmpeg(), 'no ffmpeg available'
 def render_plate_job(job, out, dev, part=None):
     """One path-traced plate (2x output res, with overscan) + depth, then 2.5D camera projection for every frame."""
     import plate2d, cv2
-    t0 = time.time(); build_world(job); sc = bpy.context.scene
+    t0 = time.time(); sc = bpy.context.scene
+    if os.environ.get('KWC_PHASE') != 'B': build_world(job)
     W, H = job.get('res', [1920, 1080]); fps = job.get('fps', 30); n = max(1, int(round(job.get('dur', 4.0) * fps)))
     ps = job.get('plate_scale', 2.0); ov = job.get('overscan', 1.25)
     e0, t0c, f0 = cam_at(job, 0.5)                               # mid-move camera: smallest parallax error both ways
     pf = math.degrees(2 * math.atan(math.tan(math.radians(f0) / 2) * ov))
     lo, hi = (0, n) if not part else (n * part[0] // part[1], n * (part[0] + 1) // part[1]); tag = f'.p{part[0]:03d}' if part else ''
     plate_exr = os.path.join(out, job['key'] + '_plate.exr')
+    phase = os.environ.get('KWC_PHASE', '')
+    Wp, Hp = int(W * ps * ov), int(H * ps * ov)
+    if phase == 'B' and not os.path.exists(plate_exr):
+        stitch_plate(job['key'], Hp, plate_exr)
+    if phase == 'A':
+        k, T = part; pad = 32
+        r0, r1 = Hp * k // T, Hp * (k + 1) // T; r0p, r1p = max(0, r0 - pad), min(Hp, r1 + pad)
+        ob = B.camera(e0, t0c, f0, res=(int(W * ps), int(H * ps)), overscan=ov); ob.data.clip_start = job.get('near', 0.05)
+        sc.render.use_motion_blur = False; sc.view_layers[0].use_pass_z = True
+        sc.cycles.samples = job.get('samples', 512); sc.cycles.use_adaptive_sampling = True; sc.cycles.adaptive_threshold = job.get('noise', 0.01); sc.cycles.seed = 3
+        set_denoiser(sc, dev)
+        sc.render.use_border = True; sc.render.use_crop_to_border = True
+        sc.render.border_min_x, sc.render.border_max_x = 0.0, 1.0
+        sc.render.border_min_y, sc.render.border_max_y = 1 - r1p / Hp, 1 - r0p / Hp
+        ims = sc.render.image_settings
+        try: ims.media_type = 'MULTI_LAYER_IMAGE'
+        except Exception: pass
+        try: ims.file_format = 'OPEN_EXR_MULTILAYER'
+        except Exception: ims.file_format = 'OPEN_EXR'
+        ims.color_depth = '16'
+        try: ims.exr_codec = 'ZIP'
+        except Exception: pass
+        tile = os.path.join(out, f"{job['key']}_tile_{k:03d}_{r0}_{r1}_{r0p}.exr"); sc.render.filepath = tile; tr = time.time()
+        safe_render(sc, dev); sc.render.use_border = False
+        print(f"{job['key']} tile {k}/{T} rows {r0}-{r1} of {Hp} in {time.time()-tr:.0f}s", flush=True)
+        return dict(key=job['key'], mode='plate-tile', tile=k, rows=[r0, r1])
     if not os.path.exists(plate_exr):
         ob = B.camera(e0, t0c, f0, res=(int(W * ps), int(H * ps)), overscan=ov); ob.data.clip_start = job.get('near', 0.05)
         sc.render.use_motion_blur = False; sc.view_layers[0].use_pass_z = True
@@ -140,13 +191,16 @@ def render_plate_job(job, out, dev, part=None):
         sc.render.filepath = plate_exr; tr = time.time()
         safe_render(sc, dev); print(f"{job['key']} plate {int(W*ps*ov)}x{int(H*ps*ov)} in {time.time()-tr:.0f}s", flush=True)
     rgb, z, _ = X.beauty_depth(plate_exr); pl = plate2d.Plate(rgb.astype(np.float32), z, e0, t0c, pf)
-    pp = job.get('post', {}); fog = pp.get('fog'); fog = (tuple(fog[0]), fog[1], 0) if fog else None
+    pp = dict(job.get('post', {})); fog = pp.get('fog'); fog = (tuple(fog[0]), fog[1], 0) if fog else None
+    pp['exposure'] = P.auto_exposure(rgb, job['env'], pp.get('exposure', 1.0)); print(f"{job['key']} auto exposure x{pp['exposure']:.2f}", flush=True)
     fr = os.path.join(out, job['key'] + tag + '_frames'); os.makedirs(fr, exist_ok=True); times = []; holes = []
+    rainer = make_rain(job)
     for i in range(lo, hi):
         ti = time.time(); acc = None; dsum = None
         for sub in (-0.25, 0.25):                                # two sub-frames per frame = natural motion blur
             u = min(1.0, max(0.0, (i + 0.5 + sub * job.get('mblur', 0.5) * 2) / n)) if n > 1 else 0.0
             e, t, f = cam_at(job, u); img, dep, hole = pl.view(e, t, f, W, H); holes.append(hole)
+            if rainer is not None: img = rainer.render(img, np.where(dep <= 0, 1e10, dep), e, t, f, (i + 0.5 + sub) / fps, intensity=job['rain'].get('intensity', 1.0))
             acc = img if acc is None else acc + img; dsum = dep if dsum is None else np.minimum(dsum, dep)
         img = acc / 2; dsum = np.where(dsum <= 0, 1e10, dsum)
         out8 = P.finish(img, dsum, job['env'], fog=fog, exposure=pp.get('exposure', 1.0), bloom=pp.get('bloom', 0.35),
@@ -173,6 +227,34 @@ def render_mg_job(job, out):
                     '-crf', '14', '-pix_fmt', 'yuv420p', tmp], check=True)
     os.replace(tmp, os.path.join(out, job['key'] + '.mp4')); shutil.rmtree(fr)
     return dict(key=job['key'], mode='mg', frames=n, total_s=round(time.time() - t0, 1))
+
+
+def make_rain(job):
+    if not job.get('rain'): return None
+    import rain
+    rj = job['rain']; e, t, f = cam_at(job, 0.5)
+    if job.get('world') == 'alley':
+        return rain.Rain(centre=(0, 10, (e[2] + t[2]) / 2), extent=(1.7, 20, 70), n=rj.get('n', 70000), corridor=1.7, seed=rj.get('seed', 1))
+    c = [(e[i] * 0.6 + t[i] * 0.4) for i in range(3)]; c[1] = e[1]
+    return rain.Rain(centre=c, extent=rj.get('extent', (140, 70, 140)), n=rj.get('n', 120000), seed=rj.get('seed', 1))
+
+
+def stitch_plate(key, Hp, plate_exr):
+    """Join the padded strips rendered across the farm into one plate (beauty + depth), dropping the padding."""
+    import glob, re, OpenEXR
+    tiles = sorted(glob.glob(os.path.join(os.environ.get('KWC_TILES', '.'), '**', f'{key}_tile_*.exr'), recursive=True))
+    if not tiles: raise SystemExit(f'no tiles for {key}')
+    rgb_rows, z_rows, got = [], [], 0
+    for t in sorted(tiles, key=lambda p: int(re.search(r'_tile_(\d+)_', p).group(1))):
+        k, r0, r1, r0p = map(int, re.search(r'_tile_(\d+)_(\d+)_(\d+)_(\d+)\.exr$', t).groups())
+        rgb, z, _ = X.beauty_depth(t); a = r0 - r0p
+        rgb_rows.append(rgb[a:a + (r1 - r0)]); z_rows.append(z[a:a + (r1 - r0)]); got += r1 - r0
+    if got != Hp: raise SystemExit(f'{key}: stitched {got} rows, expected {Hp} (missing tiles?)')
+    rgb = np.concatenate(rgb_rows).astype(np.float32); z = np.concatenate(z_rows).astype(np.float32)
+    hdr = OpenEXR.File({'compression': OpenEXR.ZIP_COMPRESSION, 'type': OpenEXR.scanlineimage},
+                       {'ViewLayer.Combined.RGBA': rgb[..., :4] if rgb.shape[-1] >= 4 else np.dstack([rgb, np.ones(rgb.shape[:2], np.float32)]),
+                        'ViewLayer.Depth.Z': z})
+    hdr.write(plate_exr); print(f'{key}: stitched {len(tiles)} strips -> {rgb.shape[1]}x{rgb.shape[0]} plate', flush=True)
 
 
 def render_job(job, out, dev, part=None):
@@ -212,7 +294,14 @@ def render_job(job, out, dev, part=None):
     ims.color_depth = '16'; ims.exr_codec = 'DWAA'
     fr = os.path.join(out, job['key'] + '_frames'); os.makedirs(fr, exist_ok=True)
     pp = job.get('post', {}); fog = pp.get('fog'); fog = (tuple(fog[0]), fog[1], 0) if fog else None
-    times = []; rtimes = []
+    times = []; rtimes = []; lock_exp = job.get('exposure_lock'); rainer = make_rain(job)
+    if lock_exp is None:   # identical probe on every worker -> identical exposure across frame slices (no jumps at joins)
+        sc.frame_set(n // 2 + 1); rx, ry, smp = sc.render.resolution_x, sc.render.resolution_y, sc.cycles.samples
+        sc.render.resolution_x, sc.render.resolution_y, sc.cycles.samples = rx // 4, ry // 4, 16; sc.cycles.seed = 7
+        probe = os.path.join(fr, 'probe.exr'); sc.render.filepath = probe; safe_render(sc, dev)
+        sc.render.resolution_x, sc.render.resolution_y, sc.cycles.samples = rx, ry, smp
+        prgb, _, _ = X.beauty_depth(probe); lock_exp = P.auto_exposure(prgb, job['env'], pp.get('exposure', 1.0))
+        print(f"{job['key']} locked exposure x{lock_exp:.3f} (probe frame {n // 2 + 1})", flush=True)
     lo, hi = 0, n; tag = ''
     if part:
         k, m = part; lo, hi = n * k // m, n * (k + 1) // m; tag = f'.p{k:03d}'
@@ -222,6 +311,9 @@ def render_job(job, out, dev, part=None):
         exr = os.path.join(fr, 'f.exr'); sc.render.filepath = exr
         safe_render(sc, dev); tr = time.time() - ti
         rgb, z, _ = X.beauty_depth(exr)
+        if rainer is not None:
+            ce, ct, cf = cam_at(job, i / max(1, n - 1))
+            rgb = rgb.copy(); rgb[..., :3] = rainer.render(rgb[..., :3].astype(np.float32), z, ce, ct, cf, i / fps, intensity=job['rain'].get('intensity', 1.0))
         if vec_blur:
             vec = X.vectors(exr)
             if vec is not None: rgb = P.vector_blur(rgb, vec, job.get('mblur', 0.5))
@@ -233,7 +325,7 @@ def render_job(job, out, dev, part=None):
                 yy, xx = np.mgrid[0:hgt, 0:wid].astype(np.float32); r = np.sqrt(((xx - wid * 0.5) / wid) ** 2 + ((yy - hgt * 0.45) / hgt) ** 2)
                 rgb = rgb.copy(); rgb[..., :3] += (np.array([9.0, 4.5, 1.6], np.float32) * f * np.exp(-r * 3.0)[..., None])
                 sh = int(14 * f); rgb = np.roll(rgb, (np.random.randint(-sh, sh + 1), np.random.randint(-sh, sh + 1)), (0, 1)) if sh else rgb
-        img = P.finish(rgb, z, job['env'], fog=fog, exposure=pp.get('exposure', 1.0), bloom=pp.get('bloom', 0.35),
+        img = P.finish(rgb, z, job['env'], fog=fog, exposure=lock_exp, bloom=pp.get('bloom', 0.35),
                        vig=pp.get('vig', 0.35), grain=pp.get('grain', 0.012), seed=i)
         import cv2; cv2.imwrite(os.path.join(fr, f'{i:05d}.png'), img[..., ::-1])
         times.append(time.time() - ti); rtimes.append(tr)
@@ -250,7 +342,13 @@ def main():
     jobs = json.load(open(sys.argv[1])); out = sys.argv[2]; os.makedirs(out, exist_ok=True)
     k, nw = (int(sys.argv[3]), int(sys.argv[4])) if len(sys.argv) > 4 else (0, 1)
     split_frames = os.environ.get('KWC_SPLIT') == 'frames'   # every worker renders a slice of every shot
-    if split_frames:  # animated shots: every worker renders a slice; plate shots: whole shot to one worker
+    phase = os.environ.get('KWC_PHASE', '')
+    if phase == 'A':    # every worker: one strip of EVERY plate (geometry grouped so it's built once), then a slice of every animation
+        plates = sorted([j for j in jobs if j.get('mode') == 'plate'], key=lambda j: tuple(json.dumps(j.get(x), sort_keys=True) for x in GEO_KEYS))
+        mine = plates + [j for j in jobs if j.get('mode') not in ('plate', 'mg')]
+    elif phase == 'B':  # whole plates (stitch + camera move) and motion graphics, spread across workers
+        whole = [j for j in jobs if j.get('mode') in ('plate', 'mg')]; mine = [j for i, j in enumerate(whole) if i % nw == k]
+    elif split_frames:  # animated shots: every worker renders a slice; plate shots: whole shot to one worker
         plates = [j for j in jobs if j.get('mode') in ('plate', 'mg')]; anim = [j for j in jobs if j.get('mode') not in ('plate', 'mg')]
         mine = [j for i, j in enumerate(plates) if i % nw == k] + anim
     else:
@@ -263,8 +361,12 @@ def main():
         if j.get('mode') == 'mg':
             r = render_job(j, out, dev); log.append(r); print('DONE', json.dumps(r), flush=True)
             json.dump(log, open(os.path.join(out, f'log_{k}.json'), 'w'), indent=1); continue
-        B.reset(); WORLD_CACHE.clear(); build_world(j); dev = setup_gpu()
-        r = render_job(j, out, dev, (k, nw) if split_frames and j.get('mode') not in ('plate', 'mg') else None); log.append(r); print('DONE', json.dumps(r), flush=True)
+        if not (phase == 'B' and j.get('mode') == 'plate'):
+            if WORLD_CACHE.get('geo') != tuple(json.dumps(j.get(k), sort_keys=True) for k in GEO_KEYS) or j.get('world') not in ('kwc', 'kwc_full', 'props', 'demolition'):
+                B.reset(); WORLD_CACHE.clear()
+            build_world(j); dev = setup_gpu()
+        sliced = (phase == 'A') or (split_frames and j.get('mode') not in ('plate', 'mg'))
+        r = render_job(j, out, dev, (k, nw) if sliced and j.get('mode') != 'mg' else None); log.append(r); print('DONE', json.dumps(r), flush=True)
         json.dump(log, open(os.path.join(out, f'log_{k}.json'), 'w'), indent=1)
 
 

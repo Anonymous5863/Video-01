@@ -39,3 +39,11 @@ def vector_blur(rgb, vec, shutter=0.5, steps=12):
         t = (i / (steps - 1) - 0.5) * shutter
         acc += cv2.remap(img, xx + vec[..., 0] * t, yy + vec[..., 1] * t, cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE)
     out = rgb.copy(); out[..., :3] = acc / steps; return out
+
+TARGET = {'night': 0.10, 'interior': 0.13, 'dusk': 0.16, 'dawn': 0.17, 'golden': 0.18, 'overcast': 0.20, 'day': 0.20, 'storm': 0.12}
+def auto_exposure(rgb, env, bias=1.0):
+    """Camera-style exposure: scale so the scene's median luminance hits a per-lighting target.
+    Measured on the linear render (before fog/tonemap); bright practicals stay bright, nothing gets blown wholesale."""
+    L = rgb[..., :3].astype(np.float32) @ np.array([0.2126, 0.7152, 0.0722], np.float32)
+    L = L[np.isfinite(L)]; med = float(np.median(L)) if L.size else 0.18
+    return float(np.clip(TARGET.get(env, 0.16) / max(med, 1e-4), 0.05, 8.0)) * bias
