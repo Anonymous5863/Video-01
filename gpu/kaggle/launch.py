@@ -33,7 +33,7 @@ def k(*args, check=True):
     return r.stdout + r.stderr
 
 
-accels = a.accel.split(','); acc_i = {}; pushed_at = {}
+accels = a.accel.split(','); acc_i = {}; pushed_at = {}; waiting = set()
 tpl = open(os.path.join(HERE, 'kernel_template.py')).read()
 def push(i, b, ai=0):
         d = f'/tmp/kernel_{i}'; shutil.rmtree(d, ignore_errors=True); os.makedirs(d)
@@ -42,9 +42,12 @@ def push(i, b, ai=0):
         json.dump(dict(id=slugs[i], title=f'{a.prefix}-{i}', code_file='render.py', language='python', kernel_type='script',
                        is_private=True, enable_gpu=True, enable_internet=True, dataset_sources=[], competition_sources=[],
                        kernel_sources=[]), open(f'{d}/kernel-metadata.json', 'w'))
-        k('kernels', 'push', '-p', d, '--accelerator', accels[ai])
-        acc_i[i] = ai; pushed_at[i] = time.time()
-        print('pushed', slugs[i], 'on', accels[ai], [j['key'] for j in b], flush=True)
+        out = k('kernels', 'push', '-p', d, '--accelerator', accels[ai], check=False)
+        acc_i[i] = ai
+        if 'error' in out.lower() or 'maximum' in out.lower():
+            waiting.add(i); print('  waiting for a free Kaggle GPU slot:', slugs[i], flush=True); return False
+        waiting.discard(i); pushed_at[i] = time.time()
+        print('pushed', slugs[i], 'on', accels[ai], [j['key'] for j in b], flush=True); return True
 if not a.collect_only:
     for i, b in enumerate(buckets):
         if b: push(i, b, i % len(accels))   # each kernel asks a different GPU pool first: whichever has capacity starts
@@ -70,7 +73,12 @@ while len(done) < len(active) and time.time() - t0 < a.wait_min * 60:
     status_lines = []
     for i in active:
         if i in done: continue
+        if i in waiting:
+            if not push(i, buckets[i], acc_i.get(i, 0)):
+                status_lines.append(f'{slugs[i].split("/")[-1]}: waiting for one of Kaggle\'s 2 GPU slots'); continue
         s = k('kernels', 'status', slugs[i], check=False).lower()
+        if '404' in s or 'not found' in s:
+            status_lines.append(f'{slugs[i].split("/")[-1]}: starting'); continue
         lg = subprocess.run(['kaggle', 'kernels', 'logs', slugs[i]], capture_output=True, text=True).stdout
         tail = [l for l in lg.splitlines() if 'frame' in l or 'DONE' in l or 'DEVICE' in l or 'rror' in l or 'setup' in l][-3:]
         print(f'  [{slugs[i]}] {round((time.time()-t0)/60,1)} min', *tail, sep='\n    ', flush=True)
@@ -78,7 +86,7 @@ while len(done) < len(active) and time.time() - t0 < a.wait_min * 60:
         if 'queued' in s and not a.collect_only and time.time() - pushed_at.get(i, time.time()) > a.queue_min * 60:
             nxt = (acc_i.get(i, 0) + 1) % len(accels)
             print(f'  {slugs[i]} still queued on {accels[acc_i[i]]}: trying {accels[nxt]}', flush=True); push(i, buckets[i], nxt); continue
-        if 'complete' in s or 'error' in s or 'cancel' in s:
+        if 'complete' in s or 'status.error' in s or 'cancel' in s:
             od = os.path.join(a.out, f'k{i}'); os.makedirs(od, exist_ok=True)
             k('kernels', 'output', slugs[i], '-p', od, check=False)
             done.add(i); print('collected', slugs[i], 'status:', s.strip(), flush=True)
