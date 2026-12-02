@@ -237,11 +237,29 @@ def voices(slug):
         print(f'audition cost {left0 - left1} credits for {len(text) * len(picks)} characters -> {(left0 - left1) / max(1, len(text) * len(picks)):.2f} credits/char; left {left1}')
 
 
+def pick(slug, names):
+    """Audition specific voices from the saved ranking (no re-ranking)."""
+    cfg = cfg_for(slug); out = f'videos/{slug}/narr/voices'; ranked = json.load(open(f'{out}/ranking.json'))
+    picks_p = f'{out}/picks.json'; picks = json.load(open(picks_p)) if os.path.exists(picks_p) else []
+    text = ' '.join(l['text'] for l in parse(slug)[0]['lines'][:2]); left0, _ = credits()
+    for nm in names:
+        c = next((r for r in ranked if r['name'].lower().startswith(nm.lower())), None)
+        if not c: print('not found', nm); continue
+        vid = c['id']
+        if c.get('owner'):
+            st, d = call('POST', f"/voices/add/{c['owner']}/{vid}", dict(new_name=c['name'][:40])); vid = d.get('voice_id', vid) if st == 200 else vid
+        mp3, _ = tts(text, dict(cfg, voice_id=vid))
+        fn = f"{out}/{len(picks) + 1}_{re.sub(r'[^A-Za-z0-9]+', '_', c['name'])[:30]}.mp3"; open(fn, 'wb').write(mp3)
+        c['file'] = fn; c['use_id'] = vid; picks.append(c); print('wrote', fn, flush=True)
+    json.dump(picks, open(picks_p, 'w'), indent=1); print('cost', left0 - credits()[0], 'credits; left', credits()[0])
+
+
 if __name__ == '__main__':
     if not KEY: sys.exit('ELEVENLABS_API_KEY is not set')
     mode, slug = sys.argv[1], sys.argv[2]
     if mode == 'audition': audition(slug)
     elif mode == 'voices': voices(slug)
+    elif mode == 'pick': pick(slug, sys.argv[3:])
     elif mode == 'credits': print('credits left:', credits())
     elif mode == 'narrate': narrate(slug)
     elif mode == 'retake': narrate(slug, only=set(sys.argv[3:]))

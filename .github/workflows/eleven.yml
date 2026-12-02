@@ -9,7 +9,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   voice:
-    if: contains(github.event.head_commit.message, '[narrate:') || contains(github.event.head_commit.message, '[audition:') || contains(github.event.head_commit.message, '[retake:') || contains(github.event.head_commit.message, '[voices:')
+    if: contains(github.event.head_commit.message, '[narrate:') || contains(github.event.head_commit.message, '[audition:') || contains(github.event.head_commit.message, '[retake:') || contains(github.event.head_commit.message, '[voices:') || contains(github.event.head_commit.message, '[pick:')
     runs-on: ubuntu-24.04
     timeout-minutes: 60
     steps:
@@ -22,7 +22,7 @@ jobs:
         run: |
           [ -n "$ELEVENLABS_API_KEY" ] || { echo "::error::Add the ELEVENLABS_API_KEY repo secret"; exit 1; }
           pip install -q numpy librosa imageio-ffmpeg
-          TAG=$(echo "$MSG" | grep -o '\[\(narrate\|audition\|retake\|voices\):[^]]*\]' | head -1 | tr -d '[]')
+          TAG=$(echo "$MSG" | grep -o '\[\(narrate\|audition\|retake\|voices\|pick\):[^]]*\]' | head -1 | tr -d '[]')
           MODE=${TAG%%:*}; REST=${TAG#*:}; SLUG=${REST%% *}; IDS=${REST#"$SLUG"}
           echo "mode=$MODE slug=$SLUG ids=$IDS"; echo "SLUG=$SLUG" >> $GITHUB_ENV
           # restore earlier takes + cache so nothing is ever paid for twice
