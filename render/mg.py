@@ -127,7 +127,7 @@ def finish(img,t,vig=0.55,grain=5.0):
     yy,xx=np.ogrid[0:H,0:W]
     r2=((xx-W/2)/(W/2))**2*0.6+((yy-H/2)/(H/2))**2*0.6
     img=img*(1-vig*np.clip(r2,0,1)**1.5)[...,None]
-    g=cv2.resize(GRAIN[int(t*24)%6],(W,H),interpolation=cv2.INTER_LINEAR)
+    g=cv2.resize(GRAIN[int(round(t*30))%6],(W,H),interpolation=cv2.INTER_LINEAR)
     img=img+g[...,None]*grain
     return np.clip(img,0,255).astype(np.uint8)
 

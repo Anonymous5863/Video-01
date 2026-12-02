@@ -1,0 +1,96 @@
+name: gpu-farm
+on:
+  push:
+    branches: [main]
+permissions:
+  contents: write
+concurrency:
+  group: gpu-farm
+  cancel-in-progress: false
+jobs:
+  plan:
+    if: contains(github.event.head_commit.message, '[gpu]') || contains(github.event.head_commit.message, '[kaggle]') || contains(github.event.head_commit.message, '[lightning]') || contains(github.event.head_commit.message, '[kcollect]')
+    runs-on: ubuntu-24.04
+    outputs:
+      on: ${{ steps.p.outputs.on }}
+    steps:
+      - id: p
+        env:
+          MSG: ${{ github.event.head_commit.message }}
+          KU: ${{ secrets.KAGGLE_USERNAME }}
+          KK: ${{ secrets.KAGGLE_KEY }}
+          KT: ${{ secrets.KAGGLE_API_TOKEN }}
+          LK: ${{ secrets.LIGHTNING_API_KEY }}
+        run: |
+          ON=""
+          if [ -n "$KU" ] && { [ -n "$KK" ] || [ -n "$KT" ]; }; then
+            case "$MSG" in *"[gpu]"*|*"[kaggle]"*|*"[kcollect]"*) ON="kaggle";; esac; fi
+          if [ -n "$LK" ]; then
+            case "$MSG" in *"[gpu]"*|*"[lightning]"*) ON="${ON:+$ON,}lightning";; esac; fi
+          echo "services: $ON"; [ -n "$ON" ] || echo "::warning::No GPU service secrets found (KAGGLE_USERNAME+KAGGLE_KEY/KAGGLE_API_TOKEN, LIGHTNING_API_KEY)"
+          echo "on=$ON" >> $GITHUB_OUTPUT
+  kaggle:
+    needs: plan
+    if: contains(needs.plan.outputs.on, 'kaggle')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@v4
+      - name: render on kaggle
+        shell: bash {0}
+        env:
+          KU: ${{ secrets.KAGGLE_USERNAME }}
+          KK: ${{ secrets.KAGGLE_KEY }}
+          KT: ${{ secrets.KAGGLE_API_TOKEN }}
+          MSG: ${{ github.event.head_commit.message }}
+        run: |
+          export KAGGLE_USERNAME="$KU"; [ -n "$KK" ] && export KAGGLE_KEY="$KK"; [ -n "$KT" ] && export KAGGLE_API_TOKEN="$KT"
+          pip install -q kaggle
+          python3 gpu/split.py gpu/run.json "${{ needs.plan.outputs.on }}" kaggle /tmp/jobs.json
+          N=$(python3 -c "import json;print(json.load(open('gpu/run.json'))['kaggle_kernels'])")
+          A=$(python3 -c "import json;print(json.load(open('gpu/run.json'))['kaggle_accel'])")
+          EXTRA=""; case "$MSG" in *"[kcollect]"*) EXTRA="--collect-only";; esac
+          python3 gpu/kaggle/launch.py /tmp/jobs.json "$N" /tmp/gout/kaggle --accel "$A" $EXTRA; echo "launch exit $?"
+          ls -laR /tmp/gout | head -60
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: kaggle-out, path: /tmp/gout, if-no-files-found: ignore}
+  lightning:
+    needs: plan
+    if: contains(needs.plan.outputs.on, 'lightning')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@v4
+      - name: render on lightning
+        shell: bash {0}
+        env:
+          LIGHTNING_API_KEY: ${{ secrets.LIGHTNING_API_KEY }}
+          LIGHTNING_USER_ID: ${{ secrets.LIGHTNING_USER_ID }}
+          LIGHTNING_USERNAME: ${{ secrets.LIGHTNING_USERNAME }}
+          LIGHTNING_TEAMSPACE: ${{ secrets.LIGHTNING_TEAMSPACE }}
+        run: |
+          pip install -q lightning-sdk
+          python3 gpu/split.py gpu/run.json "${{ needs.plan.outputs.on }}" lightning /tmp/jobs.json
+          M=$(python3 -c "import json;print(json.load(open('gpu/run.json'))['lightning_machine'])")
+          python3 gpu/lightning/launch.py /tmp/jobs.json /tmp/gout/lightning --machine "$M"; echo "launch exit $?"
+          ls -laR /tmp/gout | head -60
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: lightning-out, path: /tmp/gout, if-no-files-found: ignore}
+  publish:
+    needs: [plan, kaggle, lightning]
+    if: always() && needs.plan.outputs.on != ''
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: {path: /tmp/all, merge-multiple: true}
+      - shell: bash {0}
+        run: |
+          B=$(python3 -c "import json;print(json.load(open('gpu/run.json'))['branch'])")
+          [ -d /tmp/all ] || { echo "nothing to publish"; exit 0; }
+          find /tmp/all -size +95M -print -delete
+          git config user.name gpu-bot; git config user.email gpu@example.com
+          git checkout -q --orphan "$B"; git rm -rq --cached . ; rm -rf out; cp -r /tmp/all out
+          git add out && git commit -qm "gpu results" && git push -f origin HEAD:refs/heads/$B

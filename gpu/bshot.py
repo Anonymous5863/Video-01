@@ -1,0 +1,144 @@
+"""Render animated photoreal shots with Blender Cycles on whatever GPU this machine has.
+
+usage: python bshot.py jobs.json OUTDIR [worker_index num_workers]
+Each job: {key, world, env, night, gain, res, samples, fps, dur, cam:[[eye,tgt,fov],[eye,tgt,fov]],
+           ease, mblur, post:{exposure,fog:[[r,g,b],dens]}, plate:true}
+Writes OUTDIR/<key>.mp4 plus OUTDIR/<key>_plate.exr (first frame beauty+depth) and a log.
+"""
+import os, sys, json, time, math, subprocess, shutil
+import numpy as np
+HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
+import bpy, mathutils
+import bcity as B, post4 as P, exrio as X
+
+
+def setup_gpu(want=None):
+    """Enable every CUDA/OptiX device. Returns a short description of what is in use."""
+    prefs = bpy.context.preferences.addons['cycles'].preferences
+    used = 'CPU'
+    for kind in (want or ['OPTIX', 'CUDA']):
+        try:
+            prefs.compute_device_type = kind
+            prefs.get_devices()
+            devs = [d for d in prefs.devices if d.type == kind]
+            if devs:
+                for d in prefs.devices: d.use = (d.type == kind)
+                bpy.context.scene.cycles.device = 'GPU'
+                used = kind + ':' + ','.join(d.name for d in devs)
+                break
+        except Exception as e:
+            print('gpu', kind, 'unavailable', e)
+    return used
+
+
+def ease(u, mode='inout'):
+    if mode == 'linear': return u
+    if mode == 'out': return 1 - (1 - u) ** 3
+    return u * u * u * (u * (u * 6 - 15) + 10)  # smootherstep: no jerk at either end
+
+
+def lerp(a, b, u): return [a[i] + (b[i] - a[i]) * u for i in range(3)]
+
+
+def cam_at(job, u):
+    keys = job['cam']
+    if len(keys) == 1: return keys[0]
+    uu = ease(u, job.get('ease', 'inout')) * (len(keys) - 1)
+    i = min(int(uu), len(keys) - 2); f = uu - i
+    a, b = keys[i], keys[i + 1]
+    return lerp(a[0], b[0], f), lerp(a[1], b[1], f), a[2] + (b[2] - a[2]) * f
+
+
+WORLD_CACHE = {}
+def build_world(job):
+    key = (job['world'], job.get('night', 0.25), job.get('gain', 1.0), job['env'])
+    if WORLD_CACHE.get('key') == key: return
+    import worlds as W
+    B.reset(); B.materials(night=job.get('night', 0.25), window_gain=job.get('gain', 1.0))
+    w = job['world']
+    if w in ('kwc', 'kwc_full'):
+        B.add_groups(W.kwc_city(job.get('stage', 1.0)).out(), 'kwc')
+        if w == 'kwc_full':
+            s = W.surroundings(); W.bay_and_airport(s); B.add_groups(s.out(), 'sur')
+            Pm, N, hf = W.terrain_mesh(); B.add_groups({}, 't', terrain_mesh=(Pm, N))
+    else:
+        raise ValueError('unknown world ' + w)
+    B.world(job['env'])
+    WORLD_CACHE['key'] = key
+
+
+def set_cam(ob, eye, tgt, fov):
+    E = mathutils.Vector((eye[0], -eye[2], eye[1])); T = mathutils.Vector((tgt[0], -tgt[2], tgt[1]))
+    ob.location = E; ob.rotation_mode = 'QUATERNION'
+    ob.rotation_quaternion = (T - E).to_track_quat('-Z', 'Y')
+    ob.data.sensor_fit = 'VERTICAL'; ob.data.angle_y = math.radians(fov)
+
+
+def ffmpeg():
+    f = shutil.which('ffmpeg')
+    if f: return f
+    import imageio_ffmpeg; return imageio_ffmpeg.get_ffmpeg_exe()
+
+
+def render_job(job, out, dev):
+    t0 = time.time(); build_world(job); tb = time.time() - t0
+    sc = bpy.context.scene
+    W, H = job.get('res', [1920, 1080]); fps = job.get('fps', 30)
+    n = max(1, int(round(job.get('dur', 4.0) * fps)))
+    ob = B.camera((0, 10, 10), (0, 0, 0), 40, res=(W, H))
+    ob.data.clip_start = job.get('near', 0.05)
+    # keyframe the whole move so Cycles motion blur sees real camera velocity
+    for i in range(n):
+        e, t, f = cam_at(job, i / max(1, n - 1))
+        set_cam(ob, e, t, f)
+        ob.keyframe_insert('location', frame=i + 1); ob.keyframe_insert('rotation_quaternion', frame=i + 1)
+        ob.data.keyframe_insert('lens', frame=i + 1)
+    sc.frame_start, sc.frame_end = 1, n; sc.render.fps = fps
+    sc.render.use_motion_blur = job.get('mblur', 0.5) > 0
+    sc.render.motion_blur_shutter = job.get('mblur', 0.5)
+    sc.render.use_persistent_data = True
+    sc.cycles.samples = job.get('samples', 128); sc.cycles.max_bounces = 6
+    sc.cycles.use_adaptive_sampling = True; sc.cycles.adaptive_threshold = job.get('noise', 0.02)
+    sc.view_layers[0].use_pass_z = True
+    ims = sc.render.image_settings
+    try: ims.media_type = 'MULTI_LAYER_IMAGE'
+    except Exception: pass
+    try: ims.file_format = 'OPEN_EXR_MULTILAYER'
+    except Exception: ims.file_format = 'OPEN_EXR'
+    ims.color_depth = '16'; ims.exr_codec = 'DWAA'
+    fr = os.path.join(out, job['key'] + '_frames'); os.makedirs(fr, exist_ok=True)
+    pp = job.get('post', {}); fog = pp.get('fog'); fog = (tuple(fog[0]), fog[1], 0) if fog else None
+    times = []
+    for i in range(n):
+        ti = time.time(); sc.frame_set(i + 1)
+        exr = os.path.join(fr, 'f.exr'); sc.render.filepath = exr
+        bpy.ops.render.render(write_still=True)
+        rgb, z, _ = X.beauty_depth(exr)
+        if i == 0 and job.get('plate', True): shutil.copy(exr, os.path.join(out, job['key'] + '_plate.exr'))
+        img = P.finish(rgb, z, job['env'], fog=fog, exposure=pp.get('exposure', 1.0), bloom=pp.get('bloom', 0.35),
+                       vig=pp.get('vig', 0.35), grain=pp.get('grain', 0.012), seed=i)
+        import cv2; cv2.imwrite(os.path.join(fr, f'{i:05d}.png'), img[..., ::-1])
+        times.append(time.time() - ti)
+        print(f"{job['key']} frame {i+1}/{n} {times[-1]:.1f}s", flush=True)
+    tmp = os.path.join(out, job['key'] + '.tmp.mp4')
+    subprocess.run([ffmpeg(), '-y', '-v', 'error', '-framerate', str(fps), '-i', os.path.join(fr, '%05d.png'),
+                    '-c:v', 'libx264', '-preset', 'slow', '-crf', '14', '-pix_fmt', 'yuv420p', tmp], check=True)
+    os.replace(tmp, os.path.join(out, job['key'] + '.mp4'))
+    if not job.get('keep_frames'): shutil.rmtree(fr)
+    return dict(key=job['key'], frames=n, build_s=round(tb, 1), frame_s=round(float(np.mean(times)), 2), device=dev)
+
+
+def main():
+    jobs = json.load(open(sys.argv[1])); out = sys.argv[2]; os.makedirs(out, exist_ok=True)
+    k, nw = (int(sys.argv[3]), int(sys.argv[4])) if len(sys.argv) > 4 else (0, 1)
+    mine = [j for i, j in enumerate(jobs) if i % nw == k]
+    B.reset(); dev = setup_gpu(); print('DEVICE', dev, flush=True)
+    log = []
+    for j in mine:
+        B.reset(); WORLD_CACHE.clear(); build_world(j); dev = setup_gpu()
+        r = render_job(j, out, dev); log.append(r); print('DONE', json.dumps(r), flush=True)
+        json.dump(log, open(os.path.join(out, f'log_{k}.json'), 'w'), indent=1)
+
+
+if __name__ == '__main__':
+    main()

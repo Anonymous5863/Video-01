@@ -1,0 +1,2 @@
+{"jobs": "gpu/jobs/gpu_smoke.json", "kaggle_kernels": 1, "kaggle_accel": "NvidiaTeslaT4", "lightning_machine": "T4",
+ "weights": {"kaggle": 1.0, "lightning": 1.0}, "branch": "g-smoke"}

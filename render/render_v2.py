@@ -101,7 +101,8 @@ def render_3d(R,ws,shot,idx,out,first,last):
             ct=(tl-0.38*dur)+math.asin(0.6)/1.25 if spec.get('impact') else tg
             if spec.get('impact') and u>0.38: ct=math.asin(0.6)/1.25+0.25*(1-math.exp(-(tl-0.38*dur)*3))
             g,ball=W3.crane(ct); dg=merge(dg,g.out())
-            if ball[0]>-108: E['dust']=(-106,ball[1],ball[2],0.35); E['dustcol']=(0.55,0.53,0.5)
+            dd=min(1.0,max(0.0,(ball[0]+112)/6.0))
+            if dd>0: E['dust']=(-106,ball[1],ball[2],0.35*dd); E['dustcol']=(0.55,0.53,0.5)
         rebuild=None
         if spec.get('build'):
             p=ease(min(1,u/0.85)); rebuild=W2.fort_world(walls=1,inside=p,wall_fall=1-p).out()
