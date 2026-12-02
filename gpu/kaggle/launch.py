@@ -47,7 +47,7 @@ def push(i, b, ai=0):
         print('pushed', slugs[i], 'on', accels[ai], [j['key'] for j in b], flush=True)
 if not a.collect_only:
     for i, b in enumerate(buckets):
-        if b: push(i, b)
+        if b: push(i, b, i % len(accels))   # each kernel asks a different GPU pool first: whichever has capacity starts
 
 done = set(); t0 = time.time(); os.makedirs(a.out, exist_ok=True)
 active = [i for i, b in enumerate(buckets) if b]
@@ -59,8 +59,9 @@ while len(done) < len(active) and time.time() - t0 < a.wait_min * 60:
         lg = subprocess.run(['kaggle', 'kernels', 'logs', slugs[i]], capture_output=True, text=True).stdout
         tail = [l for l in lg.splitlines() if 'frame' in l or 'DONE' in l or 'DEVICE' in l or 'rror' in l or 'setup' in l][-3:]
         print(f'  [{slugs[i]}] {round((time.time()-t0)/60,1)} min', *tail, sep='\n    ', flush=True)
-        if 'queued' in s and not a.collect_only and time.time() - pushed_at.get(i, time.time()) > a.queue_min * 60 and acc_i.get(i, 0) + 1 < len(accels):
-            print(f'  {slugs[i]} still queued on {accels[acc_i[i]]}: failing over', flush=True); push(i, buckets[i], acc_i[i] + 1); continue
+        if 'queued' in s and not a.collect_only and time.time() - pushed_at.get(i, time.time()) > a.queue_min * 60:
+            nxt = (acc_i.get(i, 0) + 1) % len(accels)
+            print(f'  {slugs[i]} still queued on {accels[acc_i[i]]}: trying {accels[nxt]}', flush=True); push(i, buckets[i], nxt); continue
         if 'complete' in s or 'error' in s or 'cancel' in s:
             od = os.path.join(a.out, f'k{i}'); os.makedirs(od, exist_ok=True)
             k('kernels', 'output', slugs[i], '-p', od, check=False)

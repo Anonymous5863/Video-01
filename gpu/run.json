@@ -1,6 +1,6 @@
 {
- "jobs": "gpu/jobs/batch1.json",
- "kaggle_kernels": 1,
+ "jobs": "gpu/jobs/kaggle_hero.json",
+ "kaggle_kernels": 2,
  "kaggle_accel": "NvidiaTeslaT4,NvidiaTeslaP100,NvidiaL4X1",
  "lightning_machine": "T4",
  "weights": {
@@ -8,7 +8,7 @@
   "lightning": 17.0,
   "github": 16.0
  },
- "branch": "g-batch1",
+ "branch": "g-kaggle-hero",
  "github_runners": 19,
  "roundrobin": false
 }
