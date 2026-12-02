@@ -140,6 +140,7 @@ def import_scan(fbx, tex, height=1.70):
         nt.links.new(sk.outputs['Color'], mul.inputs[0]); nt.links.new(mul.outputs[0], b.inputs['Subsurface Weight'])
         b.inputs['Subsurface Radius'].default_value = (1.0, 0.35, 0.2); b.inputs['Subsurface Scale'].default_value = 0.01
     for p in body.data.polygons: p.use_smooth = True
+    if tex.get('hair', True): grow_hair(body, tex['dif'])
     return arm, body
 
 
@@ -171,6 +172,46 @@ def import_static(path, tex, height=None, loc=(0, 0, 0), rot_z=0.0):
         b.inputs['Subsurface Radius'].default_value = (1.0, 0.35, 0.2); b.inputs['Subsurface Scale'].default_value = 0.01
     for p in body.data.polygons: p.use_smooth = True
     return body
+
+
+def grow_hair(body, dif_path, head_groups=('Head', 'HeadTop_End'), length=0.014, count=45000, dark=0.16, melanin=0.92):
+    """Real strands where the scan's albedo is hair: a short, dense crop with a proper hair shader.
+    Scans bake hair into a smooth shell; strands give the hairline, texture and silhouette back."""
+    import numpy as np
+    from PIL import Image
+    Image.MAX_IMAGE_PIXELS = None
+    im = np.asarray(Image.open(dif_path).convert('L').resize((1024, 1024))).astype(np.float32) / 255
+    me = body.data; uv = me.uv_layers.active.data
+    hg = {g.index for g in body.vertex_groups if g.name.split(':')[-1].startswith(head_groups)}
+    w = np.zeros(len(me.vertices), np.float32); n = np.zeros(len(me.vertices), np.float32)
+    for p in me.polygons:
+        for li in p.loop_indices:
+            vi = me.loops[li].vertex_index; u, v = uv[li].uv
+            w[vi] += im[min(1023, int((1 - v) * 1024)), min(1023, int(u * 1024))]; n[vi] += 1
+    lum = w / np.maximum(n, 1)
+    vg = body.vertex_groups.new(name='scalp')
+    for vtx in me.vertices:
+        inhead = any(g.group in hg and g.weight > 0.5 for g in vtx.groups)
+        if inhead and lum[vtx.index] < dark: vg.add([vtx.index], float(min(1.0, (dark - lum[vtx.index]) / 0.06)), 'REPLACE')
+    k = body.matrix_world.to_scale()[0]                 # strand sizes are in the mesh's local units
+    md = body.modifiers.new('hair', 'PARTICLE_SYSTEM'); ps = md.particle_system; st = ps.settings
+    st.type = 'HAIR'; st.count = count; st.hair_length = length / k; st.use_advanced_hair = True
+    st.emit_from = 'FACE'; st.use_emit_random = True; st.child_type = 'INTERPOLATED'; st.child_percent = 4; st.rendered_child_count = 10
+    st.child_length = 1.0; st.roughness_1 = 0.004 / k; st.roughness_endpoint = 0.003 / k; st.kink = 'NO'; st.clump_factor = 0.15
+    st.normal_factor = 1.0 / k; st.tangent_factor = 0.0; st.factor_random = 0.25 / k
+    st.root_radius = 1.0; st.tip_radius = 0.0; st.radius_scale = 0.00005 / k; st.use_close_tip = True
+    ps.vertex_group_density = 'scalp'; ps.vertex_group_length = 'scalp'
+    hm = bpy.data.materials.new('hair'); hm.use_nodes = True; nt = hm.node_tree
+    for nn in list(nt.nodes):
+        if nn.type != 'OUTPUT_MATERIAL': nt.nodes.remove(nn)
+    hb = nt.nodes.new('ShaderNodeBsdfHairPrincipled'); hb.parametrization = 'MELANIN'
+    hb.inputs['Melanin'].default_value = melanin; hb.inputs['Melanin Redness'].default_value = 0.25
+    hb.inputs['Roughness'].default_value = 0.32; hb.inputs['Radial Roughness'].default_value = 0.45; hb.inputs['Random Roughness'].default_value = 0.3
+    nt.links.new(hb.outputs[0], [nn for nn in nt.nodes if nn.type == 'OUTPUT_MATERIAL'][0].inputs['Surface'])
+    body.data.materials.append(hm); st.material = len(body.data.materials)
+    # comb: short crops lie back along the scalp rather than standing straight up
+    st.use_hair_bspline = True
+    return ps
 
 
 def _upd(): bpy.context.view_layer.update()
@@ -351,7 +392,7 @@ def office(A, seed=7, cash=True):
         bm.to_mesh(s.data); bm.free()
         for p in s.data.polygons: p.use_smooth = True
     if A.get('lamp_prop') == 'cone':      # black enamel desk lamp: weighted base, two-section arm, cone shade aimed at the papers
-        enamel = mat('enamel', (0.015, 0.015, 0.016), 0.28, coat=0.6); chrome = mat('chrome', (0.8, 0.8, 0.8), 0.15, metal=1.0)
+        enamel = mat('enamel', (0.015, 0.015, 0.016), 0.5, coat=0.15); chrome = mat('chrome', (0.8, 0.8, 0.8), 0.15, metal=1.0)
         bx, by = 0.62, dy + 0.05
         cyl('lamp_base', (bx, by, dz + 0.015), 0.075, 0.03, enamel); cyl('lamp_knuckle', (bx, by, dz + 0.04), 0.012, 0.03, chrome)
         p0 = V((bx, by, dz + 0.05)); p1 = V((bx + 0.02, by - 0.04, dz + 0.36)); p2 = V((bx - 0.12, by - 0.14, dz + 0.46))
@@ -365,6 +406,8 @@ def office(A, seed=7, cash=True):
         sh_ = bpy.context.active_object; sh_.rotation_mode = 'QUATERNION'; sh_.rotation_quaternion = (-aimv).to_track_quat('Z', 'Y')
         so_ = sh_.modifiers.new('s', 'SOLIDIFY'); so_.thickness = 0.002; sh_.data.materials.append(enamel)
         for p_ in sh_.data.polygons: p_.use_smooth = True
+        bpy.ops.mesh.primitive_cylinder_add(vertices=48, radius=0.028, depth=0.03, location=tuple(p2 + aimv * (0.06 - 0.08)))
+        cap_ = bpy.context.active_object; cap_.rotation_mode = 'QUATERNION'; cap_.rotation_quaternion = aimv.to_track_quat('Z', 'Y'); cap_.data.materials.append(enamel)
         inner = mat('lamp_inner', (0.9, 0.85, 0.7), 0.4, emit=(1.0, 0.75, 0.45), estr=6.0)
         bpy.ops.mesh.primitive_uv_sphere_add(radius=0.022, location=tuple(p2 + aimv * 0.07)); bulb_ = bpy.context.active_object; bulb_.data.materials.append(inner)
         ob['lamp'] = light('lamp_bulb', 'SPOT', tuple(p2 + aimv * 0.09), 30, (1.0, 0.62, 0.30), size=0.02, spot=(105, 0.6))
@@ -378,7 +421,10 @@ def office(A, seed=7, cash=True):
     cyl('phone_dial', (-0.45, dy - 0.31, dz + 0.07), 0.055, 0.01, mat('dial', (0.75, 0.73, 0.68), 0.3), rot=(-60, 0, 0))
     gl = bpy.data.materials.new('ashglass'); gl.use_nodes = True; g2 = gl.node_tree.nodes['Principled BSDF']
     g2.inputs['Transmission Weight'].default_value = 1.0; g2.inputs['Roughness'].default_value = 0.02; g2.inputs['Base Color'].default_value = (0.8, 0.85, 0.82, 1)
-    cyl('ashtray', (0.25, dy - 0.25, dz + 0.015), 0.065, 0.03, gl)
+    pewter = mat('pewter', (0.42, 0.41, 0.39), 0.35, metal=1.0)
+    cyl('ashtray', (0.25, dy - 0.25, dz + 0.012), 0.065, 0.024, pewter, r2=0.058)
+    cyl('ash', (0.25, dy - 0.25, dz + 0.022), 0.05, 0.006, mat('ash', (0.30, 0.29, 0.27), 0.95))
+    for i_ in range(3): cyl(f'butt{i_}', (0.23 + i_ * 0.018, dy - 0.24 - i_ * 0.012, dz + 0.027), 0.004, 0.025, mat(f'butt{i_}', (0.75, 0.6, 0.38), 0.7), rot=(0, 85, 40 * i_))
     cig = mat('cig', (0.85, 0.83, 0.78), 0.6); ember = mat('ember', (0.1, 0.02, 0), 0.5, emit=(1.0, 0.25, 0.05), estr=12)
     cyl('cig', (0.32, dy - 0.25, dz + 0.035), 0.0045, 0.09, cig, rot=(0, 80, 15)); cyl('ember', (0.365, dy - 0.237, dz + 0.04), 0.0047, 0.006, ember, rot=(0, 80, 15))
     cyl('teaglass', (-0.22, dy - 0.3, dz + 0.05), 0.032, 0.1, gl)
@@ -425,6 +471,42 @@ def office(A, seed=7, cash=True):
     return ob
 
 
+def smoke(base, height=0.55, seed=3, density=6.0):
+    """A single cigarette smoke plume: thin rising filament that widens, wavers and breaks up (volume shader)."""
+    import bmesh
+    me = bpy.data.meshes.new('smoke'); o = _link(bpy.data.objects.new('smoke', me))
+    bm = bmesh.new(); bmesh.ops.create_cube(bm, size=1.0); bm.to_mesh(me); bm.free()
+    o.scale = (0.42, 0.42, height); o.location = (base[0], base[1], base[2] + height / 2)
+    m = bpy.data.materials.new('smoke'); m.use_nodes = True; nt = m.node_tree; nt.nodes.remove(nt.nodes['Principled BSDF'])
+    N, Ln = nt.nodes, nt.links
+    tc = N.new('ShaderNodeTexCoord'); sep = N.new('ShaderNodeSeparateXYZ'); Ln.new(tc.outputs['Object'], sep.inputs[0])
+    def M(op, a, b=None):
+        n = N.new('ShaderNodeMath'); n.operation = op
+        for i, v in enumerate((a, b)):
+            if v is None: continue
+            if isinstance(v, (int, float)): n.inputs[i].default_value = v
+            else: Ln.new(v, n.inputs[i])
+        return n.outputs[0]
+    h = M('ADD', sep.outputs[2], 0.5)                                   # 0 at the ember, 1 at the top
+    # the column wanders more as it rises (two sines + noise), and spreads from a thread into a haze
+    nz = N.new('ShaderNodeTexNoise'); nz.inputs['Scale'].default_value = 3.0; nz.inputs['Detail'].default_value = 6; nz.inputs['Roughness'].default_value = 0.6
+    Ln.new(tc.outputs['Object'], nz.inputs['Vector'])
+    wob = M('MULTIPLY', M('SUBTRACT', nz.outputs['Fac'], 0.5), M('MULTIPLY', M('POWER', h, 1.4), 0.55))
+    cx = M('ADD', M('MULTIPLY', M('SINE', M('MULTIPLY', h, 9.0 + seed)), M('MULTIPLY', h, 0.07)), wob)
+    cy = M('MULTIPLY', M('COSINE', M('MULTIPLY', h, 6.5 + seed * 0.7)), M('MULTIPLY', h, 0.06))
+    dx = M('SUBTRACT', sep.outputs[0], cx); dy = M('SUBTRACT', sep.outputs[1], cy)
+    r = M('SQRT', M('ADD', M('MULTIPLY', dx, dx), M('MULTIPLY', dy, dy)))
+    width = M('ADD', 0.006, M('MULTIPLY', M('POWER', h, 1.5), 0.12))
+    core = M('MAXIMUM', M('SUBTRACT', 1.0, M('DIVIDE', r, width)), 0.0)
+    fine = N.new('ShaderNodeTexNoise'); fine.inputs['Scale'].default_value = 14.0; fine.inputs['Detail'].default_value = 8; Ln.new(tc.outputs['Object'], fine.inputs['Vector'])
+    breakup = M('POWER', M('MAXIMUM', M('SUBTRACT', fine.outputs['Fac'], M('MULTIPLY', h, 0.12)), 0.0), 1.2)
+    fade = M('MULTIPLY', M('POWER', M('MAXIMUM', M('SUBTRACT', 1.0, h), 0.0), 0.6), M('MINIMUM', M('MULTIPLY', h, 25.0), 1.0))
+    dens = M('MULTIPLY', M('MULTIPLY', M('MULTIPLY', core, core), M('ADD', 0.25, breakup)), M('MULTIPLY', fade, density))
+    pv = N.new('ShaderNodeVolumePrincipled'); pv.inputs['Color'].default_value = (0.82, 0.84, 0.88, 1); pv.inputs['Anisotropy'].default_value = 0.65
+    Ln.new(dens, pv.inputs['Density']); Ln.new(pv.outputs['Volume'], N['Material Output'].inputs['Volume'])
+    o.data.materials.append(m); return o
+
+
 def set_state(ob, state):
     """neutral: grey overcast daylight through blinds, warm lamp.  red: the same room drowned in red, lamp off, window dark."""
     bpy.context.scene.world.node_tree.nodes['Background'].inputs['Strength'].default_value = 0.0
@@ -435,12 +517,12 @@ def set_state(ob, state):
         ob['outside'].node_tree.nodes['Principled BSDF'].inputs['Emission Color'].default_value = (0.85, 0.9, 1.0, 1)
         ob['haze'].inputs['Color'].default_value = (0.92, 0.92, 0.9, 1); ob['haze'].inputs['Density'].default_value = 0.04
     else:   # Fern-style reveal: saturated red room, the man carved out by a low red key and a hot rim, little haze
-        ob['sun'].data.energy = 3.0; ob['sun'].data.color = (1.0, 0.10, 0.03); ob['lamp'].data.energy = 0; ob['fill'].data.energy = 0
-        ob['key_red'].data.energy = 45; ob['key_red'].data.color = (1.0, 0.16, 0.06)
-        ob['wash_red'].data.energy = 110; ob['wash_red'].data.color = (1.0, 0.06, 0.01)
-        ob['rim'].data.energy = 90; ob['rim'].data.color = (1.0, 0.22, 0.08)
-        ob['outside'].node_tree.nodes['Principled BSDF'].inputs['Emission Strength'].default_value = 2.0
-        ob['outside'].node_tree.nodes['Principled BSDF'].inputs['Emission Color'].default_value = (1.0, 0.12, 0.04, 1)
+        ob['sun'].data.energy = 9.0; ob['sun'].data.color = (1.0, 0.10, 0.03); ob['lamp'].data.energy = 0; ob['fill'].data.energy = 0
+        ob['key_red'].data.energy = 2; ob['key_red'].data.color = (1.0, 0.16, 0.06)       # face stays in shadow: silhouette
+        ob['wash_red'].data.energy = 35; ob['wash_red'].data.color = (1.0, 0.06, 0.01)
+        ob['rim'].data.energy = 160; ob['rim'].data.color = (1.0, 0.22, 0.08)             # hot rim carves the outline
+        ob['outside'].node_tree.nodes['Principled BSDF'].inputs['Emission Strength'].default_value = 9.0      # the window behind him blazes
+        ob['outside'].node_tree.nodes['Principled BSDF'].inputs['Emission Color'].default_value = (1.0, 0.10, 0.03, 1)
         ob['haze'].inputs['Color'].default_value = (1.0, 0.6, 0.55, 1); ob['haze'].inputs['Density'].default_value = 0.012
 
 

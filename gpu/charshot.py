@@ -31,14 +31,22 @@ def build(cfg, state):
     import bpy, character as C
     bpy.ops.wm.read_factory_settings(use_empty=True)
     C.scene_setup(samples=cfg.get('samples', 160), noise=cfg.get('noise', 0.008))
-    P = cfg['person']; look = 'down' if state == 'neutral' else 'camera'
+    P = cfg.get('person') or {'kind': 'none'}; look = 'down' if state == 'neutral' else 'camera'; arm = None
     if P['kind'] == 'scan': arm, body = C.import_scan(P['fbx'], P['tex'], P.get('height', 1.70))
-    else: arm, body = C.import_person(P['fbx'], P['tex'])
-    po = cfg.get('pose', {}); C.pose_seated(arm, look=look, ua=tuple(po.get('ua', (0.2, -0.3, -0.95))), la=tuple(po.get('la', (-0.4, -0.9, -0.1))), ha=tuple(po.get('ha', (-0.3, -0.95, -0.12))))
-    C.seat(arm, po.get('seat', 0.47))
-    if P.get('collar'): C.collar(arm, body, drop=P.get('collar_drop', 0.01))
+    elif P['kind'] == 'rp': arm, body = C.import_person(P['fbx'], P['tex'])
+    if arm is not None:
+        po = cfg.get('pose', {}); C.pose_seated(arm, look=look, ua=tuple(po.get('ua', (0.2, -0.3, -0.95))), la=tuple(po.get('la', (-0.4, -0.9, -0.1))), ha=tuple(po.get('ha', (-0.3, -0.95, -0.12))))
+        C.seat(arm, po.get('seat', 0.47))
+        if P.get('collar'): C.collar(arm, body, drop=P.get('collar_drop', 0.01))
     ob = C.office(dict(tex=cfg['office_tex'], haze=cfg.get('haze', 0.05), lamp_prop=cfg.get('lamp_prop')), cash=cfg.get('cash', True)); C.set_state(ob, state)
-    head = C.bone_world(arm, 'head'); face = (head.x, head.y - 0.08, head.z + 0.08)
+    if arm is not None: head = C.bone_world(arm, 'head'); face = (head.x, head.y - 0.08, head.z + 0.08)
+    else: face = tuple(cfg.get('focus', cfg['tgt']))
+    if arm is None and cfg.get('chair_turn'):           # the chair he just got up from, left turned toward the door
+        import bpy as _b, mathutils as _mu
+        piv = _mu.Vector((0, 0.1, 0)); R = _mu.Matrix.Rotation(math.radians(cfg['chair_turn']), 4, 'Z')
+        for o in _b.data.objects:
+            if o.name.startswith('chair'): o.matrix_world = _mu.Matrix.Translation(piv) @ R @ _mu.Matrix.Translation(-piv) @ o.matrix_world
+    for sm in cfg.get('smoke', []): C.smoke(sm['base'], sm.get('height', 0.55), sm.get('seed', 3), sm.get('density', 6.0))
     W, H = cfg['res']; ov = cfg.get('overscan', 1.1); ps = cfg.get('plate_scale', 1.0); c = cam(cfg, state)
     mid = lerp(c['eye0'], c['eye1'], 0.5)
     C.camera(mid, c['tgt'], lens=c['lens'] / ov, fstop=c['fstop'], focus=face, res=(int(W * ps * ov), int(H * ps * ov)))
