@@ -59,7 +59,7 @@ def make_wet(job):
         if not m.use_nodes: continue
         for n in m.node_tree.nodes:
             if n.type == 'BSDF_PRINCIPLED':
-                try: n.inputs['Coat Weight'].default_value = 0.55 if 'ground' not in m.name else 0.9; n.inputs['Coat Roughness'].default_value = 0.04
+                try: n.inputs['Coat Weight'].default_value = job.get('wet_walls', 0.55) if 'ground' not in m.name else 0.9; n.inputs['Coat Roughness'].default_value = 0.04 if 'ground' in m.name else job.get('wet_rough', 0.04)
                 except Exception: pass
 
 
@@ -80,7 +80,7 @@ def build_world(job):
         relight(job); WORLD_CACHE['key'] = key; print('relit cached geometry for', job['key'], flush=True); return
     WORLD_CACHE['geo'] = geo
     import worlds as W
-    B.reset(); B.materials(night=job.get('night', 0.25), window_gain=job.get('gain', 1.0))
+    B.reset(); B.materials(night=job.get('night', 0.25), window_gain=job.get('gain', 1.0), mat_scale=job.get('mat_scale', 1.0))
     w = job['world']
     if w in ('kwc', 'kwc_full'):
         B.add_groups(W.kwc_city(job.get('stage', 1.0), detail=job.get('detail', 2)).out(), 'kwc')
@@ -112,8 +112,23 @@ def build_world(job):
         import scenes
         if w not in scenes.SCENES: raise ValueError('unknown world ' + w)
         scenes.SCENES[w](job); make_wet(job); WORLD_CACHE['key'] = key; return
-    B.world(job['env']); make_wet(job)
+    B.world(job['env']); make_wet(job); add_people(job)
     WORLD_CACHE['key'] = key
+
+
+def add_people(job):
+    """Scanned people placed in the world (engine coords); added after the wet pass so skin/cloth keep their own sheen."""
+    if not job.get('persons'): return
+    import character as CH
+    for p in job['persons']:
+        x, y, z = p['pos']
+        CH.import_static(p['path'], p['tex'], p.get('height'), loc=(x, -z, y), rot_z=p.get('rot', 0.0))
+
+
+def apply_dof(ob, job):
+    d = job.get('dof')
+    if not d: return
+    ob.data.dof.use_dof = True; ob.data.dof.aperture_fstop = d['fstop']; ob.data.dof.focus_distance = d['focus']; ob.data.dof.aperture_blades = 7
 
 
 def set_cam(ob, eye, tgt, fov):
@@ -157,7 +172,7 @@ def render_plate_job(job, out, dev, part=None):
         k, T = part; pad = 32
         k = (k + job.get('_plate_index', 0)) % T          # load balancing: strip rotates with the plate index
         r0, r1 = Hp * k // T, Hp * (k + 1) // T; r0p, r1p = max(0, r0 - pad), min(Hp, r1 + pad)
-        ob = B.camera(e0, t0c, f0, res=(int(W * ps), int(H * ps)), overscan=ov); ob.data.clip_start = job.get('near', 0.05)
+        ob = B.camera(e0, t0c, f0, res=(int(W * ps), int(H * ps)), overscan=ov); ob.data.clip_start = job.get('near', 0.05); apply_dof(ob, job)
         sc.render.use_motion_blur = False; sc.view_layers[0].use_pass_z = True
         sc.cycles.samples = job.get('samples', 512); sc.cycles.use_adaptive_sampling = True; sc.cycles.adaptive_threshold = job.get('noise', 0.01); sc.cycles.seed = 3
         set_denoiser(sc, dev)
@@ -177,7 +192,7 @@ def render_plate_job(job, out, dev, part=None):
         print(f"{job['key']} tile {k}/{T} rows {r0}-{r1} of {Hp} in {time.time()-tr:.0f}s", flush=True)
         return dict(key=job['key'], mode='plate-tile', tile=k, rows=[r0, r1])
     if not os.path.exists(plate_exr):
-        ob = B.camera(e0, t0c, f0, res=(int(W * ps), int(H * ps)), overscan=ov); ob.data.clip_start = job.get('near', 0.05)
+        ob = B.camera(e0, t0c, f0, res=(int(W * ps), int(H * ps)), overscan=ov); ob.data.clip_start = job.get('near', 0.05); apply_dof(ob, job)
         sc.render.use_motion_blur = False; sc.view_layers[0].use_pass_z = True
         sc.cycles.samples = job.get('samples', 512); sc.cycles.use_adaptive_sampling = True; sc.cycles.adaptive_threshold = job.get('noise', 0.01)
         set_denoiser(sc, dev)

@@ -112,7 +112,83 @@ def import_person(fbx, tex):
     return arm, body
 
 
+def import_scan(fbx, tex, height=1.70):
+    """Photoscanned person on a Mixamo rig with one baked albedo (outfit already restyled in texture space)."""
+    import io_scene_fbx.import_fbx as IF
+    IF.blen_read_geom_layer_edge_crease = lambda *a, **k: False      # this export carries an empty crease layer
+    before = set(bpy.data.objects); bpy.ops.import_scene.fbx(filepath=fbx)
+    new = [o for o in bpy.data.objects if o not in before]
+    arm = [o for o in new if o.type == 'ARMATURE'][0]; body = [o for o in new if o.type == 'MESH'][0]; arm['rig'] = 'mixamo'
+    _upd(); zs = [(body.matrix_world @ v.co).z for v in body.data.vertices]; z0, z1 = min(zs), max(zs)
+    k = height / (z1 - z0); arm.scale = tuple(c * k for c in arm.scale); _upd(); arm.location.z -= z0 * k; _upd()
+    m = bpy.data.materials.new('scan'); m.use_nodes = True; nt = m.node_tree; b = nt.nodes['Principled BSDF']; body.data.materials.clear(); body.data.materials.append(m)
+    uv = nt.nodes.new('ShaderNodeUVMap')
+    def img(p, nc=False):
+        n = nt.nodes.new('ShaderNodeTexImage'); n.image = bpy.data.images.load(p, check_existing=True)
+        if nc: n.image.colorspace_settings.name = 'Non-Color'
+        nt.links.new(uv.outputs['UV'], n.inputs['Vector']); return n
+    hs = nt.nodes.new('ShaderNodeHueSaturation'); hs.inputs['Saturation'].default_value = 0.9
+    nt.links.new(img(tex['dif']).outputs['Color'], hs.inputs['Color']); nt.links.new(hs.outputs['Color'], b.inputs['Base Color'])
+    if tex.get('rough'): nt.links.new(img(tex['rough'], True).outputs['Color'], b.inputs['Roughness'])
+    # micro-detail the scan lacks: fine fabric/skin bump
+    nz = nt.nodes.new('ShaderNodeTexNoise'); nz.inputs['Scale'].default_value = 900; nz.inputs['Detail'].default_value = 4
+    bp = nt.nodes.new('ShaderNodeBump'); bp.inputs['Strength'].default_value = 0.08; bp.inputs['Distance'].default_value = 0.0005
+    nt.links.new(nz.outputs['Fac'], bp.inputs['Height']); nt.links.new(bp.outputs['Normal'], b.inputs['Normal'])
+    if tex.get('skin'):
+        sk = img(tex['skin'], True); mul = nt.nodes.new('ShaderNodeMath'); mul.operation = 'MULTIPLY'; mul.inputs[1].default_value = 0.3
+        nt.links.new(sk.outputs['Color'], mul.inputs[0]); nt.links.new(mul.outputs[0], b.inputs['Subsurface Weight'])
+        b.inputs['Subsurface Radius'].default_value = (1.0, 0.35, 0.2); b.inputs['Subsurface Scale'].default_value = 0.01
+    for p in body.data.polygons: p.use_smooth = True
+    return arm, body
+
+
+def import_static(path, tex, height=None, loc=(0, 0, 0), rot_z=0.0):
+    """Posed (unrigged) scan as OBJ/FBX: albedo + normal + roughness + skin mask for subsurface."""
+    before = set(bpy.data.objects)
+    if path.lower().endswith('.obj'): bpy.ops.wm.obj_import(filepath=path)
+    else: bpy.ops.import_scene.fbx(filepath=path)
+    new = [o for o in bpy.data.objects if o not in before and o.type == 'MESH']; body = new[0]
+    _upd(); zs = [(body.matrix_world @ v.co).z for v in body.data.vertices]; z0, z1 = min(zs), max(zs)
+    if height: k = height / (z1 - z0); body.scale = tuple(c * k for c in body.scale); _upd(); z0 *= k
+    body.location = (loc[0], loc[1], loc[2] - z0); body.rotation_euler[2] += math.radians(rot_z)
+    m = bpy.data.materials.new('person'); m.use_nodes = True; nt = m.node_tree; b = nt.nodes['Principled BSDF']
+    body.data.materials.clear(); body.data.materials.append(m)
+    uv = nt.nodes.new('ShaderNodeUVMap')
+    def img(p, nc=False):
+        n = nt.nodes.new('ShaderNodeTexImage'); n.image = bpy.data.images.load(p, check_existing=True)
+        if nc: n.image.colorspace_settings.name = 'Non-Color'
+        nt.links.new(uv.outputs['UV'], n.inputs['Vector']); return n
+    hs = nt.nodes.new('ShaderNodeHueSaturation'); hs.inputs['Saturation'].default_value = 0.9
+    nt.links.new(img(tex['dif']).outputs['Color'], hs.inputs['Color']); nt.links.new(hs.outputs['Color'], b.inputs['Base Color'])
+    if tex.get('rough'): nt.links.new(img(tex['rough'], True).outputs['Color'], b.inputs['Roughness'])
+    if tex.get('norm'):
+        nm = nt.nodes.new('ShaderNodeNormalMap'); nm.uv_map = body.data.uv_layers[0].name
+        nt.links.new(img(tex['norm'], True).outputs['Color'], nm.inputs['Color']); nt.links.new(nm.outputs['Normal'], b.inputs['Normal'])
+    if tex.get('skin'):
+        sk = img(tex['skin'], True); mul = nt.nodes.new('ShaderNodeMath'); mul.operation = 'MULTIPLY'; mul.inputs[1].default_value = 0.3
+        nt.links.new(sk.outputs['Color'], mul.inputs[0]); nt.links.new(mul.outputs[0], b.inputs['Subsurface Weight'])
+        b.inputs['Subsurface Radius'].default_value = (1.0, 0.35, 0.2); b.inputs['Subsurface Scale'].default_value = 0.01
+    for p in body.data.polygons: p.use_smooth = True
+    return body
+
+
 def _upd(): bpy.context.view_layer.update()
+
+
+RIGS = {   # generic name -> rig bone name (side 'l'/'r' substituted)
+    'rp': dict(upperleg='upperleg_{s}', lowerleg='lowerleg_{s}', foot='foot_{s}', upperarm='upperarm_{s}', lowerarm='lowerarm_{s}',
+               hand='hand_{s}', middle_01='middle_01_{s}', spine_01='spine_01', spine_02='spine_02', neck='neck', head='head', hip='hip',
+               finger='{f}_{j}_{s}', thumb='thumb_02_{s}'),
+    'mixamo': dict(upperleg='mixamorig:{S}UpLeg', lowerleg='mixamorig:{S}Leg', foot='mixamorig:{S}Foot', upperarm='mixamorig:{S}Arm',
+                   lowerarm='mixamorig:{S}ForeArm', hand='mixamorig:{S}Hand', middle_01='mixamorig:{S}HandMiddle1', spine_01='mixamorig:Spine',
+                   spine_02='mixamorig:Spine1', neck='mixamorig:Neck', head='mixamorig:Head', hip='mixamorig:Hips',
+                   finger='mixamorig:{S}Hand{F}{J}', thumb='mixamorig:{S}HandThumb2'),
+}
+
+
+def B(arm, g, side='l', f='index', j='01'):
+    rig = arm.get('rig', 'rp'); t = RIGS[rig][g]
+    return t.format(s=side, S='Left' if side == 'l' else 'Right', f=f, F=f.capitalize(), j=j, J=str(int(j)))
 
 
 CHILD = {'upperleg': 'lowerleg', 'lowerleg': 'foot', 'upperarm': 'lowerarm', 'lowerarm': 'hand', 'hand': 'middle_01'}
@@ -121,28 +197,30 @@ CHILD = {'upperleg': 'lowerleg', 'lowerleg': 'foot', 'upperarm': 'lowerarm', 'lo
 def aim(arm, name, d):
     """Rotate a pose bone (about its head, in armature space) so the limb (head -> next joint) points along d.
     Scanned rigs often have bone axes that do not follow the limb, so the limb direction comes from the joints."""
-    pb = arm.pose.bones[name]; _upd()
-    base, side = name.rsplit('_', 1); ch = arm.pose.bones.get(f'{CHILD.get(base, "")}_{side}')
-    cur = ((ch.head - pb.head) if ch else (pb.matrix.to_3x3() @ V((0, 1, 0)))).normalized(); q = cur.rotation_difference(V(d).normalized())
+    base, side = name.rsplit('_', 1) if name.endswith(('_l', '_r')) else (name, 'l')
+    pb = arm.pose.bones[B(arm, base, side)]; _upd()
+    ch = arm.pose.bones.get(B(arm, CHILD[base], side)) if base in CHILD else None
+    cur = ((ch.head - pb.head) if ch else (pb.matrix.to_3x3() @ V((0, 1, 0)))).normalized(); q = cur.rotation_difference((arm.matrix_world.to_3x3().inverted() @ V(d)).normalized())
     h = pb.matrix.translation.copy(); pb.matrix = Matrix.Translation(h) @ q.to_matrix().to_4x4() @ Matrix.Translation(-h) @ pb.matrix; _upd()
 
 
 def turn(arm, name, axis, deg):
-    pb = arm.pose.bones[name]; _upd(); h = pb.matrix.translation.copy()
-    pb.matrix = Matrix.Translation(h) @ Matrix.Rotation(math.radians(deg), 4, V(axis)) @ Matrix.Translation(-h) @ pb.matrix; _upd()
+    pb = arm.pose.bones[B(arm, name)]; _upd(); h = pb.matrix.translation.copy()
+    ax = (arm.matrix_world.to_3x3().inverted() @ V(axis)).normalized()
+    pb.matrix = Matrix.Translation(h) @ Matrix.Rotation(math.radians(deg), 4, ax) @ Matrix.Translation(-h) @ pb.matrix; _upd()
 
 
 def curl(arm, side, deg=18):
     for f in ('index', 'middle', 'ring', 'pinky'):
         for j in ('01', '02', '03'):
-            pb = arm.pose.bones.get(f'{f}_{j}_{side}')
+            pb = arm.pose.bones.get(B(arm, 'finger', side, f, j))
             if pb: pb.rotation_mode = 'XYZ'; pb.rotation_euler[0] += math.radians(deg * (0.6 if j == '01' else 1.0))
-    pb = arm.pose.bones.get(f'thumb_02_{side}')
+    pb = arm.pose.bones.get(B(arm, 'thumb', side))
     if pb: pb.rotation_mode = 'XYZ'; pb.rotation_euler[0] += math.radians(10)
     _upd()
 
 
-def pose_seated(arm, look='down', hands='desk'):
+def pose_seated(arm, look='down', hands='desk', ua=(0.20, -0.30, -0.95), la=(-0.40, -0.9, -0.10)):
     """Seated at a desk, forearms resting on it. look: 'down' (reading the file) or 'camera' (the reveal)."""
     for pb in arm.pose.bones: pb.matrix_basis = Matrix.Identity(4)
     _upd()
@@ -150,8 +228,8 @@ def pose_seated(arm, look='down', hands='desk'):
         aim(arm, f'upperleg_{s}', (0.10 * x, -1.0, 0.02)); aim(arm, f'lowerleg_{s}', (0.02 * x, -0.12, -1.0))
     turn(arm, 'spine_01', (1, 0, 0), 7); turn(arm, 'spine_02', (1, 0, 0), 4)
     for s, x in (('l', 1), ('r', -1)):
-        aim(arm, f'upperarm_{s}', (0.20 * x, -0.30, -0.95))
-        aim(arm, f'lowerarm_{s}', (-0.40 * x, -0.9, -0.10))
+        aim(arm, f'upperarm_{s}', (ua[0] * x, ua[1], ua[2]))
+        aim(arm, f'lowerarm_{s}', (la[0] * x, la[1], la[2]))
         aim(arm, f'hand_{s}', (-0.30 * x, -0.95, -0.12))
         curl(arm, s, 22)
     if look == 'down': turn(arm, 'neck', (1, 0, 0), 9); turn(arm, 'head', (1, 0, 0), 14)
@@ -162,13 +240,13 @@ def pose_seated(arm, look='down', hands='desk'):
 def seat(arm, seat_h=0.47):
     """Drop the posed body so the pelvis sits on the chair."""
     _upd(); mw = arm.matrix_world
-    hz = (mw @ arm.pose.bones['hip'].head).z
-    arm.location.z += (seat_h + 0.10) - hz; _upd()
-    return (mw @ arm.pose.bones['hip'].head)
+    hz = (mw @ arm.pose.bones[B(arm, 'hip')].head).z
+    arm.location.z += (seat_h + arm.get('seat_off', 0.10)) - hz; _upd()
+    return (arm.matrix_world @ arm.pose.bones[B(arm, 'hip')].head)
 
 
 def bone_world(arm, name, tail=False):
-    _upd(); pb = arm.pose.bones[name]; return arm.matrix_world @ (pb.tail if tail else pb.head)
+    _upd(); pb = arm.pose.bones[B(arm, *name.rsplit('_', 1)) if name.endswith(('_l', '_r')) else B(arm, name)]; return arm.matrix_world @ (pb.tail if tail else pb.head)
 
 
 # ---------------------------------------------------------------- the set
@@ -292,7 +370,7 @@ def office(A, seed=7, cash=True):
     ob['sun'] = light('sun', 'SUN', (0, 6, 6), 7.0, (1.0, 0.93, 0.82), size=1.2)
     aim_light(ob['sun'], (0.25, -1.2, 0.3))
     ob['fill'] = light('fill', 'AREA', (-1.6, -2.4, 1.6), 60, (0.75, 0.85, 1.0), size=(1.6, 1.2)); aim_light(ob['fill'], (0, 0, 1.2))
-    ob['key_red'] = light('key_red', 'AREA', (1.1, -1.45, 0.95), 0, (1.0, 0.05, 0.02), size=(0.5, 0.5)); aim_light(ob['key_red'], (0, -0.05, 1.25))
+    ob['key_red'] = light('key_red', 'AREA', (0.9, -1.3, 0.85), 0, (1.0, 0.03, 0.015), size=(0.35, 0.35)); aim_light(ob['key_red'], (0, -0.05, 1.25))
     ob['wash_red'] = light('wash_red', 'AREA', (0, 0.9, 2.7), 0, (1.0, 0.04, 0.02), size=(3.5, 0.6)); aim_light(ob['wash_red'], (0, 1.7, 1.2))
     ob['rim'] = light('rim', 'AREA', (-0.9, 1.1, 1.9), 25, (1.0, 0.9, 0.78), size=(0.6, 0.6)); aim_light(ob['rim'], (0, 0, 1.35))
     return ob
@@ -306,13 +384,13 @@ def set_state(ob, state):
         ob['key_red'].data.energy = 0; ob['wash_red'].data.energy = 0; ob['rim'].data.energy = 25; ob['rim'].data.color = (1.0, 0.9, 0.78)
         ob['outside'].node_tree.nodes['Principled BSDF'].inputs['Emission Strength'].default_value = 4.0
         ob['outside'].node_tree.nodes['Principled BSDF'].inputs['Emission Color'].default_value = (0.85, 0.9, 1.0, 1)
-        ob['haze'].inputs['Color'].default_value = (0.92, 0.92, 0.9, 1)
+        ob['haze'].inputs['Color'].default_value = (0.92, 0.92, 0.9, 1); ob['haze'].inputs['Density'].default_value = 0.04
     else:
-        ob['sun'].data.energy = 5.0; ob['sun'].data.color = (1.0, 0.06, 0.03); ob['lamp'].data.energy = 0; ob['fill'].data.energy = 4
-        ob['key_red'].data.energy = 140; ob['wash_red'].data.energy = 260; ob['rim'].data.energy = 60; ob['rim'].data.color = (1.0, 0.08, 0.04)
-        ob['outside'].node_tree.nodes['Principled BSDF'].inputs['Emission Strength'].default_value = 3.0
+        ob['sun'].data.energy = 2.5; ob['sun'].data.color = (1.0, 0.03, 0.015); ob['lamp'].data.energy = 0; ob['fill'].data.energy = 0
+        ob['key_red'].data.energy = 55; ob['wash_red'].data.energy = 22; ob['rim'].data.energy = 45; ob['rim'].data.color = (1.0, 0.03, 0.015)
+        ob['outside'].node_tree.nodes['Principled BSDF'].inputs['Emission Strength'].default_value = 1.2
         ob['outside'].node_tree.nodes['Principled BSDF'].inputs['Emission Color'].default_value = (1.0, 0.05, 0.03, 1)
-        ob['haze'].inputs['Color'].default_value = (1.0, 0.75, 0.72, 1)
+        ob['haze'].inputs['Color'].default_value = (0.9, 0.5, 0.5, 1); ob['haze'].inputs['Density'].default_value = 0.03
 
 
 def camera(eye, tgt, lens=70, fstop=2.0, focus=None, res=(1920, 1080)):

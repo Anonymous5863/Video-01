@@ -1,0 +1,17 @@
+name: tex2
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  tex:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - shell: bash {0}
+        run: |
+          cp fetch/fetch.py fetch/tex2.py /tmp/
+          git fetch -q --depth 1 origin assets && git checkout -q -f FETCH_HEAD
+          cp /tmp/fetch.py /tmp/tex2.py . && python3 tex2.py && rm fetch.py tex2.py
+          find out/tex -size +95M -delete; ls out/tex
+          git config user.name a-bot && git config user.email a@x
+          git add out/tex && git commit -qm "more wall textures" && git push -q origin HEAD:refs/heads/assets
