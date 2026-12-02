@@ -1,0 +1,147 @@
+[{"stream_name":"stdout","time":0.86099165,"data":"+ nvidia-smi -L || true\n"}
+,{"stream_name":"stdout","time":0.898931361,"data":"GPU 0: Tesla T4 (UUID: GPU-d54b7461-8247-d783-0624-5a0a51aa479d)\n"}
+,{"stream_name":"stdout","time":0.899043821,"data":"GPU 1: Tesla T4 (UUID: GPU-f42cba44-e7fc-f778-6c92-8cb3f8f47549)\n"}
+,{"stream_name":"stdout","time":0.912047445,"data":"+ pip install -q uv\n"}
+,{"stream_name":"stdout","time":6.36607202,"data":"+ uv venv -q --allow-existing --python 3.13 /kaggle/tmp/venv\n"}
+,{"stream_name":"stdout","time":6.522436243,"data":"+ uv pip install -q --python /kaggle/tmp/venv/bin/python bpy==5.3.0 numpy opencv-python-headless OpenEXR moderngl pillow imageio-ffmpeg\n"}
+,{"stream_name":"stdout","time":14.47786164,"data":"+ /kaggle/tmp/venv/bin/python -c \"import numpy, cv2, OpenEXR, bpy; print('bpy', bpy.app.version_string, 'numpy', numpy.__version__)\"\n"}
+,{"stream_name":"stderr","time":14.528863438,"data":"Error in sitecustomize; set PYTHONVERBOSE for traceback:\n"}
+,{"stream_name":"stderr","time":14.528913261,"data":"ModuleNotFoundError: No module named 'wrapt'\n"}
+,{"stream_name":"stdout","time":16.241632128,"data":"bpy 5.3.0 numpy 2.5.5\n"}
+,{"stream_name":"stdout","time":16.335750032,"data":"+ rm -rf /kaggle/tmp/code /kaggle/tmp/assets\n"}
+,{"stream_name":"stdout","time":16.34451549,"data":"+ git clone -q --filter=blob:none https://github.com/Anonymous5863/Video-01 /kaggle/tmp/code \u0026\u0026 git -C /kaggle/tmp/code checkout -q 318c8808cbd090ffe1dfacf6128a0625c492a09f\n"}
+,{"stream_name":"stdout","time":18.596755678,"data":"+ git clone -q --depth 1 --single-branch -b assets https://github.com/Anonymous5863/Video-01 /kaggle/tmp/assets\n"}
+,{"stream_name":"stdout","time":36.78476367,"data":"setup 36 s\n"}
+,{"stream_name":"stdout","time":56.825823096,"data":"[gpu0] Error in sitecustomize; set PYTHONVERBOSE for traceback:\n"}
+,{"stream_name":"stdout","time":56.82588008,"data":"[gpu0] ModuleNotFoundError: No module named 'wrapt'\n"}
+,{"stream_name":"stdout","time":56.825889318,"data":"[gpu0] 00:01.022  cycles           | WARNING HIPEW initialization failed: Error opening HIP dynamic library\n"}
+,{"stream_name":"stdout","time":56.82589412,"data":"[gpu0] DEVICE OPTIX:Tesla T4\n"}
+,{"stream_name":"stdout","time":56.825983379,"data":"[gpu1] Error in sitecustomize; set PYTHONVERBOSE for traceback:\n"}
+,{"stream_name":"stdout","time":56.825991234,"data":"[gpu1] ModuleNotFoundError: No module named 'wrapt'\n"}
+,{"stream_name":"stdout","time":56.825995882,"data":"[gpu1] 00:01.018  cycles           | WARNING HIPEW initialization failed: Error opening HIP dynamic library\n"}
+,{"stream_name":"stdout","time":56.826000652,"data":"[gpu1] DEVICE OPTIX:Tesla T4\n"}
+,{"stream_name":"stdout","time":116.829236548,"data":"[gpu0] 01:13.423  render           | Saved: '/kaggle/working/out/speed_close_frames/f.exr'\n"}
+,{"stream_name":"stdout","time":116.829291469,"data":"[gpu0] speed_close frame 1/15 71.5s\n"}
+,{"stream_name":"stdout","time":116.829297392,"data":"[gpu1] 01:12.470  render           | Saved: '/kaggle/working/out/speed_aerial_frames/f.exr'\n"}
+,{"stream_name":"stdout","time":116.829302323,"data":"[gpu1] speed_aerial frame 1/15 70.5s\n"}
+,{"stream_name":"stdout","time":176.834221019,"data":"[gpu0] 02:14.433  render           | Saved: '/kaggle/working/out/speed_close_frames/f.exr'\n"}
+,{"stream_name":"stdout","time":176.834263028,"data":"[gpu0] speed_close frame 2/15 60.9s\n"}
+,{"stream_name":"stdout","time":176.834386021,"data":"[gpu1] 02:13.354  render           | Saved: '/kaggle/working/out/speed_aerial_frames/f.exr'\n"}
+,{"stream_name":"stdout","time":176.834406882,"data":"[gpu1] speed_aerial frame 2/15 60.8s\n"}
+,{"stream_name":"stdout","time":236.838196656,"data":"[gpu0] 03:16.242  render           | Saved: '/kaggle/working/out/speed_close_frames/f.exr'\n"}
+,{"stream_name":"stdout","time":236.838239505,"data":"[gpu0] speed_close frame 3/15 61.3s\n"}
+,{"stream_name":"stdout","time":236.838344363,"data":"[gpu1] 03:13.965  render           | Saved: '/kaggle/working/out/speed_aerial_frames/f.exr'\n"}
+,{"stream_name":"stdout","time":236.838365881,"data":"[gpu1] speed_aerial frame 3/15 60.9s\n"}
+,{"stream_name":"stdout","time":296.840929266,"data":"[gpu0] 04:17.030  render           | Saved: '/kaggle/working/out/speed_close_frames/f.exr'\n"}
+,{"stream_name":"stdout","time":296.840998525,"data":"[gpu1] 04:15.190  render           | Saved: '/kaggle/working/out/speed_aerial_frames/f.exr'\n"}
+,{"stream_name":"stdout","time":296.841005941,"data":"[gpu1] speed_aerial frame 4/15 61.2s\n"}
+,{"stream_name":"stdout","time":316.84135298,"data":"[gpu0] speed_close frame 4/15 61.0s\n"}
+,{"stream_name":"stdout","time":356.846838338,"data":"[gpu0] 05:18.638  render           | Saved: '/kaggle/working/out/speed_close_frames/f.exr'\n"}
+,{"stream_name":"stdout","time":356.847364489,"data":"[gpu1] 05:16.383  render           | Saved: '/kaggle/working/out/speed_aerial_frames/f.exr'\n"}
+,{"stream_name":"stdout","time":376.84804949,"data":"[gpu0] speed_close frame 5/15 61.4s\n"}
+,{"stream_name":"stdout","time":376.848109547,"data":"[gpu1] speed_aerial frame 5/15 61.2s\n"}
+,{"stream_name":"stdout","time":416.852333085,"data":"[gpu1] 06:17.938  render           | Saved: '/kaggle/working/out/speed_aerial_frames/f.exr'\n"}
+,{"stream_name":"stdout","time":436.852921227,"data":"[gpu0] 06:19.823  render           | Saved: '/kaggle/working/out/speed_close_frames/f.exr'\n"}
+,{"stream_name":"stdout","time":436.852958819,"data":"[gpu0] speed_close frame 6/15 61.3s\n"}
+,{"stream_name":"stdout","time":436.852964389,"data":"[gpu1] speed_aerial frame 6/15 61.6s\n"}
+,{"stream_name":"stdout","time":496.858217501,"data":"[gpu0] 07:21.464  render           | Saved: '/kaggle/working/out/speed_close_frames/f.exr'\n"}
+,{"stream_name":"stdout","time":496.858262698,"data":"[gpu0] speed_close frame 7/15 61.7s\n"}
+,{"stream_name":"stdout","time":496.858269214,"data":"[gpu1] 07:19.841  render           | Saved: '/kaggle/working/out/speed_aerial_frames/f.exr'\n"}
+,{"stream_name":"stdout","time":496.858274392,"data":"[gpu1] speed_aerial frame 7/15 62.1s\n"}
+,{"stream_name":"stdout","time":556.864948878,"data":"[gpu0] 08:23.731  render           | Saved: '/kaggle/working/out/speed_close_frames/f.exr'\n"}
+,{"stream_name":"stdout","time":556.864983981,"data":"[gpu0] speed_close frame 8/15 62.3s\n"}
+,{"stream_name":"stdout","time":556.864989673,"data":"[gpu1] 08:22.179  render           | Saved: '/kaggle/working/out/speed_aerial_frames/f.exr'\n"}
+,{"stream_name":"stdout","time":556.864994579,"data":"[gpu1] speed_aerial frame 8/15 62.5s\n"}
+,{"stream_name":"stdout","time":616.869904476,"data":"[gpu0] 09:26.089  render           | Saved: '/kaggle/working/out/speed_close_frames/f.exr'\n"}
+,{"stream_name":"stdout","time":616.86994883,"data":"[gpu0] speed_close frame 9/15 62.4s\n"}
+,{"stream_name":"stdout","time":616.869955232,"data":"[gpu1] 09:24.891  render           | Saved: '/kaggle/working/out/speed_aerial_frames/f.exr'\n"}
+,{"stream_name":"stdout","time":616.869960828,"data":"[gpu1] speed_aerial frame 9/15 62.1s\n"}
+,{"stream_name":"stdout","time":676.876240614,"data":"[gpu0] 10:28.365  render           | Saved: '/kaggle/working/out/speed_close_frames/f.exr'\n"}
+,{"stream_name":"stdout","time":676.876285203,"data":"[gpu0] speed_close frame 10/15 62.3s\n"}
+,{"stream_name":"stdout","time":676.876290768,"data":"[gpu1] 10:27.121  render           | Saved: '/kaggle/working/out/speed_aerial_frames/f.exr'\n"}
+,{"stream_name":"stdout","time":676.876309791,"data":"[gpu1] speed_aerial frame 10/15 62.3s\n"}
+,{"stream_name":"stdout","time":736.882959374,"data":"[gpu0] 11:30.706  render           | Saved: '/kaggle/working/out/speed_close_frames/f.exr'\n"}
+,{"stream_name":"stdout","time":736.883013236,"data":"[gpu0] speed_close frame 11/15 62.2s\n"}
+,{"stream_name":"stdout","time":736.883019543,"data":"[gpu1] 11:29.650  render           | Saved: '/kaggle/working/out/speed_aerial_frames/f.exr'\n"}
+,{"stream_name":"stdout","time":736.883024896,"data":"[gpu1] speed_aerial frame 11/15 62.8s\n"}
+,{"stream_name":"stdout","time":796.886346274,"data":"[gpu0] 12:31.995  render           | Saved: '/kaggle/working/out/speed_close_frames/f.exr'\n"}
+,{"stream_name":"stdout","time":796.886410615,"data":"[gpu0] speed_close frame 12/15 61.8s\n"}
+,{"stream_name":"stdout","time":796.886417001,"data":"[gpu1] 12:31.710  render           | Saved: '/kaggle/working/out/speed_aerial_frames/f.exr'\n"}
+,{"stream_name":"stdout","time":796.886422121,"data":"[gpu1] speed_aerial frame 12/15 62.0s\n"}
+,{"stream_name":"stdout","time":856.891850121,"data":"[gpu0] 13:34.243  render           | Saved: '/kaggle/working/out/speed_close_frames/f.exr'\n"}
+,{"stream_name":"stdout","time":856.891904634,"data":"[gpu0] speed_close frame 13/15 62.2s\n"}
+,{"stream_name":"stdout","time":856.891994251,"data":"[gpu1] 13:33.713  render           | Saved: '/kaggle/working/out/speed_aerial_frames/f.exr'\n"}
+,{"stream_name":"stdout","time":856.892033749,"data":"[gpu1] speed_aerial frame 13/15 62.1s\n"}
+,{"stream_name":"stdout","time":916.896148133,"data":"[gpu0] 14:36.295  render           | Saved: '/kaggle/working/out/speed_close_frames/f.exr'\n"}
+,{"stream_name":"stdout","time":916.896190809,"data":"[gpu0] speed_close frame 14/15 61.9s\n"}
+,{"stream_name":"stdout","time":916.896295811,"data":"[gpu1] 14:35.715  render           | Saved: '/kaggle/working/out/speed_aerial_frames/f.exr'\n"}
+,{"stream_name":"stdout","time":916.89632809,"data":"[gpu1] speed_aerial frame 14/15 62.0s\n"}
+,{"stream_name":"stdout","time":976.900293638,"data":"[gpu0] 15:37.868  render           | Saved: '/kaggle/working/out/speed_close_frames/f.exr'\n"}
+,{"stream_name":"stdout","time":976.900360541,"data":"[gpu1] 15:37.751  render           | Saved: '/kaggle/working/out/speed_aerial_frames/f.exr'\n"}
+,{"stream_name":"stdout","time":996.900945837,"data":"[gpu0] speed_close frame 15/15 61.6s\n"}
+,{"stream_name":"stdout","time":996.901004845,"data":"[gpu0] DONE {\"key\": \"speed_close\", \"frames\": 15, \"build_s\": 0.0, \"frame_s\": 62.39, \"device\": \"OPTIX:Tesla T4\"}\n"}
+,{"stream_name":"stdout","time":996.901013278,"data":"[gpu1] speed_aerial frame 15/15 61.9s\n"}
+,{"stream_name":"stdout","time":996.90101845,"data":"[gpu1] DONE {\"key\": \"speed_aerial\", \"frames\": 15, \"build_s\": 0.0, \"frame_s\": 62.4, \"device\": \"OPTIX:Tesla T4\"}\n"}
+,{"stream_name":"stdout","time":996.901084702,"data":"exr'\n"}
+,{"stream_name":"stdout","time":996.901096309,"data":"speed_close frame 3/15 61.3s\n"}
+,{"stream_name":"stdout","time":996.901101677,"data":"04:17.030  render           | Saved: '/kaggle/working/out/speed_close_frames/f.exr'\n"}
+,{"stream_name":"stdout","time":996.901106213,"data":"speed_close frame 4/15 61.0s\n"}
+,{"stream_name":"stdout","time":996.901111128,"data":"05:18.638  render           | Saved: '/kaggle/working/out/speed_close_frames/f.exr'\n"}
+,{"stream_name":"stdout","time":996.901116066,"data":"speed_close frame 5/15 61.4s\n"}
+,{"stream_name":"stdout","time":996.901120617,"data":"06:19.823  render           | Saved: '/kaggle/working/out/speed_close_frames/f.exr'\n"}
+,{"stream_name":"stdout","time":996.901160758,"data":"speed_close frame 6/15 61.3s\n"}
+,{"stream_name":"stdout","time":996.901163702,"data":"07:21.464  render           | Saved: '/kaggle/working/out/speed_close_frames/f.exr'\n"}
+,{"stream_name":"stdout","time":996.901166199,"data":"speed_close frame 7/15 61.7s\n"}
+,{"stream_name":"stdout","time":996.901168544,"data":"08:23.731  render           | Saved: '/kaggle/working/out/speed_close_frames/f.exr'\n"}
+,{"stream_name":"stdout","time":996.901170978,"data":"speed_close frame 8/15 62.3s\n"}
+,{"stream_name":"stdout","time":996.901173469,"data":"09:26.089  render           | Saved: '/kaggle/working/out/speed_close_frames/f.exr'\n"}
+,{"stream_name":"stdout","time":996.901175923,"data":"speed_close frame 9/15 62.4s\n"}
+,{"stream_name":"stdout","time":996.901178257,"data":"10:28.365  render           | Saved: '/kaggle/working/out/speed_close_frames/f.exr'\n"}
+,{"stream_name":"stdout","time":996.901180683,"data":"speed_close frame 10/15 62.3s\n"}
+,{"stream_name":"stdout","time":996.901183093,"data":"11:30.706  render           | Saved: '/kaggle/working/out/speed_close_frames/f.exr'\n"}
+,{"stream_name":"stdout","time":996.901185604,"data":"speed_close frame 11/15 62.2s\n"}
+,{"stream_name":"stdout","time":996.901187952,"data":"12:31.995  render           | Saved: '/kaggle/working/out/speed_close_frames/f.exr'\n"}
+,{"stream_name":"stdout","time":996.901190454,"data":"speed_close frame 12/15 61.8s\n"}
+,{"stream_name":"stdout","time":996.901192792,"data":"13:34.243  render           | Saved: '/kaggle/working/out/speed_close_frames/f.exr'\n"}
+,{"stream_name":"stdout","time":996.901195221,"data":"speed_close frame 13/15 62.2s\n"}
+,{"stream_name":"stdout","time":996.90119757,"data":"14:36.295  render           | Saved: '/kaggle/working/out/speed_close_frames/f.exr'\n"}
+,{"stream_name":"stdout","time":996.901200207,"data":"speed_close frame 14/15 61.9s\n"}
+,{"stream_name":"stdout","time":996.901203576,"data":"15:37.868  render           | Saved: '/kaggle/working/out/speed_close_frames/f.exr'\n"}
+,{"stream_name":"stdout","time":996.901207062,"data":"speed_close frame 15/15 61.6s\n"}
+,{"stream_name":"stdout","time":996.901210282,"data":"DONE {\"key\": \"speed_close\", \"frames\": 15, \"build_s\": 0.0, \"frame_s\": 62.39, \"device\": \"OPTIX:Tesla T4\"}\n"}
+,{"stream_name":"stdout","time":996.901213152,"data":"\n"}
+,{"stream_name":"stdout","time":996.901220674,"data":"/15 60.9s\n"}
+,{"stream_name":"stdout","time":996.901223087,"data":"04:15.190  render           | Saved: '/kaggle/working/out/speed_aerial_frames/f.exr'\n"}
+,{"stream_name":"stdout","time":996.90122557,"data":"speed_aerial frame 4/15 61.2s\n"}
+,{"stream_name":"stdout","time":996.90122788,"data":"05:16.383  render           | Saved: '/kaggle/working/out/speed_aerial_frames/f.exr'\n"}
+,{"stream_name":"stdout","time":996.90123032,"data":"speed_aerial frame 5/15 61.2s\n"}
+,{"stream_name":"stdout","time":996.90123268,"data":"06:17.938  render           | Saved: '/kaggle/working/out/speed_aerial_frames/f.exr'\n"}
+,{"stream_name":"stdout","time":996.901235107,"data":"speed_aerial frame 6/15 61.6s\n"}
+,{"stream_name":"stdout","time":996.901237519,"data":"07:19.841  render           | Saved: '/kaggle/working/out/speed_aerial_frames/f.exr'\n"}
+,{"stream_name":"stdout","time":996.901239955,"data":"speed_aerial frame 7/15 62.1s\n"}
+,{"stream_name":"stdout","time":996.901242296,"data":"08:22.179  render           | Saved: '/kaggle/working/out/speed_aerial_frames/f.exr'\n"}
+,{"stream_name":"stdout","time":996.901244725,"data":"speed_aerial frame 8/15 62.5s\n"}
+,{"stream_name":"stdout","time":996.90124713,"data":"09:24.891  render           | Saved: '/kaggle/working/out/speed_aerial_frames/f.exr'\n"}
+,{"stream_name":"stdout","time":996.901252914,"data":"speed_aerial frame 9/15 62.1s\n"}
+,{"stream_name":"stdout","time":996.901255366,"data":"10:27.121  render           | Saved: '/kaggle/working/out/speed_aerial_frames/f.exr'\n"}
+,{"stream_name":"stdout","time":996.901257791,"data":"speed_aerial frame 10/15 62.3s\n"}
+,{"stream_name":"stdout","time":996.901260221,"data":"11:29.650  render           | Saved: '/kaggle/working/out/speed_aerial_frames/f.exr'\n"}
+,{"stream_name":"stdout","time":996.901262664,"data":"speed_aerial frame 11/15 62.8s\n"}
+,{"stream_name":"stdout","time":996.901265004,"data":"12:31.710  render           | Saved: '/kaggle/working/out/speed_aerial_frames/f.exr'\n"}
+,{"stream_name":"stdout","time":996.901267422,"data":"speed_aerial frame 12/15 62.0s\n"}
+,{"stream_name":"stdout","time":996.901269852,"data":"13:33.713  render           | Saved: '/kaggle/working/out/speed_aerial_frames/f.exr'\n"}
+,{"stream_name":"stdout","time":996.901272282,"data":"speed_aerial frame 13/15 62.1s\n"}
+,{"stream_name":"stdout","time":996.90127472,"data":"14:35.715  render           | Saved: '/kaggle/working/out/speed_aerial_frames/f.exr'\n"}
+,{"stream_name":"stdout","time":996.9012772,"data":"speed_aerial frame 14/15 62.0s\n"}
+,{"stream_name":"stdout","time":996.901279604,"data":"15:37.751  render           | Saved: '/kaggle/working/out/speed_aerial_frames/f.exr'\n"}
+,{"stream_name":"stdout","time":996.901282036,"data":"speed_aerial frame 15/15 61.9s\n"}
+,{"stream_name":"stdout","time":996.901284407,"data":"DONE {\"key\": \"speed_aerial\", \"frames\": 15, \"build_s\": 0.0, \"frame_s\": 62.4, \"device\": \"OPTIX:Tesla T4\"}\n"}
+,{"stream_name":"stdout","time":996.901287193,"data":"\n"}
+,{"stream_name":"stdout","time":996.901475532,"data":"codes [0, 0] total 996 s\n"}
+,{"stream_name":"stderr","time":999.078967591,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":999.078998104,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":999.32040872,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":999.320434355,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":1000.248297771,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
+,{"stream_name":"stderr","time":1001.243478318,"data":"[NbConvertApp] Writing 292381 bytes to __results__.html\n"}
+]

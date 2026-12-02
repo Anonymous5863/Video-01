@@ -1,0 +1,35 @@
+Error in sitecustomize; set PYTHONVERBOSE for traceback:
+ModuleNotFoundError: No module named 'wrapt'
+00:01.018  cycles           | WARNING HIPEW initialization failed: Error opening HIP dynamic library
+DEVICE OPTIX:Tesla T4
+01:12.470  render           | Saved: '/kaggle/working/out/speed_aerial_frames/f.exr'
+speed_aerial frame 1/15 70.5s
+02:13.354  render           | Saved: '/kaggle/working/out/speed_aerial_frames/f.exr'
+speed_aerial frame 2/15 60.8s
+03:13.965  render           | Saved: '/kaggle/working/out/speed_aerial_frames/f.exr'
+speed_aerial frame 3/15 60.9s
+04:15.190  render           | Saved: '/kaggle/working/out/speed_aerial_frames/f.exr'
+speed_aerial frame 4/15 61.2s
+05:16.383  render           | Saved: '/kaggle/working/out/speed_aerial_frames/f.exr'
+speed_aerial frame 5/15 61.2s
+06:17.938  render           | Saved: '/kaggle/working/out/speed_aerial_frames/f.exr'
+speed_aerial frame 6/15 61.6s
+07:19.841  render           | Saved: '/kaggle/working/out/speed_aerial_frames/f.exr'
+speed_aerial frame 7/15 62.1s
+08:22.179  render           | Saved: '/kaggle/working/out/speed_aerial_frames/f.exr'
+speed_aerial frame 8/15 62.5s
+09:24.891  render           | Saved: '/kaggle/working/out/speed_aerial_frames/f.exr'
+speed_aerial frame 9/15 62.1s
+10:27.121  render           | Saved: '/kaggle/working/out/speed_aerial_frames/f.exr'
+speed_aerial frame 10/15 62.3s
+11:29.650  render           | Saved: '/kaggle/working/out/speed_aerial_frames/f.exr'
+speed_aerial frame 11/15 62.8s
+12:31.710  render           | Saved: '/kaggle/working/out/speed_aerial_frames/f.exr'
+speed_aerial frame 12/15 62.0s
+13:33.713  render           | Saved: '/kaggle/working/out/speed_aerial_frames/f.exr'
+speed_aerial frame 13/15 62.1s
+14:35.715  render           | Saved: '/kaggle/working/out/speed_aerial_frames/f.exr'
+speed_aerial frame 14/15 62.0s
+15:37.751  render           | Saved: '/kaggle/working/out/speed_aerial_frames/f.exr'
+speed_aerial frame 15/15 61.9s
+DONE {"key": "speed_aerial", "frames": 15, "build_s": 0.0, "frame_s": 62.4, "device": "OPTIX:Tesla T4"}

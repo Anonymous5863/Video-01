@@ -1,0 +1,9 @@
+[
+ {
+  "key": "speed_aerial",
+  "frames": 15,
+  "build_s": 0.0,
+  "frame_s": 62.4,
+  "device": "OPTIX:Tesla T4"
+ }
+]

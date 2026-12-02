@@ -1,0 +1,9 @@
+[
+ {
+  "key": "speed_close",
+  "frames": 15,
+  "build_s": 0.0,
+  "frame_s": 62.39,
+  "device": "OPTIX:Tesla T4"
+ }
+]
