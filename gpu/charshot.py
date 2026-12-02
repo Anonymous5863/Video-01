@@ -21,6 +21,12 @@ def lerp(a, b, u): return tuple(x + (y - x) * u for x, y in zip(a, b))
 def ease(u): return u * u * (3 - 2 * u)
 
 
+def cam(cfg, state):
+    """Per-state camera (the reveal can be a different set-up from the establishing shot)."""
+    c = dict(eye0=cfg['eye0'], eye1=cfg['eye1'], tgt=cfg['tgt'], lens=cfg['lens'], fstop=cfg['fstop'])
+    c.update(cfg.get('cams', {}).get(state, {})); return c
+
+
 def build(cfg, state):
     import bpy, character as C
     bpy.ops.wm.read_factory_settings(use_empty=True)
@@ -31,11 +37,11 @@ def build(cfg, state):
     po = cfg.get('pose', {}); C.pose_seated(arm, look=look, ua=tuple(po.get('ua', (0.2, -0.3, -0.95))), la=tuple(po.get('la', (-0.4, -0.9, -0.1))), ha=tuple(po.get('ha', (-0.3, -0.95, -0.12))))
     C.seat(arm, po.get('seat', 0.47))
     if P.get('collar'): C.collar(arm, body, drop=P.get('collar_drop', 0.01))
-    ob = C.office(dict(tex=cfg['office_tex'], haze=cfg.get('haze', 0.05)), cash=cfg.get('cash', True)); C.set_state(ob, state)
+    ob = C.office(dict(tex=cfg['office_tex'], haze=cfg.get('haze', 0.05), lamp_prop=cfg.get('lamp_prop')), cash=cfg.get('cash', True)); C.set_state(ob, state)
     head = C.bone_world(arm, 'head'); face = (head.x, head.y - 0.08, head.z + 0.08)
-    W, H = cfg['res']; ov = cfg.get('overscan', 1.1); ps = cfg.get('plate_scale', 1.0)
-    mid = lerp(cfg['eye0'], cfg['eye1'], 0.5)
-    C.camera(mid, cfg['tgt'], lens=cfg['lens'] / ov, fstop=cfg['fstop'], focus=face, res=(int(W * ps * ov), int(H * ps * ov)))
+    W, H = cfg['res']; ov = cfg.get('overscan', 1.1); ps = cfg.get('plate_scale', 1.0); c = cam(cfg, state)
+    mid = lerp(c['eye0'], c['eye1'], 0.5)
+    C.camera(mid, c['tgt'], lens=c['lens'] / ov, fstop=c['fstop'], focus=face, res=(int(W * ps * ov), int(H * ps * ov)))
     return mid, face
 
 
@@ -71,20 +77,21 @@ def stitch(cfg, state):
 
 def film(cfg, outdir, ffmpeg_bin='ffmpeg'):
     import plate2d, post4 as P, cv2
-    W, H = cfg['res']; fps = cfg.get('fps', 30); n = int(round(cfg['dur'] * fps)); ov = cfg.get('overscan', 1.1)
-    fov = math.degrees(2 * math.atan(36 * H / W / 2 / cfg['lens'])); pf = math.degrees(2 * math.atan(math.tan(math.radians(fov) / 2) * ov))
-    mid = lerp(cfg['eye0'], cfg['eye1'], 0.5); exp = None
+    W, H = cfg['res']; fps = cfg.get('fps', 30); n = int(round(cfg['dur'] * fps)); ov = cfg.get('overscan', 1.1); exp = None
     for state in ('neutral', 'red'):
+        c = cam(cfg, state)
+        fov = math.degrees(2 * math.atan(36 * H / W / 2 / c['lens'])); pf = math.degrees(2 * math.atan(math.tan(math.radians(fov) / 2) * ov))
+        mid = lerp(c['eye0'], c['eye1'], 0.5)
         rgb, z = stitch(cfg, state)
-        pl = plate2d.Plate(rgb[..., :3].astype(np.float32), z, eng(mid), eng(cfg['tgt']), pf)
-        if exp is None: exp = P.auto_exposure(rgb, cfg.get('env', 'interior'), cfg.get('exposure', 1.0))
-        e_state = exp * (cfg.get('red_exposure', 1.0) if state == 'red' else 1.0)
+        pl = plate2d.Plate(rgb[..., :3].astype(np.float32), z, eng(mid), eng(c['tgt']), pf)
+        e_state = P.auto_exposure(rgb, cfg.get('env', 'interior'), cfg.get('exposure', 1.0)) if state == 'neutral' else (exp or 1.0) * cfg.get('red_exposure', 1.0)
+        exp = exp or e_state
         fr = os.path.join(outdir, f"{cfg['key']}_{state}_frames"); os.makedirs(fr, exist_ok=True)
         for i in range(n):
             acc = None
             for sub in (-0.25, 0.25):
                 u = ease(min(1, max(0, (i + 0.5 + sub * 0.5) / n)))
-                img, dep, hole = pl.view(eng(lerp(cfg['eye0'], cfg['eye1'], u)), eng(cfg['tgt']), fov, W, H)
+                img, dep, hole = pl.view(eng(lerp(c['eye0'], c['eye1'], u)), eng(c['tgt']), fov, W, H)
                 acc = img if acc is None else acc + img
             img = acc / 2
             g = cfg.get('grade_red' if state == 'red' else 'grade')

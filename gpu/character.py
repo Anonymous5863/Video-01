@@ -339,7 +339,7 @@ def office(A, seed=7, cash=True):
     box('tape', (-0.55, dy + 0.12, dz + 0.055), (0.03, 0.335, 0.088), red)
     # warm practical (banker's lamp): the prop is optional; its light always plays, from just off-frame right when hidden
     lx, ly = 0.55, dy - 0.05
-    if A.get('lamp_prop', False):
+    if A.get('lamp_prop') == 'banker':
         cyl('lamp_base', (lx, ly, dz + 0.012), 0.08, 0.025, brass); cyl('lamp_stem', (lx, ly + 0.02, dz + 0.2), 0.008, 0.38, brass)
         shade = mat('shade', (0.02, 0.22, 0.08), 0.12, coat=0.8)
         bpy.ops.mesh.primitive_cylinder_add(vertices=64, radius=0.075, depth=0.36, location=(lx, ly - 0.06, dz + 0.36), rotation=(0, math.radians(90), 0))
@@ -350,7 +350,27 @@ def office(A, seed=7, cash=True):
         bisect = bmesh.ops.bisect_plane(bm, geom=bm.verts[:] + bm.edges[:] + bm.faces[:], plane_co=(0, 0, 0), plane_no=(1, 0, 0), clear_outer=True)
         bm.to_mesh(s.data); bm.free()
         for p in s.data.polygons: p.use_smooth = True
-    ob['lamp'] = light('lamp_bulb', 'POINT', (lx + (0 if A.get('lamp_prop', False) else 0.55), ly - 0.12, dz + 0.42), 22, (1.0, 0.62, 0.30), size=0.05)
+    if A.get('lamp_prop') == 'cone':      # black enamel desk lamp: weighted base, two-section arm, cone shade aimed at the papers
+        enamel = mat('enamel', (0.015, 0.015, 0.016), 0.28, coat=0.6); chrome = mat('chrome', (0.8, 0.8, 0.8), 0.15, metal=1.0)
+        bx, by = 0.62, dy + 0.05
+        cyl('lamp_base', (bx, by, dz + 0.015), 0.075, 0.03, enamel); cyl('lamp_knuckle', (bx, by, dz + 0.04), 0.012, 0.03, chrome)
+        p0 = V((bx, by, dz + 0.05)); p1 = V((bx + 0.02, by - 0.04, dz + 0.36)); p2 = V((bx - 0.12, by - 0.14, dz + 0.46))
+        for a_, b_ in ((p0, p1), (p1, p2)):
+            d_ = b_ - a_; mid = (a_ + b_) / 2
+            bpy.ops.mesh.primitive_cylinder_add(vertices=24, radius=0.007, depth=d_.length, location=mid)
+            arm_ = bpy.context.active_object; arm_.rotation_mode = 'QUATERNION'; arm_.rotation_quaternion = d_.to_track_quat('Z', 'Y'); arm_.data.materials.append(chrome)
+        cyl('lamp_joint', tuple(p1), 0.012, 0.025, chrome, rot=(0, 90, 0))
+        aimv = (V((0.15, dy - 0.05, dz)) - p2).normalized()
+        bpy.ops.mesh.primitive_cone_add(vertices=64, radius1=0.085, radius2=0.025, depth=0.16, end_fill_type='NOTHING', location=tuple(p2 + aimv * 0.06))
+        sh_ = bpy.context.active_object; sh_.rotation_mode = 'QUATERNION'; sh_.rotation_quaternion = (-aimv).to_track_quat('Z', 'Y')
+        so_ = sh_.modifiers.new('s', 'SOLIDIFY'); so_.thickness = 0.002; sh_.data.materials.append(enamel)
+        for p_ in sh_.data.polygons: p_.use_smooth = True
+        inner = mat('lamp_inner', (0.9, 0.85, 0.7), 0.4, emit=(1.0, 0.75, 0.45), estr=6.0)
+        bpy.ops.mesh.primitive_uv_sphere_add(radius=0.022, location=tuple(p2 + aimv * 0.07)); bulb_ = bpy.context.active_object; bulb_.data.materials.append(inner)
+        ob['lamp'] = light('lamp_bulb', 'SPOT', tuple(p2 + aimv * 0.09), 30, (1.0, 0.62, 0.30), size=0.02, spot=(105, 0.6))
+        ob['lamp'].rotation_mode = 'QUATERNION'; ob['lamp'].rotation_quaternion = aimv.to_track_quat('-Z', 'Y')
+    else:
+        ob['lamp'] = light('lamp_bulb', 'POINT', (lx + (0 if A.get('lamp_prop') == 'banker' else 0.55), ly - 0.12, dz + 0.42), 22, (1.0, 0.62, 0.30), size=0.05)
     # rotary phone, ashtray with a burning cigarette, glass of tea
     blk = mat('bakelite', (0.012, 0.012, 0.012), 0.18, coat=0.6)
     box('phone_body', (-0.45, dy - 0.22, dz + 0.045), (0.2, 0.22, 0.09), blk, bevel=0.025)
@@ -409,17 +429,19 @@ def set_state(ob, state):
     """neutral: grey overcast daylight through blinds, warm lamp.  red: the same room drowned in red, lamp off, window dark."""
     bpy.context.scene.world.node_tree.nodes['Background'].inputs['Strength'].default_value = 0.0
     if state == 'neutral':
-        ob['sun'].data.energy = 11.0; ob['sun'].data.color = (1.0, 0.93, 0.82); ob['lamp'].data.energy = 26; ob['fill'].data.energy = 22
+        ob['sun'].data.energy = 11.0; ob['sun'].data.color = (1.0, 0.93, 0.82); ob['lamp'].data.energy = 26 if ob['lamp'].data.type == 'POINT' else 35; ob['fill'].data.energy = 22
         ob['key_red'].data.energy = 0; ob['wash_red'].data.energy = 0; ob['rim'].data.energy = 25; ob['rim'].data.color = (1.0, 0.9, 0.78)
         ob['outside'].node_tree.nodes['Principled BSDF'].inputs['Emission Strength'].default_value = 4.0
         ob['outside'].node_tree.nodes['Principled BSDF'].inputs['Emission Color'].default_value = (0.85, 0.9, 1.0, 1)
         ob['haze'].inputs['Color'].default_value = (0.92, 0.92, 0.9, 1); ob['haze'].inputs['Density'].default_value = 0.04
-    else:
-        ob['sun'].data.energy = 2.5; ob['sun'].data.color = (1.0, 0.03, 0.015); ob['lamp'].data.energy = 0; ob['fill'].data.energy = 0
-        ob['key_red'].data.energy = 55; ob['wash_red'].data.energy = 22; ob['rim'].data.energy = 45; ob['rim'].data.color = (1.0, 0.03, 0.015)
-        ob['outside'].node_tree.nodes['Principled BSDF'].inputs['Emission Strength'].default_value = 1.2
-        ob['outside'].node_tree.nodes['Principled BSDF'].inputs['Emission Color'].default_value = (1.0, 0.05, 0.03, 1)
-        ob['haze'].inputs['Color'].default_value = (0.9, 0.5, 0.5, 1); ob['haze'].inputs['Density'].default_value = 0.03
+    else:   # Fern-style reveal: saturated red room, the man carved out by a low red key and a hot rim, little haze
+        ob['sun'].data.energy = 3.0; ob['sun'].data.color = (1.0, 0.10, 0.03); ob['lamp'].data.energy = 0; ob['fill'].data.energy = 0
+        ob['key_red'].data.energy = 45; ob['key_red'].data.color = (1.0, 0.16, 0.06)
+        ob['wash_red'].data.energy = 110; ob['wash_red'].data.color = (1.0, 0.06, 0.01)
+        ob['rim'].data.energy = 90; ob['rim'].data.color = (1.0, 0.22, 0.08)
+        ob['outside'].node_tree.nodes['Principled BSDF'].inputs['Emission Strength'].default_value = 2.0
+        ob['outside'].node_tree.nodes['Principled BSDF'].inputs['Emission Color'].default_value = (1.0, 0.12, 0.04, 1)
+        ob['haze'].inputs['Color'].default_value = (1.0, 0.6, 0.55, 1); ob['haze'].inputs['Density'].default_value = 0.012
 
 
 def camera(eye, tgt, lens=70, fstop=2.0, focus=None, res=(1920, 1080)):
