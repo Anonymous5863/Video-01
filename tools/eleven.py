@@ -156,6 +156,8 @@ def narrate(slug, only=None):
         json.dump(cache, open(cache_p, 'w'), indent=1); json.dump(timings, open(timings_p, 'w'), indent=1)
     left2, _ = credits()
     print(f'done: ~{spent} characters billed | credits left: {left2}')
+    if only is None:  # alignment times run slightly late: re-cut every line at the real silences
+        subprocess.run([sys.executable, os.path.join(os.path.dirname(__file__), 'recut.py'), out], check=True)
 
 
 def audition(slug):
