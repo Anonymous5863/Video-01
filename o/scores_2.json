@@ -1,0 +1,117 @@
+{
+ "2": {
+  "best": 0,
+  "takes": [
+   {
+    "k": 0,
+    "wer": 0.0,
+    "expr": 4.55,
+    "gap": 0.19,
+    "dur": 5.05,
+    "score": 1.562,
+    "hyp": " And with that, one of the strangest places humans have ever built begins to die."
+   },
+   {
+    "k": 1,
+    "wer": 0.0,
+    "expr": 3.72,
+    "gap": 0.37,
+    "dur": 6.52,
+    "score": 1.361,
+    "hyp": " And with that, one of the strangest places humans have ever built begins to die."
+   }
+  ]
+ },
+ "22": {
+  "best": 1,
+  "takes": [
+   {
+    "k": 0,
+    "wer": 0.154,
+    "expr": 4.02,
+    "gap": 0.31,
+    "dur": 5.61,
+    "score": -0.353,
+    "hyp": " On paper, it was a tiny exception, 700 people, a few acres."
+   },
+   {
+    "k": 1,
+    "wer": 0.154,
+    "expr": 5.53,
+    "gap": 0.38,
+    "dur": 5.44,
+    "score": 0.3,
+    "hyp": " On paper it was a tiny exception, 700 people, a few acres."
+   }
+  ]
+ },
+ "42": {
+  "best": 1,
+  "takes": [
+   {
+    "k": 0,
+    "wer": 0.125,
+    "expr": 5.23,
+    "gap": 0.47,
+    "dur": 4.75,
+    "score": 0.142,
+    "hyp": " The alleys were elaborate, if you didn't know the way you could wander for hours."
+   },
+   {
+    "k": 1,
+    "wer": 0.0,
+    "expr": 5.22,
+    "gap": 0.58,
+    "dur": 4.8,
+    "score": 1.658,
+    "hyp": " The alleys were a labyrinth.  If you didn't know the way, you could wander for hours."
+   }
+  ]
+ },
+ "62": {
+  "best": 1,
+  "takes": [
+   {
+    "k": 0,
+    "wer": 0.0,
+    "expr": 4.42,
+    "gap": 0.35,
+    "dur": 11.02,
+    "score": 1.453,
+    "hyp": " The alleys are barely wider than your shoulders.  Above you, hundreds of pipes and cables hide the sky.  Water drips on you constantly,  and the only light is the hum of bare fluorescent tubes."
+   },
+   {
+    "k": 1,
+    "wer": 0.0,
+    "expr": 4.85,
+    "gap": 0.41,
+    "dur": 11.83,
+    "score": 1.731,
+    "hyp": " The alleys are barely wider than your shoulders.  Above you, hundreds of pipes and cables hide the sky.  Water drips on you constantly.  And the only light is the hum of bare fluorescent tubes."
+   }
+  ]
+ },
+ "82": {
+  "best": 0,
+  "takes": [
+   {
+    "k": 0,
+    "wer": 0.111,
+    "expr": 5.31,
+    "gap": 0.4,
+    "dur": 9.27,
+    "score": 0.562,
+    "hyp": " And suddenly, the old argument about the War City didn't matter anymore.  For the first time in nearly a century, both sides wanted the same thing."
+   },
+   {
+    "k": 1,
+    "wer": 0.148,
+    "expr": 6.0,
+    "gap": 0.36,
+    "dur": 9.99,
+    "score": 0.504,
+    "hyp": " And suddenly, the old arguments about the Wall City didn't matter anymore.  For the first time in nearly a century, both sides wanted the same thing."
+   }
+  ]
+ }
+}
