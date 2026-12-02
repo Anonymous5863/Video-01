@@ -1,0 +1,117 @@
+{
+ "11": {
+  "best": 0,
+  "takes": [
+   {
+    "k": 0,
+    "wer": 0.176,
+    "expr": 4.99,
+    "gap": 0.62,
+    "dur": 8.18,
+    "score": -0.488,
+    "hyp": " The answer is one sentence, written by diplomats in 1898 and it was an accident."
+   },
+   {
+    "k": 1,
+    "wer": 0.235,
+    "expr": 4.88,
+    "gap": 0.53,
+    "dur": 8.21,
+    "score": -1.246,
+    "hyp": " The answer is one sentence, written by Dippermatts in 1898, and it was an accident."
+   }
+  ]
+ },
+ "31": {
+  "best": 1,
+  "takes": [
+   {
+    "k": 0,
+    "wer": 0.087,
+    "expr": 5.02,
+    "gap": 0.61,
+    "dur": 10.26,
+    "score": 0.802,
+    "hyp": " Then came a second catastrophe, civil war torchina apart, and hundreds of thousands of  people fled south into Hong Kong, with nothing..."
+   },
+   {
+    "k": 1,
+    "wer": 0.0,
+    "expr": 5.25,
+    "gap": 0.46,
+    "dur": 9.51,
+    "score": 2.051,
+    "hyp": " then came a second catastrophe. Civil War tore China apart, and hundreds of thousands  of people fled south into Hong Kong, with nothing."
+   }
+  ]
+ },
+ "51": {
+  "best": 0,
+  "takes": [
+   {
+    "k": 0,
+    "wer": 0.0,
+    "expr": 6.55,
+    "gap": 0.45,
+    "dur": 7.05,
+    "score": 2.379,
+    "hyp": " Its borders were fixed, every square metre was already taken, and still people kept coming."
+   },
+   {
+    "k": 1,
+    "wer": 0.067,
+    "expr": 5.71,
+    "gap": 0.4,
+    "dur": 6.91,
+    "score": 1.272,
+    "hyp": " Its borders were fixed, every square meter was already taken, and still, people kept coming."
+   }
+  ]
+ },
+ "71": {
+  "best": 1,
+  "takes": [
+   {
+    "k": 0,
+    "wer": 0.0,
+    "expr": 4.46,
+    "gap": 0.62,
+    "dur": 6.77,
+    "score": 1.691,
+    "hyp": " There were hundreds of tiny factories running all day.  Food made here was sold all over Hong Kong."
+   },
+   {
+    "k": 1,
+    "wer": 0.0,
+    "expr": 5.47,
+    "gap": 0.49,
+    "dur": 7.19,
+    "score": 2.189,
+    "hyp": " There were hundreds of tiny factories running all day.  Food made here was sold all over Hong Kong."
+   }
+  ]
+ },
+ "91": {
+  "best": 0,
+  "takes": [
+   {
+    "k": 0,
+    "wer": 0.0,
+    "expr": 5.89,
+    "gap": 0.35,
+    "dur": 7.26,
+    "score": 1.856,
+    "hyp": " Today, where the walled city stood, there's a park, quiet gardens, ponds, pathways."
+   },
+   {
+    "k": 1,
+    "wer": 0.077,
+    "expr": 6.59,
+    "gap": 0.43,
+    "dur": 7.3,
+    "score": 1.204,
+    "hyp": " Today, where the wall city stood, there's a park, quiet gardens, ponds, pathways."
+   }
+  ]
+ }
+}
