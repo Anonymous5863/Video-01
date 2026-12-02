@@ -125,6 +125,24 @@ def facade_material(name,tset='painted_plaster_wall',night=0.5):
     b.ln(b.mix(1.0,src,b.n('ShaderNodeCombineColor').outputs[0] if False else dark,'MULTIPLY'),bsdf.inputs['Base Color'])
     return mat
 
+def cage_material(name):
+    """Rusty steel window cage: wire grid via geometry position, everything between the wires is see-through."""
+    mat,b,bsdf=pbr_material(name,'rusty_metal_02',0.8,True,0.1,0.3)
+    bsdf.inputs['Metallic'].default_value=0.6
+    geo=b.n('ShaderNodeNewGeometry'); sp=b.n('ShaderNodeSeparateXYZ'); b.ln(geo.outputs['Position'],sp.inputs[0])
+    sn=b.n('ShaderNodeSeparateXYZ'); b.ln(geo.outputs['Normal'],sn.inputs[0])
+    ax=b.math('ABSOLUTE',sn.outputs[0]); ay=b.math('ABSOLUTE',sn.outputs[1])
+    # u runs along the face: Blender x for faces facing y, Blender y for faces facing x; v is height (z)
+    u=b.math('ADD',b.math('MULTIPLY',sp.outputs[0],b.math('SUBTRACT',1.0,ax)),b.math('MULTIPLY',sp.outputs[1],b.math('SUBTRACT',1.0,ay)))
+    v=b.math('ADD',sp.outputs[2],b.math('MULTIPLY',b.math('ADD',sp.outputs[0],sp.outputs[1]),b.math('LESS_THAN',b.math('ABSOLUTE',sn.outputs[2]),-1.0)))
+    bu=b.math('LESS_THAN',b.math('FRACT',b.math('MULTIPLY',u,7.0)),0.13); bv=b.math('LESS_THAN',b.math('FRACT',b.math('MULTIPLY',v,7.0)),0.13)
+    frame=b.math('GREATER_THAN',b.math('ABSOLUTE',sn.outputs[2]),0.5)          # top/bottom faces solid
+    wire=b.math('MAXIMUM',b.math('MAXIMUM',bu,bv),frame)
+    tr=b.n('ShaderNodeBsdfTransparent'); ms=b.n('ShaderNodeMixShader'); b.ln(wire,ms.inputs[0]); b.ln(tr.outputs[0],ms.inputs[1]); b.ln(bsdf.outputs[0],ms.inputs[2])
+    for l in [l for l in b.L if l.to_node==b.out]: b.L.remove(l)
+    b.ln(ms.outputs[0],b.out.inputs[0])
+    return mat
+
 def emissive_material(name):
     mat=bpy.data.materials.new(name); b=NB(mat)
     rgb=b.n('ShaderNodeCombineColor'); [b.ln(b.attr(c),rgb.inputs[i]) for i,c in enumerate(('cr','cg','cb'))]
@@ -167,6 +185,7 @@ def materials(night=0.5,window_gain=1.0):
     MATS['tile']=pbr_material('tile','red_brick',0.4,True,0.0,0.3)[0]
     MATS['stone']=pbr_material('stone','granite_tile',0.3,True,0.0,0.3)[0]
     MATS['skin']=simple_material('skin',(0.35,0.22,0.16),0.6)
+    MATS['cage']=cage_material('cage')
 
 def matkey(row):
     m=row[11]
@@ -182,6 +201,7 @@ def matkey(row):
     if m<8.5: return 'tile'
     if m<9.5: return 'stone'
     if m<10.5: return None
+    if 11.5<=m<12.5: return 'cage'
     return 'emit'
 
 _U={}

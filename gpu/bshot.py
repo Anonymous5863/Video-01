@@ -42,7 +42,7 @@ def build_world(job):
     B.reset(); B.materials(night=job.get('night', 0.25), window_gain=job.get('gain', 1.0))
     w = job['world']
     if w in ('kwc', 'kwc_full'):
-        B.add_groups(W.kwc_city(job.get('stage', 1.0)).out(), 'kwc')
+        B.add_groups(W.kwc_city(job.get('stage', 1.0), detail=job.get('detail', 2)).out(), 'kwc')
         if w == 'kwc_full':
             s = W.surroundings(); W.bay_and_airport(s); B.add_groups(s.out(), 'sur')
             Pm, N, hf = W.terrain_mesh(); B.add_groups({}, 't', terrain_mesh=(Pm, N))
@@ -58,7 +58,7 @@ def build_world(job):
         elif w == 'classroom': g, L = W3.classroom(job.get('seed', 4)); g = g.out()
         elif w == 'park': g = W2.park_world(job.get('seed', 9)).out()
         else:
-            g = W.kwc_city(job.get('stage', 1.0), demol=job.get('demol')).out()
+            g = W.kwc_city(job.get('stage', 1.0), demol=job.get('demol'), detail=job.get('detail', 2)).out()
             s2 = W.surroundings(); W.bay_and_airport(s2); B.add_groups(s2.out(), 'sur')
             Pm, N, hf = W.terrain_mesh(); B.add_groups({}, 't', terrain_mesh=(Pm, N))
             if w == 'props': pg, L = W3.street_props(); B.add_groups(pg.out(), 'props')

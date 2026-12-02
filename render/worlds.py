@@ -149,7 +149,7 @@ def add_plane(g,pos,heading,pitch=0.0,scale=1.0,lights=True,t=0):
         g.add('sphere',P(0,6.5,0),(0.7,0.7,0.7),(1,0.2,0.1),3,emit=60*bl)
         g.add('sphere',P(0,-3.5,0),(0.7,0.7,0.7),(1,0.2,0.1),3,emit=60*(1-bl))
 
-def kwc_city(g_stage=1.0, demol=None, lot_lit=None, seed=7, details=True, signs=True, lots=None):
+def kwc_city(g_stage=1.0, demol=None, lot_lit=None, seed=7, details=True, signs=True, lots=None, detail=1):
     """g_stage: 0 shacks ... 1 full towers. demol: fraction removed (0..1) sweeping east->west"""
     lots=lots or kwc_lots(seed)
     g=G()
@@ -187,7 +187,7 @@ def kwc_city(g_stage=1.0, demol=None, lot_lit=None, seed=7, details=True, signs=
             g.add('cyl',(tx,h,tz),(r,rng.uniform(1.2,2.2),r),(0.38,0.38,0.4) if rng.random()<0.5 else ((0.3,0.34,0.4) if rng.random()<0.5 else (0.4,0.3,0.24)),0)
         if rng.random()<0.55:
             g.add('cube',(x0+rng.random()*w,h,z0+rng.random()*d),(rng.uniform(2,4),2.3,rng.uniform(2,4)),(0.33,0.31,0.29),0)
-        for k in range(rng.integers(1,5)):
+        for k in range(rng.integers(4,13) if detail>=2 else rng.integers(1,5)):
             ax=x0+rng.random()*w; az=z0+rng.random()*d; ah=rng.uniform(2.5,5.5)
             g.add('cube',(ax,h,az),(0.06,ah,0.06),(0.25,0.25,0.26),0)
             for j in range(rng.integers(2,5)):
@@ -200,6 +200,31 @@ def kwc_city(g_stage=1.0, demol=None, lot_lit=None, seed=7, details=True, signs=
             for fl_ in range(1,F):   # floor ledges
                 if nx: g.add('cube',(cx+nx*(w/2+0.07),fl_*2.9-0.06,cz),(0.14,0.12,d+0.12),tuple(np.array(L['col'])*0.82),0,seed=0.31)
                 else: g.add('cube',(cx,fl_*2.9-0.06,cz+nz*(d/2+0.07)),(w+0.12,0.12,0.14),tuple(np.array(L['col'])*0.82),0,seed=0.32)
+            if detail >= 2 and F >= 3:   # photoreal pass: per-window cages (wire mesh), AC units, laundry, on a window grid
+                cols = max(1, int(span / 2.4))
+                for fl in range(1, F):
+                    for c in range(cols):
+                        along = (c + 0.5) / cols * span - span / 2
+                        r = rng.random()
+                        bx = cx + nx * (w / 2) + (0 if nx else along); bz = cz + nz * (d / 2) + (along if nx else 0)
+                        if r < 0.55:
+                            cw = rng.uniform(1.5, 2.1); ch = rng.uniform(1.6, 2.1); dep = rng.uniform(0.35, 0.6)
+                            ox, oz = nx * (dep / 2 + 0.01), nz * (dep / 2 + 0.01)
+                            g.add('cube', (bx + ox, fl * 2.9 + 0.45, bz + oz), (dep if nx else cw, ch, cw if nx else dep), (0.3, 0.32, 0.3), 12, seed=rng.random())
+                            g.add('cube', (bx + ox, fl * 2.9 + 0.4, bz + oz), (dep if nx else cw, 0.06, cw if nx else dep), tuple(np.array(L['col']) * 0.7), 0, seed=0.35)
+                            for q in range(rng.integers(0, 3)):   # clutter inside the cage
+                                qs = rng.uniform(0.2, 0.45); qa = rng.uniform(-cw / 2.5, cw / 2.5)
+                                g.add('cube', (bx + ox + (0 if nx else qa), fl * 2.9 + 0.43, bz + oz + (qa if nx else 0)), (qs, qs * rng.uniform(0.6, 1.6), qs), tuple(rng.uniform(0.15, 0.7, 3)), 0, seed=rng.random())
+                        if rng.random() < 0.33:
+                            ax_ = bx + nx * 0.3 + (0 if nx else rng.uniform(-0.6, 0.6)); az_ = bz + nz * 0.3 + (rng.uniform(-0.6, 0.6) if nx else 0)
+                            g.add('cube', (ax_, fl * 2.9 + 0.05, az_), (0.5 if nx else 0.75, 0.48, 0.75 if nx else 0.5), (0.72, 0.71, 0.68), 0, seed=rng.random())
+                        if rng.random() < 0.12:
+                            lp = 1.6; ex = nx * (w / 2 + lp / 2 + 0.3); ez = nz * (d / 2 + lp / 2 + 0.3)
+                            g.add('cube', (cx + ex + (0 if nx else along), fl * 2.9 + 1.9, cz + ez + (along if nx else 0)), (lp if nx else 0.04, 0.04, 0.04 if nx else lp), (0.3, 0.3, 0.3), 0, seed=0.33)
+                            for q in range(3):
+                                off = (q - 1) * 0.45
+                                g.add('cube', (cx + ex + (off * nx if nx else along + off), fl * 2.9 + 1.45, cz + ez + (along + off if nx else off * nz)), (0.03 if nx else 0.38, 0.85, 0.38 if nx else 0.03), tuple(rng.uniform(0.25, 0.9, 3)), 0, seed=0.34)
+                continue
             for k in range(int(span*F/15) if F>=2 else 0):
                 fl=rng.integers(1,F); along=rng.uniform(-span/2,span/2)*0.8
                 px=cx+nx*(w/2+0.35)+(0 if nx else along); pz=cz+nz*(d/2+0.35)+(along if nx else 0)
