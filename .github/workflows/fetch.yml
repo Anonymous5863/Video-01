@@ -2,7 +2,7 @@ name: fetch-assets
 on:
   push:
     branches: [main]
-    paths: ['fetch/**', '.github/workflows/fetch.yml']
+    paths: ['fetch/fetch.py', '.github/workflows/fetch.yml']
 permissions:
   contents: write
 jobs:
