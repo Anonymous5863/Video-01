@@ -45,7 +45,8 @@ bpy.ops.import_scene.fbx(filepath={fbx!r})
 me = [o for o in bpy.data.objects if o.type == 'MESH'][0]; m = me.data
 names = {{g.index: g.name.split(':')[-1] for g in me.vertex_groups}}
 def cls(n):
-    if n.startswith(('Head', 'Neck')): return 1
+    if n.startswith('Neck'): return 5
+    if n.startswith('Head'): return 1
     if 'Hand' in n and 'Fore' not in n: return 1
     if n.startswith(('LeftFoot', 'RightFoot', 'LeftToe', 'RightToe')): return 4
     if n.startswith(('LeftUpLeg', 'RightUpLeg', 'LeftLeg', 'RightLeg')): return 3
@@ -53,17 +54,19 @@ def cls(n):
 vc = np.zeros(len(m.vertices), np.int32); vz = np.array([v.co.z for v in m.vertices])
 for v in m.vertices:
     vc[v.index] = cls(names[max(v.groups, key=lambda g: g.weight).group]) if v.groups else 2
-S = {S}; mk = {{k: np.zeros((S, S), np.uint8) for k in (1, 2, 3, 4)}}; uv = m.uv_layers.active.data; p46 = np.percentile(vz, 46)
+S = {S}; mk = {{k: np.zeros((S, S), np.uint8) for k in (1, 2, 3, 4, 5)}}; uv = m.uv_layers.active.data; p46 = np.percentile(vz, 46)
+nz = vz[vc == 5]; cut = np.percentile(nz, 72) if len(nz) else -1e9
 for p in m.polygons:
     cs = [vc[i] for i in p.vertices]; c = max(set(cs), key=cs.count)
     if c == 2 and 3 in cs: c = 3 if np.mean([vz[i] for i in p.vertices]) < p46 else 2
+    if c == 5 and np.mean([vz[i] for i in p.vertices]) < cut: c = 2     # lower neck -> high jacket collar (hides the scan's collar seam)
     cv2.fillPoly(mk[c], [np.array([[uv[l].uv[0] * S, (1 - uv[l].uv[1]) * S] for l in p.loop_indices], np.int32)], 255)
 for k, a in mk.items(): cv2.imwrite({masks!r} + f'/mask{{k}}.png', a)
 '''
     subprocess.run([sys.executable, '-c', code], check=True)
     d0 = np.asarray(Image.open(texp).convert('RGB').resize((S, S), Image.LANCZOS)).astype(np.float32) / 255; L = d0 @ LUM
-    raw = {k: cv2.imread(f'{masks}/mask{k}.png', 0) for k in (1, 2, 3, 4)}
-    head = cv2.GaussianBlur(raw[1].astype(np.float32) / 255, (0, 0), 1.2)
+    raw = {k: cv2.imread(f'{masks}/mask{k}.png', 0) for k in (1, 2, 3, 4, 5)}
+    head = cv2.GaussianBlur(((raw[1] > 0) | (raw[5] > 0)).astype(np.float32), (0, 0), 1.2)
     reg = lambda k: cv2.GaussianBlur(cv2.dilate(raw[k], np.ones((9, 9), np.uint8)).astype(np.float32) / 255, (0, 0), 1.5) * (1 - head)
     o_ = d0.copy()
     o_ = recolor(o_, L, reg(2), (0.25, 0.215, 0.17), float(np.median(L[raw[2] > 0])), 1.35)

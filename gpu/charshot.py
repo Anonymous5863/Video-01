@@ -28,8 +28,9 @@ def build(cfg, state):
     P = cfg['person']; look = 'down' if state == 'neutral' else 'camera'
     if P['kind'] == 'scan': arm, body = C.import_scan(P['fbx'], P['tex'], P.get('height', 1.70))
     else: arm, body = C.import_person(P['fbx'], P['tex'])
-    po = cfg.get('pose', {}); C.pose_seated(arm, look=look, ua=tuple(po.get('ua', (0.2, -0.3, -0.95))), la=tuple(po.get('la', (-0.4, -0.9, -0.1))))
+    po = cfg.get('pose', {}); C.pose_seated(arm, look=look, ua=tuple(po.get('ua', (0.2, -0.3, -0.95))), la=tuple(po.get('la', (-0.4, -0.9, -0.1))), ha=tuple(po.get('ha', (-0.3, -0.95, -0.12))))
     C.seat(arm, po.get('seat', 0.47))
+    if P.get('collar'): C.collar(arm, body, drop=P.get('collar_drop', 0.01))
     ob = C.office(dict(tex=cfg['office_tex'], haze=cfg.get('haze', 0.05)), cash=cfg.get('cash', True)); C.set_state(ob, state)
     head = C.bone_world(arm, 'head'); face = (head.x, head.y - 0.08, head.z + 0.08)
     W, H = cfg['res']; ov = cfg.get('overscan', 1.1); ps = cfg.get('plate_scale', 1.0)

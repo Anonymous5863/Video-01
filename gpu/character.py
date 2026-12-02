@@ -6,6 +6,7 @@ Usage (inside bpy):  build(cfg); set_state('neutral'|'red'); camera(...)
 Blender coordinates here: Z up, the sitter faces -Y, desk in front of him, window behind him.
 """
 import math, os, random
+import numpy as np
 import bpy, mathutils
 from mathutils import Vector, Matrix
 
@@ -220,7 +221,7 @@ def curl(arm, side, deg=18):
     _upd()
 
 
-def pose_seated(arm, look='down', hands='desk', ua=(0.20, -0.30, -0.95), la=(-0.40, -0.9, -0.10)):
+def pose_seated(arm, look='down', hands='desk', ua=(0.20, -0.30, -0.95), la=(-0.40, -0.9, -0.10), ha=(-0.30, -0.95, -0.12)):
     """Seated at a desk, forearms resting on it. look: 'down' (reading the file) or 'camera' (the reveal)."""
     for pb in arm.pose.bones: pb.matrix_basis = Matrix.Identity(4)
     _upd()
@@ -230,11 +231,38 @@ def pose_seated(arm, look='down', hands='desk', ua=(0.20, -0.30, -0.95), la=(-0.
     for s, x in (('l', 1), ('r', -1)):
         aim(arm, f'upperarm_{s}', (ua[0] * x, ua[1], ua[2]))
         aim(arm, f'lowerarm_{s}', (la[0] * x, la[1], la[2]))
-        aim(arm, f'hand_{s}', (-0.30 * x, -0.95, -0.12))
-        curl(arm, s, 22)
+        aim(arm, f'hand_{s}', (ha[0] * x, ha[1], ha[2]))
+        curl(arm, s, 22 if arm.get('rig', 'rp') == 'rp' else 6)
     if look == 'down': turn(arm, 'neck', (1, 0, 0), 9); turn(arm, 'head', (1, 0, 0), 14)
     else: turn(arm, 'neck', (1, 0, 0), 3); turn(arm, 'head', (1, 0, 0), -4)
     _upd()
+
+
+def collar(arm, body, col=(0.78, 0.77, 0.73), h=0.045, drop=0.01):
+    """Fitted shirt collar band at the base of the neck (covers the scan's ragged clothing/skin seam)."""
+    _upd(); nb = bone_world(arm, 'neck'); hd = bone_world(arm, 'head')
+    ax = (hd - nb).normalized(); c0 = nb - ax * drop
+    dg = body.evaluated_get(bpy.context.evaluated_depsgraph_get()); me = dg.to_mesh(); mw = body.matrix_world
+    rs = []
+    for v in me.vertices:
+        p = mw @ v.co; d = p - c0; t = d.dot(ax)
+        if 0.02 < t < 0.05:
+            rr = (d - ax * t).length
+            if rr < 0.11: rs.append(rr)
+    dg.to_mesh_clear()
+    r = min(0.075, max(0.05, float(np.median(rs)) + 0.006)) if rs else 0.062
+    print('collar radius', round(r, 3), 'from', len(rs), 'verts')
+    bpy.ops.mesh.primitive_cylinder_add(vertices=64, radius=r + 0.004, depth=h, end_fill_type='NOTHING', location=c0 + ax * (h * 0.35))
+    ob = bpy.context.active_object; ob.name = 'collar'; ob.rotation_mode = 'QUATERNION'; ob.rotation_quaternion = ax.to_track_quat('Z', 'Y')
+    ob.scale = (1.0, 1.08, 1.0)                                    # necks are a little deeper than wide
+    sol = ob.modifiers.new('s', 'SOLIDIFY'); sol.thickness = 0.003; sol.offset = 1.0
+    bv = ob.modifiers.new('b', 'BEVEL'); bv.width = 0.0012; bv.segments = 2
+    m = mat('collar', col, 0.75); nz = m.node_tree.nodes.new('ShaderNodeTexNoise'); nz.inputs['Scale'].default_value = 600
+    bp = m.node_tree.nodes.new('ShaderNodeBump'); bp.inputs['Strength'].default_value = 0.05
+    m.node_tree.links.new(nz.outputs['Fac'], bp.inputs['Height']); m.node_tree.links.new(bp.outputs['Normal'], m.node_tree.nodes['Principled BSDF'].inputs['Normal'])
+    ob.data.materials.append(m)
+    for p in ob.data.polygons: p.use_smooth = True
+    return ob
 
 
 def seat(arm, seat_h=0.47):
@@ -309,19 +337,20 @@ def office(A, seed=7, cash=True):
     for i in range(7):
         box(f'stack{i}', (-0.55 + R.uniform(-0.02, 0.02), dy + 0.12, dz + 0.01 + i * 0.012), (0.25, 0.33, 0.011), manila if i % 2 else paper, rot=(0, 0, R.uniform(-5, 5)))
     box('tape', (-0.55, dy + 0.12, dz + 0.055), (0.03, 0.335, 0.088), red)
-    # banker's lamp (green glass shade, brass), camera-right
+    # warm practical (banker's lamp): the prop is optional; its light always plays, from just off-frame right when hidden
     lx, ly = 0.55, dy - 0.05
-    cyl('lamp_base', (lx, ly, dz + 0.012), 0.08, 0.025, brass); cyl('lamp_stem', (lx, ly + 0.02, dz + 0.2), 0.008, 0.38, brass)
-    shade = mat('shade', (0.02, 0.22, 0.08), 0.12, coat=0.8)
-    bpy.ops.mesh.primitive_cylinder_add(vertices=64, radius=0.075, depth=0.36, location=(lx, ly - 0.06, dz + 0.36), rotation=(0, math.radians(90), 0))
-    s = bpy.context.active_object; s.name = 'lamp_shade'; s.data.materials.append(shade); s.scale = (0.55, 1, 1)
-    bm_ = s.modifiers.new('solid', 'SOLIDIFY'); bm_.thickness = 0.004
-    import bmesh
-    bm = bmesh.new(); bm.from_mesh(s.data); bmesh.ops.delete(bm, geom=[v for v in bm.verts if v.co.y < -0.01 and False], context='VERTS')
-    bisect = bmesh.ops.bisect_plane(bm, geom=bm.verts[:] + bm.edges[:] + bm.faces[:], plane_co=(0, 0, 0), plane_no=(1, 0, 0), clear_outer=True)
-    bm.to_mesh(s.data); bm.free()
-    for p in s.data.polygons: p.use_smooth = True
-    ob['lamp'] = light('lamp_bulb', 'POINT', (lx, ly - 0.08, dz + 0.31), 22, (1.0, 0.62, 0.30), size=0.03)
+    if A.get('lamp_prop', False):
+        cyl('lamp_base', (lx, ly, dz + 0.012), 0.08, 0.025, brass); cyl('lamp_stem', (lx, ly + 0.02, dz + 0.2), 0.008, 0.38, brass)
+        shade = mat('shade', (0.02, 0.22, 0.08), 0.12, coat=0.8)
+        bpy.ops.mesh.primitive_cylinder_add(vertices=64, radius=0.075, depth=0.36, location=(lx, ly - 0.06, dz + 0.36), rotation=(0, math.radians(90), 0))
+        s = bpy.context.active_object; s.name = 'lamp_shade'; s.data.materials.append(shade); s.scale = (0.55, 1, 1)
+        bm_ = s.modifiers.new('solid', 'SOLIDIFY'); bm_.thickness = 0.004
+        import bmesh
+        bm = bmesh.new(); bm.from_mesh(s.data); bmesh.ops.delete(bm, geom=[v for v in bm.verts if v.co.y < -0.01 and False], context='VERTS')
+        bisect = bmesh.ops.bisect_plane(bm, geom=bm.verts[:] + bm.edges[:] + bm.faces[:], plane_co=(0, 0, 0), plane_no=(1, 0, 0), clear_outer=True)
+        bm.to_mesh(s.data); bm.free()
+        for p in s.data.polygons: p.use_smooth = True
+    ob['lamp'] = light('lamp_bulb', 'POINT', (lx + (0 if A.get('lamp_prop', False) else 0.55), ly - 0.12, dz + 0.42), 22, (1.0, 0.62, 0.30), size=0.05)
     # rotary phone, ashtray with a burning cigarette, glass of tea
     blk = mat('bakelite', (0.012, 0.012, 0.012), 0.18, coat=0.6)
     box('phone_body', (-0.45, dy - 0.22, dz + 0.045), (0.2, 0.22, 0.09), blk, bevel=0.025)
@@ -335,12 +364,12 @@ def office(A, seed=7, cash=True):
     cyl('teaglass', (-0.22, dy - 0.3, dz + 0.05), 0.032, 0.1, gl)
     tea = mat('tea', (0.35, 0.12, 0.02), 0.05); cyl('tea', (-0.22, dy - 0.3, dz + 0.035), 0.029, 0.065, tea)
     if cash:   # the reveal: bundles of HK$100 notes half out of an envelope
-        note = mat('note', (0.55, 0.18, 0.12), 0.7); env = mat('envelope', (0.70, 0.58, 0.38), 0.8)
+        note = mat('note', (0.24, 0.10, 0.08), 0.8); env = mat('envelope', (0.70, 0.58, 0.38), 0.8)
         box('envelope', (0.22, dy + 0.12, dz + 0.012), (0.24, 0.13, 0.02), env, rot=(0, 0, 12))
         for i in range(4):
-            box(f'cash{i}', (0.25 + i * 0.03, dy + 0.08 - i * 0.012, dz + 0.016 + i * 0.006), (0.16, 0.075, 0.012), note, rot=(0, 0, 18 + i * 6))
+            box(f'cash{i}', (0.25 + i * 0.03, dy + 0.08 - i * 0.012, dz + 0.016 + i * 0.006), (0.15, 0.072, 0.007), note, rot=(0, 0, 18 + i * 6), bevel=0.0015)
         bnd = mat('band', (0.85, 0.82, 0.7), 0.6)
-        for i in range(4): box(f'band{i}', (0.25 + i * 0.03, dy + 0.08 - i * 0.012, dz + 0.017 + i * 0.006), (0.025, 0.078, 0.0135), bnd, rot=(0, 0, 18 + i * 6))
+        for i in range(4): box(f'band{i}', (0.25 + i * 0.03, dy + 0.08 - i * 0.012, dz + 0.017 + i * 0.006), (0.022, 0.0735, 0.0078), bnd, rot=(0, 0, 18 + i * 6))
     # chair: high-backed dark leather
     lea = mat('leather', (0.06, 0.035, 0.025), 0.42, coat=0.2, nrm=T + '/leather_red_02/leather_red_02_nor_gl.jpg', scale=3.0)
     box('chair_back', (0, 0.30, 0.95), (0.56, 0.12, 0.85), lea, bevel=0.05, rot=(-8, 0, 0))
