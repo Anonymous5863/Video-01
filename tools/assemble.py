@@ -81,6 +81,31 @@ for i, (t0n, k) in enumerate(narr):
         pic_end = seg['t1'] if seg else start + 3.0                                  # picture: red only for the character's shot
         snd_end = narr[i + 2][0] if i + 2 < len(narr) else total                     # sound: eerie bed runs on under the next line
         red_t[k] = (start, pic_end, snd_end)
+# Fern-style captions: a name/place/date in a monospace face inside a thin blue frame, typed on at first mention
+CAPTIONS = CFG.get('captions', {
+    '001': [('Kowloon Walled City, Hong Kong', 'A patch')], '018': [('Kowloon, 1948', 'In 1948')],
+    '021': [('14K  /  Sun Yee On', 'The 14K')], '022': [('154 drug dens', 'one hundred and fifty-four drug')],
+    '026': [('Jackie Pullinger', 'Jackie Pullinger')], '029': [('Goko', 'Goko')],
+    '032': [('Ch. Supt. Peter Godber', 'Chief Superintendent')], '035': [('ICAC, 1974', 'anti-corruption')],
+    '037': [('Lui Lok', 'Lui Lok')], '047': [('Kai Tak Airport', 'Kai Tak')], '069': [('Jackie Chan', 'Jackie Chan')],
+    '070': [('Crime Story (1993)', 'Crime Story')], '071': [('23 March 1993', 'twenty-third')], '073': [('The Yamen', 'The yamen')]})
+caps = []
+for t0n, k in narr:
+    for txt, word in CAPTIONS.get(k, []):
+        i = T[k]['text'].find(word); frac = max(0.0, i / max(1, len(T[k]['text']))) if i >= 0 else 0.0
+        caps.append((t0n + T[k]['dur'] * frac - 0.15, txt))
+FONT_M = os.path.join(ROOT, 'render', 'fonts', 'JetBrainsMono-Regular.ttf')
+_capcache = {}
+def caption_layer(txt, n):
+    key = (txt, n)
+    if key not in _capcache:
+        f = ImageFont.truetype(FONT_M, int(H * 0.034)); im = Image.new('RGBA', (W, H), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
+        x0, y0 = int(W * 0.245), int(H * 0.715); px, py = int(H * 0.012), int(H * 0.008)
+        bw = d.textlength(txt, font=f); asc, desc = f.getmetrics()
+        d.rectangle([x0 - px, y0 - py, x0 + bw + px, y0 + asc + desc + py], fill=(8, 10, 22, 70), outline=(84, 104, 255, 255), width=max(2, H // 400))
+        d.text((x0, y0), txt[:n], font=f, fill=(242, 242, 245, 255))
+        _capcache[key] = np.asarray(im).astype(np.float32) / 255.0
+    return _capcache[key]
 if os.environ.get('LIMIT_SEC'): total = min(total, float(os.environ['LIMIT_SEC']))
 print(f'timeline: {total/60:.2f} min, {len(segs)} picture segments, {len(narr)} narration lines')
 json.dump(dict(total=total, segs=segs, narr=narr), open(OUT.rsplit('.', 1)[0] + '_timeline.json', 'w'), indent=1)
@@ -144,6 +169,12 @@ for fi in range(NF):
             if abs(tt - tr) < 0.14:                                                      # 4 frames of RGB-split glitch on the hit
                 sh = 18 if int(tt * FPS) % 2 else -12
                 img = np.dstack([np.roll(img[..., 0], sh, 1), img[..., 1], np.roll(img[..., 2], -sh, 1)])
+    for (tc, txt) in caps:
+        if tc <= tt <= tc + 3.6:
+            u = tt - tc; n = min(len(txt), int(u / 0.035) + 1)                          # typed on, ~28 characters per second
+            a = min(1.0, u / 0.12) * min(1.0, (tc + 3.6 - tt) / 0.35)
+            L_ = caption_layer(txt, n); al = L_[..., 3:4] * a
+            img = img * (1 - al) + L_[..., 2::-1] * 255 * al
     if tt < 1.2: img *= tt / 1.2                                                     # fade up from black
     ff.stdin.write(np.clip(img, 0, 255).astype(np.uint8).tobytes())
     if fi % 900 == 0: print(f'  picture {tt/60:.1f}/{total/60:.1f} min', flush=True)
