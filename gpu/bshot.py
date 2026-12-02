@@ -165,7 +165,8 @@ def render_plate_job(job, out, dev, part=None):
     if os.environ.get('KWC_PHASE') != 'B': build_world(job)
     W, H = job.get('res', [1920, 1080]); fps = job.get('fps', 30); n = max(1, int(round(job.get('dur', 4.0) * fps)))
     ps = job.get('plate_scale', 2.0); ov = job.get('overscan', 1.25)
-    e0, t0c, f0 = cam_at(job, 0.5)                               # mid-move camera: smallest parallax error both ways
+    e0, t0c, f0 = cam_at(job, job.get('plate_at', 0.5))         # mid-move camera by default: smallest parallax error both ways
+    if job.get('plate_cam'): e0, t0c, f0 = job['plate_cam']        # or a fixed plate camera (re-film an existing plate with a new move)
     pf = math.degrees(2 * math.atan(math.tan(math.radians(f0) / 2) * ov))
     lo, hi = (0, n) if not part else (n * part[0] // part[1], n * (part[0] + 1) // part[1]); tag = f'.p{part[0]:03d}' if part else ''
     plate_exr = os.path.join(out, job['key'] + '_plate.exr')
@@ -216,7 +217,30 @@ def render_plate_job(job, out, dev, part=None):
         except Exception: pass
         sc.render.filepath = plate_exr; tr = time.time()
         safe_render(sc, dev); print(f"{job['key']} plate {int(W*ps*ov)}x{int(H*ps*ov)} in {time.time()-tr:.0f}s", flush=True)
-    rgb, z, _ = X.beauty_depth(plate_exr); pl = plate2d.Plate(rgb.astype(np.float32), z, e0, t0c, pf)
+    rgb, z, _ = X.beauty_depth(plate_exr)
+    if job.get('dof'):   # lens blur scatters depth: remove the speckle (near samples sprinkled into blurred background)
+        zc = np.minimum(z.astype(np.float32), 30000.0)
+        for _ in range(3): zc = cv2.medianBlur(zc, 5)
+        z = np.where(z > 29999, z, zc)
+    pl = plate2d.Plate(rgb.astype(np.float32), z, e0, t0c, pf)
+    eyes = [cam_at(job, u)[0] for u in np.linspace(0, 1, 9)]
+    pure_rot = all(np.linalg.norm(np.asarray(e) - np.asarray(e0)) < 1e-6 for e in eyes)
+    if pure_rot:   # the eye never moves: every frame is an exact 2D resample of the plate (no depth, no holes, no DOF edge errors)
+        pr, pu, pfw = plate2d.basis(e0, t0c)[1:]; Fp = plate2d.focal(pf, Hp); src = rgb[..., :3].astype(np.float32)
+        yy, xx = np.mgrid[0:H, 0:W].astype(np.float32)
+        def rot_view(e, t, f):
+            _, r, u_, fw = plate2d.basis(e, t); F = plate2d.focal(f, H)
+            d = ((xx + 0.5 - W / 2) / F)[..., None] * r + (-(yy + 0.5 - H / 2) / F)[..., None] * u_ + fw
+            cz = d @ pfw; mx = (d @ pr) / cz * Fp + Wp / 2 - 0.5; my = -(d @ pu) / cz * Fp + Hp / 2 - 0.5
+            mx, my = mx.astype(np.float32), my.astype(np.float32)
+            im = cv2.remap(src, mx, my, cv2.INTER_LANCZOS4, borderMode=cv2.BORDER_REFLECT)
+            dz = cv2.remap(zsrc, mx, my, cv2.INTER_NEAREST, borderMode=cv2.BORDER_REFLECT)    # depth for rain/fog occlusion
+            return np.maximum(im, 0), dz
+        zsrc = np.minimum(z.astype(np.float32), 30000.0)
+        class _RotPlate:
+            def view(self, e, t, f, W_, H_):
+                im, dz = rot_view(e, t, f); return im, dz, 0.0
+        pl = _RotPlate(); print(f"{job['key']}: static eye -> exact 2D resample path", flush=True)
     pp = dict(job.get('post', {})); fog = pp.get('fog'); fog = (tuple(fog[0]), fog[1], 0) if fog else None
     pp['exposure'] = P.auto_exposure(rgb, job['env'], pp.get('exposure', 1.0)); print(f"{job['key']} auto exposure x{pp['exposure']:.2f}", flush=True)
     fr = os.path.join(out, job['key'] + tag + '_frames'); os.makedirs(fr, exist_ok=True); times = []; holes = []
