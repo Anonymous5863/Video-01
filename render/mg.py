@@ -482,3 +482,171 @@ MG={'k_counter':shot_counter,'k_scale':shot_pitches,'k_answer':shot_doc_macro,'m
     'm_split':lambda t,d:shot_split(t,d,0),'m_split2':lambda t,d:shot_split(t,d,1),'m_1941':shot_1941,'m_canton':shot_canton,
     'm_1984':lambda t,d:shot_1984(t,d,1),'m_1984b':lambda t,d:shot_1984(t,d,1),'m_1984c':lambda t,d:shot_1984(t,d,2),
     'c_counter':shot_counter,'density':shot_popchart,'density2':shot_bignum,'density3':lambda t,d:shot_ratio(t,d,0),'density4':lambda t,d:shot_ratio(t,d,1)}
+
+# ================= v7 story graphics =================
+GOLDC=(255,214,150); BLUE=(120,190,255)
+def arc_pts(p0, p1, bend=0.18, n=96):
+    (x0, y0), (x1, y1) = p0, p1; mx, my = (x0 + x1) / 2, (y0 + y1) / 2
+    dx, dy = x1 - x0, y1 - y0; cx, cy = mx - dy * bend, my + dx * bend * 0 - abs(dx) * bend
+    s = np.linspace(0, 1, n)[:, None]
+    return (1 - s) ** 2 * np.array([x0, y0]) + 2 * (1 - s) * s * np.array([cx, cy]) + s * s * np.array([x1, y1])
+def glow_line(img, P, col, k=1.0, w=3):
+    if k <= 0 or len(P) < 2: return None
+    m = max(2, int(len(P) * min(1, k))); Q = P[:m]
+    ov = np.zeros((H, W), np.float32); cv2.polylines(ov, [np.round(Q * 16).astype(np.int32)], False, 1.0, w, cv2.LINE_AA, 4)
+    g = cv2.GaussianBlur(ov, (0, 0), 7); a = np.clip(ov + g * 0.9, 0, 1)
+    img[:] = img * (1 - a[..., None]) + np.array(col, np.float32) * a[..., None]
+    return Q[-1]
+def world_cam(t, dur, a=(15, 22, 4.6), b=(25, 22, 5.2)):
+    u = easeio(t / dur); lon, lat, z = cam_lerp(a, b, u); return Cam(lon, lat, z)
+CITIES = {'HONG KONG': (114.17, 22.30), 'SINGAPORE': (103.82, 1.35), 'AUSTRALIA': (151.2, -33.87), 'CANADA': (-123.1, 49.28),
+          'UNITED STATES': (-74.0, 40.7), 'BRITAIN': (-0.12, 51.5), 'TAIWAN': (121.56, 25.03)}
+def shot_godber_accounts(t, dur):
+    cam = world_cam(t, dur); img = draw_map(cam, t=t)
+    order = ['HONG KONG', 'SINGAPORE', 'AUSTRALIA', 'CANADA', 'UNITED STATES', 'BRITAIN']
+    for i, c in enumerate(order):
+        a = fade_in(t, 0.5 + i * dur * 0.11, 0.5)
+        if a <= 0: continue
+        x, y = cam.pt(*CITIES[c]); marker(img, x, y, t + i * 0.3, GOLDC, 6, alpha=a)
+        blit(img, c, x, y + 34, a, size=18, wght=500)
+    k = ease(min(1, max(0, (t - 0.4) / (dur * 0.7)))); v = int(4400000 * k / 10000) * 10000
+    blit(img, f'HK$ {v:,}', W / 2, 150, 1, size=64, wght=500, serif=True, sp=0)
+    stamp(img, 'CHIEF SUPERINTENDENT PETER GODBER', 'BANK ACCOUNTS IN SIX COUNTRIES · 1973', t)
+    return finish(img, t)
+def shot_flight(t, dur, frm, to, label, sub, via=()):
+    cam = world_cam(t, dur, (60, 30, 4.8), (55, 32, 5.4)); img = draw_map(cam, t=t)
+    pts = [cam.pt(*CITIES[frm])] + [cam.pt(*v) for v in via] + [cam.pt(*CITIES[to])]
+    P = np.concatenate([arc_pts(pts[i], pts[i + 1], 0.12) for i in range(len(pts) - 1)])
+    k = ease(min(1, max(0, (t - 0.6) / (dur * 0.65)))); tip = glow_line(img, P, GOLDC, k)
+    if tip is not None: marker(img, tip[0], tip[1], t, (255, 255, 255), 5, pulse=False)
+    for c in (frm, to):
+        x, y = cam.pt(*CITIES[c]); marker(img, x, y, t, GOLDC, 5, pulse=(c == to and k > 0.98)); blit(img, c, x, y + 30, 0.9, size=16, wght=500)
+    stamp(img, label, sub, t)
+    return finish(img, t)
+def shot_lok(t, dur):
+    cam = world_cam(t, dur, (175, 35, 4.6), (180, 38, 5.0)); img = draw_map(cam, t=t)
+    hk, tw, ca = cam.pt(*CITIES['HONG KONG']), cam.pt(*CITIES['TAIWAN']), cam.pt(CITIES['CANADA'][0] + 360, CITIES['CANADA'][1])
+    k1 = ease(min(1, max(0, (t - 0.8) / (dur * 0.25)))); k2 = ease(min(1, max(0, (t - 0.8 - dur * 0.3) / (dur * 0.4))))
+    glow_line(img, arc_pts(hk, tw, 0.3), GOLDC, k1); glow_line(img, arc_pts(tw, ca, 0.1), GOLDC, k2)
+    for (x, y), lab, a in ((hk, 'HONG KONG', 1), (tw, 'TAIWAN', fade_in(t, 0.8 + dur * 0.22)), (ca, 'CANADA', fade_in(t, 0.8 + dur * 0.68))):
+        marker(img, x, y, t, GOLDC, 5, alpha=a); blit(img, lab, x, y + 30, a, size=16, wght=500)
+    blit(img, 'HK$500,000,000', W / 2, 160, fade_in(t, 0.3), size=70, wght=500, serif=True, sp=0)
+    blit(img, 'THE NICKNAME HONG KONG GAVE HIM', W / 2, 225, fade_in(t, 0.8) * 0.8, size=18, wght=500)
+    stamp(img, 'DETECTIVE SERGEANT LUI LOK', 'NEVER TRIED · NEVER JAILED · DIED IN CANADA, 2010', t)
+    return finish(img, t)
+def shot_kaitak(t, dur):
+    u = easeio(t / dur); lon, lat, z = cam_lerp((114.175, 22.322, 7800), (114.185, 22.325, 9800), u); cam = Cam(lon, lat, z)
+    img = draw_map(cam, t=t, grat=False)
+    thr = (114.1975, 22.3290); rend = (114.2212, 22.3078); chk = (114.1843, 22.3357)
+    rw = np.array([cam.pt(*thr), cam.pt(*rend)]); cv2.line(img, tuple(np.int32(rw[0])), tuple(np.int32(rw[1])), (200, 200, 195), 9, cv2.LINE_AA)
+    blit(img, 'KAI TAK · RUNWAY 13', *(rw.mean(0) + np.array([90, 40])), fade_in(t, 0.4), size=18, wght=500)
+    xk, yk = cam.pt(*KWC); marker(img, xk, yk, t, (230, 90, 70), 8, alpha=fade_in(t, 0.6)); blit(img, 'THE WALLED CITY', xk + 20, yk + 52, fade_in(t, 0.8), size=18, wght=500)
+    xc, yc = cam.pt(*chk); marker(img, xc, yc, t, (255, 160, 60), 6, pulse=False, alpha=fade_in(t, 1.0)); blit(img, 'CHECKERBOARD HILL', xc - 120, yc - 46, fade_in(t, 1.2), size=16, wght=500)
+    start = cam.pt(114.12, 22.338); turn = cam.pt(114.183, 22.3355); final = cam.pt(*thr)
+    leg1 = np.linspace(start, turn, 60); turnarc = arc_pts(turn, final, -0.25, 50); P = np.concatenate([leg1, turnarc])
+    k = ease(min(1, max(0, (t - 1.4) / (dur * 0.6)))); tip = glow_line(img, P, BLUE, k)
+    if tip is not None: marker(img, tip[0], tip[1], t, (255, 255, 255), 6, pulse=False)
+    a = fade_in(t, 1.4 + dur * 0.4); blit(img, '47° TURN', turn[0] + 150, turn[1] - 120, a, size=40, wght=500, serif=True, sp=0); blit(img, 'BELOW 600 FT', turn[0] + 150, turn[1] - 78, a * 0.85, size=16, wght=500)
+    stamp(img, 'THE CHECKERBOARD APPROACH', '36 LANDINGS AND TAKE-OFFS AN HOUR', t)
+    return finish(img, t)
+def shot_taps(t, dur):
+    img = np.zeros((H, W, 3), np.float32) + np.array([12, 14, 18], np.float32)
+    x, y = dots_layout(); X = (360 + x * 1200).astype(np.int32); Y = (300 + y * 455).astype(np.int32)
+    lay = np.zeros((H, W), np.float32); np.add.at(lay, (Y, X), 1.0); lay = cv2.GaussianBlur(lay, (0, 0), 0.9) * 4.0
+    dim = 1 - 0.6 * fade_in(t, dur * 0.35)
+    img += np.array([235, 200, 140], np.float32) * np.clip(lay, 0, 1)[..., None] * dim
+    blit(img, '33,000 PEOPLE', 960, 220, fade_in(t, 0.3), size=28, wght=500)
+    rng = np.random.default_rng(4)
+    for i in range(8):
+        a = fade_in(t, dur * 0.35 + i * 0.25, 0.3)
+        if a > 0: marker(img, 360 + rng.random() * 1200, 300 + rng.random() * 455, t + i * 0.2, BLUE, 9, alpha=a)
+    blit(img, '8 PUBLIC TAPS', 960, 850, fade_in(t, dur * 0.35 + 2.2), size=40, wght=500, serif=True, sp=0, color=(170, 210, 255))
+    stamp(img, 'WATER IN THE WALLED CITY', '1987', t)
+    return finish(img, t)
+def shot_boom(t, dur):
+    img = np.zeros((H, W, 3), np.float32) + np.array([12, 14, 18], np.float32)
+    steps = [('1933', 'FEWER THAN 500'), ('1950', '17,000'), ('1987', '33,000')]
+    seg = dur / 3.0
+    for i, (yr, v) in enumerate(steps):
+        a = fade_in(t, 0.2 + i * seg, 0.5); x = 480 + i * 480
+        blit(img, yr, x, 420, a * 0.8, size=26, wght=500)
+        blit(img, v, x, 520, a, size=64 if i else 44, wght=500, serif=True, sp=0, color=GOLDC if i == 2 else (235, 232, 224))
+        if i: glow_line(img, np.linspace((x - 380, 470), (x - 100, 470), 40), (90, 92, 96), ease(min(1, max(0, (t - i * seg) / 0.6))), 1)
+    blit(img, 'PEOPLE LIVING IN THE WALLED CITY', W / 2, 230, fade_in(t, 0.2), size=22, wght=500)
+    return finish(img, t)
+def shot_bigcount(t, dur, n, label, sub=None, col=(235, 232, 224)):
+    img = np.zeros((H, W, 3), np.float32) + np.array([12, 14, 18], np.float32)
+    k = ease(min(1, max(0, (t - 0.2) / (dur * 0.5)))); v = int(round(n * k))
+    blit(img, f'{v:,}', W / 2, 480, 1, size=190, wght=500, serif=True, sp=0, color=col)
+    blit(img, label, W / 2, 640, fade_in(t, 0.5), size=26, wght=500)
+    if sub: blit(img, sub, W / 2, 690, fade_in(t, 1.0) * 0.7, size=18, wght=500)
+    return finish(img, t)
+def shot_raids(t, dur):
+    img = np.zeros((H, W, 3), np.float32) + np.array([12, 14, 18], np.float32)
+    items = [(3500, 'RAIDS', '+'), (2500, 'ARRESTS', '+'), (1800, 'KILOS OF DRUGS', '')]
+    for i, (n, lab, plus) in enumerate(items):
+        t0 = 0.3 + i * dur * 0.22; k = ease(min(1, max(0, (t - t0) / 1.4))); a = fade_in(t, t0, 0.3)
+        x = 420 + i * 540
+        blit(img, f'{int(n * k):,}{plus if k >= 1 else ""}', x, 500, a, size=96, wght=500, serif=True, sp=0, color=GOLDC if i == 2 else (235, 232, 224))
+        blit(img, lab, x, 600, a, size=22, wght=500)
+    stamp(img, 'THE WALLED CITY RAIDS', '1973–1974', t)
+    return finish(img, t)
+MG.update({
+    'mg_godber': shot_godber_accounts,
+    'mg_godber_flight': lambda t, d: shot_flight(t, d, 'HONG KONG', 'BRITAIN', '8 JUNE 1973 · 2:30 P.M.', 'GODBER BOARDS A FLIGHT OUT'),
+    'mg_pullinger': lambda t, d: shot_flight(t, d, 'BRITAIN', 'HONG KONG', 'JACKIE PULLINGER · 1966', 'ONE-WAY TICKET · HK$100 IN HER POCKET', via=((32.5, 30.0), (79.8, 6.9), (103.8, 1.3))),
+    'mg_lok': shot_lok, 'mg_kaitak': shot_kaitak, 'mg_taps': shot_taps, 'mg_boom': shot_boom, 'mg_raids': shot_raids,
+    'mg_154': lambda t, d: shot_bigcount(t, d, 154, 'DRUG DENS', 'COUNTED BY POLICE IN 1952', (230, 120, 90)),
+    'mg_33000': lambda t, d: shot_bigcount(t, d, 33000, 'PEOPLE', 'ON LESS LAND THAN FOUR FOOTBALL PITCHES'),
+    'mg_27b': lambda t, d: shot_bigcount(t, d, 2700000000, 'HONG KONG DOLLARS', 'TO EMPTY THE WALLED CITY'),
+})
+
+@functools.lru_cache(None)
+def blank_paper(PW=1500, PH=1000):
+    rng = np.random.default_rng(11)
+    base = np.zeros((PH, PW, 3), np.float32) + np.array([224, 212, 186], np.float32)
+    n = cv2.resize(rng.standard_normal((PH // 16, PW // 16)).astype(np.float32), (PW, PH), interpolation=cv2.INTER_CUBIC)
+    f = rng.standard_normal((PH, PW)).astype(np.float32)
+    base += n[..., None] * 8 + f[..., None] * 3
+    yy, xx = np.mgrid[0:PH, 0:PW].astype(np.float32); edge = np.minimum(np.minimum(xx, PW - xx), np.minimum(yy, PH - yy))
+    base *= (0.82 + 0.18 * np.clip(edge / 60, 0, 1))[..., None]                 # darker, aged edges
+    for _ in range(3):                                                           # faint coffee ring / stains
+        cx, cy, r = rng.uniform(0, PW), rng.uniform(0, PH), rng.uniform(60, 160)
+        d = np.abs(np.sqrt((xx - cx) ** 2 + (yy - cy) ** 2) - r); base -= (np.exp(-d / 6) * 14)[..., None] * np.array([0.6, 0.8, 1.0], np.float32)
+    return np.clip(base, 0, 255)
+def shot_card(t, dur, kicker, title, lines, stamp_txt=None):
+    """Case-file card: aged paper, typed lines appearing one by one, optional red stamp; slow push-in."""
+    P = blank_paper(); PH, PW = P.shape[:2]
+    u = easeio(t / dur); s = 1.0 + 0.07 * u; cx, cy = PW / 2, PH / 2
+    M = cv2.getRotationMatrix2D((cx, cy), -1.2 + 0.6 * u, s); M[0, 2] += W / 2 - cx; M[1, 2] += H / 2 - cy
+    img = np.zeros((H, W, 3), np.float32) + np.array([12, 14, 18], np.float32)
+    card = cv2.warpAffine(P, M, (W, H), flags=cv2.INTER_LINEAR, borderValue=(0, 0, 0))
+    mask = cv2.warpAffine(np.ones((PH, PW), np.float32), M, (W, H), flags=cv2.INTER_LINEAR)
+    mask = cv2.GaussianBlur(mask, (0, 0), 1.2)
+    shadow = cv2.GaussianBlur(mask, (0, 0), 30)
+    img = img * (1 - 0.6 * shadow[..., None]); img = img * (1 - mask[..., None]) + card * mask[..., None]
+    ink = (40, 36, 32)
+    blit(img, kicker, W / 2, 250, fade_in(t, 0.2) * 0.8, size=18, wght=600, color=(120, 40, 34))
+    blit(img, title, W / 2, 330, fade_in(t, 0.4), size=54, wght=500, serif=True, sp=0, color=ink)
+    for i, ln in enumerate(lines):
+        blit(img, ln, W / 2, 450 + i * 62, fade_in(t, 1.0 + i * 0.55), size=24, wght=500, color=(60, 56, 50))
+    if stamp_txt:
+        a = fade_in(t, 1.0 + len(lines) * 0.55 + 0.3, 0.15)
+        if a > 0:
+            sc = 1.0 + 0.6 * max(0, 1 - (t - (1.0 + len(lines) * 0.55 + 0.3)) / 0.2)
+            blit(img, stamp_txt, W / 2 + 330, 760, a * 0.85, size=int(44 * sc), wght=700, color=(170, 40, 34))
+    return finish(img, t, grain=6)
+def shot_park(t, dur):
+    p = parts()
+    def hl(t, u): return [([p['main']], (70, 110, 80), 0.5, 0.2)]
+    lab = lambda t, u: [('KOWLOON WALLED CITY PARK', KWC[0], KWC[1] + 0.0042, fade_in(t, 0.8), 22), ('OPENED 1995', KWC[0], KWC[1] + 0.0028, fade_in(t, 1.3) * 0.8, 16)]
+    return hk_view(t, dur, (114.19, 22.33, 5200), (114.1903, 22.3322, 9000), hl, lab, (lambda t, u: [(KWC[0], KWC[1], (140, 220, 150), fade_in(t, 0.5))]))
+MG.update({
+    'mg_court': lambda t, d: shot_card(t, d, 'HONG KONG SUPREME COURT · 1959', 'Re Wong Hon', ['Accused of murder inside the Walled City', 'Claimed Hong Kong had no right to try him'], 'RULING: IT DID'),
+    'mg_card_pullinger': lambda t, d: shot_card(t, d, 'ARRIVED BY BOAT · 1966', 'Jackie Pullinger', ['Age 22 · music graduate', 'One-way ticket · HK$100'], None),
+    'mg_card_icac': lambda t, d: shot_card(t, d, 'FEBRUARY 1974', 'Independent Commission Against Corruption', ['Answers only to the Governor'], 'EST. 1974'),
+    'mg_card_lok': lambda t, d: shot_card(t, d, 'ROYAL HONG KONG POLICE', 'Lui Lok', ['Shoeshiner · rickshaw puller · detective sergeant', 'One of the "Four Great Sergeants"'], 'WANTED'),
+    'mg_500': lambda t, d: shot_bigcount(t, d, 500000000, 'HONG KONG DOLLARS', 'HIS NICKNAME: THE HK$500 MILLION SERGEANT', (255, 214, 150)),
+    'mg_park': shot_park,
+    'mg_yamen': lambda t, d: shot_card(t, d, 'KOWLOON WALLED CITY PARK', 'The Yamen', ['The office the 1898 treaty let China keep', 'The only building they kept'], None),
+})

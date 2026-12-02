@@ -70,7 +70,8 @@ jobs:
           N=$(python3 -c "import json;print(json.load(open('gpu/run.json'))['kaggle_kernels'])")
           A=$(python3 -c "import json;print(json.load(open('gpu/run.json'))['kaggle_accel'])")
           EXTRA=""; case "$MSG" in *"[kcollect]"*) EXTRA="--collect-only";; esac
-          python3 gpu/kaggle/launch.py /tmp/jobs.json "$N" /tmp/gout/kaggle --accel "$A" $EXTRA; echo "launch exit $?"
+          PFX=$(python3 -c "import json;print(json.load(open('gpu/run.json')).get('kaggle_prefix','kwc-render'))")
+          python3 gpu/kaggle/launch.py /tmp/jobs.json "$N" /tmp/gout/kaggle --accel "$A" --prefix "$PFX" $EXTRA; echo "launch exit $?"
           ls -laR /tmp/gout | head -60
       - uses: actions/upload-artifact@v4
         if: always()

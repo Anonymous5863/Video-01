@@ -134,7 +134,22 @@ def render_plate_job(job, out, dev, part=None):
                 max_hole_pct=round(100 * max(holes), 3) if holes else 0, total_s=round(time.time() - t0, 1), device=dev)
 
 
+def render_mg_job(job, out):
+    import importlib, cv2
+    os.environ.setdefault('VROOT', B.PKG); sys.path.insert(0, B.PKG); mg = importlib.import_module('mg')
+    fn = mg.MG[job['mg']]; fps = job.get('fps', 30); n = int(round(job['dur'] * fps)); t0 = time.time()
+    fr = os.path.join(out, job['key'] + '_frames'); os.makedirs(fr, exist_ok=True)
+    for i in range(n):
+        img = fn(i / fps, job['dur']); cv2.imwrite(os.path.join(fr, f'{i:05d}.png'), img[..., ::-1])
+    tmp = os.path.join(out, job['key'] + '.tmp.mp4')
+    subprocess.run([ffmpeg(), '-y', '-v', 'error', '-framerate', str(fps), '-i', os.path.join(fr, '%05d.png'), '-c:v', 'libx264', '-preset', 'slow',
+                    '-crf', '14', '-pix_fmt', 'yuv420p', tmp], check=True)
+    os.replace(tmp, os.path.join(out, job['key'] + '.mp4')); shutil.rmtree(fr)
+    return dict(key=job['key'], mode='mg', frames=n, total_s=round(time.time() - t0, 1))
+
+
 def render_job(job, out, dev, part=None):
+    if job.get('mode') == 'mg': return render_mg_job(job, out)
     if job.get('mode') == 'plate': return render_plate_job(job, out, dev, part)
     t0 = time.time(); build_world(job); tb = time.time() - t0
     sc = bpy.context.scene
@@ -149,6 +164,10 @@ def render_job(job, out, dev, part=None):
         ob.keyframe_insert('location', frame=i + 1); ob.keyframe_insert('rotation_quaternion', frame=i + 1)
         ob.data.keyframe_insert('lens', frame=i + 1)
     sc.frame_start, sc.frame_end = 1, n; sc.render.fps = fps
+    if job.get('planes'):
+        import scenes
+        for k, pl in enumerate(job['planes']):
+            root = scenes.airliner(f'plane{k}', pl.get('scale', 1.0)); scenes.fly(root, pl['path'], n, pl.get('bank', 25.0))
     sc.render.use_motion_blur = job.get('mblur', 0.5) > 0
     sc.render.motion_blur_shutter = job.get('mblur', 0.5)
     sc.render.use_persistent_data = True
@@ -183,6 +202,13 @@ def render_job(job, out, dev, part=None):
             vec = X.vectors(exr)
             if vec is not None: rgb = P.vector_blur(rgb, vec, job.get('mblur', 0.5))
         if i == 0 and job.get('plate', True) and not tag: shutil.copy(exr, os.path.join(out, job['key'] + '_plate.exr'))
+        if job.get('flash'):
+            ft = i / fps - job['flash'][0]
+            if 0 <= ft <= job['flash'][1]:
+                f = math.exp(-ft * 2.2) * (1 - math.exp(-ft * 30)); hgt, wid = rgb.shape[:2]
+                yy, xx = np.mgrid[0:hgt, 0:wid].astype(np.float32); r = np.sqrt(((xx - wid * 0.5) / wid) ** 2 + ((yy - hgt * 0.45) / hgt) ** 2)
+                rgb = rgb.copy(); rgb[..., :3] += (np.array([9.0, 4.5, 1.6], np.float32) * f * np.exp(-r * 3.0)[..., None])
+                sh = int(14 * f); rgb = np.roll(rgb, (np.random.randint(-sh, sh + 1), np.random.randint(-sh, sh + 1)), (0, 1)) if sh else rgb
         img = P.finish(rgb, z, job['env'], fog=fog, exposure=pp.get('exposure', 1.0), bloom=pp.get('bloom', 0.35),
                        vig=pp.get('vig', 0.35), grain=pp.get('grain', 0.012), seed=i)
         import cv2; cv2.imwrite(os.path.join(fr, f'{i:05d}.png'), img[..., ::-1])
@@ -201,7 +227,7 @@ def main():
     k, nw = (int(sys.argv[3]), int(sys.argv[4])) if len(sys.argv) > 4 else (0, 1)
     split_frames = os.environ.get('KWC_SPLIT') == 'frames'   # every worker renders a slice of every shot
     if split_frames:  # animated shots: every worker renders a slice; plate shots: whole shot to one worker
-        plates = [j for j in jobs if j.get('mode') == 'plate']; anim = [j for j in jobs if j.get('mode') != 'plate']
+        plates = [j for j in jobs if j.get('mode') in ('plate', 'mg')]; anim = [j for j in jobs if j.get('mode') not in ('plate', 'mg')]
         mine = [j for i, j in enumerate(plates) if i % nw == k] + anim
     else:
         mine = [j for i, j in enumerate(jobs) if i % nw == k]
@@ -210,8 +236,11 @@ def main():
         print('GPU expected but Cycles found none: refusing to burn GPU quota on CPU', flush=True); sys.exit(5)
     log = []
     for j in mine:
+        if j.get('mode') == 'mg':
+            r = render_job(j, out, dev); log.append(r); print('DONE', json.dumps(r), flush=True)
+            json.dump(log, open(os.path.join(out, f'log_{k}.json'), 'w'), indent=1); continue
         B.reset(); WORLD_CACHE.clear(); build_world(j); dev = setup_gpu()
-        r = render_job(j, out, dev, (k, nw) if split_frames and j.get('mode') != 'plate' else None); log.append(r); print('DONE', json.dumps(r), flush=True)
+        r = render_job(j, out, dev, (k, nw) if split_frames and j.get('mode') not in ('plate', 'mg') else None); log.append(r); print('DONE', json.dumps(r), flush=True)
         json.dump(log, open(os.path.join(out, f'log_{k}.json'), 'w'), indent=1)
 
 

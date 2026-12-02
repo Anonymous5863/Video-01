@@ -1,0 +1,263 @@
+{
+ "edl": {
+  "000": [
+   "B:open_black"
+  ],
+  "001": [
+   "B:open_scale"
+  ],
+  "002": [
+   "B:t_opium"
+  ],
+  "003": [
+   "B:open_count",
+   "M:mg_33000"
+  ],
+  "004": [
+   "B:t_maze"
+  ],
+  "005": [
+   "B:open_law"
+  ],
+  "006": [
+   "B:open_hook"
+  ],
+  "007": [
+   "M:m_world"
+  ],
+  "008": [
+   "M:m_1898",
+   "M:m_split"
+  ],
+  "009": [
+   "M:doc_a"
+  ],
+  "010": [
+   "M:k_answer"
+  ],
+  "011": [
+   "M:m_split2",
+   "B:e_ghost_far"
+  ],
+  "012": [
+   "M:doc_b"
+  ],
+  "013": [
+   "B:m_split",
+   "B:e_announce"
+  ],
+  "014": [
+   "M:m_1941"
+  ],
+  "015": [
+   "B:g_cap"
+  ],
+  "016": [
+   "B:g_grow",
+   "B:t_after"
+  ],
+  "017": [
+   "M:mg_boom"
+  ],
+  "018": [
+   "M:m_canton"
+  ],
+  "019": [
+   "B:e_final3",
+   "B:g_roof2"
+  ],
+  "020": [
+   "B:t_vacuum"
+  ],
+  "021": [
+   "B:t_rulers"
+  ],
+  "022": [
+   "M:mg_154",
+   "B:t_count"
+  ],
+  "023": [
+   "M:mg_court",
+   "B:t_court"
+  ],
+  "024": [
+   "B:p_door"
+  ],
+  "025": [
+   "M:mg_pullinger"
+  ],
+  "026": [
+   "M:mg_card_pullinger",
+   "B:g_alley"
+  ],
+  "027": [
+   "B:p_inside",
+   "B:g_maze"
+  ],
+  "028": [
+   "B:p_goko"
+  ],
+  "029": [
+   "B:p_protect"
+  ],
+  "030": [
+   "B:p_stay"
+  ],
+  "031": [
+   "B:t_corrupt",
+   "B:t_corrupt2"
+  ],
+  "032": [
+   "B:t_godber",
+   "M:mg_godber"
+  ],
+  "033": [
+   "M:mg_godber_flight"
+  ],
+  "034": [
+   "B:t_protest"
+  ],
+  "035": [
+   "M:mg_card_icac",
+   "B:t_icac"
+  ],
+  "036": [
+   "B:l_bigger"
+  ],
+  "037": [
+   "M:mg_card_lok",
+   "B:l_lok"
+  ],
+  "038": [
+   "M:mg_500"
+  ],
+  "039": [
+   "M:mg_lok"
+  ],
+  "040": [
+   "B:l_never"
+  ],
+  "041": [
+   "M:mg_raids",
+   "B:t_raids"
+  ],
+  "042": [
+   "B:t_after2"
+  ],
+  "043": [
+   "B:t_takeover"
+  ],
+  "044": [
+   "B:g_up"
+  ],
+  "045": [
+   "B:g_grow2",
+   "B:g_roof"
+  ],
+  "046": [
+   "B:g_cap2"
+  ],
+  "047": [
+   "B:g_jet",
+   "B:k_roar"
+  ],
+  "048": [
+   "B:g_jet2"
+  ],
+  "049": [
+   "M:mg_kaitak",
+   "B:k_turn"
+  ],
+  "050": [
+   "B:k_tv"
+  ],
+  "051": [
+   "B:k_busy"
+  ],
+  "052": [
+   "B:k_roar2"
+  ],
+  "053": [
+   "B:g_alley2"
+  ],
+  "054": [
+   "B:w_water"
+  ],
+  "055": [
+   "B:w_wells"
+  ],
+  "056": [
+   "M:mg_taps"
+  ],
+  "057": [
+   "B:w_post"
+  ],
+  "058": [
+   "B:g_maze2",
+   "B:g_maze"
+  ],
+  "059": [
+   "B:g_density"
+  ],
+  "060": [
+   "B:g_roof3",
+   "B:g_roof2b"
+  ],
+  "061": [
+   "B:e_tease"
+  ],
+  "062": [
+   "M:m_1984",
+   "B:e_deal"
+  ],
+  "063": [
+   "M:m_1984c"
+  ],
+  "064": [
+   "B:e_count"
+  ],
+  "065": [
+   "M:mg_27b",
+   "B:e_empty"
+  ],
+  "066": [
+   "B:e_ghost"
+  ],
+  "067": [
+   "B:e_myth"
+  ],
+  "068": [
+   "B:e_heist",
+   "B:e_heist2"
+  ],
+  "069": [
+   "B:e_jackie"
+  ],
+  "070": [
+   "B:e_bang"
+  ],
+  "071": [
+   "B:e_wreck",
+   "B:e_wreck2"
+  ],
+  "072": [
+   "M:mg_park"
+  ],
+  "073": [
+   "M:mg_yamen"
+  ],
+  "074": [
+   "B:e_final"
+  ],
+  "075": [
+   "B:e_final3"
+  ]
+ },
+ "stings": {
+  "0": "B:k_roar",
+  "1": "B:e_ghost_far",
+  "2": "B:t_opium",
+  "3": "B:k_tv",
+  "4": "B:e_wreck2"
+ }
+}
