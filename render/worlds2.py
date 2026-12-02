@@ -158,26 +158,26 @@ def park_world(seed=9):
 def alley_world(kind='normal', length=140, seed=3, people=6, pz=(-135,-64)):
     """corridor along -z from z=0. returns group and light list"""
     rng=np.random.default_rng(seed); g=G(); lights=[]
-    z=0.0; w=1.7
+    z=0.0; w=1.7; segi=0
     g.add('cube',(0,-0.2,-length/2),(8,0.2,length+20),(0.2,0.2,0.2),2)
     while z>-length:
-        seg=rng.uniform(4,9)
+        seg=rng.uniform(4,9); segi+=1
         for side in (-1,1):
             if rng.random()<0.12:  # side opening (dark passage)
                 g.add('cube',(side*(w/2+6),0,z-seg/2),(10,3,seg*0.5),(0.03,0.03,0.03),0)
-                g.add('cube',(side*(w/2+4),2.6,z-seg/2),(8,40,seg),(0.4,0.39,0.37),1,seed=rng.random(),lit=0.6)
+                g.add('cube',(side*(w/2+4+0.015*(segi%2)),2.6,z-seg/2),(8,40,seg),(0.4,0.39,0.37),1,seed=rng.random(),lit=0.6)
                 continue
             col=tuple(np.array((0.42,0.41,0.38))*rng.uniform(0.65,1.1))
-            g.add('cube',(side*(w/2+4),0,z-seg/2),(8,42,seg+0.02),col,1,seed=rng.random(),lit=0.55)
+            g.add('cube',(side*(w/2+4+0.015*(segi%2)),0,z-seg/2),(8,42,seg+0.04),col,1,seed=rng.random(),lit=0.55)
             # door / gate recess
             if rng.random()<0.6:
                 dz=z-rng.uniform(1,seg-1)
-                g.add('cube',(side*(w/2+0.02),0,dz),(0.06,2.1,1.0),(0.06,0.06,0.07) if rng.random()<0.5 else (0.2,0.22,0.25),0)
+                g.add('cube',(side*(w/2-0.03),0.004,dz),(0.06,2.1,1.0),(0.06,0.06,0.07) if rng.random()<0.5 else (0.2,0.22,0.25),0)
                 if kind in ('dentist',) and rng.random()<0.8:
-                    g.add('cube',(side*(w/2+0.03),0.6,dz),(0.04,1.4,0.9),(1.0,0.85,0.6),3,emit=0.45)
+                    g.add('cube',(side*(w/2-0.075),0.6,dz),(0.02,1.4,0.9),(1.0,0.85,0.6),3,emit=0.45)
             # wall-mounted boxes, meters
             for k in range(rng.integers(0,3)):
-                g.add('cube',(side*(w/2+0.1),rng.uniform(1.4,2.4),z-rng.uniform(0,seg)),(0.2,rng.uniform(0.2,0.6),rng.uniform(0.2,0.5)),(0.35,0.36,0.34),0)
+                g.add('cube',(side*(w/2-0.11),rng.uniform(1.4,2.4),z-rng.uniform(0,seg)),(0.2,rng.uniform(0.2,0.6),rng.uniform(0.2,0.5)),(0.35,0.36,0.34),0)
         # pipes along corridor (span segment)
         for k in range(rng.integers(3,7)):
             x=rng.uniform(-w/2+0.1,w/2-0.1); y=rng.uniform(2.5,4.2); r=rng.uniform(0.05,0.18)
@@ -188,7 +188,7 @@ def alley_world(kind='normal', length=140, seed=3, people=6, pz=(-135,-64)):
             g.add('cyl',(-w/2-0.2,y,zz),(0.09,w+0.4,0.09),(0.3,0.3,0.3),0,rot=(math.pi/2,math.pi/2))
         for k in range(rng.integers(3,9)):  # wires
             x=rng.uniform(-w/2,w/2); y=rng.uniform(2.3,3.8)
-            g.add('cyl',(x,y,z),(0.025,seg*1.02,0.025),(0.05,0.05,0.05),0,rot=(math.pi+rng.uniform(-0.25,0.25),math.pi/2+rng.uniform(-0.05,0.05)))
+            g.add('cyl',(x,y,z),(0.03,seg*1.02,0.03),(0.05,0.05,0.05),0,rot=(math.pi+rng.uniform(-0.25,0.25),math.pi/2+rng.uniform(-0.05,0.05)))
         # fluorescent tube
         if rng.random()<0.75:
             side=rng.choice([-1,1]); lz=z-seg/2; ly=2.55
