@@ -72,6 +72,7 @@ for k in keys:
 total = t + 3.0
 segs.append(dict(t0=t, t1=total, clip=None, end=True))
 print(f'timeline: {total/60:.2f} min, {len(segs)} picture segments, {len(narr)} narration lines')
+json.dump(dict(total=total, segs=segs, narr=narr), open(OUT.rsplit('.', 1)[0] + '_timeline.json', 'w'), indent=1)
 missing = sorted({s['clip'] for s in segs if s['clip'] and not clip_path(s['clip'])})
 if missing: print('MISSING CLIPS (shown as black):', missing)
 
