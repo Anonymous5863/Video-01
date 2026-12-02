@@ -5,7 +5,7 @@ on:
 permissions:
   contents: write
 concurrency:
-  group: gpu-farm
+  group: gpu-farm-${{ github.sha }}
   cancel-in-progress: false
 jobs:
   plan:
