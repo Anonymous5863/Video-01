@@ -25,7 +25,7 @@ jobs:
         env:
           LINES: redo.json
           TAG: _redo
-        run: python3 gen.py 0 1 4
+        run: python3 gen.py 0 1 2
       - name: push
         if: always()
         shell: bash {0}
