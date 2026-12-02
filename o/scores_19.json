@@ -1,0 +1,117 @@
+{
+ "19": {
+  "best": 1,
+  "takes": [
+   {
+    "k": 0,
+    "wer": 0.219,
+    "expr": 5.39,
+    "gap": 0.42,
+    "dur": 11.23,
+    "score": -0.567,
+    "hyp": " Then, in 1898, Britain asked for more, a huge stretch of land to the north, on a 99-year  lease.  A week in China had little choice but to sign."
+   },
+   {
+    "k": 1,
+    "wer": 0.219,
+    "expr": 5.29,
+    "gap": 0.46,
+    "dur": 12.03,
+    "score": -0.511,
+    "hyp": " Then, in 1898, Britain asked for more.  A huge stretch of land to the north on a 99-year lease.  A week in China had little choice but to sign."
+   }
+  ]
+ },
+ "39": {
+  "best": 0,
+  "takes": [
+   {
+    "k": 0,
+    "wer": 0.0,
+    "expr": 5.15,
+    "gap": 0.38,
+    "dur": 4.64,
+    "score": 1.889,
+    "hyp": " And when no one is watching a place, someone else always takes over."
+   },
+   {
+    "k": 1,
+    "wer": 0.077,
+    "expr": 4.9,
+    "gap": 0.26,
+    "dur": 4.65,
+    "score": 0.87,
+    "hyp": " And when no one is watching the place, someone else always takes over."
+   }
+  ]
+ },
+ "59": {
+  "best": 0,
+  "takes": [
+   {
+    "k": 0,
+    "wer": 0.25,
+    "expr": 5.35,
+    "gap": 0.45,
+    "dur": 9.17,
+    "score": -0.866,
+    "hyp": " Kaitak's runway sat just to the southeast. Any building over about 14 stories would have  been in the path of landing jets."
+   },
+   {
+    "k": 1,
+    "wer": 0.292,
+    "expr": 5.11,
+    "gap": 0.4,
+    "dur": 7.85,
+    "score": -1.694,
+    "hyp": " Kaitak's runway sat just to the southeast.  Any building over about 14 stored have been in the path of landing jets."
+   }
+  ]
+ },
+ "79": {
+  "best": 1,
+  "takes": [
+   {
+    "k": 0,
+    "wer": 0.176,
+    "expr": 3.32,
+    "gap": 0.47,
+    "dur": 5.78,
+    "score": -1.036,
+    "hyp": " They described the community, a place where people looked after us because no one else would."
+   },
+   {
+    "k": 1,
+    "wer": 0.0,
+    "expr": 5.61,
+    "gap": 0.51,
+    "dur": 6.28,
+    "score": 2.126,
+    "hyp": " They describe the community, a place where people looked after each other because no one  else would."
+   }
+  ]
+ },
+ "99": {
+  "best": 0,
+  "takes": [
+   {
+    "k": 0,
+    "wer": 0.0,
+    "expr": 4.95,
+    "gap": 0.12,
+    "dur": 1.73,
+    "score": 1.859,
+    "hyp": " Sounds like science fiction."
+   },
+   {
+    "k": 1,
+    "wer": 0.5,
+    "expr": 5.15,
+    "gap": 0.12,
+    "dur": 1.49,
+    "score": -4.045,
+    "hyp": " Sounds like suction."
+   }
+  ]
+ }
+}
