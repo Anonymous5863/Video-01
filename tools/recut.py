@@ -8,6 +8,7 @@ import json, sys, subprocess, shutil, re, difflib
 import numpy as np
 from num2words import num2words
 SR = 44100
+DT = 220 / SR   # analysis step: exactly 220 samples (~5 ms), so frame index * DT is exact time
 FF = shutil.which('ffmpeg') or __import__('imageio_ffmpeg').get_ffmpeg_exe()
 
 
@@ -28,8 +29,19 @@ def toks(s):
 
 
 def env_db(a, hop):
-    h = int(hop * SR); n = len(a) // h
+    h = int(round(hop * SR)); n = len(a) // h
     return 20 * np.log10(np.sqrt(np.mean(a[:n * h].reshape(n, h) ** 2, axis=1)) + 1e-7)
+
+
+def centre(db, q, lo, hi, thr, hop=DT):
+    """Put the cut in the middle of the silence it sits in (or the nearest silence, if it landed on sound)."""
+    k = int(0.03 / hop); sm = np.convolve(db, np.ones(k) / k, mode='same'); q0 = q
+    while q > lo + 1 and q0 - q < int(0.8 / hop) and sm[q] > thr: q -= 1   # landed on sound: step back into silence
+    a = q
+    while a > lo + 1 and sm[a - 1] <= thr: a -= 1
+    b = q
+    while b < hi - 1 and sm[b + 1] <= thr: b += 1
+    return (a + b) // 2
 
 
 def main(d):
@@ -59,21 +71,26 @@ def main(d):
             for j in range(i - 1, -1, -1):
                 if j in mp: return heard[mp[j]][2]
             return 0.0
-        db = env_db(a, 0.005); cuts = [0.0]
+        db = env_db(a, DT); cuts = [0.0]
         for li in range(1, len(ks)):
             st, miss = start_of(first[li]); en = end_before(first[li])
             if st is None: raise SystemExit(f'cannot place line {ks[li]}')
-            lo, hi = int(min(en, st) / 0.005), int(max(en, st) / 0.005) + 1
-            q = lo + int(np.argmin(db[lo:hi])) if hi > lo else int(st / 0.005)
-            cuts.append(max(cuts[-1] + 0.3, q * 0.005))
+            nxt_i = len(db) - 1
+            for j in range(li + 1, len(ks)):
+                s2, _ = start_of(first[j])
+                if s2 is not None: nxt_i = int(s2 / DT); break
+            lo, hi = int(min(en, st) / DT), int(max(en, st) / DT) + 1
+            q = lo + int(np.argmin(db[lo:hi])) if hi > lo else int(st / DT)
+            q = centre(db, q, int(cuts[-1] / DT), nxt_i, np.percentile(db, 95) - 35)
+            cuts.append(max(cuts[-1] + 0.3, q * DT))
             if miss: print(f'  line {ks[li]}: first {miss} word(s) not recognised, placed by the next one')
         cuts.append(len(a) / SR)
         thr = np.percentile(db, 95) - 35
         for i, k in enumerate(ks):
             seg = a[int(cuts[i] * SR):int(cuts[i + 1] * SR)]
-            e = env_db(seg, 0.005); on = np.where(e > thr)[0]
+            e = env_db(seg, DT); on = np.where(e > thr)[0]
             if len(on):
-                seg = seg[max(0, int((on[0] * 0.005 - 0.10) * SR)):min(len(seg), int((on[-1] * 0.005 + 0.30) * SR))].copy()
+                seg = seg[max(0, int((on[0] * DT - 0.10) * SR)):min(len(seg), int((on[-1] * DT + 0.30) * SR))].copy()
             f = int(0.012 * SR)
             if len(seg) > 2 * f: seg[:f] *= np.linspace(0, 1, f); seg[-f:] *= np.linspace(1, 0, f)
             wr(f'{d}/{k}.wav', seg); T[k]['dur'] = round(len(seg) / SR, 3)
