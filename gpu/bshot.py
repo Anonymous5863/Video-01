@@ -67,7 +67,54 @@ def ffmpeg():
     import imageio_ffmpeg; return imageio_ffmpeg.get_ffmpeg_exe()
 
 
+def render_plate_job(job, out, dev, part=None):
+    """One path-traced plate (2x output res, with overscan) + depth, then 2.5D camera projection for every frame."""
+    import plate2d, cv2
+    t0 = time.time(); build_world(job); sc = bpy.context.scene
+    W, H = job.get('res', [1920, 1080]); fps = job.get('fps', 30); n = max(1, int(round(job.get('dur', 4.0) * fps)))
+    ps = job.get('plate_scale', 2.0); ov = job.get('overscan', 1.25)
+    e0, t0c, f0 = cam_at(job, 0.5)                               # mid-move camera: smallest parallax error both ways
+    pf = math.degrees(2 * math.atan(math.tan(math.radians(f0) / 2) * ov))
+    lo, hi = (0, n) if not part else (n * part[0] // part[1], n * (part[0] + 1) // part[1]); tag = f'.p{part[0]:03d}' if part else ''
+    plate_exr = os.path.join(out, job['key'] + '_plate.exr')
+    if not os.path.exists(plate_exr):
+        ob = B.camera(e0, t0c, f0, res=(int(W * ps), int(H * ps)), overscan=ov); ob.data.clip_start = job.get('near', 0.05)
+        sc.render.use_motion_blur = False; sc.view_layers[0].use_pass_z = True
+        sc.cycles.samples = job.get('samples', 512); sc.cycles.use_adaptive_sampling = True; sc.cycles.adaptive_threshold = job.get('noise', 0.01)
+        if dev.startswith('OPTIX'):
+            try: sc.cycles.denoiser = 'OPTIX'
+            except Exception: pass
+        ims = sc.render.image_settings
+        try: ims.media_type = 'MULTI_LAYER_IMAGE'
+        except Exception: pass
+        try: ims.file_format = 'OPEN_EXR_MULTILAYER'
+        except Exception: ims.file_format = 'OPEN_EXR'
+        ims.color_depth = '32'; sc.render.filepath = plate_exr; tr = time.time()
+        bpy.ops.render.render(write_still=True); print(f"{job['key']} plate {int(W*ps*ov)}x{int(H*ps*ov)} in {time.time()-tr:.0f}s", flush=True)
+    rgb, z, _ = X.beauty_depth(plate_exr); pl = plate2d.Plate(rgb.astype(np.float32), z, e0, t0c, pf)
+    pp = job.get('post', {}); fog = pp.get('fog'); fog = (tuple(fog[0]), fog[1], 0) if fog else None
+    fr = os.path.join(out, job['key'] + tag + '_frames'); os.makedirs(fr, exist_ok=True); times = []; holes = []
+    for i in range(lo, hi):
+        ti = time.time(); acc = None; dsum = None
+        for sub in (-0.25, 0.25):                                # two sub-frames per frame = natural motion blur
+            u = min(1.0, max(0.0, (i + 0.5 + sub * job.get('mblur', 0.5) * 2) / n)) if n > 1 else 0.0
+            e, t, f = cam_at(job, u); img, dep, hole = pl.view(e, t, f, W, H); holes.append(hole)
+            acc = img if acc is None else acc + img; dsum = dep if dsum is None else np.minimum(dsum, dep)
+        img = acc / 2; dsum = np.where(dsum <= 0, 1e10, dsum)
+        out8 = P.finish(img, dsum, job['env'], fog=fog, exposure=pp.get('exposure', 1.0), bloom=pp.get('bloom', 0.35),
+                        vig=pp.get('vig', 0.35), grain=pp.get('grain', 0.012), seed=i)
+        cv2.imwrite(os.path.join(fr, f'{i:05d}.png'), out8[..., ::-1]); times.append(time.time() - ti)
+        if i % 30 == 0: print(f"{job['key']} frame {i+1}/{n} {times[-1]:.1f}s holes {holes[-1]*100:.2f}%", flush=True)
+    tmp = os.path.join(out, job['key'] + tag + '.tmp.mp4')
+    subprocess.run([ffmpeg(), '-y', '-v', 'error', '-framerate', str(fps), '-start_number', str(lo), '-i', os.path.join(fr, '%05d.png'),
+                    '-c:v', 'libx264', '-preset', 'slow', '-crf', '14', '-pix_fmt', 'yuv420p', tmp], check=True)
+    os.replace(tmp, os.path.join(out, job['key'] + tag + '.mp4')); shutil.rmtree(fr)
+    return dict(key=job['key'], mode='plate', frames=hi - lo, frame_s=round(float(np.mean(times)), 2) if times else 0,
+                max_hole_pct=round(100 * max(holes), 3) if holes else 0, total_s=round(time.time() - t0, 1), device=dev)
+
+
 def render_job(job, out, dev, part=None):
+    if job.get('mode') == 'plate': return render_plate_job(job, out, dev, part)
     t0 = time.time(); build_world(job); tb = time.time() - t0
     sc = bpy.context.scene
     W, H = job.get('res', [1920, 1080]); fps = job.get('fps', 30)
@@ -132,14 +179,18 @@ def main():
     jobs = json.load(open(sys.argv[1])); out = sys.argv[2]; os.makedirs(out, exist_ok=True)
     k, nw = (int(sys.argv[3]), int(sys.argv[4])) if len(sys.argv) > 4 else (0, 1)
     split_frames = os.environ.get('KWC_SPLIT') == 'frames'   # every worker renders a slice of every shot
-    mine = jobs if split_frames else [j for i, j in enumerate(jobs) if i % nw == k]
+    if split_frames:  # animated shots: every worker renders a slice; plate shots: whole shot to one worker
+        plates = [j for j in jobs if j.get('mode') == 'plate']; anim = [j for j in jobs if j.get('mode') != 'plate']
+        mine = [j for i, j in enumerate(plates) if i % nw == k] + anim
+    else:
+        mine = [j for i, j in enumerate(jobs) if i % nw == k]
     B.reset(); dev = setup_gpu(); print('DEVICE', dev, flush=True)
     if os.environ.get('KWC_REQUIRE_GPU') == '1' and dev == 'CPU':
         print('GPU expected but Cycles found none: refusing to burn GPU quota on CPU', flush=True); sys.exit(5)
     log = []
     for j in mine:
         B.reset(); WORLD_CACHE.clear(); build_world(j); dev = setup_gpu()
-        r = render_job(j, out, dev, (k, nw) if split_frames else None); log.append(r); print('DONE', json.dumps(r), flush=True)
+        r = render_job(j, out, dev, (k, nw) if split_frames and j.get('mode') != 'plate' else None); log.append(r); print('DONE', json.dumps(r), flush=True)
         json.dump(log, open(os.path.join(out, f'log_{k}.json'), 'w'), indent=1)
 
 
