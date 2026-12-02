@@ -39,13 +39,6 @@ def set_denoiser(sc, dev, gpu=True):
     except Exception: pass
     try: sc.cycles.denoising_use_gpu = bool(gpu and dev != 'CPU')
     except Exception: pass
-    # the denoiser sees albedo + normal (edges and texture survive at far fewer samples), highest prefilter quality
-    for a, v in (('denoising_input_passes', 'RGB_ALBEDO_NORMAL'), ('denoising_prefilter', 'ACCURATE'), ('denoising_quality', 'HIGH')):
-        try: setattr(sc.cycles, a, v)
-        except Exception: pass
-    # fireflies cost the most samples: tame them at the source
-    sc.cycles.sample_clamp_indirect = max(sc.cycles.sample_clamp_indirect, 0) or 10.0; sc.cycles.blur_glossy = 0.6
-    sc.cycles.caustics_reflective = False; sc.cycles.caustics_refractive = False
     if dev == 'CPU' and os.environ.get('KWC_GUIDING') == '1':   # path guiding: measured no gain in our alleys (+16% time), opt-in only
         try:
             sc.cycles.use_guiding = True; sc.cycles.use_surface_guiding = True; sc.cycles.use_volume_guiding = True

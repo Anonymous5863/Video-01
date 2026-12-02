@@ -64,7 +64,7 @@ def pbr_material(name,tset,scale=0.35,tint=True,rough_add=0.0,grime=0.4):
     mat=bpy.data.materials.new(name); b=NB(mat)
     bsdf=b.n('ShaderNodeBsdfPrincipled'); b.ln(bsdf.outputs[0],b.out.inputs[0])
     tc=b.n('ShaderNodeTexCoord'); pos=tc.outputs['Object']
-    T=texset(tset)
+    T=texset(tset) or texset('concrete_floor_02')     # older asset packs: fall back rather than crash
     scale=scale*MAT_SCALE
     col=b.img(T['diff'],pos,scale).outputs[0] if 'diff' in T else None
     if tint:
@@ -175,13 +175,13 @@ MAT_SCALE=1.0
 def materials(night=0.5,window_gain=1.0,mat_scale=1.0):
     global WINDOW_GAIN, MAT_SCALE; WINDOW_GAIN=window_gain; MAT_SCALE=mat_scale
     MATS.clear()
-    MATS['facade']=facade_material('facade','painted_plaster_wall',night)
-    MATS['facade2']=facade_material('facade2','beige_wall_001',night)
-    MATS['facade3']=facade_material('facade3','concrete_floor_worn_001',night)
-    MATS['plain']=pbr_material('plain','concrete_floor_worn_001',0.5,True,0.1,0.75)[0]
-    MATS['plain2']=pbr_material('plain2','painted_plaster_wall',0.5,True,0.08,0.85)[0]
-    MATS['plain3']=pbr_material('plain3','white_plaster_02',0.6,True,0.08,0.9)[0]
-    MATS['metal']=pbr_material('metal','rusty_metal_02',0.6,True,0.0,0.3)[0]
+    MATS['facade']=facade_material('facade','concrete_wall_003',night)          # water-stained render (the KWC look)
+    MATS['facade2']=facade_material('facade2','cracked_concrete_wall',night)    # peeling paint over cracked concrete
+    MATS['facade3']=facade_material('facade3','concrete_layers_02',night)       # board-formed raw concrete
+    MATS['plain']=pbr_material('plain','cracked_concrete_wall',0.5,True,0.05,0.7)[0]       # peeling, cracked render
+    MATS['plain2']=pbr_material('plain2','concrete_wall_003',0.5,True,0.05,0.8)[0]         # water-stained plaster
+    MATS['plain3']=pbr_material('plain3','concrete_layers_02',0.5,True,0.05,0.75)[0]       # board-formed concrete
+    MATS['metal']=pbr_material('metal','rusty_metal_04',0.6,True,0.0,0.3)[0]
     MATS['ground']=pbr_material('ground','asphalt_02',0.12,False,0.0,0.3)[0]
     MATS['emit']=emissive_material('emit'); MATS['sign']=sign_material('sign')
     MATS['water']=water_material('water')
