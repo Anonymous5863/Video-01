@@ -3,7 +3,8 @@ usage: python split.py run.json "kaggle,lightning" SERVICE OUT.json"""
 import json, sys
 cfg = json.load(open(sys.argv[1])); on = [s for s in sys.argv[2].split(',') if s]; me = sys.argv[3]
 jobs = json.load(open(cfg['jobs']))
-pinned = [j for j in jobs if j.get('tier') in on]; jobs = [j for j in jobs if j.get('tier') not in on]
+pinned = [j for j in jobs if j.get('tier') in on]
+jobs = [j for j in jobs if not j.get('tier') or (j.get('tier') not in on and cfg.get('fallback'))]
 cost = lambda j: j.get('dur', 4) * j.get('fps', 30) * j['res'][0] * j['res'][1] * j.get('samples', 128) if 'res' in j else 1
 w = {s: cfg['weights'].get(s, 1.0) for s in on}; load = {s: 0.0 for s in on}; out = {s: [] for s in on}
 if cfg.get('roundrobin'):
