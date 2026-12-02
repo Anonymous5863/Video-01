@@ -1,0 +1,74 @@
+{
+ "73_0": {
+  "best": 1,
+  "takes": [
+   {
+    "k": 0,
+    "wer": 0.0,
+    "expr": 6.25,
+    "gap": 0.41,
+    "dur": 3.97,
+    "score": 2.354,
+    "hyp": " People left their doors open. Everyone knew their neighbours."
+   },
+   {
+    "k": 1,
+    "wer": 0.0,
+    "expr": 6.48,
+    "gap": 0.46,
+    "dur": 4.17,
+    "score": 2.369,
+    "hyp": " People left their doors open. Everyone knew their neighbours."
+   }
+  ],
+  "say": "People left their doors open. Everyone knew their neighbours."
+ },
+ "93_1": {
+  "best": 0,
+  "takes": [
+   {
+    "k": 0,
+    "wer": 0.12,
+    "expr": 5.7,
+    "gap": 0.54,
+    "dur": 9.11,
+    "score": 0.824,
+    "hyp": " a small old building with a tiled roof. The Yarmun, the office of the Qing officials  who were stationed here in 1847."
+   },
+   {
+    "k": 1,
+    "wer": 0.16,
+    "expr": 5.88,
+    "gap": 0.44,
+    "dur": 9.16,
+    "score": 0.426,
+    "hyp": " A small old building with a tiled roof, the Yachman, the office of the Qing officials,  who was stationed here in 1847."
+   }
+  ],
+  "say": "A small, old building with a tiled roof. The yah-mun. The office of the Ching officials who were stationed here in eighteen forty-seven."
+ },
+ "93_2": {
+  "best": 1,
+  "takes": [
+   {
+    "k": 0,
+    "wer": 0.125,
+    "expr": 5.78,
+    "gap": 0.38,
+    "dur": 8.58,
+    "score": 0.707,
+    "hyp": " A small, old building with a tiled roof for Yachamun, the office of the Qing officials  who were stationed here in 1847."
+   },
+   {
+    "k": 1,
+    "wer": 0.125,
+    "expr": 6.1,
+    "gap": 0.48,
+    "dur": 8.73,
+    "score": 0.859,
+    "hyp": " A small, old building with a tiled roof, be a Harmon, the office of the Ching officials  who were stationed here in 1847."
+   }
+  ],
+  "say": "A small, old building with a tiled roof. The yaamen. The office of the Ching officials who were stationed here in eighteen forty-seven."
+ }
+}
