@@ -1,0 +1,61 @@
+name: rescue
+# Re-run the stitch/animate phase on another run's phase-A outputs with the current (self-healing) code.
+on:
+  workflow_dispatch:
+    inputs:
+      run_id: {description: 'run whose github-out-* artifacts to use', required: true}
+      jobs: {description: 'jobs file', required: true, default: 'gpu/jobs/batch6.json'}
+      branch: {description: 'results branch prefix', required: true, default: 'g-batch6r'}
+      runners: {description: 'machines', required: true, default: '38'}
+permissions:
+  contents: write
+  actions: read
+jobs:
+  plan:
+    runs-on: ubuntu-24.04
+    outputs: {idx: '${{ steps.p.outputs.idx }}'}
+    steps:
+      - id: p
+        run: echo "idx=$(python3 -c "print(list(range(int('${{ inputs.runners }}'))))")" >> $GITHUB_OUTPUT
+  animate:
+    needs: plan
+    runs-on: ubuntu-24.04
+    timeout-minutes: 340
+    strategy:
+      fail-fast: false
+      matrix: {idx: '${{ fromJSON(needs.plan.outputs.idx) }}'}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.13'}
+      - uses: actions/download-artifact@v4
+        with: {pattern: 'github-out-*', path: /tmp/tiles, merge-multiple: true, run-id: '${{ inputs.run_id }}', github-token: '${{ github.token }}'}
+      - shell: bash {0}
+        run: |
+          python3 -c "import json;j=json.load(open('${{ inputs.jobs }}'));j=j if isinstance(j,list) else j['jobs'];json.dump([x for x in j if x.get('tier','github')=='github'],open('/tmp/jobs.json','w'))"
+          sudo apt-get update -q > /dev/null 2>&1; sudo apt-get install -y -q ffmpeg > /dev/null 2>&1
+          pip install -q bpy==5.3.0 numpy opencv-python-headless OpenEXR moderngl pillow imageio-ffmpeg
+          git clone -q --depth 1 --single-branch -b assets https://github.com/${{ github.repository }} /tmp/assets
+          ls /tmp/tiles | wc -l
+          KWC_PHASE=B KWC_TILES=/tmp/tiles ASSETS=/tmp/assets/out python3 gpu/bshot.py /tmp/jobs.json /tmp/gout/anim "${{ matrix.idx }}" "${{ inputs.runners }}"; echo "exit $?"
+          cp /tmp/tiles/*.p[0-9][0-9][0-9].mp4 /tmp/gout/anim/ 2>/dev/null || true
+          rm -rf /tmp/gout/anim/*_frames /tmp/gout/anim/*_plate.exr /tmp/gout/anim/heal
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: 'rescue-out-${{ matrix.idx }}', path: /tmp/gout, if-no-files-found: ignore}
+  publish:
+    needs: animate
+    if: always()
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: {pattern: 'rescue-out-*', path: /tmp/all, merge-multiple: true}
+      - shell: bash {0}
+        run: |
+          sudo apt-get update -q > /dev/null 2>&1; sudo apt-get install -y -q ffmpeg > /dev/null 2>&1
+          find /tmp/all -name '*_tile_*.exr' -delete; python3 gpu/join_parts.py /tmp/all; find /tmp/all -size +95M -print -delete
+          git config user.name gpu-bot; git config user.email gpu@example.com
+          B="${{ inputs.branch }}-${{ github.run_id }}"
+          git checkout -q --orphan "$B"; git rm -rq --cached . ; rm -rf out; cp -r /tmp/all out
+          git add out && git commit -qm "rescued results" && git push -f origin HEAD:refs/heads/$B
