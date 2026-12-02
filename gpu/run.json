@@ -1,14 +1,14 @@
 {
- "jobs": "gpu/jobs/gpu_smoke.json",
+ "jobs": "gpu/jobs/speed.json",
  "kaggle_kernels": 1,
- "kaggle_accel": "NvidiaTeslaT4",
+ "kaggle_accel": "NvidiaTeslaT4,NvidiaTeslaP100,NvidiaL4X1",
  "lightning_machine": "T4",
  "weights": {
   "kaggle": 35.0,
   "lightning": 17.0,
   "github": 16.0
  },
- "branch": "g-smoke",
+ "branch": "g-speed",
  "github_runners": 16,
  "roundrobin": true
 }

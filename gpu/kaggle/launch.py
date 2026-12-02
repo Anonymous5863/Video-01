@@ -8,7 +8,8 @@ import os, sys, json, subprocess, time, argparse, shutil
 HERE = os.path.dirname(os.path.abspath(__file__))
 ap = argparse.ArgumentParser()
 ap.add_argument('jobs'); ap.add_argument('n', type=int); ap.add_argument('out')
-ap.add_argument('--accel', default='NvidiaTeslaT4')
+ap.add_argument('--accel', default='NvidiaTeslaT4,NvidiaTeslaP100,NvidiaL4X1')
+ap.add_argument('--queue-min', type=float, default=12)
 ap.add_argument('--wait-min', type=float, default=330)
 ap.add_argument('--collect-only', action='store_true')
 ap.add_argument('--prefix', default='kwc-render')
@@ -32,18 +33,21 @@ def k(*args, check=True):
     return r.stdout + r.stderr
 
 
-if not a.collect_only:
-    tpl = open(os.path.join(HERE, 'kernel_template.py')).read()
-    for i, b in enumerate(buckets):
-        if not b: continue
+accels = a.accel.split(','); acc_i = {}; pushed_at = {}
+tpl = open(os.path.join(HERE, 'kernel_template.py')).read()
+def push(i, b, ai=0):
         d = f'/tmp/kernel_{i}'; shutil.rmtree(d, ignore_errors=True); os.makedirs(d)
         code = tpl.replace('__REPO__', repo).replace('__SHA__', sha).replace('__JOBS__', json.dumps(b))
         open(f'{d}/render.py', 'w').write(code)
         json.dump(dict(id=slugs[i], title=f'{a.prefix}-{i}', code_file='render.py', language='python', kernel_type='script',
                        is_private=True, enable_gpu=True, enable_internet=True, dataset_sources=[], competition_sources=[],
                        kernel_sources=[]), open(f'{d}/kernel-metadata.json', 'w'))
-        k('kernels', 'push', '-p', d, '--accelerator', a.accel)
-        print('pushed', slugs[i], [j['key'] for j in b], flush=True)
+        k('kernels', 'push', '-p', d, '--accelerator', accels[ai])
+        acc_i[i] = ai; pushed_at[i] = time.time()
+        print('pushed', slugs[i], 'on', accels[ai], [j['key'] for j in b], flush=True)
+if not a.collect_only:
+    for i, b in enumerate(buckets):
+        if b: push(i, b)
 
 done = set(); t0 = time.time(); os.makedirs(a.out, exist_ok=True)
 active = [i for i, b in enumerate(buckets) if b]
@@ -55,6 +59,8 @@ while len(done) < len(active) and time.time() - t0 < a.wait_min * 60:
         lg = subprocess.run(['kaggle', 'kernels', 'logs', slugs[i]], capture_output=True, text=True).stdout
         tail = [l for l in lg.splitlines() if 'frame' in l or 'DONE' in l or 'DEVICE' in l or 'rror' in l or 'setup' in l][-3:]
         print(f'  [{slugs[i]}] {round((time.time()-t0)/60,1)} min', *tail, sep='\n    ', flush=True)
+        if 'queued' in s and not a.collect_only and time.time() - pushed_at.get(i, time.time()) > a.queue_min * 60 and acc_i.get(i, 0) + 1 < len(accels):
+            print(f'  {slugs[i]} still queued on {accels[acc_i[i]]}: failing over', flush=True); push(i, buckets[i], acc_i[i] + 1); continue
         if 'complete' in s or 'error' in s or 'cancel' in s:
             od = os.path.join(a.out, f'k{i}'); os.makedirs(od, exist_ok=True)
             k('kernels', 'output', slugs[i], '-p', od, check=False)
