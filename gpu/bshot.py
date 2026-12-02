@@ -133,6 +133,8 @@ def main():
     k, nw = (int(sys.argv[3]), int(sys.argv[4])) if len(sys.argv) > 4 else (0, 1)
     mine = [j for i, j in enumerate(jobs) if i % nw == k]
     B.reset(); dev = setup_gpu(); print('DEVICE', dev, flush=True)
+    if os.environ.get('KWC_REQUIRE_GPU') == '1' and dev == 'CPU':
+        print('GPU expected but Cycles found none: refusing to burn GPU quota on CPU', flush=True); sys.exit(5)
     log = []
     for j in mine:
         B.reset(); WORLD_CACHE.clear(); build_world(j); dev = setup_gpu()

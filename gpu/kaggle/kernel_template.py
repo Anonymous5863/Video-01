@@ -26,8 +26,9 @@ json.dump(JOBS, open(f'{TMP}/jobs.json', 'w'))
 print('setup', round(time.time() - t0), 's', flush=True)
 
 # one Blender process per GPU so both T4s stay saturated
-ngpu = max(1, len([l for l in subprocess.run('nvidia-smi -L', shell=True, capture_output=True, text=True).stdout.splitlines() if l.startswith('GPU')]))
-env = dict(os.environ, ASSETS=f'{TMP}/assets/out', KWC_PKG=f'{TMP}/code/render')
+found = len([l for l in subprocess.run('nvidia-smi -L', shell=True, capture_output=True, text=True).stdout.splitlines() if l.startswith('GPU')])
+ngpu = max(1, found)
+env = dict(os.environ, ASSETS=f'{TMP}/assets/out', KWC_PKG=f'{TMP}/code/render', KWC_REQUIRE_GPU='1' if found else '0')
 procs = []
 for g in range(ngpu):
     e = dict(env, CUDA_VISIBLE_DEVICES=str(g))

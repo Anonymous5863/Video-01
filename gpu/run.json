@@ -1,2 +1,14 @@
-{"jobs": "gpu/jobs/gpu_smoke.json", "kaggle_kernels": 1, "kaggle_accel": "NvidiaTeslaT4", "lightning_machine": "T4",
- "weights": {"kaggle": 1.0, "lightning": 1.0}, "branch": "g-smoke"}
+{
+ "jobs": "gpu/jobs/gpu_smoke.json",
+ "kaggle_kernels": 1,
+ "kaggle_accel": "NvidiaTeslaT4",
+ "lightning_machine": "T4",
+ "weights": {
+  "kaggle": 35.0,
+  "lightning": 17.0,
+  "github": 16.0
+ },
+ "branch": "g-smoke",
+ "github_runners": 16,
+ "roundrobin": true
+}
