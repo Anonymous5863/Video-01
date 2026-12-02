@@ -1,0 +1,26 @@
+name: fetch-assets
+on:
+  push:
+    branches: [main]
+    paths: ['fetch/**', '.github/workflows/fetch.yml']
+permissions:
+  contents: write
+jobs:
+  fetch:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - name: fetch
+        working-directory: fetch
+        run: python3 fetch.py
+      - name: push
+        if: always()
+        shell: bash {0}
+        run: |
+          cp -r fetch/out /tmp/out
+          find /tmp/out -size +95M -print -delete
+          git config user.name fetch-bot; git config user.email fetch@example.com
+          git checkout --orphan assets; git rm -rq --cached .
+          rm -rf out && cp -r /tmp/out out && git add out && git commit -qm assets
+          git push -f origin HEAD:refs/heads/assets
