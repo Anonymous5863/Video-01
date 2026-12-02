@@ -1,0 +1,357 @@
+{
+ "textures": [
+  "laminate_floor_02",
+  "wood_table_001",
+  "concrete_floor_worn_001",
+  "beige_wall_001",
+  "oak_veneer_01",
+  "wood_table_worn",
+  "asphalt_02",
+  "marble_01",
+  "painted_plaster_wall",
+  "metal_plate",
+  "weathered_brown_planks",
+  "green_metal_rust",
+  "wood_cabinet_worn_long",
+  "rust_coarse_01",
+  "white_plaster_02",
+  "rough_wood",
+  "rusty_metal_02",
+  "concrete_floor_02",
+  "rock_face_03",
+  "red_brick",
+  "floor_tiles_06",
+  "granite_tile",
+  "brown_planks_03",
+  "synthetic_wood",
+  "wood_planks_dirt",
+  "aerial_asphalt_01",
+  "planks_brown_10",
+  "wood_floor_deck"
+ ],
+ "hdris": {
+  "kloofendal_48d_partly_cloudy_puresky": [
+   "outdoor",
+   "skies",
+   "nature",
+   "midday",
+   "partly cloudy",
+   "high contrast",
+   "natural light",
+   "pure skies",
+   "pure skies"
+  ],
+  "brown_photostudio_02": [
+   "urban",
+   "studio",
+   "indoor",
+   "artificial light",
+   "natural light",
+   "medium contrast",
+   "bed",
+   "studio",
+   "fluorescent",
+   "window",
+   "couch",
+   "chair",
+   "photo",
+   "table",
+   "kitchen",
+   "fridge",
+   "backplates"
+  ],
+  "moonless_golf": [
+   "outdoor",
+   "skies",
+   "nature",
+   "night",
+   "clear",
+   "medium contrast",
+   "natural light",
+   "artificial light",
+   "grass",
+   "golf",
+   "stars",
+   "milky way",
+   "field"
+  ],
+  "lilienstein": [
+   "outdoor",
+   "skies",
+   "nature",
+   "sunrise-sunset",
+   "partly cloudy",
+   "medium contrast",
+   "natural light",
+   "sun",
+   "grass",
+   "field",
+   "forest",
+   "meadow"
+  ],
+  "studio_small_09": [
+   "medium contrast",
+   "indoor",
+   "urban",
+   "artificial light",
+   "studio",
+   "umbrella",
+   "softbox",
+   "infinity",
+   "lamp",
+   "studio",
+   "photo"
+  ],
+  "dikhololo_night": [
+   "outdoor",
+   "nature",
+   "night",
+   "clear",
+   "low contrast",
+   "natural light",
+   "bush",
+   "grass",
+   "road",
+   "safari",
+   "tree",
+   "veld",
+   "milky way",
+   "stars",
+   "astronomy"
+  ],
+  "satara_night": [
+   "outdoor",
+   "skies",
+   "nature",
+   "clear",
+   "night",
+   "high contrast",
+   "artificial light",
+   "stars",
+   "tree",
+   "lamp",
+   "milky way",
+   "galaxy",
+   "hut"
+  ],
+  "the_sky_is_on_fire": [
+   "outdoor",
+   "skies",
+   "urban",
+   "sunrise-sunset",
+   "partly cloudy",
+   "medium contrast",
+   "natural light",
+   "twilight",
+   "rail",
+   "promenade",
+   "path",
+   "ocean",
+   "wave",
+   "backplates"
+  ],
+  "studio_small_08": [
+   "low contrast",
+   "indoor",
+   "urban",
+   "artificial light",
+   "studio",
+   "umbrella",
+   "softbox",
+   "infinity",
+   "lamp",
+   "studio",
+   "photo"
+  ],
+  "kloppenheim_02": [
+   "outdoor",
+   "skies",
+   "nature",
+   "night",
+   "clear",
+   "high contrast",
+   "natural light",
+   "dark",
+   "stars",
+   "moon",
+   "galaxy"
+  ],
+  "studio_small_03": [
+   "indoor",
+   "urban",
+   "studio",
+   "high contrast",
+   "artificial light",
+   "lamp",
+   "studio",
+   "photo",
+   "umbrella"
+  ],
+  "spruit_sunrise": [
+   "outdoor",
+   "skies",
+   "nature",
+   "sunrise-sunset",
+   "clear",
+   "high contrast",
+   "natural light",
+   "tree",
+   "sun",
+   "grass",
+   "path",
+   "field",
+   "park",
+   "mist",
+   "power line"
+  ]
+ },
+ "models": [
+  "potted_plant_02",
+  "potted_plant_04",
+  "sofa_02",
+  "Lantern_01",
+  "potted_plant_01",
+  "wooden_table_02",
+  "wine_bottles_01",
+  "Barrel_01",
+  "sofa_03",
+  "chess_set",
+  "horse_statue_01",
+  "modern_arm_chair_01",
+  "rubber_duck_toy",
+  "Sofa_01",
+  "fancy_picture_frame_01",
+  "shrub_sorrel_01",
+  "round_wooden_table_01",
+  "GothicCabinet_01",
+  "CoffeeCart_01",
+  "outdoor_table_chair_set_01",
+  "treasure_chest",
+  "GreenChair_01",
+  "power_box_01",
+  "ClassicConsole_01"
+ ],
+ "scottbuckley": {
+  "katabasis-i": "https://www.scottbuckley.com.au/library/wp-content/uploads/2026/09/Katabasis_I.mp3",
+  "juggernaut": "https://www.scottbuckley.com.au/library/wp-content/uploads/2022/07/Juggernaut.mp3",
+  "uprising": "https://www.scottbuckley.com.au/library/wp-content/uploads/2024/07/Uprising.mp3",
+  "nightfall": "https://www.scottbuckley.com.au/library/wp-content/uploads/2019/05/sb_nightfall.mp3",
+  "intervention": "http://www.scottbuckley.com.au/library/wp-content/uploads/2019/01/sb_intervention.mp3",
+  "the-encounter": "https://www.scottbuckley.com.au/library/wp-content/uploads/2019/07/sb_monomyth_7_theencounter.mp3",
+  "emergent": "https://www.scottbuckley.com.au/library/wp-content/uploads/2019/11/sb_emergent.mp3",
+  "eyes-in-the-void": "https://www.scottbuckley.com.au/library/wp-content/uploads/2025/06/EyesInTheVoid.mp3",
+  "resonance": "http://www.scottbuckley.com.au/library/wp-content/uploads/2018/04/sb_resonance.mp3",
+  "the-old-ones": "http://www.scottbuckley.com.au/library/wp-content/uploads/2018/10/sb_theoldones.mp3",
+  "red": "http://www.scottbuckley.com.au/library/wp-content/uploads/2018/10/sb_red.mp3",
+  "march-of-midnight": "https://www.scottbuckley.com.au/library/wp-content/uploads/2019/10/sb_marchofmidnight.mp3",
+  "the-endurance": "https://www.scottbuckley.com.au/library/wp-content/uploads/2019/07/sb_monomyth_8_theendurance.mp3"
+ },
+ "macleod": [
+  [
+   "The Ice Giants",
+   "Epic, Somber, Driving",
+   "00:00:44"
+  ],
+  [
+   "Strength of the Titans",
+   "Epic, Driving, Action",
+   "00:01:02"
+  ],
+  [
+   "New Hero in Town",
+   "Driving, Grooving, Action",
+   "00:00:57"
+  ],
+  [
+   "Gothamlicious",
+   "Epic, Dark, Driving",
+   "00:00:48"
+  ],
+  [
+   "Magistar",
+   "Driving, Epic, Mystical",
+   "00:03:12"
+  ],
+  [
+   "Crusade - Heavy Industry",
+   "Driving, Epic, Somber",
+   "00:09:17"
+  ],
+  [
+   "Hiding Your Reality",
+   "Action, Driving, Epic",
+   "00:03:13"
+  ],
+  [
+   "Apero Hour",
+   "Bright, Grooving, Relaxed",
+   "00:04:43"
+  ],
+  [
+   "Aggressor",
+   "Action, Driving, Dark",
+   "00:03:59"
+  ],
+  [
+   "Death and Axes",
+   "Action, Driving, Dark",
+   "00:02:48"
+  ],
+  [
+   "Eternal Terminal",
+   "Dark, Driving, Epic",
+   "00:03:18"
+  ],
+  [
+   "Soaring",
+   "Mystical, Calming, Relaxed",
+   "00:06:20"
+  ],
+  [
+   "Killers",
+   "Action, Epic, Intense",
+   "00:05:05"
+  ],
+  [
+   "Rynos Theme",
+   "Action, Epic, Intense, Suspenseful",
+   "00:03:06"
+  ],
+  [
+   "Curse of the Scarab",
+   "Dark, Epic, Action, Driving",
+   "00:05:27"
+  ],
+  [
+   "Final Battle of the Dark Wizards",
+   "Dark, Intense, Unnerving, Epic, Mystical",
+   "00:04:32"
+  ]
+ ],
+ "sfx": {
+  "wrecking ball impact": [],
+  "building demolition collapse": [],
+  "concrete debris falling": [],
+  "jet airplane flyby low": [],
+  "airplane landing approach": [],
+  "heavy rain city": [],
+  "water dripping pipe": [],
+  "fluorescent light hum": [],
+  "crowd riot angry": [],
+  "police siren": [],
+  "ticking clock": [],
+  "cinematic boom": [],
+  "cinematic riser": [],
+  "whoosh transition": [],
+  "wind rooftop": [],
+  "city ambience night": [],
+  "old typewriter": [],
+  "paper document handling": [],
+  "footsteps concrete alley": [],
+  "fire crackling large": [],
+  "helicopter": [],
+  "radio static": [],
+  "machinery factory": [],
+  "gong impact deep": []
+ }
+}
