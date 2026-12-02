@@ -17,6 +17,7 @@ FONT_T = os.path.join(ROOT, 'render', 'fonts', 'PlayfairDisplay%5Bwght%5D.ttf');
 CH_TITLES = CFG.get('chapters', ['', 'The Loophole', 'The Triads', 'The Monster', 'The End'])
 CH_HOOKS = CFG.get('hooks', ['', 'Why did two empires leave one fort alone?', 'Who really ran the City of Darkness?',
                              'How do 33,000 people fit on four football pitches?', 'What happens when the argument ends?'])
+RED_REVEALS = CFG.get('red_reveals', {'032': 0.30, '037': 0.62})   # line key -> fraction into the line where it turns
 REVEAL_HOLD = set(CFG.get('reveal_lines', ['004', '012', '015', '022', '029', '033', '036', '038', '040', '046', '050', '057', '059', '066', '070', '075']))
 
 # ---------------------------------------------------------------- clips
@@ -72,6 +73,14 @@ for k in keys:
         segs.append(dict(t0=t, t1=t + 7.0, clip=EDL['stings']['0'], title=True)); t += 7.0
 total = t + 3.0
 segs.append(dict(t0=t, t1=total, clip=None, end=True))
+red_t = {}
+for i, (t0n, k) in enumerate(narr):
+    if k in RED_REVEALS:
+        start = t0n + T[k]['dur'] * RED_REVEALS[k]
+        seg = next((sg for sg in segs if sg.get('line') == k and sg['t0'] <= start < sg['t1']), None)
+        pic_end = seg['t1'] if seg else start + 3.0                                  # picture: red only for the character's shot
+        snd_end = narr[i + 2][0] if i + 2 < len(narr) else total                     # sound: eerie bed runs on under the next line
+        red_t[k] = (start, pic_end, snd_end)
 if os.environ.get('LIMIT_SEC'): total = min(total, float(os.environ['LIMIT_SEC']))
 print(f'timeline: {total/60:.2f} min, {len(segs)} picture segments, {len(narr)} narration lines')
 json.dump(dict(total=total, segs=segs, narr=narr), open(OUT.rsplit('.', 1)[0] + '_timeline.json', 'w'), indent=1)
@@ -119,6 +128,17 @@ for fi in range(NF):
     # dissolve into and out of stings/title (0.5 s), hard cuts everywhere else
     if si > 0 and (s.get('sting') is not None or s.get('title') or segs[si - 1].get('sting') is not None or segs[si - 1].get('title')) and tt - s['t0'] < 0.5:
         prev = seg_frame(segs[si - 1], tt).astype(np.float32); a = (tt - s['t0']) / 0.5; img = prev * (1 - a) + img * a
+    for rk, frac in RED_REVEALS.items():
+        if rk not in red_t: continue
+        tr, tend, _ = red_t[rk]
+        if tr - 0.05 <= tt <= tend:
+            a = min(1.0, max(0.0, (tt - tr) / 1.0)) * min(1.0, max(0.0, (tend - tt) / 0.6))
+            lum = img @ np.array([0.114, 0.587, 0.299], np.float32)
+            red = np.stack([lum * 0.05, lum * 0.12, lum * 1.35 + 6], -1)               # BGR: crush to blood red, lift the reds
+            img = img * (1 - a) + red * a
+            if abs(tt - tr) < 0.14:                                                      # 4 frames of RGB-split glitch on the hit
+                sh = 18 if int(tt * FPS) % 2 else -12
+                img = np.dstack([np.roll(img[..., 0], sh, 1), img[..., 1], np.roll(img[..., 2], -sh, 1)])
     if tt < 1.2: img *= tt / 1.2                                                     # fade up from black
     ff.stdin.write(np.clip(img, 0, 255).astype(np.uint8).tobytes())
     if fi % 900 == 0: print(f'  picture {tt/60:.1f}/{total/60:.1f} min', flush=True)
@@ -192,6 +212,31 @@ for s in segs:
         put('typewriter', s['t0'] + 0.9, 0.25, 2.0); put('stamp', s['t0'] + 2.4, 0.5, 1.0)
     elif c.startswith('M:') and re.search(r'm_|mg_godber|mg_lok|mg_pullinger|mg_kaitak|mg_park', c):
         put('whoosh', s['t0'], 0.12, 1.2, pick=3)
+def tape_stop(x, dur):
+    n = len(x); m = int(dur * SR)
+    if n < m: return x
+    pos = np.cumsum(np.linspace(1.0, 0.0, m) ** 1.6); pos = np.clip(pos, 0, n - 1)
+    seg = np.stack([np.interp(pos, np.arange(n), x[:, c]) for c in range(2)], 1); seg *= np.linspace(1, 0, m)[:, None] ** 0.5
+    return seg
+def eerie(dur, seed=3):
+    rng = np.random.default_rng(seed); tt = np.arange(int(dur * SR)) / SR
+    drone = sum(np.sin(2 * np.pi * f * tt + rng.random() * 6) for f in (36.7, 37.3, 55.0, 73.4)) * 0.18
+    noise = np.convolve(rng.standard_normal(len(tt)), np.ones(800) / 800, 'same') * 3.0 * (0.5 + 0.5 * np.sin(2 * np.pi * 0.11 * tt))
+    swell = np.sin(2 * np.pi * 110 * tt * (1 + 0.002 * tt)) * np.clip(tt / dur, 0, 1) ** 3 * 0.12
+    y = (drone + noise + swell) * np.minimum(1, tt / 0.4) * np.minimum(1, (dur - tt) / 1.5)
+    return np.stack([y, np.roll(y, 37)], 1).astype(np.float32)
+duck_curve = duck
+for k, (tr, _pe, tend) in red_t.items():
+    i0 = int(tr * SR); i1 = min(N, int(tend * SR))
+    if i1 - i0 < SR: continue
+    ts = tape_stop(music[i0:i0 + int(0.8 * SR)].copy(), 0.6)
+    stut = np.concatenate([music[i0 - int(0.09 * SR):i0].copy() * g for g in (0.9, 0.7, 0.5)]) if i0 > SR else np.zeros((0, 2), np.float32)
+    music[i0:i1] *= 0.0                                                          # score cut away during the reveal
+    music[i0:i0 + len(ts)] += ts * 0.55
+    if len(stut): j = i0 + len(ts) // 3; music[j:j + len(stut)] += stut[:max(0, i1 - j)]
+    e = eerie((i1 - i0) / SR, seed=len(k))[:i1 - i0]; music[i0:i0 + len(e)] += e * (duck_curve[i0:i0 + len(e)] * 0.55)[:, None]
+    fx_ = sfx_for('impact')
+    if fx_: a = load(fx_[2 % len(fx_)])[:int(2.5 * SR)]; fx[i0:i0 + len(a)] += a[:max(0, N - i0)] * 0.6
 mix = voice * 1.0 + music + fx * 0.8
 wav = '/tmp/mix.f32'; mix.astype(np.float32).tofile(wav)
 subprocess.run(['ffmpeg', '-y', '-v', 'error', '-f', 'f32le', '-ar', str(SR), '-ac', '2', '-i', wav, '-af', 'loudnorm=I=-14:TP=-1.0:LRA=11', '-ar', str(SR), '/tmp/mix.wav'], check=True)
