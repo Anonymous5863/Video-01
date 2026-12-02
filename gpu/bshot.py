@@ -80,7 +80,7 @@ def ffmpeg():
     import imageio_ffmpeg; return imageio_ffmpeg.get_ffmpeg_exe()
 
 
-def render_job(job, out, dev):
+def render_job(job, out, dev, part=None):
     t0 = time.time(); build_world(job); tb = time.time() - t0
     sc = bpy.context.scene
     W, H = job.get('res', [1920, 1080]); fps = job.get('fps', 30)
@@ -109,36 +109,41 @@ def render_job(job, out, dev):
     fr = os.path.join(out, job['key'] + '_frames'); os.makedirs(fr, exist_ok=True)
     pp = job.get('post', {}); fog = pp.get('fog'); fog = (tuple(fog[0]), fog[1], 0) if fog else None
     times = []
-    for i in range(n):
+    lo, hi = 0, n; tag = ''
+    if part:
+        k, m = part; lo, hi = n * k // m, n * (k + 1) // m; tag = f'.p{k:03d}'
+        if hi <= lo: return dict(key=job['key'], frames=0, part=k)
+    for i in range(lo, hi):
         ti = time.time(); sc.frame_set(i + 1)
         exr = os.path.join(fr, 'f.exr'); sc.render.filepath = exr
         bpy.ops.render.render(write_still=True)
         rgb, z, _ = X.beauty_depth(exr)
-        if i == 0 and job.get('plate', True): shutil.copy(exr, os.path.join(out, job['key'] + '_plate.exr'))
+        if i == 0 and job.get('plate', True) and not tag: shutil.copy(exr, os.path.join(out, job['key'] + '_plate.exr'))
         img = P.finish(rgb, z, job['env'], fog=fog, exposure=pp.get('exposure', 1.0), bloom=pp.get('bloom', 0.35),
                        vig=pp.get('vig', 0.35), grain=pp.get('grain', 0.012), seed=i)
         import cv2; cv2.imwrite(os.path.join(fr, f'{i:05d}.png'), img[..., ::-1])
         times.append(time.time() - ti)
         print(f"{job['key']} frame {i+1}/{n} {times[-1]:.1f}s", flush=True)
-    tmp = os.path.join(out, job['key'] + '.tmp.mp4')
-    subprocess.run([ffmpeg(), '-y', '-v', 'error', '-framerate', str(fps), '-i', os.path.join(fr, '%05d.png'),
+    tmp = os.path.join(out, job['key'] + tag + '.tmp.mp4')
+    subprocess.run([ffmpeg(), '-y', '-v', 'error', '-framerate', str(fps), '-start_number', str(lo), '-i', os.path.join(fr, '%05d.png'),
                     '-c:v', 'libx264', '-preset', 'slow', '-crf', '14', '-pix_fmt', 'yuv420p', tmp], check=True)
-    os.replace(tmp, os.path.join(out, job['key'] + '.mp4'))
+    os.replace(tmp, os.path.join(out, job['key'] + tag + '.mp4'))
     if not job.get('keep_frames'): shutil.rmtree(fr)
-    return dict(key=job['key'], frames=n, build_s=round(tb, 1), frame_s=round(float(np.mean(times)), 2), device=dev)
+    return dict(key=job['key'], frames=n, build_s=round(tb, 1), frame_s=round(float(np.mean(times)), 2) if times else 0, device=dev)
 
 
 def main():
     jobs = json.load(open(sys.argv[1])); out = sys.argv[2]; os.makedirs(out, exist_ok=True)
     k, nw = (int(sys.argv[3]), int(sys.argv[4])) if len(sys.argv) > 4 else (0, 1)
-    mine = [j for i, j in enumerate(jobs) if i % nw == k]
+    split_frames = os.environ.get('KWC_SPLIT') == 'frames'   # every worker renders a slice of every shot
+    mine = jobs if split_frames else [j for i, j in enumerate(jobs) if i % nw == k]
     B.reset(); dev = setup_gpu(); print('DEVICE', dev, flush=True)
     if os.environ.get('KWC_REQUIRE_GPU') == '1' and dev == 'CPU':
         print('GPU expected but Cycles found none: refusing to burn GPU quota on CPU', flush=True); sys.exit(5)
     log = []
     for j in mine:
         B.reset(); WORLD_CACHE.clear(); build_world(j); dev = setup_gpu()
-        r = render_job(j, out, dev); log.append(r); print('DONE', json.dumps(r), flush=True)
+        r = render_job(j, out, dev, (k, nw) if split_frames else None); log.append(r); print('DONE', json.dumps(r), flush=True)
         json.dump(log, open(os.path.join(out, f'log_{k}.json'), 'w'), indent=1)
 
 
