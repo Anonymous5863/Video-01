@@ -1,0 +1,51 @@
+name: rerender
+on:
+  push:
+    branches: [main]
+    paths: ['render/**', '.github/workflows/render.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: rerender
+  cancel-in-progress: true
+jobs:
+  render:
+    if: ${{ github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[rr]') }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 340
+    env:
+      SS: '1.5'
+      MB: '6'
+      SHUT: '1.0'
+      SHADOW: '4096'
+      SSAO: '0.6'
+      RAYS: '0.35'
+    strategy:
+      fail-fast: false
+      max-parallel: 20
+      matrix:
+        idx: [0,1,2,3,4,5,6,7,8,9,10,11]
+    steps:
+      - uses: actions/checkout@v4
+      - name: deps
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq libegl1 libgl1-mesa-dri libegl-mesa0 ffmpeg >/dev/null
+          pip install -q moderngl numpy pillow opencv-python-headless scipy
+      - name: rerender
+        working-directory: render
+        run: cp jobs_rr.json jobs.json && python3 runjob.py ${{ matrix.idx }} 4
+      - name: push clips
+        if: always()
+        shell: bash {0}
+        run: |
+          set -x
+          mkdir -p /tmp/out && cp render/clips/*.mp4 /tmp/out/ 2>/dev/null
+          git config user.name render-bot; git config user.email render@example.com
+          git checkout --orphan rr-${{ matrix.idx }}
+          git rm -rq --cached .
+          mkdir -p clips && cp /tmp/out/*.mp4 clips/ 2>/dev/null
+          git add clips
+          git commit -qm "clips ${{ matrix.idx }}"
+          for i in 1 2 3; do git push -f origin HEAD:refs/heads/rr-${{ matrix.idx }} && break; sleep 5; done
