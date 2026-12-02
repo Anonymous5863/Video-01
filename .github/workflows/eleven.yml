@@ -21,7 +21,7 @@ jobs:
           MSG: ${{ github.event.head_commit.message }}
         run: |
           [ -n "$ELEVENLABS_API_KEY" ] || { echo "::error::Add the ELEVENLABS_API_KEY repo secret"; exit 1; }
-          sudo apt-get install -y -q ffmpeg > /dev/null; pip install -q numpy librosa
+          pip install -q numpy librosa imageio-ffmpeg
           TAG=$(echo "$MSG" | grep -o '\[\(narrate\|audition\|retake\|voices\):[^]]*\]' | head -1 | tr -d '[]')
           MODE=${TAG%%:*}; REST=${TAG#*:}; SLUG=${REST%% *}; IDS=${REST#"$SLUG"}
           echo "mode=$MODE slug=$SLUG ids=$IDS"; echo "SLUG=$SLUG" >> $GITHUB_ENV

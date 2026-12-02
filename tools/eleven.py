@@ -21,6 +21,13 @@ CANDIDATES = {'George': 'JBFqnCBsd6RMkjVDRZzb', 'Daniel': 'onwK4e9ZLuTAKqWW03F9'
 SR = 44100
 
 
+def FF():
+    import shutil
+    f = shutil.which('ffmpeg')
+    if f: return f
+    import imageio_ffmpeg; return imageio_ffmpeg.get_ffmpeg_exe()
+
+
 def call(method, path, body=None, timeout=600):
     req = urllib.request.Request(API + path, method=method, headers={'xi-api-key': KEY, 'Content-Type': 'application/json'},
                                  data=json.dumps(body).encode() if body is not None else None)
@@ -81,13 +88,13 @@ def tts(text, cfg, prev=None, nxt=None, seed=None):
 
 
 def decode(mp3):
-    p = subprocess.run(['ffmpeg', '-v', 'error', '-i', 'pipe:0', '-f', 'f32le', '-ac', '1', '-ar', str(SR), 'pipe:1'],
+    p = subprocess.run([FF(), '-v', 'error', '-i', 'pipe:0', '-f', 'f32le', '-ac', '1', '-ar', str(SR), 'pipe:1'],
                        input=mp3, capture_output=True, check=True)
     return np.frombuffer(p.stdout, np.float32)
 
 
 def write_wav(path, a):
-    subprocess.run(['ffmpeg', '-v', 'error', '-y', '-f', 'f32le', '-ar', str(SR), '-ac', '1', '-i', 'pipe:0', '-c:a', 'pcm_s24le', path],
+    subprocess.run([FF(), '-v', 'error', '-y', '-f', 'f32le', '-ar', str(SR), '-ac', '1', '-i', 'pipe:0', '-c:a', 'pcm_s24le', path],
                    input=a.astype(np.float32).tobytes(), check=True)
 
 
@@ -194,14 +201,14 @@ def voices(slug):
             cands[v['voice_id']] = dict(name=v['name'], id=v['voice_id'], owner=None, preview=v['preview_url'],
                                         desc=str(v.get('labels', {})), usage=0)
     for q in ['documentary', 'deep narrator', 'narration', 'storyteller', 'deep calm', 'history']:
-        qs = urllib.parse.urlencode(dict(page_size=40, gender='male', search=q, sort='usage_character_count_7d', language='en'))
+        qs = urllib.parse.urlencode(dict(page_size=40, gender='male', search=q, sort='usage_character_count_1y', language='en'))
         st, d = call('GET', f'/shared-voices?{qs}')
         if st != 200: print('shared-voices', st, d.get('error', '')[:200]); continue
         for v in d.get('voices', []):
             if v.get('preview_url') and v['voice_id'] not in cands:
                 cands[v['voice_id']] = dict(name=v['name'], id=v['voice_id'], owner=v.get('public_owner_id'), preview=v['preview_url'],
                                             desc=(v.get('description') or '')[:120], accent=v.get('accent'), age=v.get('age'),
-                                            usage=v.get('usage_character_count_7d') or 0)
+                                            usage=v.get('usage_character_count_1y') or v.get('cloned_by_count') or 0)
     print(len(cands), 'candidate voices; analysing free previews', flush=True)
     ranked = []
     for c in cands.values():
