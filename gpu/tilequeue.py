@@ -71,8 +71,10 @@ def plan(jobs, W, geo_keys, frames_per_tile=15, plate_tiles=16, heal_rows=200):
             N = j.get('tiles', plate_tiles); names = [f'{ji}.{i}.{N}' for i in range(N)]
         else:
             N = max(1, math.ceil(round(j.get('dur', 4.0) * j.get('fps', 30)) / frames_per_tile)); names = [f'{ji}.{i}.{N}' for i in range(N)]
-        groups.setdefault(geo(j), []).extend(names)
-    return [groups[g] for g in sorted(groups, key=lambda g: json.dumps(g))]
+        # priority lanes: jobs with a lower 'prio' (e.g. the shots of the next preview) form their own group(s) that every
+        # machine drains first, so they finish -- and can be stitched and published -- long before the rest of the batch
+        groups.setdefault((j.get('prio', 9),) + geo(j), []).extend(names)
+    return [groups[g] for g in sorted(groups, key=lambda g: (g[0], json.dumps(g[1:])))]
 
 
 def cleanup(run):
