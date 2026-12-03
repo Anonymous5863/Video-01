@@ -19,4 +19,7 @@ CREDITS
 Music: "Intervention", "The Old Ones", "The Encounter", "Emergent", "Nightfall" by Scott Buckley (www.scottbuckley.com.au), licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/)
 Sound effects: BigSoundBank (CC0)
 Coastline data: GSHHG (Wessel & Smith), Natural Earth
-All 3D imagery is an original reconstruction rendered in Blender Cycles; it is not archival footage.
+3D person (alley scene): Renderpeople (renderpeople.com), outfit re-styled for the period
+Textures, HDRIs and office props: Poly Haven (CC0)
+Caption typeface: JetBrains Mono (SIL Open Font License 1.1)
+All 3D imagery is an original reconstruction rendered in Blender Cycles; it is not archival footage. People and rooms shown are dramatised, not portraits of the real individuals.
