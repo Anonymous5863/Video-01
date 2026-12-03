@@ -1,0 +1,26 @@
+[
+ {
+  "key": "g_grow",
+  "mode": "plate",
+  "frames": 294,
+  "frame_s": 2.75,
+  "max_hole_pct": 0.136,
+  "total_s": 848.4,
+  "device": "CPU"
+ },
+ {
+  "key": "e_wreck",
+  "mode": "plate",
+  "frames": 207,
+  "frame_s": 2.8,
+  "max_hole_pct": 0.513,
+  "total_s": 610.6,
+  "device": "CPU"
+ },
+ {
+  "key": "mg_park",
+  "mode": "mg",
+  "frames": 327,
+  "total_s": 481.3
+ }
+]

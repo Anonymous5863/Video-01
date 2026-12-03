@@ -1,0 +1,26 @@
+[
+ {
+  "key": "e_announce",
+  "mode": "plate",
+  "frames": 303,
+  "frame_s": 2.23,
+  "max_hole_pct": 0.082,
+  "total_s": 707.7,
+  "device": "CPU"
+ },
+ {
+  "key": "e_final",
+  "mode": "plate",
+  "frames": 372,
+  "frame_s": 2.3,
+  "max_hole_pct": 0.36,
+  "total_s": 894.7,
+  "device": "CPU"
+ },
+ {
+  "key": "mg_raids",
+  "mode": "mg",
+  "frames": 276,
+  "total_s": 71.3
+ }
+]

@@ -1,0 +1,26 @@
+[
+ {
+  "key": "e_count",
+  "mode": "plate",
+  "frames": 270,
+  "frame_s": 2.78,
+  "max_hole_pct": 0.222,
+  "total_s": 789.7,
+  "device": "CPU"
+ },
+ {
+  "key": "e_wreck2",
+  "mode": "plate",
+  "frames": 273,
+  "frame_s": 2.76,
+  "max_hole_pct": 0.215,
+  "total_s": 791.4,
+  "device": "CPU"
+ },
+ {
+  "key": "mg_pullinger",
+  "mode": "mg",
+  "frames": 345,
+  "total_s": 218.7
+ }
+]

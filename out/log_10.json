@@ -1,0 +1,26 @@
+[
+ {
+  "key": "g_up",
+  "mode": "plate",
+  "frames": 225,
+  "frame_s": 2.81,
+  "max_hole_pct": 1.396,
+  "total_s": 670.4,
+  "device": "CPU"
+ },
+ {
+  "key": "e_myth",
+  "mode": "plate",
+  "frames": 378,
+  "frame_s": 2.69,
+  "max_hole_pct": 45.849,
+  "total_s": 1098.2,
+  "device": "CPU"
+ },
+ {
+  "key": "mg_lok",
+  "mode": "mg",
+  "frames": 411,
+  "total_s": 264.7
+ }
+]

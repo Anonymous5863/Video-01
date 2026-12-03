@@ -1,0 +1,26 @@
+[
+ {
+  "key": "t_after",
+  "mode": "plate",
+  "frames": 294,
+  "frame_s": 2.87,
+  "max_hole_pct": 1.412,
+  "total_s": 891.0,
+  "device": "CPU"
+ },
+ {
+  "key": "p_door",
+  "mode": "plate",
+  "frames": 270,
+  "frame_s": 1.86,
+  "max_hole_pct": 0.0,
+  "total_s": 537.0,
+  "device": "CPU"
+ },
+ {
+  "key": "mg_taps",
+  "mode": "mg",
+  "frames": 339,
+  "total_s": 147.0
+ }
+]
