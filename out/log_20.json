@@ -1,0 +1,20 @@
+[
+ {
+  "key": "g_maze",
+  "mode": "plate",
+  "frames": 240,
+  "frame_s": 1.38,
+  "max_hole_pct": 0.0,
+  "total_s": 363.3,
+  "device": "CPU"
+ },
+ {
+  "key": "w_water",
+  "mode": "plate",
+  "frames": 339,
+  "frame_s": 1.93,
+  "max_hole_pct": 0.0,
+  "total_s": 694.4,
+  "device": "CPU"
+ }
+]

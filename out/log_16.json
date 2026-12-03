@@ -1,0 +1,25 @@
+[
+ {
+  "key": "t_rulers",
+  "mode": "plate",
+  "frames": 273,
+  "frame_s": 4.2,
+  "max_hole_pct": 2.367,
+  "total_s": 1186.4,
+  "device": "CPU"
+ },
+ {
+  "key": "p_goko",
+  "mode": "plate",
+  "frames": 306,
+  "frame_s": 1.93,
+  "max_hole_pct": 0.0,
+  "total_s": 633.8,
+  "device": "CPU"
+ },
+ {
+  "key": "l_lok_office",
+  "mode": "char",
+  "device": "CPU"
+ }
+]

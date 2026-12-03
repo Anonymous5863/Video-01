@@ -1,0 +1,20 @@
+[
+ {
+  "key": "g_alley",
+  "mode": "plate",
+  "frames": 246,
+  "frame_s": 1.76,
+  "max_hole_pct": 0.0,
+  "total_s": 473.0,
+  "device": "CPU"
+ },
+ {
+  "key": "g_alley2",
+  "mode": "plate",
+  "frames": 360,
+  "frame_s": 2.5,
+  "max_hole_pct": 0.0,
+  "total_s": 960.9,
+  "device": "CPU"
+ }
+]

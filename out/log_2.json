@@ -1,0 +1,26 @@
+[
+ {
+  "key": "open_count",
+  "mode": "plate",
+  "frames": 234,
+  "frame_s": 4.82,
+  "max_hole_pct": 14.568,
+  "total_s": 1177.9,
+  "device": "CPU"
+ },
+ {
+  "key": "w_post",
+  "mode": "plate",
+  "frames": 228,
+  "frame_s": 4.97,
+  "max_hole_pct": 7.212,
+  "total_s": 1179.1,
+  "device": "CPU"
+ },
+ {
+  "key": "mg_boom",
+  "mode": "mg",
+  "frames": 345,
+  "total_s": 166.9
+ }
+]

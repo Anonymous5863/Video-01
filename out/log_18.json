@@ -1,0 +1,20 @@
+[
+ {
+  "key": "k_roar",
+  "mode": "plate",
+  "frames": 273,
+  "frame_s": 3.31,
+  "max_hole_pct": 0.626,
+  "total_s": 949.2,
+  "device": "CPU"
+ },
+ {
+  "key": "p_stay",
+  "mode": "plate",
+  "frames": 342,
+  "frame_s": 1.92,
+  "max_hole_pct": 0.0,
+  "total_s": 698.2,
+  "device": "CPU"
+ }
+]
