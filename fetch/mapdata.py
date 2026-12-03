@@ -6,10 +6,10 @@ import os, io, math, json, urllib.request, numpy as np
 from PIL import Image
 Image.MAX_IMAGE_PIXELS = None
 O = 'out/map'; os.makedirs(O, exist_ok=True)
-def get(url, tries=4):
+def get(url, tries=4, timeout=90):
     for i in range(tries):
         try:
-            with urllib.request.urlopen(urllib.request.Request(url, headers={'User-Agent': 'kwc-doc/1.0'}), timeout=120) as r: return r.read()
+            with urllib.request.urlopen(urllib.request.Request(url, headers={'User-Agent': 'kwc-doc/1.0'}), timeout=timeout) as r: return r.read()
         except Exception as e: print('retry', url, e)
     return None
 def save_first(name, urls):
@@ -30,13 +30,17 @@ def mosaic(name, z, lon0, lat0, lon1, lat1, url_fns, kind):
     X0, Y0, X1, Y1 = int(x0), int(y0), int(x1), int(y1)
     W, H = (X1 - X0 + 1) * 256, (Y1 - Y0 + 1) * 256
     canvas = np.zeros((H, W, 3), np.uint8); miss = 0
-    for ty in range(Y0, Y1 + 1):
-        for tx in range(X0, X1 + 1):
-            b = None
-            for fn in url_fns:
-                b = get(fn(z, tx, ty), 2)
-                if b and len(b) > 500: break
-            if not b: miss += 1; continue
+    fn = None
+    for f in url_fns:                                   # probe once: keep the first URL scheme that answers
+        b = get(f(z, X0, Y0), 1, 20)
+        if b and len(b) > 500: fn = f; break
+    if fn is None: print('NO WORKING SOURCE for', name); return False
+    from concurrent.futures import ThreadPoolExecutor
+    def one(t):
+        tx, ty = t; b = get(fn(z, tx, ty), 3, 30); return t, b
+    with ThreadPoolExecutor(16) as ex:
+        for (tx, ty), b in ex.map(one, [(tx, ty) for ty in range(Y0, Y1 + 1) for tx in range(X0, X1 + 1)]):
+            if not b or len(b) < 500: miss += 1; continue
             canvas[(ty - Y0) * 256:(ty - Y0 + 1) * 256, (tx - X0) * 256:(tx - X0 + 1) * 256] = np.asarray(Image.open(io.BytesIO(b)).convert('RGB'))
     # crop to the exact lon/lat box
     cx0, cy0 = int((x0 - X0) * 256), int((y0 - Y0) * 256); cx1, cy1 = int((x1 - X0) * 256), int((y1 - Y0) * 256)
@@ -47,13 +51,24 @@ def mosaic(name, z, lon0, lat0, lon1, lat1, url_fns, kind):
         np.save(f'{O}/{name}.npy', h.astype(np.float32)); print('dem', name, h.shape, 'max', h.max(), 'missing', miss)
     else:
         Image.fromarray(canvas).save(f'{O}/{name}.jpg', quality=93); print('img', name, canvas.shape, 'missing', miss)
-    json.dump(dict(lon0=lon0, lat0=lat0, lon1=lon1, lat1=lat1, z=z), open(f'{O}/{name}.json', 'w'))
+    json.dump(dict(lon0=lon0, lat0=lat0, lon1=lon1, lat1=lat1, z=z), open(f'{O}/{name}.json', 'w')); return True
 TER = [lambda z, x, y: f'https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png']
 SAT = [lambda z, x, y: f'https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless_3857/default/g/{z}/{y}/{x}.jpg',
        lambda z, x, y: f'https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless_3857/default/GoogleMapsCompatible/{z}/{y}/{x}.jpg',
        lambda z, x, y: f'https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless_3857/default/GoogleMapsCompatible_Level16/{z}/{y}/{x}.jpg']
 # whole territory (for 1898 lease / 1941 / 1984) and a Kowloon close-up (Kai Tak approach, the Walled City)
 mosaic('hk_dem', 12, 113.80, 22.13, 114.50, 22.58, TER, 'dem')
-mosaic('hk_sat', 12, 113.80, 22.13, 114.50, 22.58, SAT, 'img')
+ok_hk = mosaic('hk_sat', 12, 113.80, 22.13, 114.50, 22.58, SAT, 'img')
 mosaic('kln_dem', 14, 114.10, 22.28, 114.25, 22.375, TER, 'dem')
-mosaic('kln_sat', 15, 114.10, 22.28, 114.25, 22.375, SAT, 'img')
+ok_kl = mosaic('kln_sat', 15, 114.10, 22.28, 114.25, 22.375, SAT, 'img')
+# fallback (or always-available alternative): Fern-style dark shaded relief from the real elevation data
+def relief(name, out):
+    h = np.load(f'{O}/{name}_dem.npy'); gy, gx = np.gradient(h); sl = np.arctan(np.hypot(gx, gy) / 30.0)
+    az, el = np.radians(315), np.radians(40); asp = np.arctan2(-gx, gy)
+    hs = np.clip(np.sin(el) * np.cos(sl) + np.cos(el) * np.sin(sl) * np.cos(az - asp), 0, 1)
+    land = h > 0.5; base = np.where(land[..., None], np.array([0.20, 0.22, 0.21]) * (0.35 + 0.9 * hs[..., None]), np.array([0.035, 0.06, 0.075]))
+    Image.fromarray((np.clip(base, 0, 1) * 255).astype(np.uint8)).save(f'{O}/{out}.jpg', quality=93)
+    json.dump(json.load(open(f'{O}/{name}_dem.json')), open(f'{O}/{out}.json', 'w')); print('relief', out)
+relief('hk', 'hk_relief'); relief('kln', 'kln_relief')
+if not ok_hk: relief('hk', 'hk_sat')
+if not ok_kl: relief('kln', 'kln_sat')
