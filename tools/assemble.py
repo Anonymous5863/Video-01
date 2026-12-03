@@ -19,7 +19,7 @@ CH_TITLES = CFG.get('chapters', ['', 'The Loophole', 'The Triads', 'The Monster'
 CH_HOOKS = CFG.get('hooks', ['', 'Why did two empires leave one fort alone?', 'Who really ran the City of Darkness?',
                              'How do 33,000 people fit on four football pitches?', 'What happens when the argument ends?'])
 RED_REVEALS = CFG.get('red_reveals', {'032': 0.30, '037': 0.72})   # line key -> fraction into the line where it turns
-REVEAL_HOLD = set(CFG.get('reveal_lines', ['022c', '035b', '056d', '065b', '071a', '004', '012', '015', '022', '029', '033', '036', '038', '040', '046', '050', '057', '059', '066', '070', '075']))
+REVEAL_HOLD = set(CFG.get('reveal_lines', ['022c', '035b', 'n24c', 'n52b', '065b', '071a', '004', '012', '015', '022', '029', '033', '036', '038', '040', '046', '050', '057', '059', '066', '070', '075']))
 
 # ---------------------------------------------------------------- clips
 def split_ov(cid):
@@ -107,7 +107,9 @@ CAPTIONS = CFG.get('captions', {
     '037': [('Lui Lok', 'Lui Lok')], '047': [('Kai Tak Airport', 'Kai Tak')], '069': [('Jackie Chan', 'Jackie Chan')],
     '070': [('Crime Story (1993)', 'Crime Story')], '071': [('23 March 1993', 'twenty-third')], '073': [('The Yamen', 'The yamen')],
     '022a': [('Royal Hong Kong Police report, 1955', 'police report')], '053c': [('Tung Tau Tsuen Road', 'Tung Tau')], '035a': [('Sentenced: 4 years', 'four years')],
-    '065a': [('Last evictions, July 1992', 'July 1992')], '072a': [('Kowloon Walled City Park, 1995', 'December 1995')]})
+    '065a': [('Last evictions, July 1992', 'July 1992')], '033r': [('Kai Tak Airport, 8 June 1973', 'Kai Tak')],
+    'n24a': [('Beijing protest, January 1963', 'formal protest')], 'n24c': [('Hong Kong Government, confidential', 'confidential')],
+    'n40': [('Lee Rock (1991)', 'two blockbuster')], 'n52b': [('China Airlines Flight 605', 'China Airlines')], 'n52a': [('Typhoon Ira, 4 November 1993', 'typhoon')]})
 caps = []
 for t0n, k in narr:
     for txt, word in CAPTIONS.get(k, []):
@@ -274,6 +276,12 @@ for t0, k in narr:                                   # every line levelled to th
     a = a * (0.12 / rms(act if len(act) > SR // 4 else a)); i = int(t0 * SR); voice[i:i + len(a)] += a[:max(0, N - i)]
 cues = CFG.get('music_cues', {})
 starts = [0.0] + [sting_at[c] for c in sorted(sting_at)]
+beat_list = []
+if CFG.get('music_beats'):                      # a cue per story beat (fern credits ~18 tracks a film): pre-lap 0.8 s before the line
+    lt = {k: t0 for t0, k in narr}
+    for lid, f in CFG['music_beats']:
+        if lid in lt: beat_list.append((max(0.0, lt[lid] - 0.8) if lid != keys[0] else 0.0, f))
+    beat_list.sort(); starts = [b[0] for b in beat_list]; cues = {str(i): b[1] for i, b in enumerate(beat_list)}
 for ci, st in enumerate(starts):
     f = cues.get(str(ci))
     if not f or not os.path.exists(os.path.join(MUSIC, f)): continue
@@ -317,7 +325,7 @@ for s in segs:
         h = subhit(); i0 = int((s['t0'] + 0.1) * SR); fx[i0:i0 + len(h)] += h[:max(0, N - i0)]
 sfxman = json.load(open(os.path.join(SFX, 'manifest.json'))) if os.path.exists(os.path.join(SFX, 'manifest.json')) else {}
 jets = [os.path.join(SFX, f'{i}.mp3') for i, v in sfxman.items() if v['query'] == 'jet']
-PLANE_SHOTS = set(CFG.get('plane_shots', []))
+PLANE_SHOTS = set(CFG.get('plane_shots', EDL.get('plane_shots', [])))
 for s in segs:
     c = (s['clip'] or '')[2:]
     if c in PLANE_SHOTS and jets:

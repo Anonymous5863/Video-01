@@ -25,9 +25,75 @@
   "4": "sb_nightfall.mp3"
  },
  "credits": [
-  "Music: \"Intervention\", \"The Old Ones\", \"The Encounter\", \"Emergent\", \"Nightfall\" by Scott Buckley (www.scottbuckley.com.au), licensed CC BY 4.0",
-  "Sound effects: BigSoundBank (CC0)",
+  "Music by Scott Buckley (www.scottbuckley.com.au, CC BY 4.0): Eyes in the Void, The Old Ones, Katabasis I, March of Midnight, Red, Resonance, Uprising, Juggernaut, Emergent, The Endurance, Nightfall, The Encounter, Intervention. Kevin MacLeod (incompetech.com, CC BY 4.0): Hiding Your Reality, Killers, The Ice Giants",
   "Narration voice: ElevenLabs",
-  "Coastline data: GSHHG (Wessel & Smith); Natural Earth"
+  "Coastline data: GSHHG (Wessel & Smith); Natural Earth",
+  "Map data: Natural Earth; AWS Terrain Tiles; Sentinel-2 cloudless 2016 by EOX IT Services GmbH (CC BY 4.0, contains modified Copernicus Sentinel data 2016)"
+ ],
+ "music_beats": [
+  [
+   "000",
+   "sb_eyes-in-the-void.mp3"
+  ],
+  [
+   "007",
+   "sb_the-old-ones.mp3"
+  ],
+  [
+   "014",
+   "sb_katabasis-i.mp3"
+  ],
+  [
+   "018",
+   "sb_march-of-midnight.mp3"
+  ],
+  [
+   "020",
+   "sb_red.mp3"
+  ],
+  [
+   "025",
+   "sb_resonance.mp3"
+  ],
+  [
+   "031",
+   "km_Hiding Your Reality.mp3"
+  ],
+  [
+   "033r",
+   "sb_uprising.mp3"
+  ],
+  [
+   "036r",
+   "sb_juggernaut.mp3"
+  ],
+  [
+   "041",
+   "km_Killers.mp3"
+  ],
+  [
+   "045",
+   "sb_emergent.mp3"
+  ],
+  [
+   "049",
+   "sb_the-endurance.mp3"
+  ],
+  [
+   "n52a",
+   "km_The Ice Giants.mp3"
+  ],
+  [
+   "053",
+   "sb_nightfall.mp3"
+  ],
+  [
+   "059",
+   "sb_the-encounter.mp3"
+  ],
+  [
+   "062",
+   "sb_intervention.mp3"
+  ]
  ]
 }
