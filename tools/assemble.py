@@ -9,6 +9,7 @@ from PIL import Image, ImageDraw, ImageFont
 
 FPS = 30; W, H = 1920, 1080; SR = 48000
 slug, CLIPS, NARR, MUSIC, SFX, OUT = sys.argv[1:7]
+os.makedirs(os.path.dirname(os.path.abspath(OUT)), exist_ok=True)
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 V = os.path.join(ROOT, 'videos', slug)
 EDL = json.load(open(os.path.join(V, 'edl.json'))); T = json.load(open(os.path.join(NARR, 'timings.json')))

@@ -1,0 +1,49 @@
+name: assemble
+# Cut the film on a farm machine: clips from results branches (later branches win), narration, score, SFX -> final mp4,
+# QA report, and the video split into <95 MB parts on a branch (git can't hold one big file).
+on:
+  workflow_dispatch:
+    inputs:
+      slug: {description: 'video slug', required: true, default: 'kowloon'}
+      branches: {description: 'clip branches, lowest priority first (comma list)', required: true}
+      preset: {description: 'x264 preset', required: true, default: 'slow'}
+permissions:
+  contents: write
+jobs:
+  cut:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 340
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.13'}
+      - name: gather
+        shell: bash {0}
+        run: |
+          sudo apt-get update -q > /dev/null 2>&1; sudo apt-get install -y -q ffmpeg > /dev/null 2>&1
+          pip install -q numpy opencv-python-headless pillow
+          R=https://github.com/${{ github.repository }}
+          mkdir -p /tmp/clips
+          IFS=',' read -ra BR <<< "${{ inputs.branches }}"
+          for b in "${BR[@]}"; do
+            rm -rf /tmp/br && git clone -q --depth 1 --single-branch -b "$b" "$R" /tmp/br && \
+              find /tmp/br -name '*.mp4' -exec cp -f {} /tmp/clips/ \; && echo "clips from $b: $(find /tmp/br -name '*.mp4' | wc -l)"
+          done
+          ls /tmp/clips | wc -l
+          git clone -q --depth 1 --single-branch -b voice-${{ inputs.slug }} "$R" /tmp/voice
+          git clone -q --depth 1 --single-branch -b sfx "$R" /tmp/sfx
+          git clone -q --depth 1 --single-branch -b assets "$R" /tmp/assets
+      - name: cut
+        shell: bash {0}
+        run: |
+          PRESET=${{ inputs.preset }} python3 tools/assemble.py ${{ inputs.slug }} /tmp/clips /tmp/voice/videos/${{ inputs.slug }}/narr /tmp/assets/out/music /tmp/sfx/sfx /tmp/final/${{ inputs.slug }}.mp4 2>&1 | tail -60
+          ls -la /tmp/final
+          python3 tools/qa_video.py /tmp/final/${{ inputs.slug }}.mp4 /tmp/final/${{ inputs.slug }}_timeline.json 2>&1 | tail -40 | tee /tmp/final/qa.txt
+      - name: publish in parts
+        shell: bash {0}
+        run: |
+          cd /tmp/final && split -b 90m -d -a 3 ${{ inputs.slug }}.mp4 ${{ inputs.slug }}.mp4.part && rm ${{ inputs.slug }}.mp4 && ls -la
+          cd $GITHUB_WORKSPACE && git config user.name cut-bot && git config user.email cut@example.com
+          B="final-${{ inputs.slug }}-${{ github.run_id }}"
+          git checkout -q --orphan "$B" && git rm -rq --cached . && rm -rf final && cp -r /tmp/final final
+          git add final && git commit -qm "final cut" && git push -q -f origin HEAD:refs/heads/$B && echo "published $B"
