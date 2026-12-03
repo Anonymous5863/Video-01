@@ -18,7 +18,7 @@ EDL = {
  '032': ['B:t_godber', 'M:mg_godber'], '033': ['M:mg_godber_flight'], '034': ['B:t_protest'], '035': ['M:mg_card_icac', 'B:t_icac'],
  '036': ['B:l_bigger'], '037': ['M:mg_card_lok', 'B:l_lok'], '038': ['M:mg_500'], '039': ['M:mg_lok'], '040': ['B:l_never'],
  '041': ['M:mg_raids', 'B:t_raids'], '042': ['B:t_after2'], '043': ['B:t_takeover'],
- '044': ['B:g_up'], '045': ['B:g_grow2', 'B:g_roof'], '046': ['B:g_cap2'], '047': ['B:g_jet', 'B:k_roar'], '048': ['B:g_jet2'],
+ '044': ['B:g_up'], '045': ['B:g_grow2', 'B:g_roof'], '046': ['B:g_cap2'], '047': ['B:g_jet'], '048': ['B:k_roar'],
  '049': ['M:mg_kaitak', 'B:k_turn'], '050': ['B:k_tv'], '051': ['B:k_busy'], '052': ['B:k_roar2'],
  '053': ['B:g_alley2', 'B:m_mei'], '054': ['B:w_water'], '055': ['B:w_wells'], '056': ['M:mg_taps'], '057': ['B:w_post'],
  '058': ['B:g_maze2', 'B:g_maze'], '059': ['B:g_density'], '060': ['B:g_roof3', 'B:g_roof2b'], '061': ['B:e_tease'],
