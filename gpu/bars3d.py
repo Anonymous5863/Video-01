@@ -57,7 +57,8 @@ def render_bars_job(job, out, dev='CPU'):
     cam = bpy.data.objects.new('cam', bpy.data.cameras.new('cam')); sc.collection.objects.link(cam); sc.camera = cam
     cam.data.clip_end = 5000; cam.data.lens = 40; cam.data.dof.use_dof = True; cam.data.dof.aperture_fstop = 2.8
     fr = os.path.join(out, job['key'] + '_frames'); os.makedirs(fr, exist_ok=True)
-    for fi in range(n):
+    lo, hi = (n * job['_part'][0] // job['_part'][1], n * (job['_part'][0] + 1) // job['_part'][1]) if job.get('_part') else (0, n)
+    for fi in range(lo, hi):
         u = fi / max(1, n - 1); t = fi / fps
         for i, (c, bar) in enumerate(zip(obs, bars)):
             if i == hero: g = M.ease((u - 0.38) / 0.45); hgt = max(0.02, bar['value'] / unit * (g ** 1.6))
@@ -84,7 +85,7 @@ def render_bars_job(job, out, dev='CPU'):
                 labs.append((p.x * W, (1 - p.y) * H, dict(text=bar['name'], sub=f"{bar['value']:,} / km²", size=24 if i != hero else 30, t0=0), a))
         img = M.frame_post(rgb, labs, t, dict(job, grade_sat=0.9))
         cv2.imwrite(os.path.join(fr, f'{fi:05d}.png'), img[..., ::-1]); print(f"{job['key']} frame {fi + 1}/{n}", flush=True)
-    ff = shutil.which('ffmpeg') or __import__('imageio_ffmpeg').get_ffmpeg_exe(); tmp = os.path.join(out, job['key'] + '.tmp.mp4')
-    subprocess.run([ff, '-y', '-v', 'error', '-framerate', str(fps), '-i', os.path.join(fr, '%05d.png'), '-c:v', 'libx264', '-preset', 'slow', '-crf', '14', '-pix_fmt', 'yuv420p', tmp], check=True)
-    os.replace(tmp, os.path.join(out, job['key'] + '.mp4')); shutil.rmtree(fr, ignore_errors=True)
+    ff = shutil.which('ffmpeg') or __import__('imageio_ffmpeg').get_ffmpeg_exe(); tag = f".p{job['_part'][0]:03d}" if job.get('_part') else ''; tmp = os.path.join(out, job['key'] + tag + '.tmp.mp4')
+    subprocess.run([ff, '-y', '-v', 'error', '-framerate', str(fps), '-start_number', str(lo), '-i', os.path.join(fr, '%05d.png'), '-c:v', 'libx264', '-preset', 'slow', '-crf', '14', '-pix_fmt', 'yuv420p', tmp], check=True)
+    os.replace(tmp, os.path.join(out, job['key'] + tag + '.mp4')); shutil.rmtree(fr, ignore_errors=True)
     return dict(key=job['key'], mode='bars3d', frames=n, total_s=round(time.time() - t0, 1))

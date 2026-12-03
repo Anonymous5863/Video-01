@@ -420,7 +420,7 @@ def render_job(job, out, dev, part=None):
     if job.get('mode') == 'map3d':
         import map3d; j = dict(job); j['_part'] = part; return map3d.render_map_job(j, out, dev)
     if job.get('mode') == 'bars3d':
-        import bars3d; return bars3d.render_bars_job(job, out, dev)
+        import bars3d; j = dict(job); j['_part'] = part; return bars3d.render_bars_job(j, out, dev)
     if job.get('mode') == 'mg': return render_mg_job(job, out)
     if job.get('mode') == 'char': return render_char_job(job, out, dev)
     if job.get('mode') == 'plate': return render_plate_job(job, out, dev, part)
@@ -577,7 +577,7 @@ def main():
     elif phase == 'B':  # whole plates (stitch + camera move) and motion graphics, spread across workers
         whole = [j for j in jobs if j.get('mode') in ('plate', 'mg', 'char')]; mine = [j for i, j in enumerate(whole) if i % nw == k]
     elif split_frames:  # animated shots: every worker renders a slice; plate shots: whole shot to one worker
-        plates = [j for j in jobs if j.get('mode') in ('plate', 'mg', 'map3d', 'bars3d')]; anim = [j for j in jobs if j.get('mode') not in ('plate', 'mg', 'map3d', 'bars3d')]
+        plates = [j for j in jobs if j.get('mode') in ('plate', 'mg', 'char')]; anim = [j for j in jobs if j.get('mode') not in ('plate', 'mg', 'char')]
         mine = [j for i, j in enumerate(plates) if i % nw == k] + anim
     else:
         mine = [j for i, j in enumerate(jobs) if i % nw == k]

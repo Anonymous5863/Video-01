@@ -78,6 +78,9 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with: {name: kaggle-out, path: /tmp/gout, if-no-files-found: ignore}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: kaggle-leftover, path: /tmp/kaggle_leftover.json, if-no-files-found: ignore}
   lightning:
     needs: plan
     if: contains(needs.plan.outputs.on, 'lightning')
@@ -169,8 +172,37 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with: {name: 'anim-out-${{ matrix.idx }}', path: /tmp/gout, if-no-files-found: ignore}
+  kfall:
+    # guarantee: anything Kaggle could not start (queue, quota, slot cap) or failed renders here, frame-split over 20 machines
+    needs: [plan, kaggle]
+    if: always() && contains(needs.plan.outputs.on, 'kaggle')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 350
+    strategy:
+      fail-fast: false
+      matrix:
+        idx: [0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.13'}
+      - uses: actions/download-artifact@v4
+        continue-on-error: true
+        with: {name: kaggle-leftover, path: /tmp/kl}
+      - name: render what Kaggle could not
+        shell: bash {0}
+        run: |
+          python3 -c "import json,sys;sys.exit(0 if json.load(open('/tmp/kl/kaggle_leftover.json')) else 9)" 2>/dev/null || { echo "Kaggle rendered everything"; exit 0; }
+          sudo apt-get update -q > /dev/null 2>&1; sudo apt-get install -y -q ffmpeg > /dev/null 2>&1
+          pip install -q bpy==5.3.0 numpy opencv-python-headless OpenEXR moderngl pillow imageio-ffmpeg
+          git clone -q --depth 1 --single-branch -b assets https://github.com/${{ github.repository }} /tmp/assets
+          KWC_SPLIT=frames ASSETS=/tmp/assets/out python3 gpu/bshot.py /tmp/kl/kaggle_leftover.json /tmp/gout/kfall "${{ matrix.idx }}" 20; echo "exit $?"
+          rm -rf /tmp/gout/kfall/*_frames; ls /tmp/gout/kfall | head -40
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: 'kfall-out-${{ matrix.idx }}', path: /tmp/gout, if-no-files-found: ignore}
   publish:
-    needs: [plan, kaggle, lightning, github, animate]
+    needs: [plan, kaggle, lightning, github, animate, kfall]
     if: always() && needs.plan.outputs.on != ''
     runs-on: ubuntu-24.04
     steps:

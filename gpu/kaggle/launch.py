@@ -8,8 +8,8 @@ import os, sys, json, subprocess, time, argparse, shutil
 HERE = os.path.dirname(os.path.abspath(__file__))
 ap = argparse.ArgumentParser()
 ap.add_argument('jobs'); ap.add_argument('n', type=int); ap.add_argument('out')
-ap.add_argument('--accel', default='NvidiaTeslaT4,NvidiaTeslaP100,NvidiaL4X1')
-ap.add_argument('--queue-min', type=float, default=12)
+ap.add_argument('--accel', default='NvidiaTeslaT4')
+ap.add_argument('--queue-min', type=float, default=15)
 ap.add_argument('--wait-min', type=float, default=330)
 ap.add_argument('--collect-only', action='store_true')
 ap.add_argument('--prefix', default='kwc-render')
@@ -52,6 +52,15 @@ def push(i, b, ai=0):
             waiting.add(i); print('  waiting for a free Kaggle GPU slot:', slugs[i], flush=True); return False
         waiting.discard(i); pushed_at[i] = time.time()
         print('pushed', slugs[i], 'on', accels[ai], [j['key'] for j in b], flush=True); return True
+if not a.collect_only:                    # clean start: stale queued/running kernels of ours would hold Kaggle's 2 GPU slots
+    lst = subprocess.run(['kaggle', 'kernels', 'list', '--mine', '--page-size', '100', '--csv'], capture_output=True, text=True).stdout.splitlines()[1:]
+    for row in lst:
+        ref = row.split(',')[0]
+        if ref.split('/')[-1].startswith('kwc') and ref not in slugs:
+            st = k('kernels', 'status', ref, check=False).lower()
+            if 'queued' in st or 'running' in st:
+                print('freeing slot: deleting stale kernel', ref, flush=True); subprocess.run(['kaggle', 'kernels', 'delete', ref, '-y'], capture_output=True, text=True)
+leftover = []
 if not a.collect_only:
     for i, b in enumerate(buckets):
         if b: push(i, b, i % len(accels))   # each kernel asks a different GPU pool first: whichever has capacity starts
@@ -77,6 +86,9 @@ while len(done) < len(active) and time.time() - t0 < a.wait_min * 60:
     status_lines = []
     for i in active:
         if i in done: continue
+        if i in waiting and time.time() - t0 > a.queue_min * 60:
+            print(f'  no Kaggle slot for {slugs[i]} after {a.queue_min} min: handing its shots to GitHub', flush=True)
+            leftover += buckets[i]; done.add(i); waiting.discard(i); continue
         if i in waiting:
             if not push(i, buckets[i], acc_i.get(i, 0)):
                 status_lines.append(f'{slugs[i].split("/")[-1]}: waiting for one of Kaggle\'s 2 GPU slots'); continue
@@ -88,13 +100,23 @@ while len(done) < len(active) and time.time() - t0 < a.wait_min * 60:
         print(f'  [{slugs[i]}] {round((time.time()-t0)/60,1)} min', *tail, sep='\n    ', flush=True)
         status_lines.append(f'{slugs[i].split("/")[-1]} on {accels[acc_i.get(i, 0)]}: {s.strip().split("status")[-1].strip()} | ' + (tail[-1].strip()[-120:] if tail else ''))
         if 'queued' in s and not a.collect_only and time.time() - pushed_at.get(i, time.time()) > a.queue_min * 60:
-            nxt = (acc_i.get(i, 0) + 1) % len(accels)
-            print(f'  {slugs[i]} still queued on {accels[acc_i[i]]}: trying {accels[nxt]}', flush=True); push(i, buckets[i], nxt); continue
+            print(f'  {slugs[i]} never started on Kaggle: deleting it and handing its shots to GitHub', flush=True)
+            subprocess.run(['kaggle', 'kernels', 'delete', slugs[i], '-y'], capture_output=True, text=True)
+            leftover += buckets[i]; done.add(i); continue
+        if 'status.error' in s or 'cancel' in s:                       # failed on Kaggle -> GitHub renders it
+            leftover += buckets[i]
         if 'complete' in s or 'status.error' in s or 'cancel' in s:
             od = os.path.join(a.out, f'k{i}'); os.makedirs(od, exist_ok=True)
             k('kernels', 'output', slugs[i], '-p', od, check=False)
             done.add(i); print('collected', slugs[i], 'status:', s.strip(), flush=True)
     publish_status(status_lines)
     if a.collect_only: break
-print('finished', sorted(done), 'of', active)
-sys.exit(0 if len(done) == len(active) else 3)
+for i in active:
+    if i not in done: leftover += buckets[i]; subprocess.run(['kaggle', 'kernels', 'delete', slugs[i], '-y'], capture_output=True, text=True)
+for j in leftover:                                                   # CPU-friendly settings for the GitHub fallback
+    if j.get('mode') in ('map3d', 'bars3d'): j['samples'] = min(j.get('samples', 96), 48)
+    elif j.get('mode') not in ('plate', 'char', 'mg'): j['samples'] = min(j.get('samples', 160), 96)
+    j['tier'] = 'github'
+json.dump(leftover, open('/tmp/kaggle_leftover.json', 'w'))
+print('finished', sorted(done), 'of', active, '| handed to GitHub:', [j['key'] for j in leftover])
+sys.exit(0)
