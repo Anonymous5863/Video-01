@@ -237,8 +237,7 @@
    "B:e_bang"
   ],
   "071": [
-   "B:e_wreck",
-   "B:e_wreck2"
+   "B:e_wreck"
   ],
   "072": [
    "M:mg_park"
@@ -251,6 +250,72 @@
   ],
   "075": [
    "B:e_final3"
+  ],
+  "022a": [
+   "B:e_heist"
+  ],
+  "022b": [
+   "B:t_opium"
+  ],
+  "022c": [
+   "B:e_heist2"
+  ],
+  "030a": [
+   "B:p_door"
+  ],
+  "030b": [
+   "M:mg_pullinger"
+  ],
+  "035a": [
+   "M:mg_court"
+  ],
+  "035b": [
+   "M:mg_godber"
+  ],
+  "042a": [
+   "B:t_corrupt2"
+  ],
+  "042b": [
+   "B:g_cap"
+  ],
+  "053a": [
+   "B:p_goko"
+  ],
+  "053b": [
+   "B:t_maze"
+  ],
+  "053c": [
+   "B:g_maze2"
+  ],
+  "056a": [
+   "B:g_alley"
+  ],
+  "056b": [
+   "B:w_water"
+  ],
+  "056c": [
+   "B:p_inside"
+  ],
+  "056d": [
+   "B:e_jackie"
+  ],
+  "060a": [
+   "B:g_roof2"
+  ],
+  "064a": [
+   "B:t_raids"
+  ],
+  "065a": [
+   "B:e_ghost_far"
+  ],
+  "065b": [
+   "B:t_protest"
+  ],
+  "071a": [
+   "B:e_wreck2"
+  ],
+  "072a": [
+   "B:e_final"
   ]
  },
  "stings": {

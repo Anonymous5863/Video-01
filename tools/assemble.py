@@ -19,7 +19,7 @@ CH_TITLES = CFG.get('chapters', ['', 'The Loophole', 'The Triads', 'The Monster'
 CH_HOOKS = CFG.get('hooks', ['', 'Why did two empires leave one fort alone?', 'Who really ran the City of Darkness?',
                              'How do 33,000 people fit on four football pitches?', 'What happens when the argument ends?'])
 RED_REVEALS = CFG.get('red_reveals', {'032': 0.30, '037': 0.72})   # line key -> fraction into the line where it turns
-REVEAL_HOLD = set(CFG.get('reveal_lines', ['004', '012', '015', '022', '029', '033', '036', '038', '040', '046', '050', '057', '059', '066', '070', '075']))
+REVEAL_HOLD = set(CFG.get('reveal_lines', ['022c', '035b', '056d', '065b', '071a', '004', '012', '015', '022', '029', '033', '036', '038', '040', '046', '050', '057', '059', '066', '070', '075']))
 
 # ---------------------------------------------------------------- clips
 def clip_path(cid):
@@ -89,7 +89,9 @@ CAPTIONS = CFG.get('captions', {
     '026': [('Jackie Pullinger', 'Jackie Pullinger')], '029': [('Goko', 'Goko')],
     '032': [('Ch. Supt. Peter Godber', 'Chief Superintendent')], '035': [('ICAC, 1974', 'anti-corruption')],
     '037': [('Lui Lok', 'Lui Lok')], '047': [('Kai Tak Airport', 'Kai Tak')], '069': [('Jackie Chan', 'Jackie Chan')],
-    '070': [('Crime Story (1993)', 'Crime Story')], '071': [('23 March 1993', 'twenty-third')], '073': [('The Yamen', 'The yamen')]})
+    '070': [('Crime Story (1993)', 'Crime Story')], '071': [('23 March 1993', 'twenty-third')], '073': [('The Yamen', 'The yamen')],
+    '022a': [('Royal Hong Kong Police report, 1955', 'police report')], '053c': [('Tung Tau Tsuen Road', 'Tung Tau')], '035a': [('Sentenced: 4 years', 'four years')],
+    '065a': [('Last evictions, July 1992', 'July 1992')], '072a': [('Kowloon Walled City Park, 1995', 'December 1995')]})
 caps = []
 for t0n, k in narr:
     for txt, word in CAPTIONS.get(k, []):

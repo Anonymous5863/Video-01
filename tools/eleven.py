@@ -50,15 +50,18 @@ def parse(slug):
         if not s or s.startswith('<!--'): continue
         if s.startswith('## '): cur = dict(title=s[3:].strip(), lines=[]); chapters.append(cur); continue
         if s.startswith('#'): continue
-        m = re.match(r'\[([\w-]+)\]\s*(.*)', s)
-        key, text = (m.group(1), m.group(2)) if m else (None, s)
+        m = re.match(r'\[([\w-]+)(?:#(\w+))?\]\s*(.*)', s)     # [shot] text  or  [shot#022a] text (named id: inserted later)
+        key, fixed, text = (m.group(1), m.group(2), m.group(3)) if m else (None, None, s)
         if cur is None: cur = dict(title='', lines=[]); chapters.append(cur)
         if not text: continue
         prev = cur['lines'][-1]['shot'] if cur['lines'] else None
-        cur['lines'].append(dict(shot=key or prev, text=text))
-    n = 0
+        cur['lines'].append(dict(shot=key or prev, text=text, fixed=fixed))
+    n = 0                                   # numbered ids skip named lines, so inserting lines never renumbers recorded takes
     for c in chapters:
-        for l in c['lines']: l['id'] = f'{n:03d}'; n += 1
+        for l in c['lines']:
+            f = l.pop('fixed', None)
+            if f: l['id'] = f
+            else: l['id'] = f'{n:03d}'; n += 1
     return chapters
 
 
