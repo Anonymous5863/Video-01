@@ -12,9 +12,9 @@
    "B:t_opium",
    "B:p_goko"
   ],
-  "n02": [
+  "n02u": [
    "B:o_cash",
-   "B:o_ash@count=500000000;label=Hong Kong dollars;sub=one police sergeant;pre=HK$"
+   "B:o_ash@count=500000000;label=Hong Kong dollars;sub=one police sergeant  \u00b7  \u2248 US$100 million;pre=HK$"
   ],
   "003": [
    "B:open_count_v11",
@@ -139,10 +139,9 @@
    "B:M_pullinger",
    "B:x_ring08"
   ],
-  "026": [
+  "026u": [
    "M:mg_card_pullinger",
-   "B:r_roof00",
-   "B:x_ring4_14"
+   "B:r_roof00"
   ],
   "027": [
    "B:n_ring11",
@@ -150,7 +149,7 @@
    "B:r_roof10"
   ],
   "028r": [
-   "B:x_ring4_15",
+   "B:x_ring4_14",
    "B:p_protect"
   ],
   "029": [
@@ -170,11 +169,10 @@
    "B:t_corrupt2_v11",
    "B:o_file"
   ],
-  "032": [
+  "032u": [
    "B:o_cash2",
    "B:M_godber",
-   "B:x_ring4_17",
-   "B:t_raids_v11@count=4400000;label=Hong Kong dollars;sub=in six countries;pre=HK$"
+   "B:t_raids_v11@count=4400000;label=Hong Kong dollars;sub=in six countries  \u00b7  \u2248 US$870,000;pre=HK$"
   ],
   "033r": [
    "B:k_low",
@@ -193,9 +191,9 @@
   "035a": [
    "B:x_ring09@count=4;label=years;sub=sentenced, February 1975;pre="
   ],
-  "035b": [
+  "035bu": [
    "B:o_file2",
-   "B:o_ash2@count=25000;label=dollars;sub=the single bribe that convicted him;pre=HK$",
+   "B:o_ash2@count=25000;label=dollars;sub=the single bribe that convicted him  \u00b7  \u2248 US$5,000;pre=HK$",
    "B:o_phone2"
   ],
   "036r": [
@@ -207,12 +205,12 @@
    "B:l_lok"
   ],
   "038": [
-   "B:o_lamp@count=500000000;label=Hong Kong dollars;sub=the five-hundred-million-dollar sergeant;pre=HK$"
+   "B:o_lamp@count=500000000;label=Hong Kong dollars;sub=the five-hundred-million-dollar sergeant  \u00b7  \u2248 US$100 million;pre=HK$"
   ],
   "039": [
    "B:M_lok",
    "B:t_after2_v11",
-   "B:x_ring4_19"
+   "B:x_ring4_15"
   ],
   "040": [
    "B:n_ring2_02",
@@ -255,7 +253,7 @@
   "049": [
    "B:M_approach",
    "B:k_busy",
-   "B:x_ring4_20"
+   "B:x_ring4_17"
   ],
   "050": [
    "B:k_street",
@@ -298,7 +296,7 @@
   "058": [
    "B:r_roof07",
    "B:d_edge_o",
-   "B:x_ring4_21"
+   "B:x_ring4_19"
   ],
   "059": [
    "B:g_bars"
@@ -318,7 +316,7 @@
   "062": [
    "B:M_1984",
    "B:e_deal_v11",
-   "B:x_ring4_23"
+   "B:x_ring4_20"
   ],
   "063": [
    "B:x_ring3_01",
@@ -331,9 +329,9 @@
    "B:m_mei3",
    "B:n_ring2_14"
   ],
-  "065": [
+  "065u": [
    "B:n_ring2_15",
-   "B:x_ring3_04@count=2700000000;label=Hong Kong dollars;sub=to empty the city;pre=HK$"
+   "B:x_ring3_04@count=2700000000;label=Hong Kong dollars;sub=to empty the city  \u00b7  \u2248 US$350 million;pre=HK$"
   ],
   "065a": [
    "B:n_ring4_00",
@@ -344,7 +342,7 @@
    "B:n_ring4_06"
   ],
   "066": [
-   "B:r_roof13",
+   "B:x_ring4_21",
    "B:x_ring3_06"
   ],
   "067": [
@@ -354,10 +352,10 @@
   "068": [
    "B:n_ring4_12",
    "B:n_ring4_16",
-   "B:r_roof14"
+   "B:r_roof13"
   ],
   "069": [
-   "B:r_roof15",
+   "B:r_roof14",
    "B:n_ring4_18"
   ],
   "070": [
@@ -371,7 +369,7 @@
   "071a": [
    "B:x_ring3_08",
    "B:x_ring3_09",
-   "B:r_roof16"
+   "B:x_ring4_23"
   ],
   "072": [
    "B:x_ring3_10",

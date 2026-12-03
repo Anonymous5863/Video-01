@@ -16,7 +16,7 @@ def glass(name, col, emit=0.0, rough=0.28):
     o = N.new('ShaderNodeOutputMaterial'); L.new(b.outputs[0], o.inputs[0]); return m
 
 
-def render_bars_job(job, out, dev='CPU'):
+def render_bars_job(job, out, dev='CPU', part=None):
     import cv2
     t0 = time.time(); sc = M.reset(); M.render_map_job.__globals__  # share helpers
     if dev != 'CPU':

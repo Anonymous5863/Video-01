@@ -5,7 +5,7 @@
 [open_black#000] In the 1960s, one of the busiest cities in Asia had a hole in it.
 [open_scale#001] A patch of land smaller than four football pitches, sitting inside Hong Kong, where nobody could say for sure whose laws applied.
 [t_opium#002] Heroin was sold openly in its alleys. The triads didn't hide there. They ran it.
-[l_hook#n02] And the police who were supposed to shut it down were being paid to stay out. One sergeant was said to have made five hundred million dollars.
+[l_hook#n02u] And the police who were supposed to shut it down were being paid to stay out. One sergeant was said to have made five hundred million Hong Kong dollars. Around a hundred million US dollars.
 [open_count#003] By the end, thirty-three thousand people lived inside. Stacked fourteen storeys high. Packed so tightly that sunlight never reached the ground.
 [open_dark#004] They called it the City of Darkness.
 [open_law#005] For almost a hundred years, two empires claimed it, and neither would govern it. The reason comes down to one small building.
@@ -38,19 +38,19 @@
 [t_cannon#n24b] In 1970, officials wanted to remove two old cannon found inside. Communist newspapers objected. The cannon stayed.
 [t_memo#n24c] One confidential government memo summed it up in a single sentence. The Walled City in Kowloon is neither walled, nor a city.
 [p_boat#025] In 1966, someone else walked in. Not a police officer. A twenty-two-year-old music graduate from England.
-[p_ticket#026] Her name was Jackie Pullinger. She had bought the cheapest one-way ticket on a boat to Hong Kong. She arrived knowing no one, with one hundred Hong Kong dollars in her pocket.
+[p_ticket#026u] Her name was Jackie Pullinger. She had bought the cheapest one-way ticket on a boat to Hong Kong. She arrived knowing no one, with one hundred Hong Kong dollars in her pocket. About seventeen US dollars.
 [p_inside#027] She got a job teaching at a primary school inside the Walled City. Then she opened a youth club. The boys who came were triad members. Many of them were heroin addicts.
 [p_goko#028r] A young Englishwoman, alone, asking questions in a city run by heroin gangs.
 [p_protect#029] Instead, the leader of one of the gangs, a man called Goko, sent his own men to stand guard outside her door.
 [p_stay#030] She stayed for decades. And she watched what the police couldn't see. Because the police weren't really trying.
 [x_addicts#030a] Over the years, thousands of addicts came off heroin in her care. No medication. Just prayer, and a bed in one of her houses.
 [t_corrupt#031] Because by the 1960s, much of the Hong Kong police was being paid by the people it was supposed to arrest. Raids were leaked. Dens closed for an afternoon and reopened that night. Everyone took a cut.
-[t_godber#032] Then, in 1973, investigators looked at one of the most senior officers in Kowloon. Chief Superintendent Peter Godber. They found nearly four and a half million Hong Kong dollars, spread across bank accounts in six countries.
+[t_godber#032u] Then, in 1973, investigators looked at one of the most senior officers in Kowloon. Chief Superintendent Peter Godber. They found nearly four and a half million Hong Kong dollars. Almost nine hundred thousand US dollars, spread across bank accounts in six countries.
 [t_flight#033r] He was given a week to explain where it came from. He didn't wait. On the eighth of June, he walked into Kai Tak airport, showed a pass that let him skip passport control, and boarded a flight out of Hong Kong.
 [t_protest#034] Hong Kong was furious. Students marched through the streets with a simple demand. Catch Godber.
 [t_icac#035] In 1974, the government created an anti-corruption force that answered only to the Governor. It hunted Godber down in England, brought him back, and put him in prison.
 [x_sentence#035a] In February 1975, he was sentenced to four years.
-[x_bribe#035b] Investigators had traced four and a half million dollars. But the charge that put him away was a single bribe. Twenty-five thousand dollars, paid by another officer who wanted a better posting.
+[x_bribe#035bu] Investigators had traced four and a half million dollars. But the charge that put him away was a single bribe. Twenty-five thousand Hong Kong dollars, about five thousand US dollars, paid by another officer who wanted a better posting.
 [l_bigger#036r] Godber had four and a half million. The sergeant the city would call its most corrupt policeman was said to have a hundred times that.
 [l_lok#037] Lui Lok had started out shining shoes and pulling rickshaws. He joined the police, rose to detective sergeant, and became one of the so-called Four Great Sergeants who ran the force from the inside.
 [l_500#038] Hong Kong gave him a nickname. The five-hundred-million-dollar sergeant.
@@ -87,7 +87,7 @@
 [e_announce#063] In 1987, both governments made the announcement together. The Walled City would be demolished.
 [e_count#064] A team went in to count who lived there. They stopped at thirty-three thousand.
 [x_census#064a] They sealed off the alleys, and knocked on every single door.
-[e_empty#065] Every one of them had to go. It took five years, and two point seven billion Hong Kong dollars, to get them out.
+[e_empty#065u] Every one of them had to go. It took five years, and two point seven billion Hong Kong dollars, about three hundred and fifty million US dollars, to get them out.
 [x_forced#065a] Not everyone went quietly. Some had to be forced out. The last were evicted in July 1992.
 [x_camp#065b] A group of them built huts in a garden across the road, and held out for a year, demanding more money. They lost.
 [e_ghost#066] For a few months, the most crowded place on Earth stood completely empty.

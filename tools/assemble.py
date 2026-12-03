@@ -36,14 +36,29 @@ def clip_path(cid):
         for pref in (n + '_uhq', n + '_hq', n):           # best available render wins: Kaggle GPU > farm hero > standard
             hits = glob.glob(os.path.join(CLIPS, '**', pref + '.mp4'), recursive=True)
             if hits: return hits[0]
+    fb = FALLBACK.get(key) or (key[:-4] if key.endswith('_v11') else None)   # stand-in until the new render lands
+    if fb and fb != key:
+        r = clip_path(fb if ':' in fb else 'B:' + fb)
+        if r: return r
+    spare = sorted(glob.glob(os.path.join(CLIPS, '**', '[xnr]_r*.mp4'), recursive=True))      # unused ring/roof angles
+    spare = [x for x in spare if x not in _SPARE_USED]
+    if spare:
+        pick = spare[sum(map(ord, key)) % len(spare)]; _SPARE_USED.add(pick); return pick
     return None
+_SPARE_USED = set()
+FALLBACK = json.load(open(os.environ['FALLBACK'])) if os.environ.get('FALLBACK') else {}
 
 
 class Reader:
     cache = {}
-    def __init__(s, path): s.cap = cv2.VideoCapture(path); s.n = int(s.cap.get(cv2.CAP_PROP_FRAME_COUNT)); s.i = 0; s.last = None
+    def __init__(s, path):
+        s.cap = cv2.VideoCapture(path); s.n = int(s.cap.get(cv2.CAP_PROP_FRAME_COUNT)); s.i = 0; s.last = None; s.off = 0
+        for k in range(0, min(s.n - 30, 150), 5):                      # skip any fade-from-black at the head of a clip
+            s.cap.set(cv2.CAP_PROP_POS_FRAMES, k); ok, f = s.cap.read()
+            if ok and f.mean() > 14: s.off = k; break
+        s.cap.set(cv2.CAP_PROP_POS_FRAMES, 0); s.i = 0
     def frame(s, idx):
-        idx = max(0, min(s.n - 1, idx))
+        idx = max(0, min(s.n - 1, idx + s.off))
         if idx < s.i - 1 or idx > s.i + 90: s.cap.set(cv2.CAP_PROP_POS_FRAMES, idx); s.i = idx
         while s.i <= idx:
             ok, f = s.cap.read(); s.i += 1
@@ -320,7 +335,7 @@ def subhit(d=4.0):
     tt = np.arange(int(d * SR)) / SR; f = 52 * np.exp(-tt * 0.9) + 26
     y = np.sin(2 * np.pi * np.cumsum(f) / SR) * np.exp(-tt * 1.3) * np.minimum(1, tt / 0.012)
     return np.stack([y, y], 1).astype(np.float32) * 0.22
-for s in segs:
+for s in ([] if CFG.get('no_sfx', True) else segs):
     if s.get('sting') is not None or s.get('title'):
         h = subhit(); i0 = int((s['t0'] + 0.1) * SR); fx[i0:i0 + len(h)] += h[:max(0, N - i0)]
 sfxman = json.load(open(os.path.join(SFX, 'manifest.json'))) if os.path.exists(os.path.join(SFX, 'manifest.json')) else {}
@@ -328,7 +343,7 @@ jets = [os.path.join(SFX, f'{i}.mp3') for i, v in sfxman.items() if v['query'] =
 PLANE_SHOTS = set(CFG.get('plane_shots', EDL.get('plane_shots', [])))
 for s in segs:
     c = (s['clip'] or '')[2:]
-    if c in PLANE_SHOTS and jets:
+    if c in PLANE_SHOTS and jets and not CFG.get('no_sfx', True):
         i0 = int(s['t0'] * SR); L = min(int((s['t1'] - s['t0']) * SR), N - i0)
         a = load(jets[sum(map(ord, c)) % len(jets)]); a = a * (0.05 / rms(a))
         a = np.concatenate([a] * int(math.ceil(L / max(1, len(a)))))[:L]; f = min(L // 3, int(0.8 * SR))

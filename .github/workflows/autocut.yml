@@ -9,6 +9,7 @@ permissions:
   actions: write
 jobs:
   go:
+    if: github.event.workflow_run.conclusion != 'skipped'
     runs-on: ubuntu-24.04
     steps:
       - shell: bash {0}
