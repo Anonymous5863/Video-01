@@ -1,38 +1,672 @@
 [
  {
+  "key": "open_scale_v11",
+  "mode": "plate-tile",
+  "tile": "2.2.16",
+  "rows": [
+   182,
+   273
+  ],
+  "tile_s": 195.4
+ },
+ {
+  "key": "open_hook_v11",
+  "mode": "plate-tile",
+  "tile": "4.8.16",
+  "rows": [
+   729,
+   820
+  ],
+  "tile_s": 184.1
+ },
+ {
+  "key": "g_cap_v11",
+  "mode": "plate-tile",
+  "tile": "6.14.16",
+  "rows": [
+   1275,
+   1366
+  ],
+  "tile_s": 142.7
+ },
+ {
+  "key": "e_final3_v11",
+  "mode": "plate-tile",
+  "tile": "9.4.16",
+  "rows": [
+   364,
+   455
+  ],
+  "tile_s": 179.7
+ },
+ {
+  "key": "g_up_v11",
+  "mode": "plate-tile",
+  "tile": "11.10.16",
+  "rows": [
+   911,
+   1002
+  ],
+  "tile_s": 167.8
+ },
+ {
+  "key": "e_announce_v11",
+  "mode": "plate-tile",
+  "tile": "14.0.16",
+  "rows": [
+   0,
+   91
+  ],
+  "tile_s": 112.6
+ },
+ {
+  "key": "g_roof2_v11",
+  "mode": "plate-tile",
+  "tile": "16.6.16",
+  "rows": [
+   546,
+   637
+  ],
+  "tile_s": 193.6
+ },
+ {
+  "key": "t_court_v11",
+  "mode": "plate-tile",
+  "tile": "20.12.16",
+  "rows": [
+   1093,
+   1184
+  ],
+  "tile_s": 82.5
+ },
+ {
+  "key": "t_icac_v11",
+  "mode": "plate-tile",
+  "tile": "25.2.16",
+  "rows": [
+   182,
+   273
+  ],
+  "tile_s": 186.5
+ },
+ {
+  "key": "l_never_v11",
+  "mode": "plate-tile",
+  "tile": "27.8.16",
+  "rows": [
+   729,
+   820
+  ],
+  "tile_s": 113.2
+ },
+ {
+  "key": "t_takeover_v11",
+  "mode": "plate-tile",
+  "tile": "30.14.16",
+  "rows": [
+   1275,
+   1366
+  ],
+  "tile_s": 96.7
+ },
+ {
+  "key": "w_wells_v11",
+  "mode": "plate-tile",
+  "tile": "33.4.16",
+  "rows": [
+   364,
+   455
+  ],
+  "tile_s": 78.5
+ },
+ {
+  "key": "g_roof3_v11",
+  "mode": "plate-tile",
+  "tile": "36.10.16",
+  "rows": [
+   911,
+   1002
+  ],
+  "tile_s": 205.2
+ },
+ {
+  "key": "e_deal_v11",
+  "mode": "plate-tile",
+  "tile": "39.0.16",
+  "rows": [
+   0,
+   91
+  ],
+  "tile_s": 166.5
+ },
+ {
+  "key": "e_final_v11",
+  "mode": "plate-tile",
+  "tile": "42.6.16",
+  "rows": [
+   546,
+   637
+  ],
+  "tile_s": 184.4
+ },
+ {
+  "key": "d_cages_d",
+  "mode": "plate-tile",
+  "tile": "44.12.16",
+  "rows": [
+   1093,
+   1184
+  ],
+  "tile_s": 200.7
+ },
+ {
+  "key": "d_up_n",
+  "mode": "plate-tile",
+  "tile": "47.2.16",
+  "rows": [
+   182,
+   273
+  ],
+  "tile_s": 12.7
+ },
+ {
+  "key": "d_aerials_k",
+  "mode": "plate-tile",
+  "tile": "49.8.16",
+  "rows": [
+   729,
+   820
+  ],
+  "tile_s": 204.1
+ },
+ {
+  "key": "d_wall_n",
+  "mode": "plate-tile",
+  "tile": "51.14.16",
+  "rows": [
+   1275,
+   1366
+  ],
+  "tile_s": 114.3
+ },
+ {
+  "key": "d_west_k",
+  "mode": "plate-tile",
+  "tile": "54.4.16",
+  "rows": [
+   364,
+   455
+  ],
+  "tile_s": 204.6
+ },
+ {
+  "key": "d_roofkids_g",
+  "mode": "plate-tile",
+  "tile": "56.10.16",
+  "rows": [
+   911,
+   1002
+  ],
+  "tile_s": 211.2
+ },
+ {
+  "key": "x_ring00",
+  "mode": "plate-tile",
+  "tile": "59.0.16",
+  "rows": [
+   0,
+   91
+  ],
+  "tile_s": 155.3
+ },
+ {
+  "key": "x_ring02",
+  "mode": "plate-tile",
+  "tile": "61.6.16",
+  "rows": [
+   546,
+   637
+  ],
+  "tile_s": 226.5
+ },
+ {
+  "key": "x_ring04",
+  "mode": "plate-tile",
+  "tile": "63.12.16",
+  "rows": [
+   1093,
+   1184
+  ],
+  "tile_s": 179.5
+ },
+ {
+  "key": "n_ring07",
+  "mode": "plate-tile",
+  "tile": "66.2.16",
+  "rows": [
+   182,
+   273
+  ],
+  "tile_s": 26.2
+ },
+ {
+  "key": "x_ring09",
+  "mode": "plate-tile",
+  "tile": "68.8.16",
+  "rows": [
+   729,
+   820
+  ],
+  "tile_s": 151.0
+ },
+ {
+  "key": "n_ring11",
+  "mode": "plate-tile",
+  "tile": "70.14.16",
+  "rows": [
+   1275,
+   1366
+  ],
+  "tile_s": 126.6
+ },
+ {
+  "key": "x_ring14",
+  "mode": "plate-tile",
+  "tile": "73.4.16",
+  "rows": [
+   364,
+   455
+  ],
+  "tile_s": 171.5
+ },
+ {
+  "key": "x_ring16",
+  "mode": "plate-tile",
+  "tile": "75.10.16",
+  "rows": [
+   911,
+   1002
+  ],
+  "tile_s": 217.0
+ },
+ {
+  "key": "n_ring2_01",
+  "mode": "plate-tile",
+  "tile": "78.0.16",
+  "rows": [
+   0,
+   91
+  ],
+  "tile_s": 99.2
+ },
+ {
+  "key": "n_ring2_03",
+  "mode": "plate-tile",
+  "tile": "80.6.16",
+  "rows": [
+   546,
+   637
+  ],
+  "tile_s": 85.0
+ },
+ {
+  "key": "n_ring2_05",
+  "mode": "plate-tile",
+  "tile": "82.12.16",
+  "rows": [
+   1093,
+   1184
+  ],
+  "tile_s": 146.0
+ },
+ {
+  "key": "x_ring2_08",
+  "mode": "plate-tile",
+  "tile": "85.2.16",
+  "rows": [
+   182,
+   273
+  ],
+  "tile_s": 153.8
+ },
+ {
+  "key": "n_ring2_10",
+  "mode": "plate-tile",
+  "tile": "87.8.16",
+  "rows": [
+   729,
+   820
+  ],
+  "tile_s": 114.1
+ },
+ {
+  "key": "x_ring2_12",
+  "mode": "plate-tile",
+  "tile": "89.14.16",
+  "rows": [
+   1275,
+   1366
+  ],
+  "tile_s": 243.7
+ },
+ {
+  "key": "n_ring2_15",
+  "mode": "plate-tile",
+  "tile": "92.4.16",
+  "rows": [
+   364,
+   455
+  ],
+  "tile_s": 109.0
+ },
+ {
+  "key": "x_ring3_01",
+  "mode": "plate-tile",
+  "tile": "94.10.16",
+  "rows": [
+   911,
+   1002
+  ],
+  "tile_s": 243.9
+ },
+ {
+  "key": "x_ring3_04",
+  "mode": "plate-tile",
+  "tile": "97.0.16",
+  "rows": [
+   0,
+   91
+  ],
+  "tile_s": 24.9
+ },
+ {
+  "key": "x_ring3_06",
+  "mode": "plate-tile",
+  "tile": "99.6.16",
+  "rows": [
+   546,
+   637
+  ],
+  "tile_s": 245.8
+ },
+ {
+  "key": "x_ring3_08",
+  "mode": "plate-tile",
+  "tile": "101.12.16",
+  "rows": [
+   1093,
+   1184
+  ],
+  "tile_s": 147.6
+ },
+ {
+  "key": "x_ring3_11",
+  "mode": "plate-tile",
+  "tile": "104.2.16",
+  "rows": [
+   182,
+   273
+  ],
+  "tile_s": 9.4
+ },
+ {
+  "key": "x_ring3_13",
+  "mode": "plate-tile",
+  "tile": "106.8.16",
+  "rows": [
+   729,
+   820
+  ],
+  "tile_s": 175.7
+ },
+ {
+  "key": "x_ring3_15",
+  "mode": "plate-tile",
+  "tile": "108.14.16",
+  "rows": [
+   1275,
+   1366
+  ],
+  "tile_s": 210.9
+ },
+ {
+  "key": "x_ring4_02",
+  "mode": "plate-tile",
+  "tile": "111.4.16",
+  "rows": [
+   364,
+   455
+  ],
+  "tile_s": 160.0
+ },
+ {
+  "key": "n_ring4_04",
+  "mode": "plate-tile",
+  "tile": "113.10.16",
+  "rows": [
+   911,
+   1002
+  ],
+  "tile_s": 107.7
+ },
+ {
+  "key": "x_ring4_07",
+  "mode": "plate-tile",
+  "tile": "116.0.16",
+  "rows": [
+   0,
+   91
+  ],
+  "tile_s": 126.8
+ },
+ {
+  "key": "x_ring4_09",
+  "mode": "plate-tile",
+  "tile": "118.6.16",
+  "rows": [
+   546,
+   637
+  ],
+  "tile_s": 122.9
+ },
+ {
+  "key": "x_ring4_11",
+  "mode": "plate-tile",
+  "tile": "120.12.16",
+  "rows": [
+   1093,
+   1184
+  ],
+  "tile_s": 172.4
+ },
+ {
+  "key": "x_ring4_14",
+  "mode": "plate-tile",
+  "tile": "123.2.16",
+  "rows": [
+   182,
+   273
+  ],
+  "tile_s": 131.6
+ },
+ {
+  "key": "n_ring4_16",
+  "mode": "plate-tile",
+  "tile": "125.8.16",
+  "rows": [
+   729,
+   820
+  ],
+  "tile_s": 95.7
+ },
+ {
+  "key": "n_ring4_18",
+  "mode": "plate-tile",
+  "tile": "127.14.16",
+  "rows": [
+   1275,
+   1366
+  ],
+  "tile_s": 80.5
+ },
+ {
+  "key": "x_ring4_21",
+  "mode": "plate-tile",
+  "tile": "130.4.16",
+  "rows": [
+   364,
+   455
+  ],
+  "tile_s": 111.0
+ },
+ {
+  "key": "x_ring4_23",
+  "mode": "plate-tile",
+  "tile": "132.10.16",
+  "rows": [
+   911,
+   1002
+  ],
+  "tile_s": 213.6
+ },
+ {
+  "key": "r_roof02",
+  "mode": "plate-tile",
+  "tile": "135.0.16",
+  "rows": [
+   0,
+   91
+  ],
+  "tile_s": 38.4
+ },
+ {
+  "key": "r_roof04",
+  "mode": "plate-tile",
+  "tile": "137.6.16",
+  "rows": [
+   546,
+   637
+  ],
+  "tile_s": 218.5
+ },
+ {
+  "key": "r_roof06",
+  "mode": "plate-tile",
+  "tile": "139.12.16",
+  "rows": [
+   1093,
+   1184
+  ],
+  "tile_s": 174.5
+ },
+ {
+  "key": "r_roof09",
+  "mode": "plate-tile",
+  "tile": "142.2.16",
+  "rows": [
+   182,
+   273
+  ],
+  "tile_s": 13.2
+ },
+ {
+  "key": "r_roof11",
+  "mode": "plate-tile",
+  "tile": "144.8.16",
+  "rows": [
+   729,
+   820
+  ],
+  "tile_s": 105.5
+ },
+ {
+  "key": "r_roof13",
+  "mode": "plate-tile",
+  "tile": "146.14.16",
+  "rows": [
+   1275,
+   1366
+  ],
+  "tile_s": 156.5
+ },
+ {
+  "key": "r_roof16",
+  "mode": "plate-tile",
+  "tile": "149.4.16",
+  "rows": [
+   364,
+   455
+  ],
+  "tile_s": 53.4
+ },
+ {
+  "key": "r_roof18",
+  "mode": "plate-tile",
+  "tile": "151.10.16",
+  "rows": [
+   911,
+   1002
+  ],
+  "tile_s": 220.0
+ },
+ {
+  "key": "r_roof17",
+  "mode": "plate-tile",
+  "tile": "150.5.16",
+  "rows": [
+   455,
+   546
+  ],
+  "tile_s": 21.4
+ },
+ {
+  "key": "t_corrupt_v11",
+  "mode": "plate-tile",
+  "tile": "21.2.16",
+  "rows": [
+   182,
+   273
+  ],
+  "tile_s": 171.9
+ },
+ {
+  "key": "t_raids_v11",
+  "mode": "plate-tile",
+  "tile": "28.8.16",
+  "rows": [
+   729,
+   820
+  ],
+  "tile_s": 79.5
+ },
+ {
+  "key": "e_empty_v11",
+  "mode": "plate-tile",
+  "tile": "40.14.16",
+  "rows": [
+   1275,
+   1366
+  ],
+  "tile_s": 85.5
+ },
+ {
+  "key": "t_raids_v11",
+  "mode": "plate-tile",
+  "tile": "28.9.16",
+  "rows": [
+   820,
+   911
+  ],
+  "tile_s": 80.1
+ },
+ {
   "key": "w_post_v11",
-  "mode": "plate",
-  "frames": 228,
-  "frame_s": 1.37,
-  "max_hole_pct": 0.0,
-  "total_s": 335.8,
-  "device": "CPU"
- },
- {
-  "key": "n_ring13",
-  "mode": "plate",
-  "frames": 180,
-  "frame_s": 2.63,
-  "max_hole_pct": 1.152,
-  "total_s": 497.4,
-  "device": "CPU"
- },
- {
-  "key": "x_ring4_01",
-  "mode": "plate",
-  "frames": 180,
-  "frame_s": 1.97,
-  "max_hole_pct": 2.265,
-  "total_s": 379.5,
-  "device": "CPU"
- },
- {
-  "key": "r_roof15",
-  "mode": "plate",
-  "frames": 180,
-  "frame_s": 2.02,
-  "max_hole_pct": 9.701,
-  "total_s": 394.2,
-  "device": "CPU"
+  "mode": "plate-tile",
+  "tile": "34.7.16",
+  "rows": [
+   637,
+   729
+  ],
+  "tile_s": 248.2
  }
 ]
