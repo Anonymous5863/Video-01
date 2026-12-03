@@ -1,0 +1,22 @@
+name: autocut
+# When the last render run finishes, cut the full film automatically (no Claude needed).
+on:
+  workflow_run:
+    workflows: [gpu-farm]
+    types: [completed]
+permissions:
+  contents: read
+  actions: write
+jobs:
+  go:
+    runs-on: ubuntu-24.04
+    steps:
+      - shell: bash {0}
+        env: {GH_TOKEN: '${{ github.token }}'}
+        run: |
+          R=${{ github.repository }}
+          busy=$(gh api "repos/$R/actions/workflows/gpu.yml/runs?status=in_progress" -q '.total_count')
+          q=$(gh api "repos/$R/actions/workflows/gpu.yml/runs?status=queued" -q '.total_count')
+          [ "$busy" = 0 ] && [ "$q" = 0 ] || { echo "renders still going"; exit 0; }
+          B=$(git ls-remote https://github.com/$R 'refs/heads/g-batch11*' | sed 's#.*refs/heads/##' | sort | tr '\n' ',')
+          gh workflow run assemble.yml -R $R -f slug=kowloon -f branches="g-batch8,g-batch9-47036196706,g-batch10-47040875133,local-clips,${B%,}" -f preset=slow

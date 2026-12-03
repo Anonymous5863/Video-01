@@ -37,7 +37,7 @@ jobs:
       - name: cut
         shell: bash {0}
         run: |
-          LIMIT_SEC=${{ inputs.limit }} PRESET=${{ inputs.preset }} python3 tools/assemble.py ${{ inputs.slug }} /tmp/clips /tmp/voice/videos/${{ inputs.slug }}/narr /tmp/assets/out/music /tmp/sfx/sfx /tmp/final/${{ inputs.slug }}.mp4 2>&1 | tail -60
+          FALLBACK=videos/${{ inputs.slug }}/fallback.json LIMIT_SEC=${{ inputs.limit }} PRESET=${{ inputs.preset }} python3 tools/assemble.py ${{ inputs.slug }} /tmp/clips /tmp/voice/videos/${{ inputs.slug }}/narr /tmp/assets/out/music /tmp/sfx/sfx /tmp/final/${{ inputs.slug }}.mp4 2>&1 | tail -60
           ls -la /tmp/final
           python3 tools/qa_video.py /tmp/final/${{ inputs.slug }}.mp4 /tmp/final/${{ inputs.slug }}_timeline.json 2>&1 | tail -40 | tee /tmp/final/qa.txt
       - name: delivery copies (two parts split at the chapter-3 card, each under 500 MB)
