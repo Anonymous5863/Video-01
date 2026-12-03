@@ -71,7 +71,9 @@ def region_mask(regions, W, H, lon0, lat0, lon1, lat1, merc=False):
                 if f['properties'].get('NAME') == rg['name'] or f['properties'].get('ADMIN') == rg['name']:
                     g = f['geometry']; cs = g['coordinates'] if g['type'] == 'MultiPolygon' else [g['coordinates']]
                     polys += [p[0] for p in cs]
-        for p in polys: d.polygon([xy(*q[:2]) for q in p], fill=255)
+        for p in polys: d.polygon([xy(*q[:2]) for q in p], fill=150)
+        for p in polys:                                                       # crisp bright edge, Fern-style
+            pts = [xy(*q[:2]) for q in p]; d.line(pts + pts[:1], fill=255, width=max(2, W // 700))
         masks.append(np.asarray(im, np.float32) / 255.0)
     return masks
 
@@ -298,7 +300,7 @@ def render_map_job(job, out, dev='CPU'):
             ms = region_mask(regs, Wt // 4, Ht // 4, -180, -90, 180, 90)
             rgba = np.zeros((Ht // 4, Wt // 4, 4), np.float32)
             for rg, m in zip(regs, ms):
-                c = rg.get('color', [0.75, 0.18, 0.14]); a = rg.get('alpha', 0.65) * m
+                c = rg.get('color', [0.75, 0.18, 0.14]); a = np.clip(rg.get('alpha', 0.65) * m * 1.7, 0, 1)
                 rgba[..., :3] = rgba[..., :3] * (1 - a[..., None]) + np.array(c) * a[..., None]; rgba[..., 3] = np.maximum(rgba[..., 3], a)
             p = os.path.join(out, job['key'] + '_reg.png'); Image.fromarray((rgba[::-1] * 255).astype(np.uint8)[::-1]).save(p); job['_regmask'] = p
         build_globe(job); camf = globe_cam
@@ -311,7 +313,7 @@ def render_map_job(job, out, dev='CPU'):
             ms = region_mask(regs, Wt, Ht, T.lon0, T.lat0, T.lon1, T.lat1, merc=True)
             rgba = np.zeros((Ht, Wt, 4), np.float32)
             for rg, m in zip(regs, ms):
-                c = rg.get('color', [0.75, 0.18, 0.14]); a = rg.get('alpha', 0.55) * m
+                c = rg.get('color', [0.75, 0.18, 0.14]); a = np.clip(rg.get('alpha', 0.55) * m * 1.7, 0, 1)
                 rgba[..., :3] = rgba[..., :3] * (1 - a[..., None]) + np.array(c) * a[..., None]; rgba[..., 3] = np.maximum(rgba[..., 3], a)
             p = os.path.join(out, job['key'] + '_reg.png'); Image.fromarray((rgba * 255).astype(np.uint8)).save(p); job['_regmask'] = p
         build_terrain(job, T); camf = lambda k: terr_cam(T, k)
@@ -319,7 +321,7 @@ def render_map_job(job, out, dev='CPU'):
     # routes (drawn on with an animated bevel factor), markers, optional plane riding the route
     routes = []
     for i, rt in enumerate(job.get('routes', [])):
-        mat = emit_mat(f'rt{i}', rt.get('color', [1.0, 0.82, 0.45]), rt.get('glow', 9.0))
+        mat = emit_mat(f'rt{i}', rt.get('color', [1.0, 0.82, 0.45]), rt.get('glow', 3.2))
         if kind == 'globe':
             P = []
             for a, b in zip(rt['pts'][:-1], rt['pts'][1:]): P += gc_points(a, b, arc=rt.get('arc', 0.12))

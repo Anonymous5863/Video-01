@@ -2,7 +2,9 @@
  - NASA Blue Marble (public domain) + Black Marble night lights (public domain)
  - AWS Terrain Tiles (terrarium, open data) -> 16-bit heightmaps for Hong Kong
  - Sentinel-2 cloudless 2016 by EOX (CC BY 4.0) -> satellite texture for Hong Kong"""
-import os, io, math, json, urllib.request, numpy as np
+import os, io, math, json, urllib.request, zipfile, socket, numpy as np
+_gai = socket.getaddrinfo
+socket.getaddrinfo = lambda h, *a, **k: [r for r in _gai(h, *a, **k) if r[0] == socket.AF_INET] or _gai(h, *a, **k)   # runners have no IPv6
 from PIL import Image
 Image.MAX_IMAGE_PIXELS = None
 O = 'out/map'; os.makedirs(O, exist_ok=True)
@@ -21,8 +23,15 @@ save_first('bluemarble.jpg', ['https://eoimages.gsfc.nasa.gov/images/imagerecord
                               'https://eoimages.gsfc.nasa.gov/images/imagerecords/74000/74218/world.200412.3x5400x2700.jpg'])
 save_first('blackmarble.jpg', ['https://eoimages.gsfc.nasa.gov/images/imagerecords/144000/144898/BlackMarble_2016_3km.jpg',
                                'https://eoimages.gsfc.nasa.gov/images/imagerecords/144000/144898/BlackMarble_2016_01deg.jpg'])
-im = Image.open(f'{O}/bluemarble.jpg')
-if im.width > 16384: im.resize((16384, 8192), Image.LANCZOS).save(f'{O}/bluemarble.jpg', quality=92)
+if not os.path.exists(f'{O}/bluemarble.jpg'):            # Natural Earth I shaded relief (public domain), CDN-hosted
+    for u in ['https://naciscdn.org/naturalearth/10m/raster/NE1_HR_LC_SR_W_DR.zip', 'https://naciscdn.org/naturalearth/50m/raster/NE1_50M_SR_W.zip']:
+        b = get(u, 3, 600)
+        if b and len(b) > 1e6:
+            z = zipfile.ZipFile(io.BytesIO(b)); tif = [n for n in z.namelist() if n.lower().endswith('.tif')][0]
+            Image.open(io.BytesIO(z.read(tif))).convert('RGB').save(f'{O}/bluemarble.jpg', quality=93); print('ok bluemarble (Natural Earth)', u); break
+if os.path.exists(f'{O}/bluemarble.jpg'):
+    im = Image.open(f'{O}/bluemarble.jpg')
+    if im.width > 16384: im.resize((16384, 8192), Image.LANCZOS).save(f'{O}/bluemarble.jpg', quality=92)
 def tile_xy(lon, lat, z):
     n = 2 ** z; x = (lon + 180) / 360 * n; y = (1 - math.asinh(math.tan(math.radians(lat))) / math.pi) / 2 * n; return x, y
 def mosaic(name, z, lon0, lat0, lon1, lat1, url_fns, kind):
