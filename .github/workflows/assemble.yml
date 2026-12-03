@@ -57,5 +57,11 @@ jobs:
           cd /tmp/final && split -b 90m -d -a 3 ${{ inputs.slug }}.mp4 ${{ inputs.slug }}.mp4.part && rm ${{ inputs.slug }}.mp4 && ls -la
           cd $GITHUB_WORKSPACE && git config user.name cut-bot && git config user.email cut@example.com
           B="final-${{ inputs.slug }}-${{ github.run_id }}"
-          git checkout -q --orphan "$B" && git rm -rq --cached . && rm -rf final && cp -r /tmp/final final
-          git add final && git commit -qm "final cut" && git push -q -f origin HEAD:refs/heads/$B && echo "published $B"
+          git checkout -q --orphan "$B" && git rm -rq --cached . && rm -rf final && mkdir -p final
+          git commit -q --allow-empty -m "final cut" && git push -q -f origin HEAD:refs/heads/$B
+          acc=0   # GitHub rejects multi-GB pushes: publish in batches of ~700 MB, delivery parts first
+          for f in $(ls /tmp/final/deliver_* /tmp/final/*.txt /tmp/final/*.json 2>/dev/null) $(ls /tmp/final/${{ inputs.slug }}.mp4.part* 2>/dev/null); do
+            cp "$f" final/ && git add "final/$(basename "$f")"; acc=$((acc + $(stat -c %s "$f")))
+            if [ $acc -gt 700000000 ]; then git commit -qm "final cut (part)" && git push -q origin HEAD:refs/heads/$B && acc=0; fi
+          done
+          git commit -qm "final cut (part)" || true; git push -q origin HEAD:refs/heads/$B && echo "published $B"
