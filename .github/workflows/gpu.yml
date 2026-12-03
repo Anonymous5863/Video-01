@@ -187,5 +187,4 @@ jobs:
           find /tmp/all -size +95M -print -delete
           git config user.name gpu-bot; git config user.email gpu@example.com
           (cd gpu && python3 -c "import tilequeue as Q;print('released', Q.cleanup('${{ github.run_id }}-${{ github.run_attempt }}'), 'queue claims')") || true
-          git checkout -q --orphan "$B"; git rm -rq --cached . ; rm -rf out; cp -r /tmp/all out
-          git add out && git commit -qm "gpu results" && git push -f origin HEAD:refs/heads/$B
+          bash gpu/push_chunks.sh /tmp/all "$B"
