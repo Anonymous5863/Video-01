@@ -1,3 +1,4 @@
+import os
 """Hero motion-graphics scenes built directly in Blender (photoreal Cycles, same pipeline as the city)."""
 import bpy, math, os
 import bcity as B
@@ -153,16 +154,17 @@ def airliner(name='plane', scale=1.0):
         ob.location = loc
         if rot: ob.rotation_euler = rot
         return ob
-    lens = _mat('lens', (1, 1, 1), 0.1, 0, (1, 0.97, 0.9), 400.0)
+    LK = float(os.environ.get('KWC_PLANE_LIGHTS', '1.0'))   # 1 at night; shots in daylight pass ~0.12
+    lens = _mat('lens', (1, 1, 1), 0.1, 0, (1, 0.97, 0.9), 60.0 * LK)
     for side in (1, -1):
-        light('SPOT', (2.0, side * 6.5, -1.6), (1, 0.97, 0.92), 2.5e5, (0, math.radians(-95), 0))
+        light('SPOT', (2.0, side * 6.5, -1.6), (1, 0.97, 0.92), 6e4 * LK, (0, math.radians(-95), 0))
         s = bpy.data.meshes.new('lens'); bm = bmesh.new(); bmesh.ops.create_uvsphere(bm, u_segments=12, v_segments=8, radius=0.32); bm.to_mesh(s); bm.free()
         part(s, lens, (2.2, side * 6.5, -1.5))
     for side, col in ((1, (0.1, 1, 0.2)), (-1, (1, 0.05, 0.05))):
         s = bpy.data.meshes.new('nav'); bm = bmesh.new(); bmesh.ops.create_uvsphere(bm, u_segments=8, v_segments=6, radius=0.25); bm.to_mesh(s); bm.free()
-        part(s, _mat('nav', col, 0.2, 0, col, 300.0), (-17.5, side * 31.6, 2.1))
+        part(s, _mat('nav', col, 0.2, 0, col, 40.0 * max(LK, 0.25)), (-17.5, side * 31.6, 2.1))
     s = bpy.data.meshes.new('beacon'); bm = bmesh.new(); bmesh.ops.create_uvsphere(bm, u_segments=8, v_segments=6, radius=0.3); bm.to_mesh(s); bm.free()
-    part(s, _mat('beacon', (1, 0.1, 0.05), 0.2, 0, (1, 0.1, 0.05), 250.0), (2, 0, 3.6))
+    part(s, _mat('beacon', (1, 0.1, 0.05), 0.2, 0, (1, 0.1, 0.05), 35.0 * max(LK, 0.25)), (2, 0, 3.6))
     root.scale = (scale, scale, scale)
     return root
 

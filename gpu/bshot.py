@@ -166,6 +166,20 @@ def ffmpeg():
 assert ffmpeg(), 'no ffmpeg available'
 
 
+def clear_eye(eye, tgt):
+    """Line-of-sight check (job space: y up). If geometry blocks most of the way to the subject, slide the eye toward the
+    target and up in small steps until at least 85% of the sight line is clear. Keeps the framing, never moves past it."""
+    dg = bpy.context.evaluated_depsgraph_get(); sc = bpy.context.scene
+    to_b = lambda p: mathutils.Vector((p[0], -p[2], p[1]))
+    e = list(eye)
+    for step in range(30):
+        E, T_ = to_b(e), to_b(tgt); d = T_ - E; L = d.length
+        hit, loc, *_ = sc.ray_cast(dg, E, d.normalized(), distance=L)
+        if not hit or (loc - E).length > 0.85 * L: return e
+        e = [e[i] + (tgt[i] - e[i]) * 0.06 for i in range(3)]; e[1] += 1.5
+    return e
+
+
 def render_plate_job(job, out, dev, part=None):
     """One path-traced plate (2x output res, with overscan) + depth, then 2.5D camera projection for every frame."""
     import plate2d, cv2
@@ -176,6 +190,11 @@ def render_plate_job(job, out, dev, part=None):
     ps = job.get('plate_scale', 2.0); ov = job.get('overscan', 1.25)
     e0, t0c, f0 = cam_at(job, job.get('plate_at', 0.5))         # mid-move camera by default: smallest parallax error both ways
     if job.get('plate_cam'): e0, t0c, f0 = job['plate_cam']        # or a fixed plate camera (re-film an existing plate with a new move)
+    if job.get('clear', True):
+        e1 = clear_eye(e0, t0c)
+        if e1 != list(e0):
+            d = [e1[i] - e0[i] for i in range(3)]; print(f"{job['key']}: camera moved {[round(x, 1) for x in d]} for a clear view", flush=True)
+            job['cam'] = [[[k[0][i] + d[i] for i in range(3)], k[1], k[2]] for k in job['cam']]; e0 = e1
     pf = math.degrees(2 * math.atan(math.tan(math.radians(f0) / 2) * ov))
     lo, hi = (0, n) if not part else (n * part[0] // part[1], n * (part[0] + 1) // part[1]); tag = f'.p{part[0]:03d}' if part else ''
     plate_exr = os.path.join(out, job['key'] + '_plate.exr')
@@ -398,6 +417,10 @@ def render_char_job(job, out, dev):
 
 
 def render_job(job, out, dev, part=None):
+    if job.get('mode') == 'map3d':
+        import map3d; j = dict(job); j['_part'] = part; return map3d.render_map_job(j, out, dev)
+    if job.get('mode') == 'bars3d':
+        import bars3d; return bars3d.render_bars_job(job, out, dev)
     if job.get('mode') == 'mg': return render_mg_job(job, out)
     if job.get('mode') == 'char': return render_char_job(job, out, dev)
     if job.get('mode') == 'plate': return render_plate_job(job, out, dev, part)
@@ -419,6 +442,7 @@ def render_job(job, out, dev, part=None):
         for c in list(o.children_recursive) + [o]: bpy.data.objects.remove(c, do_unlink=True)
     if job.get('planes'):
         import scenes
+        os.environ['KWC_PLANE_LIGHTS'] = str(1.0 if job.get('env') == 'night' else 0.12)
         for k, pl in enumerate(job['planes']):
             root = scenes.airliner(f'plane{k}', pl.get('scale', 1.0)); scenes.fly(root, pl['path'], n, pl.get('bank', 25.0))
             plane_objs += [root] + list(root.children_recursive)
@@ -553,7 +577,7 @@ def main():
     elif phase == 'B':  # whole plates (stitch + camera move) and motion graphics, spread across workers
         whole = [j for j in jobs if j.get('mode') in ('plate', 'mg', 'char')]; mine = [j for i, j in enumerate(whole) if i % nw == k]
     elif split_frames:  # animated shots: every worker renders a slice; plate shots: whole shot to one worker
-        plates = [j for j in jobs if j.get('mode') in ('plate', 'mg')]; anim = [j for j in jobs if j.get('mode') not in ('plate', 'mg')]
+        plates = [j for j in jobs if j.get('mode') in ('plate', 'mg', 'map3d', 'bars3d')]; anim = [j for j in jobs if j.get('mode') not in ('plate', 'mg', 'map3d', 'bars3d')]
         mine = [j for i, j in enumerate(plates) if i % nw == k] + anim
     else:
         mine = [j for i, j in enumerate(jobs) if i % nw == k]
@@ -564,7 +588,7 @@ def main():
         print('GPU expected but Cycles found none: refusing to burn GPU quota on CPU', flush=True); sys.exit(5)
     log = []
     for j in mine:
-        if j.get('mode') in ('mg', 'char'):
+        if j.get('mode') in ('mg', 'char', 'map3d', 'bars3d'):
             try: r = render_job(j, out, dev)
             except (Exception, SystemExit) as ex:
                 import traceback; traceback.print_exc(); r = dict(key=j['key'], error=str(ex)[:300]); WORLD_CACHE.clear()

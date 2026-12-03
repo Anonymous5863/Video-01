@@ -1,328 +1,411 @@
 {
  "edl": {
   "000": [
-   "B:open_black"
+   "B:open_black_v11",
+   "B:d_wall_n"
   ],
   "001": [
-   "B:open_scale"
+   "B:open_scale_v11",
+   "B:d_tele_g"
   ],
   "002": [
-   "B:t_opium"
+   "B:t_opium",
+   "B:p_goko"
+  ],
+  "n02": [
+   "B:o_cash",
+   "B:o_ash@count=500000000;label=Hong Kong dollars;sub=one police sergeant;pre=HK$"
   ],
   "003": [
-   "B:open_count",
-   "M:mg_33000"
+   "B:open_count_v11",
+   "B:d_up_n",
+   "B:d_rooftops_n@count=33000;label=people;sub=on less land than four football pitches;pre="
   ],
   "004": [
-   "B:t_maze"
+   "B:d_signs_n"
   ],
   "005": [
-   "B:open_law"
+   "B:open_law_v11",
+   "B:M_split"
   ],
   "006": [
-   "B:open_hook"
+   "B:open_hook_v11",
+   "B:d_dawn_hi"
   ],
   "007": [
-   "M:m_world"
+   "B:M_world"
   ],
   "008": [
-   "M:m_1898",
-   "M:m_split"
+   "M:doc_a",
+   "B:M_1898"
   ],
   "009": [
-   "M:doc_a"
-  ],
-  "010": [
+   "B:d_north_o",
    "M:k_answer"
   ],
-  "011": [
-   "M:m_split2",
-   "B:e_ghost_far"
-  ],
-  "012": [
+  "010": [
+   "B:x_ring4_01",
    "M:doc_b"
   ],
+  "011": [
+   "B:t_court_v11",
+   "B:d_west_k",
+   "B:x_ring4_02"
+  ],
+  "012": [
+   "B:e_empty_v11",
+   "B:e_ghost_v11"
+  ],
   "013": [
-   "B:m_split",
-   "B:e_announce"
+   "B:m_split_v11",
+   "B:g_cap2_v11",
+   "B:x_ring4_03",
+   "B:x_ring00"
   ],
   "014": [
-   "M:m_1941"
+   "B:x_ring4_05",
+   "B:M_1941"
   ],
   "015": [
-   "B:g_cap"
+   "B:g_cap_v11"
   ],
   "016": [
-   "B:g_grow",
-   "B:t_after"
+   "B:g_grow2_v11",
+   "B:g_grow_v11",
+   "B:t_after_v11"
   ],
   "017": [
-   "M:mg_boom"
+   "B:g_up_v11@count=17000;label=people;sub=by 1950  \u2014  fewer than 500 in 1933;pre=",
+   "B:d_cages_d"
   ],
   "018": [
-   "M:m_canton"
+   "B:x_ring02",
+   "B:M_canton",
+   "B:d_corner_k"
   ],
-  "019": [
-   "B:e_final3",
-   "B:g_roof2"
+  "019r": [
+   "B:e_tease_v11",
+   "B:w_post_v11"
   ],
   "020": [
-   "B:t_vacuum"
+   "B:t_vacuum_v11",
+   "B:p_door",
+   "B:n_ring01"
   ],
   "021": [
-   "B:t_rulers"
+   "B:x_ring4_07",
+   "B:t_rulers_v11"
   ],
   "022": [
-   "M:mg_154",
-   "B:t_count"
+   "B:t_count_v11@count=154;label=drug dens;sub=counted by police, 1952;pre=",
+   "B:x_ring04",
+   "B:t_corrupt_v11"
+  ],
+  "022b": [
+   "B:d_rain_n",
+   "B:n_ring05",
+   "B:w_water"
+  ],
+  "022c": [
+   "B:p_stay",
+   "B:x_ring06",
+   "B:d_tele_n"
   ],
   "023": [
    "M:mg_court",
-   "B:t_court"
+   "B:t_godber_v11",
+   "B:n_ring07"
   ],
   "024": [
-   "B:p_door"
+   "B:x_ring4_08",
+   "B:t_maze"
+  ],
+  "n24a": [
+   "B:e_announce_v11",
+   "B:g_maze2_v11",
+   "B:x_ring4_09"
+  ],
+  "n24b": [
+   "B:d_tanks_g",
+   "B:d_aerials_k",
+   "B:x_ring4_11"
+  ],
+  "n24c": [
+   "B:l_bigger_v11",
+   "B:l_never_v11",
+   "B:r_roof09"
   ],
   "025": [
-   "M:mg_pullinger"
+   "B:M_pullinger",
+   "B:x_ring08"
   ],
   "026": [
    "M:mg_card_pullinger",
-   "B:g_alley"
+   "B:r_roof00",
+   "B:x_ring4_13"
   ],
   "027": [
+   "B:n_ring11",
    "B:p_inside",
-   "B:g_maze"
+   "B:r_roof10"
   ],
-  "028": [
-   "B:p_goko"
-  ],
-  "029": [
+  "028r": [
+   "B:x_ring4_14",
    "B:p_protect"
   ],
+  "029": [
+   "B:g_alley",
+   "B:n_ring13"
+  ],
   "030": [
-   "B:p_stay"
+   "B:n_ring17",
+   "B:r_roof01"
+  ],
+  "030a": [
+   "B:g_roof2_v11",
+   "B:g_roof2b_v11"
   ],
   "031": [
-   "B:t_corrupt",
-   "B:t_corrupt2"
+   "B:o_phone",
+   "B:t_corrupt2_v11",
+   "B:o_file"
   ],
   "032": [
-   "B:t_godber",
-   "M:mg_godber"
+   "B:o_cash2",
+   "B:M_godber",
+   "B:x_ring4_15",
+   "B:t_raids_v11@count=4400000;label=Hong Kong dollars;sub=in six countries;pre=HK$"
   ],
-  "033": [
-   "M:mg_godber_flight"
+  "033r": [
+   "B:k_low",
+   "B:M_flight",
+   "B:t_protest_v11"
   ],
   "034": [
-   "B:t_protest"
+   "B:x_ring03",
+   "B:e_count_v11"
   ],
   "035": [
    "M:mg_card_icac",
-   "B:t_icac"
+   "B:t_icac_v11",
+   "B:n_ring2_01"
   ],
-  "036": [
-   "B:l_bigger"
+  "035a": [
+   "B:x_ring09@count=4;label=years;sub=sentenced, February 1975;pre="
+  ],
+  "035b": [
+   "B:o_file2",
+   "B:o_ash2@count=25000;label=dollars;sub=the single bribe that convicted him;pre=HK$",
+   "B:o_phone2"
+  ],
+  "036r": [
+   "B:t_takeover_v11",
+   "B:o_chair"
   ],
   "037": [
    "M:mg_card_lok",
    "B:l_lok"
   ],
   "038": [
-   "M:mg_500"
+   "B:o_lamp@count=500000000;label=Hong Kong dollars;sub=the five-hundred-million-dollar sergeant;pre=HK$"
   ],
   "039": [
-   "M:mg_lok"
+   "B:M_lok",
+   "B:t_after2_v11",
+   "B:x_ring4_17"
   ],
   "040": [
-   "B:l_never"
+   "B:n_ring2_02",
+   "B:o_window"
+  ],
+  "n40": [
+   "B:x_ring10",
+   "B:n_ring2_03",
+   "B:r_roof11"
   ],
   "041": [
-   "M:mg_raids",
-   "B:t_raids"
+   "B:n_ring2_05@count=3500;label=police raids;sub=1973 \u2013 1974;pre=",
+   "B:g_alley2",
+   "B:n_ring2_06@count=1800;label=kilos of drugs;sub=seized;pre="
   ],
   "042": [
-   "B:t_after2"
+   "B:n_ring2_07"
   ],
-  "043": [
-   "B:t_takeover"
+  "042a": [
+   "B:n_ring2_09",
+   "B:open_dark_v11"
   ],
-  "044": [
-   "B:g_up"
+  "043r": [
+   "B:r_roof02",
+   "B:x_ring12"
   ],
   "045": [
-   "B:g_grow2",
-   "B:g_roof"
+   "B:e_ghost_far_v11",
+   "B:x_ring14",
+   "B:r_roof03"
   ],
   "046": [
-   "B:g_cap2"
+   "B:x_ring15"
   ],
   "047": [
-   "B:g_jet"
-  ],
-  "048": [
-   "B:k_roar"
+   "B:k_roar",
+   "B:k_turn",
+   "B:g_roof_v11"
   ],
   "049": [
-   "M:mg_kaitak",
-   "B:k_turn"
+   "B:M_approach",
+   "B:k_busy",
+   "B:x_ring4_19"
   ],
   "050": [
-   "B:k_tv"
-  ],
-  "051": [
-   "B:k_busy"
-  ],
-  "052": [
+   "B:k_street",
    "B:k_roar2"
   ],
+  "051r": [
+   "B:k_side@count=36;label=landings and take-offs;sub=every hour, on one runway;pre=",
+   "B:d_roofkids_g"
+  ],
+  "052": [
+   "B:r_roof04",
+   "B:g_roof3_v11"
+  ],
+  "n52a": [
+   "B:n_ring2_10",
+   "B:k_storm"
+  ],
+  "n52b": [
+   "B:M_605",
+   "B:n_ring2_11",
+   "B:r_roof12"
+  ],
   "053": [
-   "B:g_alley2",
-   "B:m_mei"
+   "B:m_mei2",
+   "B:e_heist",
+   "B:n_ring2_13"
   ],
   "054": [
-   "B:w_water"
+   "B:w_wells_v11",
+   "B:r_roof05"
   ],
   "055": [
-   "B:w_wells"
+   "B:x_ring16",
+   "B:r_roof06"
   ],
   "056": [
-   "M:mg_taps"
-  ],
-  "057": [
-   "B:w_post"
+   "B:x_ring2_00@count=8;label=public taps;sub=for 33,000 people;pre=",
+   "B:x_ring2_04"
   ],
   "058": [
-   "B:g_maze2",
-   "B:g_maze"
+   "B:r_roof07",
+   "B:d_edge_o",
+   "B:x_ring4_20"
   ],
   "059": [
-   "B:g_density"
+   "B:g_bars"
+  ],
+  "n59": [
+   "B:M_delaware"
   ],
   "060": [
-   "B:g_roof3",
-   "B:g_roof2b"
+   "B:m_mei",
+   "B:r_roof08",
+   "B:x_ring2_08"
   ],
   "061": [
-   "B:e_tease"
+   "B:x_ring2_12",
+   "B:x_ring3_00"
   ],
   "062": [
-   "M:m_1984",
-   "B:e_deal"
+   "B:M_1984",
+   "B:e_deal_v11",
+   "B:x_ring4_21"
   ],
   "063": [
-   "M:m_1984c"
+   "B:x_ring3_01",
+   "B:x_ring3_02"
   ],
   "064": [
-   "B:e_count"
+   "B:x_ring3_03@count=33000;label=residents;sub=the 1987 census;pre="
+  ],
+  "064a": [
+   "B:m_mei3",
+   "B:n_ring2_14"
   ],
   "065": [
-   "M:mg_27b",
-   "B:e_empty"
+   "B:n_ring2_15",
+   "B:x_ring3_04@count=2700000000;label=Hong Kong dollars;sub=to empty the city;pre=HK$"
+  ],
+  "065a": [
+   "B:n_ring4_00",
+   "B:n_ring4_04"
+  ],
+  "065b": [
+   "B:x_ring3_05",
+   "B:n_ring4_06"
   ],
   "066": [
-   "B:e_ghost"
+   "B:x_ring4_23",
+   "B:x_ring3_06"
   ],
   "067": [
-   "B:e_myth"
+   "B:x_ring3_07",
+   "B:n_ring4_10"
   ],
   "068": [
-   "B:e_heist",
-   "B:e_heist2"
+   "B:n_ring4_12",
+   "B:n_ring4_16",
+   "B:r_roof13"
   ],
   "069": [
-   "B:e_jackie"
+   "B:r_roof14",
+   "B:n_ring4_18"
   ],
   "070": [
+   "B:n_ring4_22",
    "B:e_bang"
   ],
   "071": [
-   "B:e_wreck"
-  ],
-  "072": [
-   "M:mg_park"
-  ],
-  "073": [
-   "M:mg_yamen"
-  ],
-  "074": [
-   "B:e_final"
-  ],
-  "075": [
-   "B:e_final3"
-  ],
-  "022a": [
-   "B:e_heist"
-  ],
-  "022b": [
-   "B:t_opium"
-  ],
-  "022c": [
-   "B:e_heist2"
-  ],
-  "030a": [
-   "B:p_door"
-  ],
-  "030b": [
-   "M:mg_pullinger"
-  ],
-  "035a": [
-   "B:t_icac"
-  ],
-  "035b": [
-   "M:mg_godber"
-  ],
-  "042a": [
-   "B:t_corrupt2"
-  ],
-  "042b": [
-   "B:g_cap"
-  ],
-  "053a": [
-   "B:p_goko"
-  ],
-  "053b": [
-   "B:t_maze"
-  ],
-  "053c": [
-   "B:g_maze2"
-  ],
-  "056a": [
-   "B:g_alley"
-  ],
-  "056b": [
-   "B:w_water"
-  ],
-  "056c": [
-   "B:p_inside"
-  ],
-  "056d": [
-   "B:e_jackie"
-  ],
-  "060a": [
-   "B:g_roof2"
-  ],
-  "064a": [
-   "B:t_raids"
-  ],
-  "065a": [
-   "B:e_ghost_far"
-  ],
-  "065b": [
-   "B:t_protest"
-  ],
-  "071a": [
+   "B:e_wreck",
    "B:e_wreck2"
   ],
-  "072a": [
-   "B:e_final"
+  "071a": [
+   "B:x_ring3_08",
+   "B:x_ring3_09",
+   "B:r_roof15"
+  ],
+  "072": [
+   "M:mg_park",
+   "B:x_ring3_10"
+  ],
+  "073": [
+   "M:mg_yamen",
+   "B:x_ring3_11"
+  ],
+  "074": [
+   "B:x_ring3_12",
+   "B:e_final_v11"
+  ],
+  "075": [
+   "B:e_final3_v11"
   ]
  },
  "stings": {
-  "0": "B:k_roar",
-  "1": "B:e_ghost_far",
-  "2": "B:t_opium",
-  "3": "B:k_tv",
-  "4": "B:e_wreck2"
- }
+  "0": "B:k_tele",
+  "1": "B:x_ring3_13",
+  "2": "B:x_ring3_14",
+  "3": "B:k_over",
+  "4": "B:x_ring3_15"
+ },
+ "plane_shots": [
+  "k_roar",
+  "k_roar2",
+  "k_turn",
+  "k_busy",
+  "k_over",
+  "k_street",
+  "k_tele",
+  "k_storm",
+  "k_low",
+  "k_side"
+ ]
 }

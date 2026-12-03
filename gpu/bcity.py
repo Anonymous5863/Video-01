@@ -87,7 +87,7 @@ def pbr_material(name,tset,scale=0.35,tint=True,rough_add=0.0,grime=0.4):
         tar=b.n('ShaderNodeTexNoise'); tar.inputs['Scale'].default_value=0.35; tar.inputs['Detail'].default_value=6; b.ln(pos,tar.inputs['Vector'])
         tm=b.n('ShaderNodeMapRange'); b.ln(tar.outputs[0],tm.inputs[0]); tm.inputs[1].default_value=0.52; tm.inputs[2].default_value=0.6; tm.inputs[3].default_value=0.62; tm.inputs[4].default_value=0.22
         rc=b.mix(1.0,rc,tm.outputs[0],'MULTIPLY'); rc=b.mix(1.0,rc,gr.outputs[0],'MULTIPLY')
-        col=b.mix(up,col,b.mix(0.55,rc,(0.33,0.31,0.29),'MULTIPLY'))
+        col=b.mix(up,col,b.mix(1.0,rc,(0.30,0.285,0.27),'MULTIPLY'))
     b.ln(col,bsdf.inputs['Base Color'])
     if 'rough' in T:
         r=b.img(T['rough'],pos,scale,True); rr=b.math('ADD',r.outputs[0],rough_add,True); b.ln(rr,bsdf.inputs['Roughness'])
@@ -195,7 +195,7 @@ def materials(night=0.5,window_gain=1.0,mat_scale=1.0):
     MATS['plain2']=pbr_material('plain2','concrete_wall_003',0.5,True,0.05,0.8)[0]         # water-stained plaster
     MATS['plain3']=pbr_material('plain3','concrete_layers_02',0.5,True,0.05,0.75)[0]       # board-formed concrete
     MATS['metal']=pbr_material('metal','rusty_metal_04',0.6,True,0.0,0.3)[0]
-    MATS['ground']=pbr_material('ground','aerial_asphalt_01' if texset('aerial_asphalt_01') else 'asphalt_02',0.05,False,0.0,0.55)[0]
+    MATS['ground']=pbr_material('ground','aerial_asphalt_01' if texset('aerial_asphalt_01') else 'asphalt_02',0.05,False,0.0,0.55)[0]; _gb=[n for n in MATS['ground'].node_tree.nodes if n.type=='BSDF_PRINCIPLED'][0]; _l=[l for l in MATS['ground'].node_tree.links if l.to_socket==_gb.inputs['Base Color']][0]; _m=MATS['ground'].node_tree.nodes.new('ShaderNodeMix'); _m.data_type='RGBA'; _m.blend_type='MULTIPLY'; _m.inputs[0].default_value=1.0; _m.inputs[7].default_value=(0.42,0.42,0.42,1); MATS['ground'].node_tree.links.new(_l.from_socket,_m.inputs[6]); MATS['ground'].node_tree.links.remove(_l); MATS['ground'].node_tree.links.new(_m.outputs[2],_gb.inputs['Base Color'])
     MATS['emit']=emissive_material('emit'); MATS['sign']=sign_material('sign')
     MATS['water']=water_material('water')
     MATS['terrain']=pbr_material('terrain','rock_face_03',0.02,False,0.0,0.2)[0]

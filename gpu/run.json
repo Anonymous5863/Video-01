@@ -1,21 +1,17 @@
 {
- "jobs": "gpu/jobs/batch10.json",
- "kaggle_kernels": 1,
+ "jobs": "gpu/jobs/batch11.json",
+ "kaggle_kernels": 2,
  "kaggle_accel": "NvidiaTeslaT4,NvidiaTeslaP100,NvidiaL4X1",
  "lightning_machine": "T4",
  "weights": {
-  "kaggle": 0.0001,
+  "kaggle": 1.0,
   "github": 1.0,
   "lightning": 1.0
  },
- "branch": "g-batch10",
+ "branch": "g-batch11",
  "github_runners": 38,
  "roundrobin": false,
- "kaggle_prefix": "kwc-b9",
- "collect_slugs": "kwc-render-1",
+ "kaggle_prefix": "kwc-b11",
  "queue": true,
- "extra_tile_runs": [
-  46937650714,
-  47005186000
- ]
+ "extra_tile_runs": []
 }

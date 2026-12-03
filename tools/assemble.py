@@ -22,7 +22,14 @@ RED_REVEALS = CFG.get('red_reveals', {'032': 0.30, '037': 0.72})   # line key ->
 REVEAL_HOLD = set(CFG.get('reveal_lines', ['022c', '035b', '056d', '065b', '071a', '004', '012', '015', '022', '029', '033', '036', '038', '040', '046', '050', '057', '059', '066', '070', '075']))
 
 # ---------------------------------------------------------------- clips
+def split_ov(cid):
+    if cid and '@' in cid:
+        base, spec = cid.split('@', 1); d = dict(kv.split('=', 1) for kv in spec.split(';') if '=' in kv); return base, d
+    return cid, None
+
+
 def clip_path(cid):
+    cid, _ov = split_ov(cid)
     kind, key = cid.split(':', 1)
     names = [key] if kind == 'B' else ([key] if key.startswith('mg_') else ['mg_' + key])
     for n in names:
@@ -60,7 +67,16 @@ def text_layer(lines):
 
 
 # ---------------------------------------------------------------- timeline
-keys = sorted(T); segs = []; narr = []; t = 1.2; chap_prev = None; sting_at = {}
+sys.path.insert(0, os.path.join(ROOT, 'tools'))
+import importlib.util as _iu
+_sp = _iu.spec_from_file_location('eleven', os.path.join(ROOT, 'tools', 'eleven.py')); _el = _iu.module_from_spec(_sp); _sp.loader.exec_module(_el)
+_cur = os.getcwd(); os.chdir(ROOT); _chs = _el.parse(slug); os.chdir(_cur)
+_chap_of = {l['id']: ci for ci, c in enumerate(_chs) for l in c['lines']}
+keys = [l['id'] for c in _chs for l in c['lines']]
+_miss = [k for k in keys if k not in T]
+if _miss: sys.exit(f'missing narration takes: {_miss}')
+for k in keys: T[k]['chapter'] = _chap_of[k]
+segs = []; narr = []; t = 1.2; chap_prev = None; sting_at = {}
 for k in keys:
     ch = T[k]['chapter']
     if chap_prev is not None and ch != chap_prev:
@@ -133,7 +149,63 @@ def rd(cid):
         readers[p] = Reader(p)
     else: readers[p] = readers.pop(p)                 # most recently used goes to the back
     return readers[p]
+FONT_N = os.path.join(ROOT, 'render', 'fonts', 'Inter%5Bopsz,wght%5D.ttf')
+_glyph = {}
+def glyphs(size):
+    """Tabular digit cells (Inter Display, light) so the number never shifts while it counts."""
+    if size not in _glyph:
+        f = ImageFont.truetype(FONT_N, size)
+        try: f.set_variation_by_axes([32, 300])
+        except Exception: pass
+        dr = ImageDraw.Draw(Image.new('L', (8, 8)))
+        gw = max(int(dr.textlength(str(d), font=f)) for d in range(10)) + 2; gh = int(size * 1.3)
+        g = {}
+        for d in list('0123456789') + list(',.$x+%HK '):
+            w = gw if d.isdigit() else int(dr.textlength(d, font=f)) + 2
+            im = Image.new('L', (max(w, 1), gh), 0); ImageDraw.Draw(im).text((w / 2, gh * 0.52), d, font=f, fill=255, anchor='mm')
+            g[d] = np.asarray(im, np.float32) / 255
+        _glyph[size] = (g, gw, gh)
+    return _glyph[size]
+def counter_overlay(img, spec, u, tt):
+    """Fern-style number reveal over a live, defocused, darkened plate: the figure pulls into focus while it
+    counts up with a fast ease-out (sharp tabular digits, no jitter), then a tracked caption fades up under it."""
+    small = cv2.resize(img, (W // 4, H // 4), interpolation=cv2.INTER_AREA)
+    small = cv2.GaussianBlur(small, (0, 0), 5); img = cv2.resize(small, (W, H), interpolation=cv2.INTER_LINEAR) * 0.38
+    val = int(spec.get('count', '0').replace(',', '')); pre = spec.get('pre', ''); post_ = spec.get('post', '')
+    roll = float(spec.get('roll', 0.5)); p = min(1.0, u / roll); e = 1 - 2 ** (-10 * p) if p < 1 else 1.0
+    cur = int(round(val * e)); final = pre + f'{val:,}' + post_; now = pre + f'{cur:,}' + post_
+    now = now.rjust(len(final))                                       # right-aligned in the final layout
+    size = int(H * float(spec.get('size', 0.15))); g, gw, gh = glyphs(size)
+    widths = [gw if c.isdigit() else g[c].shape[1] for c in final]
+    canvas = np.zeros((gh, sum(widths)), np.float32); cx = 0
+    for c, w in zip(now, widths):
+        if c != ' ': gl = g.get(c, g[' ']); canvas[:, cx:cx + min(w, gl.shape[1])] = gl[:, :w]
+        cx += w
+    a_all = min(1.0, u / 0.06) * min(1.0, max(0.0, (1.0 - u) / 0.05))
+    foc = max(0.0, 1 - u / 0.22)                                      # focus pull + 4% scale settle
+    if foc > 0.01:
+        canvas = cv2.GaussianBlur(canvas, (0, 0), 0.1 + 7 * foc ** 2)
+        sc_ = 1 + 0.04 * foc; canvas = cv2.resize(canvas, None, fx=sc_, fy=sc_, interpolation=cv2.INTER_LINEAR)
+    pad = int(size * 0.5); canvas = np.pad(canvas, pad)
+    ch, cw = canvas.shape; x = int(W / 2 - cw / 2); y = int(H * 0.43 - ch / 2)
+    a = np.clip(canvas, 0, 1) * a_all
+    glow = cv2.GaussianBlur(a, (0, 0), size * 0.12) * 0.25
+    col_ = np.array([232, 236, 242], np.float32) if spec.get('red') is None else np.array([60, 64, 230], np.float32)
+    reg = img[y:y + ch, x:x + cw]
+    reg[:] = np.minimum(255, reg * (1 - a[..., None]) + col_ * a[..., None] + glow[..., None] * col_)
+    for key_, yy, fs, col2, wt in (('label', 0.43 + 0.125, 0.026, (232, 230, 224), 0.05), ('sub', 0.43 + 0.17, 0.018, (165, 172, 184), 0.1)):
+        if spec.get(key_):
+            la = min(1.0, max(0.0, (u - roll * 0.6 - wt) / 0.1)) * a_all
+            ov = text_layer([(' '.join(spec[key_].upper()), FONT_S, int(H * fs), H * yy, (*col2, 255))])[0]
+            img = img * (1 - ov[..., 3:4] * la) + ov[..., 2::-1] * 255 * ov[..., 3:4] * la
+    return img
+
+
 def seg_frame(s, tt):
+    base, ov = split_ov(s['clip']) if s.get('clip') else (None, None)
+    if ov is not None:
+        f = seg_frame(dict(s, clip=base), tt).astype(np.float32)
+        return np.clip(counter_overlay(f, ov, (tt - s['t0']) / max(0.1, s['t1'] - s['t0']), tt), 0, 255).astype(np.uint8)
     r = rd(s['clip'])
     if r is None: return np.zeros((H, W, 3), np.uint8)
     seg_len = s['t1'] - s['t0']; clip_len = r.n / FPS
@@ -196,9 +268,10 @@ def load(path, sr=SR):
     p = subprocess.run(['ffmpeg', '-v', 'error', '-i', path, '-f', 'f32le', '-ac', '2', '-ar', str(sr), 'pipe:1'], capture_output=True, check=True)
     return np.frombuffer(p.stdout, np.float32).reshape(-1, 2).copy()
 N = int(total * SR); voice = np.zeros((N, 2), np.float32); music = np.zeros((N, 2), np.float32); fx = np.zeros((N, 2), np.float32)
-for t0, k in narr:
-    a = load(os.path.join(NARR, f'{k}.wav')); i = int(t0 * SR); voice[i:i + len(a)] += a[:max(0, N - i)]
-# music: one cue per chapter, crossfaded 3 s, starting at the chapter's sting (cold open starts at 0)
+def rms(a): return float(np.sqrt(np.mean(a.astype(np.float64) ** 2)) + 1e-9)
+for t0, k in narr:                                   # every line levelled to the same loudness (speech-gated RMS)
+    a = load(os.path.join(NARR, f'{k}.wav')); act = a[np.abs(a).max(1) > 0.02]
+    a = a * (0.12 / rms(act if len(act) > SR // 4 else a)); i = int(t0 * SR); voice[i:i + len(a)] += a[:max(0, N - i)]
 cues = CFG.get('music_cues', {})
 starts = [0.0] + [sting_at[c] for c in sorted(sting_at)]
 for ci, st in enumerate(starts):
@@ -207,58 +280,52 @@ for ci, st in enumerate(starts):
     en = min(starts[ci + 1] + 3.0 if ci + 1 < len(starts) else total, total)
     L = int((en - st) * SR); i0 = int(st * SR)
     if L <= int(3.2 * SR): continue
-    m = load(os.path.join(MUSIC, f))
+    m = load(os.path.join(MUSIC, f)); m = m * (0.10 / rms(m))                  # every cue to one loudness
     reps = int(math.ceil(L / len(m))); m = np.concatenate([m] * reps)[:L]
     fade = np.ones(L, np.float32); k3 = int(3 * SR); fade[:k3] = np.linspace(0, 1, k3) if ci else 1; fade[-k3:] = np.minimum(fade[-k3:], np.linspace(1, 0, k3))
     music[i0:i0 + L] += (m * fade[:, None])[:max(0, N - i0)]
-# ducking: music sits ~-15 dB under speech, swells in stings; smooth envelope (attack 0.25 s, release 0.9 s)
-env = np.abs(voice).max(1); hop = SR // 100; e = np.array([env[i:i + hop].max() for i in range(0, N, hop)])
-talk = (e > 0.02).astype(np.float32)
-g = np.zeros_like(talk); a_up, a_dn = 1 - math.exp(-1 / 25), 1 - math.exp(-1 / 90); cur = 0
-for i, x in enumerate(talk): cur += (x - cur) * (a_up if x > cur else a_dn); g[i] = cur
-duck = 1.0 - 0.82 * g
+# sidechain: measure both in 50 ms windows; while anyone speaks, music is held >= 16 dB under the voice,
+# with 0.3 s look-ahead so it dips before the first word, and a slow 1.2 s release between sentences
+hop = SR // 20; nb = N // hop + 1
+def env(x):
+    e = np.zeros(nb); y = (x ** 2).mean(1)
+    for b in range(nb): seg = y[b * hop:(b + 1) * hop]; e[b] = math.sqrt(seg.mean()) if len(seg) else 0
+    return e + 1e-9
+ev, em = env(voice), env(music)
+speak = ev > 0.02
+la = 6; sp = speak.copy()
+for d in range(1, la + 1): sp[:-d] |= speak[d:]                                # look-ahead
+hold = np.convolve(sp.astype(float), np.ones(24), 'full')[:nb] > 0               # bridge gaps < 1.2 s: stay ducked through a sentence
+target = np.where(hold, np.minimum(1.0, (np.maximum(ev, 0.05) * 10 ** (-16 / 20)) / em), 1.0)
+target = np.minimum(target, np.where(hold, 0.22, 1.0))
+for s in segs:                                                                   # music-only chapter cards: score swells
+    if s.get('sting') is not None or s.get('title'):
+        b0, b1 = int(s['t0'] * 20), int(s['t1'] * 20); target[b0:b1] = 1.6
+g = np.zeros(nb); cur = 1.0
+for b in range(nb):
+    a_ = 0.45 if target[b] < cur else 0.06                                       # fast down, slow up
+    cur += (target[b] - cur) * a_; g[b] = cur
+music *= np.repeat(g, hop)[:N, None]
+# sound design: only two kinds, both motivated. A deep, clean sub-hit under each chapter card / title,
+# and real jet noise only while a plane is actually on screen. No drips, rain, hum, whooshes, typewriters.
+def subhit(d=4.0):
+    tt = np.arange(int(d * SR)) / SR; f = 52 * np.exp(-tt * 0.9) + 26
+    y = np.sin(2 * np.pi * np.cumsum(f) / SR) * np.exp(-tt * 1.3) * np.minimum(1, tt / 0.012)
+    return np.stack([y, y], 1).astype(np.float32) * 0.22
 for s in segs:
     if s.get('sting') is not None or s.get('title'):
-        i0, i1 = int(s['t0'] * 100), int(s['t1'] * 100); duck[i0:i1] = np.maximum(duck[i0:i1], 1.25)
-duck = np.repeat(duck, hop)[:N]; music *= duck[:, None] * 0.55
-# SFX beds per shot (matched by keyword) at low level
+        h = subhit(); i0 = int((s['t0'] + 0.1) * SR); fx[i0:i0 + len(h)] += h[:max(0, N - i0)]
 sfxman = json.load(open(os.path.join(SFX, 'manifest.json'))) if os.path.exists(os.path.join(SFX, 'manifest.json')) else {}
-def sfx_for(q):
-    ids = [i for i, v in sfxman.items() if v['query'] == q]; return [os.path.join(SFX, f'{i}.mp3') for i in ids]
-RULES = [(r'k_|g_jet', 'jet', 0.55), (r'alley|maze|opium|p_|w_water|e_heist|e_jackie', 'drip', 0.22), (r'alley|maze|opium|p_', 'electric hum', 0.10),
-         (r'open_dark|t_vacuum|t_rulers|t_count|t_corrupt|t_raids|k_busy|l_never|t_godber|t_court', 'city night', 0.18),
-         (r'open_scale|open_hook|g_grow|e_count|e_announce|t_after|g_roof|g_cap|e_tease|e_deal|t_takeover|w_wells', 'wind', 0.12),
-         (r'e_wreck', 'excavator', 0.35), (r'e_wreck', 'jackhammer', 0.18), (r'e_bang', 'explosion', 0.75), (r't_protest|t_rulers', 'crowd', 0.12),
-         (r'open_dark|open_black|t_maze', 'rain', 0.16)]
+jets = [os.path.join(SFX, f'{i}.mp3') for i, v in sfxman.items() if v['query'] == 'jet']
+PLANE_SHOTS = set(CFG.get('plane_shots', []))
 for s in segs:
-    if not s['clip'] or not s['clip'].startswith('B:'): continue
-    key = s['clip'][2:]
-    for pat, q, gain in RULES:
-        if re.search(pat, key):
-            fs = sfx_for(q)
-            if not fs: continue
-            i0 = int(s['t0'] * SR); L = min(int((s['t1'] - s['t0']) * SR), N - i0)
-            if L <= SR // 4: continue
-            a = load(fs[sum(map(ord, key)) % len(fs)])
-            if q == 'explosion': i0 += int(4.0 * SR)
-            a = np.concatenate([a] * int(math.ceil(L / max(1, len(a)))))[:L]; f = min(L // 4, int(0.4 * SR))
-            if f > 0: a[:f] *= np.linspace(0, 1, f)[:, None]; a[-f:] *= np.linspace(1, 0, f)[:, None]
-            fx[i0:i0 + len(a)] += a[:max(0, N - i0)] * gain
-def put(q, t0, gain, maxlen=None, pick=0):
-    fs = sfx_for(q)
-    if not fs: return
-    if int(t0 * SR) >= N or t0 < 0: return
-    a = load(fs[pick % len(fs)]);
-    if maxlen: a = a[:int(maxlen * SR)]; f = min(len(a) // 4, int(0.3 * SR)); a[-f:] *= np.linspace(1, 0, f)[:, None]
-    i0 = int(t0 * SR); fx[i0:i0 + len(a)] += a[:max(0, N - i0)] * gain
-for s in segs:
-    c = s['clip'] or ''
-    if s.get('sting') is not None or s.get('title'):
-        put('whoosh', s['t0'] - 0.6, 0.35, 1.5); put('impact', s['t0'] + 0.15, 0.5, 3.0); put('rumble', s['t0'], 0.3, 6.5)
-    elif re.search(r'mg_court|mg_card', c):
-        put('typewriter', s['t0'] + 0.9, 0.25, 2.0); put('stamp', s['t0'] + 2.4, 0.5, 1.0)
-    elif c.startswith('M:') and re.search(r'm_|mg_godber|mg_lok|mg_pullinger|mg_kaitak|mg_park', c):
-        put('whoosh', s['t0'], 0.12, 1.2, pick=3)
+    c = (s['clip'] or '')[2:]
+    if c in PLANE_SHOTS and jets:
+        i0 = int(s['t0'] * SR); L = min(int((s['t1'] - s['t0']) * SR), N - i0)
+        a = load(jets[sum(map(ord, c)) % len(jets)]); a = a * (0.05 / rms(a))
+        a = np.concatenate([a] * int(math.ceil(L / max(1, len(a)))))[:L]; f = min(L // 3, int(0.8 * SR))
+        a[:f] *= np.linspace(0, 1, f)[:, None]; a[-f:] *= np.linspace(1, 0, f)[:, None]
+        fx[i0:i0 + len(a)] += a
 def tape_stop(x, dur):
     n = len(x); m = int(dur * SR)
     if n < m: return x
@@ -268,23 +335,22 @@ def tape_stop(x, dur):
 def eerie(dur, seed=3):
     rng = np.random.default_rng(seed); tt = np.arange(int(dur * SR)) / SR
     drone = sum(np.sin(2 * np.pi * f * tt + rng.random() * 6) for f in (36.7, 37.3, 55.0, 73.4)) * 0.18
-    noise = np.convolve(rng.standard_normal(len(tt)), np.ones(800) / 800, 'same') * 3.0 * (0.5 + 0.5 * np.sin(2 * np.pi * 0.11 * tt))
     swell = np.sin(2 * np.pi * 110 * tt * (1 + 0.002 * tt)) * np.clip(tt / dur, 0, 1) ** 3 * 0.12
-    y = (drone + noise + swell) * np.minimum(1, tt / 0.4) * np.minimum(1, (dur - tt) / 1.5)
+    y = (drone + swell) * np.minimum(1, tt / 0.4) * np.minimum(1, (dur - tt) / 1.5)
     return np.stack([y, np.roll(y, 37)], 1).astype(np.float32)
-duck_curve = duck
-for k, (tr, _pe, tend) in red_t.items():
+for k, (tr, _pe, tend) in red_t.items():                     # red reveal: the score tape-stops into a low, dark bed
     i0 = int(tr * SR); i1 = min(N, int(tend * SR))
     if i1 - i0 < SR: continue
     ts = tape_stop(music[i0:i0 + int(0.8 * SR)].copy(), 0.6)
-    stut = np.concatenate([music[i0 - int(0.09 * SR):i0].copy() * g for g in (0.9, 0.7, 0.5)]) if i0 > SR else np.zeros((0, 2), np.float32)
-    music[i0:i1] *= 0.0                                                          # score cut away during the reveal
-    music[i0:i0 + len(ts)] += ts * 0.55
-    if len(stut): j = i0 + len(ts) // 3; music[j:j + len(stut)] += stut[:max(0, i1 - j)]
-    e = eerie((i1 - i0) / SR, seed=len(k))[:i1 - i0]; music[i0:i0 + len(e)] += e * (duck_curve[i0:i0 + len(e)] * 0.55)[:, None]
-    fx_ = sfx_for('impact')
-    if fx_: a = load(fx_[2 % len(fx_)])[:int(2.5 * SR)]; fx[i0:i0 + len(a)] += a[:max(0, N - i0)] * 0.6
-mix = voice * 1.0 + music + fx * 0.8
+    music[i0:i1] *= 0.0; music[i0:i0 + len(ts)] += ts
+    e = eerie((i1 - i0) / SR, seed=len(k))[:i1 - i0]
+    music[i0:i0 + len(e)] += e * 0.12 * np.repeat(g, hop)[i0:i0 + len(e), None]
+# safety pass: in any 50 ms window with speech, music+fx must sit >= 14 dB under the voice
+bed = music + fx; eb = env(bed); lim = np.where(speak, np.minimum(1.0, ev * 10 ** (-14 / 20) / eb), 1.0)
+gl = np.zeros(nb); cur = 1.0
+for b in range(nb): cur += (lim[b] - cur) * (0.6 if lim[b] < cur else 0.08); gl[b] = cur
+bed *= np.repeat(gl, hop)[:N, None]
+mix = voice + bed
 wav = '/tmp/mix.f32'; mix.astype(np.float32).tofile(wav)
 subprocess.run(['ffmpeg', '-y', '-v', 'error', '-f', 'f32le', '-ar', str(SR), '-ac', '2', '-i', wav, '-af', 'loudnorm=I=-14:TP=-1.0:LRA=11', '-ar', str(SR), '/tmp/mix.wav'], check=True)
 subprocess.run(['ffmpeg', '-y', '-v', 'error', '-i', '/tmp/picture.mp4', '-i', '/tmp/mix.wav', '-map', '0:v', '-map', '1:a', '-c:v', 'copy', '-c:a', 'aac', '-b:a', '256k', '-movflags', '+faststart', OUT], check=True)
