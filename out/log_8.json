@@ -1,0 +1,33 @@
+[
+ {
+  "key": "open_count",
+  "mode": "heal",
+  "rows": [
+   1159,
+   1227
+  ],
+  "tile": "1.h.1159.1227",
+  "tile_s": 824.8
+ },
+ {
+  "key": "g_cap2",
+  "mode": "heal",
+  "rows": [
+   2250,
+   2319
+  ],
+  "tile": "7.h.2250.2319",
+  "tile_s": 789.3
+ },
+ {
+  "key": "k_roar2",
+  "frames": 339,
+  "build_s": 0.0,
+  "frame_s": 77.22,
+  "render_s": 74.91,
+  "mb": "post",
+  "device": "CPU",
+  "tile": "14.7.23",
+  "tile_s": 1661.1
+ }
+]

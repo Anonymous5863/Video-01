@@ -1,0 +1,66 @@
+[
+ {
+  "key": "g_up",
+  "mode": "heal",
+  "rows": [
+   1159,
+   1227
+  ],
+  "tile": "3.h.1159.1227",
+  "tile_s": 178.1
+ },
+ {
+  "key": "g_maze2",
+  "mode": "heal",
+  "rows": [
+   2455,
+   2523
+  ],
+  "tile": "8.h.2455.2523",
+  "tile_s": 622.5
+ },
+ {
+  "key": "k_tv",
+  "frames": 330,
+  "build_s": 0.0,
+  "frame_s": 12.61,
+  "render_s": 10.92,
+  "mb": "post",
+  "device": "CPU",
+  "tile": "13.17.22",
+  "tile_s": 210.5
+ },
+ {
+  "key": "k_roar2",
+  "frames": 339,
+  "build_s": 0.0,
+  "frame_s": 35.16,
+  "render_s": 33.5,
+  "mb": "post",
+  "device": "CPU",
+  "tile": "14.19.23",
+  "tile_s": 803.3
+ },
+ {
+  "key": "k_tv",
+  "frames": 330,
+  "build_s": 0.0,
+  "frame_s": 63.76,
+  "render_s": 62.08,
+  "mb": "post",
+  "device": "CPU",
+  "tile": "13.13.22",
+  "tile_s": 976.4
+ },
+ {
+  "key": "k_busy",
+  "frames": 381,
+  "build_s": 0.0,
+  "frame_s": 40.62,
+  "render_s": 38.96,
+  "mb": "post",
+  "device": "CPU",
+  "tile": "15.18.26",
+  "tile_s": 899.9
+ }
+]

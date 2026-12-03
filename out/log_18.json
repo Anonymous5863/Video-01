@@ -1,0 +1,76 @@
+[
+ {
+  "key": "g_up",
+  "mode": "heal",
+  "rows": [
+   1296,
+   1364
+  ],
+  "tile": "3.h.1296.1364",
+  "tile_s": 253.5
+ },
+ {
+  "key": "e_deal",
+  "mode": "heal",
+  "rows": [
+   1159,
+   1227
+  ],
+  "tile": "9.h.1159.1227",
+  "tile_s": 588.5
+ },
+ {
+  "key": "k_tv",
+  "frames": 330,
+  "build_s": 0.0,
+  "frame_s": 12.22,
+  "render_s": 10.45,
+  "mb": "post",
+  "device": "CPU",
+  "tile": "13.18.22",
+  "tile_s": 204.4
+ },
+ {
+  "key": "k_tv",
+  "frames": 330,
+  "build_s": 0.0,
+  "frame_s": 14.32,
+  "render_s": 12.58,
+  "mb": "post",
+  "device": "CPU",
+  "tile": "13.8.22",
+  "tile_s": 235.1
+ },
+ {
+  "key": "k_roar2",
+  "frames": 339,
+  "build_s": 0.0,
+  "frame_s": 37.11,
+  "render_s": 35.37,
+  "mb": "post",
+  "device": "CPU",
+  "tile": "14.2.23",
+  "tile_s": 869.0
+ },
+ {
+  "key": "e_empty",
+  "mode": "plate-tile",
+  "tile": "11.2.16",
+  "rows": [
+   324,
+   486
+  ],
+  "tile_s": 343.3
+ },
+ {
+  "key": "k_busy",
+  "frames": 381,
+  "build_s": 0.0,
+  "frame_s": 31.14,
+  "render_s": 29.38,
+  "mb": "post",
+  "device": "CPU",
+  "tile": "15.24.26",
+  "tile_s": 749.1
+ }
+]

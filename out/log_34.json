@@ -1,0 +1,34 @@
+[
+ {
+  "key": "t_after2",
+  "mode": "heal",
+  "rows": [
+   1432,
+   1500
+  ],
+  "tile": "6.h.1432.1500",
+  "tile_s": 809.2
+ },
+ {
+  "key": "k_turn",
+  "frames": 273,
+  "build_s": 0.0,
+  "frame_s": 67.92,
+  "render_s": 65.62,
+  "mb": "post",
+  "device": "CPU",
+  "tile": "12.15.19",
+  "tile_s": 1507.6
+ },
+ {
+  "key": "k_busy",
+  "frames": 381,
+  "build_s": 0.0,
+  "frame_s": 91.32,
+  "render_s": 88.99,
+  "mb": "post",
+  "device": "CPU",
+  "tile": "15.2.26",
+  "tile_s": 1764.8
+ }
+]

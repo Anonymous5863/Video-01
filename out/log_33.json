@@ -1,0 +1,56 @@
+[
+ {
+  "key": "t_after2",
+  "mode": "heal",
+  "rows": [
+   1296,
+   1364
+  ],
+  "tile": "6.h.1296.1364",
+  "tile_s": 498.0
+ },
+ {
+  "key": "k_turn",
+  "frames": 273,
+  "build_s": 0.0,
+  "frame_s": 31.41,
+  "render_s": 29.73,
+  "mb": "post",
+  "device": "CPU",
+  "tile": "12.14.19",
+  "tile_s": 774.1
+ },
+ {
+  "key": "k_roar2",
+  "frames": 339,
+  "build_s": 0.0,
+  "frame_s": 35.2,
+  "render_s": 33.56,
+  "mb": "post",
+  "device": "CPU",
+  "tile": "14.11.23",
+  "tile_s": 815.9
+ },
+ {
+  "key": "k_busy",
+  "frames": 381,
+  "build_s": 0.0,
+  "frame_s": 32.53,
+  "render_s": 30.85,
+  "mb": "post",
+  "device": "CPU",
+  "tile": "15.1.26",
+  "tile_s": 780.3
+ },
+ {
+  "key": "k_busy",
+  "frames": 381,
+  "build_s": 0.0,
+  "frame_s": 44.02,
+  "render_s": 42.32,
+  "mb": "post",
+  "device": "CPU",
+  "tile": "15.17.26",
+  "tile_s": 903.9
+ }
+]

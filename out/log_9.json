@@ -1,0 +1,43 @@
+[
+ {
+  "key": "open_count",
+  "mode": "heal",
+  "rows": [
+   1568,
+   1637
+  ],
+  "tile": "1.h.1568.1637",
+  "tile_s": 581.3
+ },
+ {
+  "key": "g_cap2",
+  "mode": "heal",
+  "rows": [
+   2455,
+   2523
+  ],
+  "tile": "7.h.2455.2523",
+  "tile_s": 481.4
+ },
+ {
+  "key": "k_tv",
+  "frames": 330,
+  "build_s": 0.0,
+  "frame_s": 65.64,
+  "render_s": 63.91,
+  "mb": "post",
+  "device": "CPU",
+  "tile": "13.9.22",
+  "tile_s": 1041.2
+ },
+ {
+  "key": "w_post",
+  "mode": "plate-tile",
+  "tile": "10.9.16",
+  "rows": [
+   1458,
+   1620
+  ],
+  "tile_s": 842.4
+ }
+]

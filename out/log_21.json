@@ -1,0 +1,33 @@
+[
+ {
+  "key": "g_up",
+  "mode": "heal",
+  "rows": [
+   1841,
+   1909
+  ],
+  "tile": "3.h.1841.1909",
+  "tile_s": 775.0
+ },
+ {
+  "key": "k_turn",
+  "frames": 273,
+  "build_s": 0.0,
+  "frame_s": 66.22,
+  "render_s": 63.83,
+  "mb": "post",
+  "device": "CPU",
+  "tile": "12.2.19",
+  "tile_s": 1522.8
+ },
+ {
+  "key": "e_empty",
+  "mode": "plate-tile",
+  "tile": "11.5.16",
+  "rows": [
+   810,
+   972
+  ],
+  "tile_s": 781.9
+ }
+]

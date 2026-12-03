@@ -1,0 +1,43 @@
+[
+ {
+  "key": "open_count",
+  "mode": "heal",
+  "rows": [
+   2114,
+   2182
+  ],
+  "tile": "1.h.2114.2182",
+  "tile_s": 641.2
+ },
+ {
+  "key": "g_maze2",
+  "mode": "heal",
+  "rows": [
+   1296,
+   1364
+  ],
+  "tile": "8.h.1296.1364",
+  "tile_s": 615.5
+ },
+ {
+  "key": "k_tv",
+  "frames": 330,
+  "build_s": 0.0,
+  "frame_s": 85.53,
+  "render_s": 83.81,
+  "mb": "post",
+  "device": "CPU",
+  "tile": "13.11.22",
+  "tile_s": 1303.3
+ },
+ {
+  "key": "w_post",
+  "mode": "plate-tile",
+  "tile": "10.11.16",
+  "rows": [
+   1782,
+   1944
+  ],
+  "tile_s": 703.5
+ }
+]

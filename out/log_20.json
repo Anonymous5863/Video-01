@@ -1,0 +1,55 @@
+[
+ {
+  "key": "g_up",
+  "mode": "heal",
+  "rows": [
+   1568,
+   1705
+  ],
+  "tile": "3.h.1568.1705",
+  "tile_s": 587.8
+ },
+ {
+  "key": "k_turn",
+  "frames": 273,
+  "build_s": 0.0,
+  "frame_s": 32.88,
+  "render_s": 31.17,
+  "mb": "post",
+  "device": "CPU",
+  "tile": "12.1.19",
+  "tile_s": 793.8
+ },
+ {
+  "key": "k_turn",
+  "frames": 273,
+  "build_s": 0.0,
+  "frame_s": 33.51,
+  "render_s": 31.75,
+  "mb": "post",
+  "device": "CPU",
+  "tile": "12.0.19",
+  "tile_s": 810.7
+ },
+ {
+  "key": "e_empty",
+  "mode": "plate-tile",
+  "tile": "11.4.16",
+  "rows": [
+   648,
+   810
+  ],
+  "tile_s": 481.9
+ },
+ {
+  "key": "k_busy",
+  "frames": 381,
+  "build_s": 0.0,
+  "frame_s": 59.71,
+  "render_s": 57.98,
+  "mb": "post",
+  "device": "CPU",
+  "tile": "15.12.26",
+  "tile_s": 1203.0
+ }
+]

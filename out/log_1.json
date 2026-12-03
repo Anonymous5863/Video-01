@@ -1,0 +1,65 @@
+[
+ {
+  "key": "open_dark",
+  "mode": "heal",
+  "rows": [
+   1296,
+   1364
+  ],
+  "tile": "0.h.1296.1364",
+  "tile_s": 789.2
+ },
+ {
+  "key": "t_after2",
+  "mode": "heal",
+  "rows": [
+   2455,
+   2523
+  ],
+  "tile": "6.h.2455.2523",
+  "tile_s": 455.3
+ },
+ {
+  "key": "k_tv",
+  "frames": 330,
+  "build_s": 0.0,
+  "frame_s": 11.96,
+  "render_s": 10.26,
+  "mb": "post",
+  "device": "CPU",
+  "tile": "13.1.22",
+  "tile_s": 200.9
+ },
+ {
+  "key": "k_roar2",
+  "frames": 339,
+  "build_s": 0.0,
+  "frame_s": 37.39,
+  "render_s": 35.67,
+  "mb": "post",
+  "device": "CPU",
+  "tile": "14.17.23",
+  "tile_s": 890.9
+ },
+ {
+  "key": "w_post",
+  "mode": "plate-tile",
+  "tile": "10.1.16",
+  "rows": [
+   162,
+   324
+  ],
+  "tile_s": 264.0
+ },
+ {
+  "key": "k_busy",
+  "frames": 381,
+  "build_s": 0.0,
+  "frame_s": 32.84,
+  "render_s": 31.14,
+  "mb": "post",
+  "device": "CPU",
+  "tile": "15.7.26",
+  "tile_s": 767.0
+ }
+]

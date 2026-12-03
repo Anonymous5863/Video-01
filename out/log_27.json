@@ -1,0 +1,33 @@
+[
+ {
+  "key": "l_bigger",
+  "mode": "heal",
+  "rows": [
+   1159,
+   1227
+  ],
+  "tile": "5.h.1159.1227",
+  "tile_s": 670.5
+ },
+ {
+  "key": "k_turn",
+  "frames": 273,
+  "build_s": 0.0,
+  "frame_s": 68.94,
+  "render_s": 66.7,
+  "mb": "post",
+  "device": "CPU",
+  "tile": "12.8.19",
+  "tile_s": 1570.2
+ },
+ {
+  "key": "e_empty",
+  "mode": "plate-tile",
+  "tile": "11.11.16",
+  "rows": [
+   1782,
+   1944
+  ],
+  "tile_s": 922.1
+ }
+]
