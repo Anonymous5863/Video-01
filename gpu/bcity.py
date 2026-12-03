@@ -80,6 +80,14 @@ def pbr_material(name,tset,scale=0.35,tint=True,rough_add=0.0,grime=0.4):
     g=b.math('MULTIPLY',b.math('ADD',nz.outputs[0],st.outputs[0]),0.5)
     gr=b.n('ShaderNodeMapRange'); b.ln(g,gr.inputs[0]); gr.inputs[1].default_value=0.35; gr.inputs[2].default_value=0.75; gr.inputs[3].default_value=1.0; gr.inputs[4].default_value=1.0-grime
     col=b.mix(1.0,col,gr.outputs[0],'MULTIPLY')
+    if tint and texset('concrete_floor_worn_001'):
+        RT=texset('concrete_floor_worn_001'); gn=b.n('ShaderNodeNewGeometry'); gz=b.n('ShaderNodeSeparateXYZ'); b.ln(gn.outputs['Normal'],gz.inputs[0])
+        up=b.math('GREATER_THAN',gz.outputs[2],0.6)
+        rc=b.img(RT['diff'],pos,0.25*MAT_SCALE).outputs[0]
+        tar=b.n('ShaderNodeTexNoise'); tar.inputs['Scale'].default_value=0.35; tar.inputs['Detail'].default_value=6; b.ln(pos,tar.inputs['Vector'])
+        tm=b.n('ShaderNodeMapRange'); b.ln(tar.outputs[0],tm.inputs[0]); tm.inputs[1].default_value=0.52; tm.inputs[2].default_value=0.6; tm.inputs[3].default_value=0.62; tm.inputs[4].default_value=0.22
+        rc=b.mix(1.0,rc,tm.outputs[0],'MULTIPLY'); rc=b.mix(1.0,rc,gr.outputs[0],'MULTIPLY')
+        col=b.mix(up,col,b.mix(0.55,rc,(0.33,0.31,0.29),'MULTIPLY'))
     b.ln(col,bsdf.inputs['Base Color'])
     if 'rough' in T:
         r=b.img(T['rough'],pos,scale,True); rr=b.math('ADD',r.outputs[0],rough_add,True); b.ln(rr,bsdf.inputs['Roughness'])
@@ -109,9 +117,14 @@ def facade_material(name,tset='painted_plaster_wall',night=0.5):
     wn=b.n('ShaderNodeTexWhiteNoise'); wn.noise_dimensions='3D'; b.ln(cell.outputs[0],wn.inputs['Vector'])
     h=wn.outputs['Value']; hc=wn.outputs['Color']
     lit=b.math('LESS_THAN',h,b.math('MULTIPLY',night,b.attr('lit')))
-    warm=b.mix(b.math('GREATER_THAN',b.n('ShaderNodeSeparateColor').outputs[0] if False else h,0.55),(1.0,0.62,0.28),(0.65,0.85,1.0))
-    ecol=b.mix(b.math('LESS_THAN',b.math('FRACT',b.math('MULTIPLY',h,7.3)),0.07),warm,(0.45,1.0,0.6))
-    est=b.math('MULTIPLY',b.math('MULTIPLY',win,lit),b.math('MULTIPLY',b.math('ADD',0.6,b.math('MULTIPLY',b.math('FRACT',b.math('MULTIPLY',h,3.1)),2.4)),WINDOW_GAIN))
+    h2=b.math('FRACT',b.math('MULTIPLY',h,5.17)); h3=b.math('FRACT',b.math('MULTIPLY',h,11.3))
+    warm=b.mix(b.math('GREATER_THAN',h2,0.68),(1.0,0.66,0.36),(0.80,0.90,1.0))        # tungsten vs fluorescent tube
+    ecol=b.mix(b.math('LESS_THAN',h3,0.04),warm,(0.42,0.55,1.0))                           # the odd TV-blue room
+    # inside each window: brighter toward the ceiling (lamp), dimmer at the sill; curtains cut some windows
+    room=b.math('ADD',0.35,b.math('MULTIPLY',b.math('SUBTRACT',fv,0.32),1.3))
+    cur=b.math('ADD',b.math('MULTIPLY',b.math('LESS_THAN',h2,0.35),0.55),0.45)
+    gain=b.math('MULTIPLY',b.math('ADD',0.18,b.math('MULTIPLY',b.math('FRACT',b.math('MULTIPLY',h,3.1)),0.9)),WINDOW_GAIN*0.55)
+    est=b.math('MULTIPLY',b.math('MULTIPLY',win,lit),b.math('MULTIPLY',b.math('MULTIPLY',gain,room),cur))
     em=b.n('ShaderNodeEmission'); b.ln(ecol,em.inputs['Color']); b.ln(est,em.inputs['Strength'])
     glass=b.n('ShaderNodeBsdfPrincipled'); glass.inputs['Base Color'].default_value=(0.02,0.022,0.025,1); glass.inputs['Roughness'].default_value=0.08; glass.inputs['Specular IOR Level'].default_value=0.8
     gm=b.n('ShaderNodeAddShader'); b.ln(glass.outputs[0],gm.inputs[0]); b.ln(em.outputs[0],gm.inputs[1])
@@ -182,7 +195,7 @@ def materials(night=0.5,window_gain=1.0,mat_scale=1.0):
     MATS['plain2']=pbr_material('plain2','concrete_wall_003',0.5,True,0.05,0.8)[0]         # water-stained plaster
     MATS['plain3']=pbr_material('plain3','concrete_layers_02',0.5,True,0.05,0.75)[0]       # board-formed concrete
     MATS['metal']=pbr_material('metal','rusty_metal_04',0.6,True,0.0,0.3)[0]
-    MATS['ground']=pbr_material('ground','asphalt_02',0.12,False,0.0,0.3)[0]
+    MATS['ground']=pbr_material('ground','aerial_asphalt_01' if texset('aerial_asphalt_01') else 'asphalt_02',0.05,False,0.0,0.55)[0]
     MATS['emit']=emissive_material('emit'); MATS['sign']=sign_material('sign')
     MATS['water']=water_material('water')
     MATS['terrain']=pbr_material('terrain','rock_face_03',0.02,False,0.0,0.2)[0]
