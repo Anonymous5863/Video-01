@@ -1,20 +1,184 @@
 [
  {
-  "key": "k_roar",
-  "mode": "plate",
-  "frames": 273,
-  "frame_s": 3.31,
-  "max_hole_pct": 0.626,
-  "total_s": 949.2,
-  "device": "CPU"
+  "key": "e_jackie",
+  "mode": "plate-tile",
+  "tile": "62.2.6",
+  "rows": [
+   604,
+   907
+  ],
+  "tile_s": 1324.1
  },
  {
-  "key": "p_stay",
-  "mode": "plate",
-  "frames": 342,
-  "frame_s": 1.92,
-  "max_hole_pct": 0.0,
-  "total_s": 698.2,
-  "device": "CPU"
+  "key": "g_alley2",
+  "mode": "plate-tile",
+  "tile": "58.1.6",
+  "rows": [
+   302,
+   604
+  ],
+  "tile_s": 1408.4
+ },
+ {
+  "key": "e_wreck",
+  "mode": "plate-tile",
+  "tile": "50.12.16",
+  "rows": [
+   1944,
+   2106
+  ],
+  "tile_s": 263.5
+ },
+ {
+  "key": "e_wreck",
+  "mode": "plate-tile",
+  "tile": "50.7.16",
+  "rows": [
+   1134,
+   1296
+  ],
+  "tile_s": 286.4
+ },
+ {
+  "key": "e_wreck2",
+  "mode": "plate-tile",
+  "tile": "51.11.16",
+  "rows": [
+   1782,
+   1944
+  ],
+  "tile_s": 206.1
+ },
+ {
+  "key": "g_density",
+  "frames": 303,
+  "build_s": 0.0,
+  "frame_s": 24.75,
+  "render_s": 23.39,
+  "mb": "post",
+  "device": "CPU",
+  "tile": "7.10.21",
+  "tile_s": 350.2
+ },
+ {
+  "key": "g_up",
+  "mode": "heal",
+  "rows": [
+   1296,
+   1364
+  ],
+  "tile": "11.h.1296.1364",
+  "tile_s": 270.5
+ },
+ {
+  "key": "e_deal",
+  "mode": "heal",
+  "rows": [
+   1159,
+   1227
+  ],
+  "tile": "46.h.1159.1227",
+  "tile_s": 605.5
+ },
+ {
+  "key": "k_tv",
+  "frames": 330,
+  "build_s": 0.0,
+  "frame_s": 12.49,
+  "render_s": 10.77,
+  "mb": "post",
+  "device": "CPU",
+  "tile": "65.18.22",
+  "tile_s": 208.6
+ },
+ {
+  "key": "g_jet",
+  "frames": 231,
+  "build_s": 0.0,
+  "frame_s": 41.74,
+  "render_s": 40.04,
+  "mb": "post",
+  "device": "CPU",
+  "tile": "68.11.16",
+  "tile_s": 672.2
+ },
+ {
+  "key": "k_roar2",
+  "frames": 339,
+  "build_s": 0.0,
+  "frame_s": 37.82,
+  "render_s": 36.09,
+  "mb": "post",
+  "device": "CPU",
+  "tile": "67.15.23",
+  "tile_s": 572.7
+ },
+ {
+  "key": "l_bigger",
+  "mode": "heal",
+  "rows": [
+   1159,
+   1227
+  ],
+  "tile": "32.h.1159.1227",
+  "tile_s": 29.4
+ },
+ {
+  "key": "g_jet",
+  "frames": 231,
+  "build_s": 0.0,
+  "frame_s": 41.2,
+  "render_s": 39.46,
+  "mb": "post",
+  "device": "CPU",
+  "tile": "68.1.16",
+  "tile_s": 623.1
+ },
+ {
+  "key": "t_count",
+  "mode": "plate-tile",
+  "tile": "18.2.16",
+  "rows": [
+   324,
+   486
+  ],
+  "tile_s": 474.3
+ },
+ {
+  "key": "t_protest",
+  "mode": "plate-tile",
+  "tile": "30.8.16",
+  "rows": [
+   1296,
+   1458
+  ],
+  "tile_s": 649.4
+ },
+ {
+  "key": "w_post",
+  "mode": "plate-tile",
+  "tile": "41.14.16",
+  "rows": [
+   2268,
+   2430
+  ],
+  "tile_s": 484.0
+ },
+ {
+  "key": "k_busy",
+  "frames": 381,
+  "build_s": 0.0,
+  "frame_s": 37.0,
+  "render_s": 35.26,
+  "mb": "post",
+  "device": "CPU",
+  "tile": "66.20.26",
+  "tile_s": 818.9
+ },
+ {
+  "key": "l_lok_office",
+  "mode": "char-tile",
+  "tile": "98.c.neutral.2.8",
+  "tile_s": 299.0
  }
 ]

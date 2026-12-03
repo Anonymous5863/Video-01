@@ -1,26 +1,109 @@
 [
  {
-  "key": "e_announce",
-  "mode": "plate",
-  "frames": 303,
-  "frame_s": 2.23,
-  "max_hole_pct": 0.082,
-  "total_s": 707.7,
-  "device": "CPU"
+  "key": "e_jackie",
+  "mode": "plate-tile",
+  "tile": "62.5.6",
+  "rows": [
+   1511,
+   1814
+  ],
+  "tile_s": 1163.7
  },
  {
-  "key": "e_final",
-  "mode": "plate",
-  "frames": 372,
-  "frame_s": 2.3,
-  "max_hole_pct": 0.36,
-  "total_s": 894.7,
-  "device": "CPU"
+  "key": "p_inside",
+  "mode": "plate-tile",
+  "tile": "54.1.6",
+  "rows": [
+   302,
+   604
+  ],
+  "tile_s": 1341.9
  },
  {
-  "key": "mg_raids",
-  "mode": "mg",
-  "frames": 276,
-  "total_s": 71.3
+  "key": "p_door",
+  "mode": "plate-tile",
+  "tile": "53.0.6",
+  "rows": [
+   0,
+   302
+  ],
+  "tile_s": 1313.2
+ },
+ {
+  "key": "g_cap",
+  "mode": "heal",
+  "rows": [
+   1568,
+   1705
+  ],
+  "tile": "3.h.1568.1705",
+  "tile_s": 941.2
+ },
+ {
+  "key": "g_maze2",
+  "mode": "heal",
+  "rows": [
+   1568,
+   1705
+  ],
+  "tile": "42.h.1568.1705",
+  "tile_s": 951.9
+ },
+ {
+  "key": "k_tv",
+  "frames": 330,
+  "build_s": 0.0,
+  "frame_s": 66.45,
+  "render_s": 64.72,
+  "mb": "post",
+  "device": "CPU",
+  "tile": "65.13.22",
+  "tile_s": 1017.5
+ },
+ {
+  "key": "t_rulers",
+  "mode": "plate-tile",
+  "tile": "17.13.16",
+  "rows": [
+   2106,
+   2268
+  ],
+  "tile_s": 872.6
+ },
+ {
+  "key": "t_protest",
+  "mode": "plate-tile",
+  "tile": "30.3.16",
+  "rows": [
+   486,
+   648
+  ],
+  "tile_s": 49.2
+ },
+ {
+  "key": "w_post",
+  "mode": "plate-tile",
+  "tile": "41.9.16",
+  "rows": [
+   1458,
+   1620
+  ],
+  "tile_s": 701.2
+ },
+ {
+  "key": "w_post",
+  "mode": "plate-tile",
+  "tile": "41.5.16",
+  "rows": [
+   810,
+   972
+  ],
+  "tile_s": 664.7
+ },
+ {
+  "key": "l_lok_office",
+  "mode": "char-tile",
+  "tile": "98.c.red.5.8",
+  "tile_s": 318.8
  }
 ]

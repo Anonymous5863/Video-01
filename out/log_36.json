@@ -1,17 +1,117 @@
 [
  {
-  "key": "t_takeover",
-  "mode": "plate",
-  "frames": 339,
-  "frame_s": 3.35,
-  "max_hole_pct": 0.994,
-  "total_s": 1184.3,
-  "device": "CPU"
+  "key": "e_jackie",
+  "mode": "plate-tile",
+  "tile": "62.0.6",
+  "rows": [
+   0,
+   302
+  ],
+  "tile_s": 1210.8
  },
  {
-  "key": "mg_154",
-  "mode": "mg",
-  "frames": 258,
-  "total_s": 87.6
+  "key": "g_alley2",
+  "mode": "plate-tile",
+  "tile": "58.0.6",
+  "rows": [
+   0,
+   302
+  ],
+  "tile_s": 1281.5
+ },
+ {
+  "key": "p_door",
+  "mode": "plate-tile",
+  "tile": "53.4.6",
+  "rows": [
+   1209,
+   1511
+  ],
+  "tile_s": 1395.4
+ },
+ {
+  "key": "t_after2",
+  "mode": "heal",
+  "rows": [
+   1841,
+   1909
+  ],
+  "tile": "36.h.1841.1909",
+  "tile_s": 501.2
+ },
+ {
+  "key": "k_turn",
+  "frames": 273,
+  "build_s": 0.0,
+  "frame_s": 32.19,
+  "render_s": 30.45,
+  "mb": "post",
+  "device": "CPU",
+  "tile": "64.17.19",
+  "tile_s": 788.4
+ },
+ {
+  "key": "k_roar2",
+  "frames": 339,
+  "build_s": 0.0,
+  "frame_s": 37.8,
+  "render_s": 36.07,
+  "mb": "post",
+  "device": "CPU",
+  "tile": "67.14.23",
+  "tile_s": 610.6
+ },
+ {
+  "key": "k_turn",
+  "frames": 273,
+  "build_s": 0.0,
+  "frame_s": 34.54,
+  "render_s": 32.78,
+  "mb": "post",
+  "device": "CPU",
+  "tile": "64.8.19",
+  "tile_s": 565.4
+ },
+ {
+  "key": "k_roar2",
+  "frames": 339,
+  "build_s": 0.0,
+  "frame_s": 39.42,
+  "render_s": 37.67,
+  "mb": "post",
+  "device": "CPU",
+  "tile": "67.10.23",
+  "tile_s": 639.7
+ },
+ {
+  "key": "t_corrupt",
+  "mode": "plate-tile",
+  "tile": "27.4.16",
+  "rows": [
+   648,
+   810
+  ],
+  "tile_s": 640.3
+ },
+ {
+  "key": "t_raids",
+  "mode": "plate-tile",
+  "tile": "35.10.16",
+  "rows": [
+   1620,
+   1782
+  ],
+  "tile_s": 780.9
+ },
+ {
+  "key": "k_busy",
+  "frames": 381,
+  "build_s": 0.0,
+  "frame_s": 34.14,
+  "render_s": 32.47,
+  "mb": "post",
+  "device": "CPU",
+  "tile": "66.0.26",
+  "tile_s": 795.5
  }
 ]

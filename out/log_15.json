@@ -1,26 +1,133 @@
 [
  {
-  "key": "g_roof2",
-  "mode": "plate",
-  "frames": 252,
-  "frame_s": 2.93,
-  "max_hole_pct": 3.776,
-  "total_s": 778.0,
-  "device": "CPU"
+  "key": "e_heist2",
+  "mode": "plate-tile",
+  "tile": "61.0.6",
+  "rows": [
+   0,
+   302
+  ],
+  "tile_s": 1148.8
  },
  {
-  "key": "p_inside",
-  "mode": "plate",
-  "frames": 240,
-  "frame_s": 1.33,
-  "max_hole_pct": 0.0,
-  "total_s": 348.5,
-  "device": "CPU"
+  "key": "p_goko",
+  "mode": "plate-tile",
+  "tile": "55.3.6",
+  "rows": [
+   907,
+   1209
+  ],
+  "tile_s": 1464.9
  },
  {
-  "key": "mg_yamen",
-  "mode": "mg",
-  "frames": 360,
-  "total_s": 154.8
+  "key": "p_door",
+  "mode": "plate-tile",
+  "tile": "53.1.6",
+  "rows": [
+   302,
+   604
+  ],
+  "tile_s": 1387.8
+ },
+ {
+  "key": "g_cap",
+  "mode": "heal",
+  "rows": [
+   2114,
+   2182
+  ],
+  "tile": "3.h.2114.2182",
+  "tile_s": 476.9
+ },
+ {
+  "key": "g_maze2",
+  "mode": "heal",
+  "rows": [
+   2114,
+   2182
+  ],
+  "tile": "42.h.2114.2182",
+  "tile_s": 510.8
+ },
+ {
+  "key": "k_tv",
+  "frames": 330,
+  "build_s": 0.0,
+  "frame_s": 19.12,
+  "render_s": 17.38,
+  "mb": "post",
+  "device": "CPU",
+  "tile": "65.15.22",
+  "tile_s": 307.4
+ },
+ {
+  "key": "g_jet",
+  "frames": 231,
+  "build_s": 0.0,
+  "frame_s": 40.71,
+  "render_s": 38.99,
+  "mb": "post",
+  "device": "CPU",
+  "tile": "68.8.16",
+  "tile_s": 616.8
+ },
+ {
+  "key": "k_roar2",
+  "frames": 339,
+  "build_s": 0.0,
+  "frame_s": 37.82,
+  "render_s": 36.11,
+  "mb": "post",
+  "device": "CPU",
+  "tile": "67.1.23",
+  "tile_s": 607.7
+ },
+ {
+  "key": "g_jet",
+  "frames": 231,
+  "build_s": 0.0,
+  "frame_s": 44.74,
+  "render_s": 43.04,
+  "mb": "post",
+  "device": "CPU",
+  "tile": "68.13.16",
+  "tile_s": 716.7
+ },
+ {
+  "key": "t_rulers",
+  "mode": "plate-tile",
+  "tile": "17.15.16",
+  "rows": [
+   2430,
+   2592
+  ],
+  "tile_s": 731.6
+ },
+ {
+  "key": "t_protest",
+  "mode": "plate-tile",
+  "tile": "30.5.16",
+  "rows": [
+   810,
+   972
+  ],
+  "tile_s": 377.6
+ },
+ {
+  "key": "k_busy",
+  "frames": 381,
+  "build_s": 0.0,
+  "frame_s": 44.14,
+  "render_s": 42.44,
+  "mb": "post",
+  "device": "CPU",
+  "tile": "66.17.26",
+  "tile_s": 903.5
+ },
+ {
+  "key": "l_lok_office",
+  "mode": "char-tile",
+  "tile": "98.c.red.7.8",
+  "tile_s": 205.9
  }
 ]

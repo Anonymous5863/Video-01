@@ -1,0 +1,70 @@
+[
+ {
+  "key": "t_maze",
+  "mode": "plate-tile",
+  "tile": "23.0.6",
+  "rows": [
+   0,
+   302
+  ],
+  "tile_s": 2047.2
+ },
+ {
+  "key": "g_alley",
+  "mode": "plate-tile",
+  "tile": "20.2.6",
+  "rows": [
+   604,
+   907
+  ],
+  "tile_s": 1973.6
+ },
+ {
+  "key": "open_count",
+  "mode": "heal",
+  "rows": [
+   1159,
+   1227
+  ],
+  "tile": "2.h.1159.1227",
+  "tile_s": 844.8
+ },
+ {
+  "key": "g_cap2",
+  "mode": "heal",
+  "rows": [
+   2250,
+   2319
+  ],
+  "tile": "39.h.2250.2319",
+  "tile_s": 793.8
+ },
+ {
+  "key": "k_tv",
+  "frames": 330,
+  "build_s": 0.0,
+  "frame_s": 46.44,
+  "render_s": 44.19,
+  "mb": "post",
+  "device": "CPU",
+  "tile": "65.8.22",
+  "tile_s": 766.9
+ },
+ {
+  "key": "k_tv",
+  "frames": 330,
+  "build_s": 0.0,
+  "frame_s": 157.75,
+  "render_s": 155.47,
+  "mb": "post",
+  "device": "CPU",
+  "tile": "65.11.22",
+  "tile_s": 2744.4
+ },
+ {
+  "key": "l_lok_office",
+  "mode": "char-tile",
+  "tile": "98.c.neutral.1.8",
+  "tile_s": 508.5
+ }
+]

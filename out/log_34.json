@@ -1,17 +1,143 @@
 [
  {
-  "key": "t_raids",
-  "mode": "plate",
-  "frames": 276,
-  "frame_s": 2.92,
-  "max_hole_pct": 5.047,
-  "total_s": 835.8,
-  "device": "CPU"
+  "key": "t_maze",
+  "mode": "plate-tile",
+  "tile": "23.4.6",
+  "rows": [
+   1209,
+   1511
+  ],
+  "tile_s": 1173.2
  },
  {
-  "key": "mg_m_split2",
-  "mode": "mg",
-  "frames": 237,
-  "total_s": 155.2
+  "key": "p_inside",
+  "mode": "plate-tile",
+  "tile": "54.4.6",
+  "rows": [
+   1209,
+   1511
+  ],
+  "tile_s": 1106.2
+ },
+ {
+  "key": "p_stay",
+  "mode": "plate-tile",
+  "tile": "57.3.6",
+  "rows": [
+   907,
+   1209
+  ],
+  "tile_s": 1225.8
+ },
+ {
+  "key": "g_density",
+  "frames": 303,
+  "build_s": 0.0,
+  "frame_s": 44.22,
+  "render_s": 43.13,
+  "mb": "post",
+  "device": "CPU",
+  "tile": "7.5.21",
+  "tile_s": 622.5
+ },
+ {
+  "key": "t_after2",
+  "mode": "heal",
+  "rows": [
+   1432,
+   1500
+  ],
+  "tile": "36.h.1432.1500",
+  "tile_s": 413.8
+ },
+ {
+  "key": "k_turn",
+  "frames": 273,
+  "build_s": 0.0,
+  "frame_s": 34.3,
+  "render_s": 33.0,
+  "mb": "post",
+  "device": "CPU",
+  "tile": "64.15.19",
+  "tile_s": 779.4
+ },
+ {
+  "key": "k_roar2",
+  "frames": 339,
+  "build_s": 0.0,
+  "frame_s": 38.68,
+  "render_s": 37.4,
+  "mb": "post",
+  "device": "CPU",
+  "tile": "67.12.23",
+  "tile_s": 624.6
+ },
+ {
+  "key": "k_roar2",
+  "frames": 339,
+  "build_s": 0.0,
+  "frame_s": 40.93,
+  "render_s": 39.63,
+  "mb": "post",
+  "device": "CPU",
+  "tile": "67.5.23",
+  "tile_s": 664.1
+ },
+ {
+  "key": "t_corrupt",
+  "mode": "plate-tile",
+  "tile": "27.2.16",
+  "rows": [
+   324,
+   486
+  ],
+  "tile_s": 464.2
+ },
+ {
+  "key": "t_raids",
+  "mode": "plate-tile",
+  "tile": "35.8.16",
+  "rows": [
+   1296,
+   1458
+  ],
+  "tile_s": 654.6
+ },
+ {
+  "key": "e_empty",
+  "mode": "plate-tile",
+  "tile": "47.14.16",
+  "rows": [
+   2268,
+   2430
+  ],
+  "tile_s": 337.8
+ },
+ {
+  "key": "k_busy",
+  "frames": 381,
+  "build_s": 0.0,
+  "frame_s": 39.24,
+  "render_s": 37.89,
+  "mb": "post",
+  "device": "CPU",
+  "tile": "66.24.26",
+  "tile_s": 833.5
+ },
+ {
+  "key": "e_empty",
+  "mode": "plate-tile",
+  "tile": "47.10.16",
+  "rows": [
+   1620,
+   1782
+  ],
+  "tile_s": 48.9
+ },
+ {
+  "key": "l_lok_office",
+  "mode": "char-tile",
+  "tile": "98.c.red.6.8",
+  "tile_s": 237.1
  }
 ]

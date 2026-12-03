@@ -1,20 +1,132 @@
 [
  {
-  "key": "g_alley",
-  "mode": "plate",
-  "frames": 246,
-  "frame_s": 1.76,
-  "max_hole_pct": 0.0,
-  "total_s": 473.0,
-  "device": "CPU"
+  "key": "e_bang",
+  "mode": "plate-tile",
+  "tile": "63.3.6",
+  "rows": [
+   907,
+   1209
+  ],
+  "tile_s": 1317.3
  },
  {
-  "key": "g_alley2",
-  "mode": "plate",
-  "frames": 360,
-  "frame_s": 2.5,
-  "max_hole_pct": 0.0,
-  "total_s": 960.9,
-  "device": "CPU"
+  "key": "g_maze",
+  "mode": "plate-tile",
+  "tile": "21.1.6",
+  "rows": [
+   302,
+   604
+  ],
+  "tile_s": 1359.3
+ },
+ {
+  "key": "e_wreck",
+  "mode": "plate-tile",
+  "tile": "50.9.16",
+  "rows": [
+   1458,
+   1620
+  ],
+  "tile_s": 298.3
+ },
+ {
+  "key": "e_wreck",
+  "mode": "plate-tile",
+  "tile": "50.15.16",
+  "rows": [
+   2430,
+   2592
+  ],
+  "tile_s": 171.9
+ },
+ {
+  "key": "e_wreck2",
+  "mode": "plate-tile",
+  "tile": "51.2.16",
+  "rows": [
+   324,
+   486
+  ],
+  "tile_s": 299.9
+ },
+ {
+  "key": "g_density",
+  "frames": 303,
+  "build_s": 0.0,
+  "frame_s": 117.1,
+  "render_s": 115.49,
+  "mb": "post",
+  "device": "CPU",
+  "tile": "7.19.21",
+  "tile_s": 1643.1
+ },
+ {
+  "key": "g_up",
+  "mode": "heal",
+  "rows": [
+   1432,
+   1500
+  ],
+  "tile": "11.h.1432.1500",
+  "tile_s": 357.8
+ },
+ {
+  "key": "k_turn",
+  "frames": 273,
+  "build_s": 0.0,
+  "frame_s": 32.46,
+  "render_s": 30.76,
+  "mb": "post",
+  "device": "CPU",
+  "tile": "64.0.19",
+  "tile_s": 792.9
+ },
+ {
+  "key": "g_jet",
+  "frames": 231,
+  "build_s": 0.0,
+  "frame_s": 43.28,
+  "render_s": 41.54,
+  "mb": "post",
+  "device": "CPU",
+  "tile": "68.14.16",
+  "tile_s": 654.9
+ },
+ {
+  "key": "t_count",
+  "mode": "plate-tile",
+  "tile": "18.3.16",
+  "rows": [
+   486,
+   648
+  ],
+  "tile_s": 549.6
+ },
+ {
+  "key": "t_protest",
+  "mode": "plate-tile",
+  "tile": "30.9.16",
+  "rows": [
+   1458,
+   1620
+  ],
+  "tile_s": 715.6
+ },
+ {
+  "key": "k_busy",
+  "frames": 381,
+  "build_s": 0.0,
+  "frame_s": 34.2,
+  "render_s": 32.49,
+  "mb": "post",
+  "device": "CPU",
+  "tile": "66.21.26",
+  "tile_s": 818.7
+ },
+ {
+  "key": "l_lok_office",
+  "mode": "char-tile",
+  "tile": "98.c.neutral.4.8",
+  "tile_s": 300.4
  }
 ]

@@ -1,26 +1,110 @@
 [
  {
-  "key": "g_roof",
-  "mode": "plate",
-  "frames": 249,
-  "frame_s": 3.47,
-  "max_hole_pct": 6.339,
-  "total_s": 904.7,
-  "device": "CPU"
+  "key": "e_heist2",
+  "mode": "plate-tile",
+  "tile": "61.4.6",
+  "rows": [
+   1209,
+   1511
+  ],
+  "tile_s": 1474.7
  },
  {
-  "key": "g_roof3",
-  "mode": "plate",
-  "frames": 249,
-  "frame_s": 3.5,
-  "max_hole_pct": 10.566,
-  "total_s": 913.4,
-  "device": "CPU"
+  "key": "g_maze",
+  "mode": "plate-tile",
+  "tile": "21.5.6",
+  "rows": [
+   1511,
+   1814
+  ],
+  "tile_s": 1378.0
  },
  {
-  "key": "mg_card_lok",
-  "mode": "mg",
-  "frames": 267,
-  "total_s": 121.7
+  "key": "e_wreck",
+  "mode": "plate-tile",
+  "tile": "50.4.16",
+  "rows": [
+   648,
+   810
+  ],
+  "tile_s": 351.7
+ },
+ {
+  "key": "e_wreck2",
+  "mode": "plate-tile",
+  "tile": "51.4.16",
+  "rows": [
+   648,
+   810
+  ],
+  "tile_s": 342.5
+ },
+ {
+  "key": "g_density",
+  "frames": 303,
+  "build_s": 0.0,
+  "frame_s": 112.67,
+  "render_s": 111.24,
+  "mb": "post",
+  "device": "CPU",
+  "tile": "7.4.21",
+  "tile_s": 1695.3
+ },
+ {
+  "key": "open_dark",
+  "mode": "heal",
+  "rows": [
+   1841,
+   1909
+  ],
+  "tile": "1.h.1841.1909",
+  "tile_s": 586.3
+ },
+ {
+  "key": "k_roar2",
+  "frames": 339,
+  "build_s": 0.0,
+  "frame_s": 59.33,
+  "render_s": 57.62,
+  "mb": "post",
+  "device": "CPU",
+  "tile": "67.20.23",
+  "tile_s": 1322.1
+ },
+ {
+  "key": "t_rulers",
+  "mode": "plate-tile",
+  "tile": "17.4.16",
+  "rows": [
+   648,
+   810
+  ],
+  "tile_s": 872.3
+ },
+ {
+  "key": "t_corrupt",
+  "mode": "plate-tile",
+  "tile": "27.10.16",
+  "rows": [
+   1620,
+   1782
+  ],
+  "tile_s": 935.0
+ },
+ {
+  "key": "w_post",
+  "mode": "plate-tile",
+  "tile": "41.0.16",
+  "rows": [
+   0,
+   162
+  ],
+  "tile_s": 113.6
+ },
+ {
+  "key": "l_lok_office",
+  "mode": "char-tile",
+  "tile": "98.c.neutral.6.8",
+  "tile_s": 330.0
  }
 ]

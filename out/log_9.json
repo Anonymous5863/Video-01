@@ -1,0 +1,95 @@
+[
+ {
+  "key": "e_heist",
+  "mode": "plate-tile",
+  "tile": "60.2.6",
+  "rows": [
+   604,
+   907
+  ],
+  "tile_s": 1720.0
+ },
+ {
+  "key": "w_water",
+  "mode": "plate-tile",
+  "tile": "59.2.6",
+  "rows": [
+   604,
+   907
+  ],
+  "tile_s": 1844.0
+ },
+ {
+  "key": "g_density",
+  "frames": 303,
+  "build_s": 0.0,
+  "frame_s": 45.91,
+  "render_s": 44.08,
+  "mb": "post",
+  "device": "CPU",
+  "tile": "7.9.21",
+  "tile_s": 694.4
+ },
+ {
+  "key": "open_count",
+  "mode": "heal",
+  "rows": [
+   1568,
+   1637
+  ],
+  "tile": "2.h.1568.1637",
+  "tile_s": 685.1
+ },
+ {
+  "key": "g_cap2",
+  "mode": "heal",
+  "rows": [
+   2455,
+   2523
+  ],
+  "tile": "39.h.2455.2523",
+  "tile_s": 549.2
+ },
+ {
+  "key": "k_tv",
+  "frames": 330,
+  "build_s": 0.0,
+  "frame_s": 67.94,
+  "render_s": 65.64,
+  "mb": "post",
+  "device": "CPU",
+  "tile": "65.9.22",
+  "tile_s": 1066.8
+ },
+ {
+  "key": "t_rulers",
+  "mode": "plate-tile",
+  "tile": "17.9.16",
+  "rows": [
+   1458,
+   1620
+  ],
+  "tile_s": 1000.9
+ },
+ {
+  "key": "t_corrupt",
+  "mode": "plate-tile",
+  "tile": "27.15.16",
+  "rows": [
+   2430,
+   2592
+  ],
+  "tile_s": 902.0
+ },
+ {
+  "key": "k_busy",
+  "frames": 381,
+  "build_s": 0.0,
+  "frame_s": 88.5,
+  "render_s": 86.14,
+  "mb": "post",
+  "device": "CPU",
+  "tile": "66.11.26",
+  "tile_s": 1668.9
+ }
+]

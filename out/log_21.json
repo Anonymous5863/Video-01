@@ -1,20 +1,84 @@
 [
  {
-  "key": "t_opium",
-  "mode": "plate",
-  "frames": 288,
-  "frame_s": 1.87,
-  "max_hole_pct": 0.0,
-  "total_s": 579.4,
-  "device": "CPU"
+  "key": "e_heist2",
+  "mode": "plate-tile",
+  "tile": "61.3.6",
+  "rows": [
+   907,
+   1209
+  ],
+  "tile_s": 2003.8
  },
  {
-  "key": "e_heist",
-  "mode": "plate",
-  "frames": 267,
-  "frame_s": 1.35,
-  "max_hole_pct": 0.0,
-  "total_s": 396.7,
-  "device": "CPU"
+  "key": "g_alley",
+  "mode": "plate-tile",
+  "tile": "20.1.6",
+  "rows": [
+   302,
+   604
+  ],
+  "tile_s": 2005.1
+ },
+ {
+  "key": "g_up",
+  "mode": "heal",
+  "rows": [
+   1841,
+   1909
+  ],
+  "tile": "11.h.1841.1909",
+  "tile_s": 753.7
+ },
+ {
+  "key": "k_turn",
+  "frames": 273,
+  "build_s": 0.0,
+  "frame_s": 83.02,
+  "render_s": 80.8,
+  "mb": "post",
+  "device": "CPU",
+  "tile": "64.2.19",
+  "tile_s": 1777.7
+ },
+ {
+  "key": "t_count",
+  "mode": "plate-tile",
+  "tile": "18.5.16",
+  "rows": [
+   810,
+   972
+  ],
+  "tile_s": 937.9
+ },
+ {
+  "key": "t_protest",
+  "mode": "plate-tile",
+  "tile": "30.11.16",
+  "rows": [
+   1782,
+   1944
+  ],
+  "tile_s": 878.5
+ },
+ {
+  "key": "e_empty",
+  "mode": "plate-tile",
+  "tile": "47.1.16",
+  "rows": [
+   162,
+   324
+  ],
+  "tile_s": 435.3
+ },
+ {
+  "key": "k_busy",
+  "frames": 381,
+  "build_s": 0.0,
+  "frame_s": 68.5,
+  "render_s": 66.26,
+  "mb": "post",
+  "device": "CPU",
+  "tile": "66.23.26",
+  "tile_s": 1422.7
  }
 ]

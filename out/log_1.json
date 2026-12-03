@@ -1,26 +1,137 @@
 [
  {
+  "key": "e_bang",
+  "mode": "plate-tile",
+  "tile": "63.2.6",
+  "rows": [
+   604,
+   907
+  ],
+  "tile_s": 1321.2
+ },
+ {
+  "key": "g_maze",
+  "mode": "plate-tile",
+  "tile": "21.3.6",
+  "rows": [
+   907,
+   1209
+  ],
+  "tile_s": 1250.5
+ },
+ {
+  "key": "p_door",
+  "mode": "plate-tile",
+  "tile": "53.3.6",
+  "rows": [
+   907,
+   1209
+  ],
+  "tile_s": 1372.0
+ },
+ {
   "key": "open_dark",
-  "mode": "plate",
-  "frames": 228,
-  "frame_s": 6.87,
-  "max_hole_pct": 1.793,
-  "total_s": 1611.7,
-  "device": "CPU"
+  "mode": "heal",
+  "rows": [
+   1296,
+   1364
+  ],
+  "tile": "1.h.1296.1364",
+  "tile_s": 739.3
  },
  {
-  "key": "w_wells",
-  "mode": "plate",
-  "frames": 405,
-  "frame_s": 3.82,
-  "max_hole_pct": 4.38,
-  "total_s": 1620.1,
-  "device": "CPU"
+  "key": "t_after2",
+  "mode": "heal",
+  "rows": [
+   2455,
+   2523
+  ],
+  "tile": "36.h.2455.2523",
+  "tile_s": 424.4
  },
  {
-  "key": "mg_500",
-  "mode": "mg",
-  "frames": 255,
-  "total_s": 86.6
+  "key": "k_tv",
+  "frames": 330,
+  "build_s": 0.0,
+  "frame_s": 11.77,
+  "render_s": 10.12,
+  "mb": "post",
+  "device": "CPU",
+  "tile": "65.1.22",
+  "tile_s": 197.6
+ },
+ {
+  "key": "k_roar2",
+  "frames": 339,
+  "build_s": 0.0,
+  "frame_s": 34.82,
+  "render_s": 33.16,
+  "mb": "post",
+  "device": "CPU",
+  "tile": "67.17.23",
+  "tile_s": 564.6
+ },
+ {
+  "key": "k_turn",
+  "frames": 273,
+  "build_s": 0.0,
+  "frame_s": 30.63,
+  "render_s": 28.97,
+  "mb": "post",
+  "device": "CPU",
+  "tile": "64.11.19",
+  "tile_s": 467.6
+ },
+ {
+  "key": "k_roar2",
+  "frames": 339,
+  "build_s": 0.0,
+  "frame_s": 37.69,
+  "render_s": 35.98,
+  "mb": "post",
+  "device": "CPU",
+  "tile": "67.13.23",
+  "tile_s": 607.8
+ },
+ {
+  "key": "t_rulers",
+  "mode": "plate-tile",
+  "tile": "17.1.16",
+  "rows": [
+   162,
+   324
+  ],
+  "tile_s": 414.4
+ },
+ {
+  "key": "t_corrupt",
+  "mode": "plate-tile",
+  "tile": "27.7.16",
+  "rows": [
+   1134,
+   1296
+  ],
+  "tile_s": 690.3
+ },
+ {
+  "key": "t_raids",
+  "mode": "plate-tile",
+  "tile": "35.13.16",
+  "rows": [
+   2106,
+   2268
+  ],
+  "tile_s": 766.9
+ },
+ {
+  "key": "k_busy",
+  "frames": 381,
+  "build_s": 0.0,
+  "frame_s": 35.19,
+  "render_s": 33.49,
+  "mb": "post",
+  "device": "CPU",
+  "tile": "66.3.26",
+  "tile_s": 830.9
  }
 ]

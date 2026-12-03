@@ -1,0 +1,142 @@
+[
+ {
+  "key": "e_heist2",
+  "mode": "plate-tile",
+  "tile": "61.5.6",
+  "rows": [
+   1511,
+   1814
+  ],
+  "tile_s": 1122.6
+ },
+ {
+  "key": "p_goko",
+  "mode": "plate-tile",
+  "tile": "55.4.6",
+  "rows": [
+   1209,
+   1511
+  ],
+  "tile_s": 1447.5
+ },
+ {
+  "key": "p_door",
+  "mode": "plate-tile",
+  "tile": "53.5.6",
+  "rows": [
+   1511,
+   1814
+  ],
+  "tile_s": 1268.3
+ },
+ {
+  "key": "open_dark",
+  "mode": "heal",
+  "rows": [
+   2114,
+   2182
+  ],
+  "tile": "1.h.2114.2182",
+  "tile_s": 594.1
+ },
+ {
+  "key": "g_cap2",
+  "mode": "heal",
+  "rows": [
+   1568,
+   1705
+  ],
+  "tile": "39.h.1568.1705",
+  "tile_s": 852.7
+ },
+ {
+  "key": "k_tv",
+  "frames": 330,
+  "build_s": 0.0,
+  "frame_s": 12.38,
+  "render_s": 10.63,
+  "mb": "post",
+  "device": "CPU",
+  "tile": "65.5.22",
+  "tile_s": 207.5
+ },
+ {
+  "key": "k_roar2",
+  "frames": 339,
+  "build_s": 0.0,
+  "frame_s": 36.75,
+  "render_s": 35.04,
+  "mb": "post",
+  "device": "CPU",
+  "tile": "67.21.23",
+  "tile_s": 595.8
+ },
+ {
+  "key": "t_after2",
+  "mode": "heal",
+  "rows": [
+   2250,
+   2319
+  ],
+  "tile": "36.h.2250.2319",
+  "tile_s": 27.5
+ },
+ {
+  "key": "k_roar2",
+  "frames": 339,
+  "build_s": 0.0,
+  "frame_s": 39.35,
+  "render_s": 37.65,
+  "mb": "post",
+  "device": "CPU",
+  "tile": "67.0.23",
+  "tile_s": 599.0
+ },
+ {
+  "key": "t_rulers",
+  "mode": "plate-tile",
+  "tile": "17.5.16",
+  "rows": [
+   810,
+   972
+  ],
+  "tile_s": 700.1
+ },
+ {
+  "key": "t_corrupt",
+  "mode": "plate-tile",
+  "tile": "27.11.16",
+  "rows": [
+   1782,
+   1944
+  ],
+  "tile_s": 792.2
+ },
+ {
+  "key": "w_post",
+  "mode": "plate-tile",
+  "tile": "41.1.16",
+  "rows": [
+   162,
+   324
+  ],
+  "tile_s": 273.5
+ },
+ {
+  "key": "k_busy",
+  "frames": 381,
+  "build_s": 0.0,
+  "frame_s": 33.31,
+  "render_s": 31.56,
+  "mb": "post",
+  "device": "CPU",
+  "tile": "66.7.26",
+  "tile_s": 793.9
+ },
+ {
+  "key": "l_lok_office",
+  "mode": "char-tile",
+  "tile": "98.c.red.2.8",
+  "tile_s": 318.1
+ }
+]

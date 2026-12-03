@@ -1,17 +1,138 @@
 [
  {
-  "key": "l_never",
-  "mode": "plate",
-  "frames": 351,
-  "frame_s": 5.29,
-  "max_hole_pct": 0.242,
-  "total_s": 1905.5,
-  "device": "CPU"
+  "key": "e_jackie",
+  "mode": "plate-tile",
+  "tile": "62.4.6",
+  "rows": [
+   1209,
+   1511
+  ],
+  "tile_s": 1253.2
  },
  {
-  "key": "mg_m_split",
-  "mode": "mg",
-  "frames": 249,
-  "total_s": 214.9
+  "key": "g_alley2",
+  "mode": "plate-tile",
+  "tile": "58.5.6",
+  "rows": [
+   1511,
+   1814
+  ],
+  "tile_s": 1210.7
+ },
+ {
+  "key": "p_protect",
+  "mode": "plate-tile",
+  "tile": "56.0.6",
+  "rows": [
+   0,
+   302
+  ],
+  "tile_s": 1282.2
+ },
+ {
+  "key": "t_after2",
+  "mode": "heal",
+  "rows": [
+   1296,
+   1364
+  ],
+  "tile": "36.h.1296.1364",
+  "tile_s": 477.8
+ },
+ {
+  "key": "k_turn",
+  "frames": 273,
+  "build_s": 0.0,
+  "frame_s": 31.09,
+  "render_s": 29.42,
+  "mb": "post",
+  "device": "CPU",
+  "tile": "64.14.19",
+  "tile_s": 755.0
+ },
+ {
+  "key": "k_roar2",
+  "frames": 339,
+  "build_s": 0.0,
+  "frame_s": 36.45,
+  "render_s": 34.77,
+  "mb": "post",
+  "device": "CPU",
+  "tile": "67.11.23",
+  "tile_s": 553.1
+ },
+ {
+  "key": "g_jet",
+  "frames": 231,
+  "build_s": 0.0,
+  "frame_s": 39.49,
+  "render_s": 37.8,
+  "mb": "post",
+  "device": "CPU",
+  "tile": "68.4.16",
+  "tile_s": 637.2
+ },
+ {
+  "key": "k_tv",
+  "frames": 330,
+  "build_s": 0.0,
+  "frame_s": 12.68,
+  "render_s": 10.98,
+  "mb": "post",
+  "device": "CPU",
+  "tile": "65.21.22",
+  "tile_s": 208.3
+ },
+ {
+  "key": "g_jet",
+  "frames": 231,
+  "build_s": 0.0,
+  "frame_s": 41.93,
+  "render_s": 40.23,
+  "mb": "post",
+  "device": "CPU",
+  "tile": "68.15.16",
+  "tile_s": 676.3
+ },
+ {
+  "key": "t_corrupt",
+  "mode": "plate-tile",
+  "tile": "27.1.16",
+  "rows": [
+   162,
+   324
+  ],
+  "tile_s": 505.8
+ },
+ {
+  "key": "t_raids",
+  "mode": "plate-tile",
+  "tile": "35.7.16",
+  "rows": [
+   1134,
+   1296
+  ],
+  "tile_s": 707.0
+ },
+ {
+  "key": "e_empty",
+  "mode": "plate-tile",
+  "tile": "47.13.16",
+  "rows": [
+   2106,
+   2268
+  ],
+  "tile_s": 462.1
+ },
+ {
+  "key": "k_busy",
+  "frames": 381,
+  "build_s": 0.0,
+  "frame_s": 48.32,
+  "render_s": 46.6,
+  "mb": "post",
+  "device": "CPU",
+  "tile": "66.16.26",
+  "tile_s": 1026.9
  }
 ]

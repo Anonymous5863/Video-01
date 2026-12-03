@@ -1,17 +1,80 @@
 [
  {
-  "key": "g_grow2",
-  "mode": "plate",
-  "frames": 249,
-  "frame_s": 3.53,
-  "max_hole_pct": 0.067,
-  "total_s": 924.7,
-  "device": "CPU"
+  "key": "e_jackie",
+  "mode": "plate-tile",
+  "tile": "62.1.6",
+  "rows": [
+   302,
+   604
+  ],
+  "tile_s": 2090.1
  },
  {
-  "key": "mg_27b",
-  "mode": "mg",
-  "frames": 198,
-  "total_s": 68.7
+  "key": "g_alley",
+  "mode": "plate-tile",
+  "tile": "20.5.6",
+  "rows": [
+   1511,
+   1814
+  ],
+  "tile_s": 1682.2
+ },
+ {
+  "key": "t_after2",
+  "mode": "heal",
+  "rows": [
+   2114,
+   2182
+  ],
+  "tile": "36.h.2114.2182",
+  "tile_s": 806.3
+ },
+ {
+  "key": "k_turn",
+  "frames": 273,
+  "build_s": 0.0,
+  "frame_s": 66.38,
+  "render_s": 64.16,
+  "mb": "post",
+  "device": "CPU",
+  "tile": "64.18.19",
+  "tile_s": 1527.3
+ },
+ {
+  "key": "k_tv",
+  "frames": 330,
+  "build_s": 0.0,
+  "frame_s": 55.5,
+  "render_s": 53.25,
+  "mb": "post",
+  "device": "CPU",
+  "tile": "65.19.22",
+  "tile_s": 895.5
+ },
+ {
+  "key": "t_corrupt",
+  "mode": "plate-tile",
+  "tile": "27.5.16",
+  "rows": [
+   810,
+   972
+  ],
+  "tile_s": 992.6
+ },
+ {
+  "key": "t_raids",
+  "mode": "plate-tile",
+  "tile": "35.11.16",
+  "rows": [
+   1782,
+   1944
+  ],
+  "tile_s": 1207.0
+ },
+ {
+  "key": "l_lok_office",
+  "mode": "char-tile",
+  "tile": "98.c.neutral.3.8",
+  "tile_s": 503.8
  }
 ]

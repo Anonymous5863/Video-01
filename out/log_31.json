@@ -1,17 +1,153 @@
 [
  {
-  "key": "l_bigger",
-  "mode": "plate",
-  "frames": 231,
-  "frame_s": 2.27,
-  "max_hole_pct": 1.445,
-  "total_s": 557.6,
-  "device": "CPU"
+  "key": "t_maze",
+  "mode": "plate-tile",
+  "tile": "23.1.6",
+  "rows": [
+   302,
+   604
+  ],
+  "tile_s": 1168.5
  },
  {
-  "key": "mg_m_1984c",
-  "mode": "mg",
-  "frames": 315,
-  "total_s": 236.2
+  "key": "p_goko",
+  "mode": "plate-tile",
+  "tile": "55.1.6",
+  "rows": [
+   302,
+   604
+  ],
+  "tile_s": 1251.0
+ },
+ {
+  "key": "p_protect",
+  "mode": "plate-tile",
+  "tile": "56.3.6",
+  "rows": [
+   907,
+   1209
+  ],
+  "tile_s": 1222.6
+ },
+ {
+  "key": "g_density",
+  "frames": 303,
+  "build_s": 0.0,
+  "frame_s": 28.88,
+  "render_s": 27.81,
+  "mb": "post",
+  "device": "CPU",
+  "tile": "7.8.21",
+  "tile_s": 407.6
+ },
+ {
+  "key": "l_bigger",
+  "mode": "heal",
+  "rows": [
+   2250,
+   2319
+  ],
+  "tile": "32.h.2250.2319",
+  "tile_s": 178.6
+ },
+ {
+  "key": "k_turn",
+  "frames": 273,
+  "build_s": 0.0,
+  "frame_s": 34.22,
+  "render_s": 32.95,
+  "mb": "post",
+  "device": "CPU",
+  "tile": "64.12.19",
+  "tile_s": 756.7
+ },
+ {
+  "key": "k_roar2",
+  "frames": 339,
+  "build_s": 0.0,
+  "frame_s": 38.99,
+  "render_s": 37.72,
+  "mb": "post",
+  "device": "CPU",
+  "tile": "67.9.23",
+  "tile_s": 629.7
+ },
+ {
+  "key": "k_roar2",
+  "frames": 339,
+  "build_s": 0.0,
+  "frame_s": 38.01,
+  "render_s": 36.73,
+  "mb": "post",
+  "device": "CPU",
+  "tile": "67.19.23",
+  "tile_s": 576.4
+ },
+ {
+  "key": "k_tv",
+  "frames": 330,
+  "build_s": 0.0,
+  "frame_s": 23.01,
+  "render_s": 21.74,
+  "mb": "post",
+  "device": "CPU",
+  "tile": "65.20.22",
+  "tile_s": 373.6
+ },
+ {
+  "key": "t_count",
+  "mode": "plate-tile",
+  "tile": "18.15.16",
+  "rows": [
+   2430,
+   2592
+  ],
+  "tile_s": 669.7
+ },
+ {
+  "key": "t_raids",
+  "mode": "plate-tile",
+  "tile": "35.5.16",
+  "rows": [
+   810,
+   972
+  ],
+  "tile_s": 397.2
+ },
+ {
+  "key": "e_empty",
+  "mode": "plate-tile",
+  "tile": "47.11.16",
+  "rows": [
+   1782,
+   1944
+  ],
+  "tile_s": 468.7
+ },
+ {
+  "key": "w_post",
+  "mode": "plate-tile",
+  "tile": "41.15.16",
+  "rows": [
+   2430,
+   2592
+  ],
+  "tile_s": 323.0
+ },
+ {
+  "key": "t_corrupt",
+  "mode": "plate-tile",
+  "tile": "27.14.16",
+  "rows": [
+   2268,
+   2430
+  ],
+  "tile_s": 682.0
+ },
+ {
+  "key": "l_lok_office",
+  "mode": "char-tile",
+  "tile": "98.c.red.1.8",
+  "tile_s": 264.1
  }
 ]

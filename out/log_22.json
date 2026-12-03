@@ -1,20 +1,84 @@
 [
  {
-  "key": "t_maze",
-  "mode": "plate",
-  "frames": 189,
-  "frame_s": 1.88,
-  "max_hole_pct": 0.0,
-  "total_s": 383.5,
-  "device": "CPU"
+  "key": "e_heist",
+  "mode": "plate-tile",
+  "tile": "60.5.6",
+  "rows": [
+   1511,
+   1814
+  ],
+  "tile_s": 1608.5
  },
  {
-  "key": "e_heist2",
-  "mode": "plate",
-  "frames": 267,
-  "frame_s": 1.33,
-  "max_hole_pct": 0.0,
-  "total_s": 389.8,
-  "device": "CPU"
+  "key": "w_water",
+  "mode": "plate-tile",
+  "tile": "59.4.6",
+  "rows": [
+   1209,
+   1511
+  ],
+  "tile_s": 2056.3
+ },
+ {
+  "key": "g_density",
+  "frames": 303,
+  "build_s": 0.0,
+  "frame_s": 70.18,
+  "render_s": 68.33,
+  "mb": "post",
+  "device": "CPU",
+  "tile": "7.6.21",
+  "tile_s": 1060.0
+ },
+ {
+  "key": "g_up",
+  "mode": "heal",
+  "rows": [
+   2114,
+   2182
+  ],
+  "tile": "11.h.2114.2182",
+  "tile_s": 823.3
+ },
+ {
+  "key": "k_turn",
+  "frames": 273,
+  "build_s": 0.0,
+  "frame_s": 71.66,
+  "render_s": 69.46,
+  "mb": "post",
+  "device": "CPU",
+  "tile": "64.3.19",
+  "tile_s": 1504.8
+ },
+ {
+  "key": "t_count",
+  "mode": "plate-tile",
+  "tile": "18.6.16",
+  "rows": [
+   972,
+   1134
+  ],
+  "tile_s": 977.5
+ },
+ {
+  "key": "t_protest",
+  "mode": "plate-tile",
+  "tile": "30.12.16",
+  "rows": [
+   1944,
+   2106
+  ],
+  "tile_s": 701.2
+ },
+ {
+  "key": "e_empty",
+  "mode": "plate-tile",
+  "tile": "47.2.16",
+  "rows": [
+   324,
+   486
+  ],
+  "tile_s": 538.7
  }
 ]

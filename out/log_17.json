@@ -1,20 +1,189 @@
 [
  {
-  "key": "t_count",
-  "mode": "plate",
-  "frames": 258,
-  "frame_s": 3.57,
-  "max_hole_pct": 2.181,
-  "total_s": 957.7,
-  "device": "CPU"
+  "key": "e_bang",
+  "mode": "plate-tile",
+  "tile": "63.5.6",
+  "rows": [
+   1511,
+   1814
+  ],
+  "tile_s": 1139.7
+ },
+ {
+  "key": "p_inside",
+  "mode": "plate-tile",
+  "tile": "54.3.6",
+  "rows": [
+   907,
+   1209
+  ],
+  "tile_s": 1289.0
  },
  {
   "key": "p_protect",
-  "mode": "plate",
-  "frames": 333,
-  "frame_s": 1.84,
-  "max_hole_pct": 0.0,
-  "total_s": 655.8,
-  "device": "CPU"
+  "mode": "plate-tile",
+  "tile": "56.5.6",
+  "rows": [
+   1511,
+   1814
+  ],
+  "tile_s": 1292.8
+ },
+ {
+  "key": "g_up",
+  "mode": "heal",
+  "rows": [
+   1159,
+   1227
+  ],
+  "tile": "11.h.1159.1227",
+  "tile_s": 177.2
+ },
+ {
+  "key": "g_maze2",
+  "mode": "heal",
+  "rows": [
+   2455,
+   2523
+  ],
+  "tile": "42.h.2455.2523",
+  "tile_s": 615.3
+ },
+ {
+  "key": "k_tv",
+  "frames": 330,
+  "build_s": 0.0,
+  "frame_s": 12.76,
+  "render_s": 11.03,
+  "mb": "post",
+  "device": "CPU",
+  "tile": "65.17.22",
+  "tile_s": 212.7
+ },
+ {
+  "key": "g_jet",
+  "frames": 231,
+  "build_s": 0.0,
+  "frame_s": 41.52,
+  "render_s": 39.81,
+  "mb": "post",
+  "device": "CPU",
+  "tile": "68.10.16",
+  "tile_s": 628.5
+ },
+ {
+  "key": "l_bigger",
+  "mode": "heal",
+  "rows": [
+   2114,
+   2182
+  ],
+  "tile": "32.h.2114.2182",
+  "tile_s": 18.3
+ },
+ {
+  "key": "g_cap2",
+  "mode": "heal",
+  "rows": [
+   1432,
+   1500
+  ],
+  "tile": "39.h.1432.1500",
+  "tile_s": 28.9
+ },
+ {
+  "key": "k_tv",
+  "frames": 330,
+  "build_s": 0.0,
+  "frame_s": 12.38,
+  "render_s": 10.7,
+  "mb": "post",
+  "device": "CPU",
+  "tile": "65.4.22",
+  "tile_s": 203.0
+ },
+ {
+  "key": "g_maze2",
+  "mode": "heal",
+  "rows": [
+   1159,
+   1227
+  ],
+  "tile": "42.h.1159.1227",
+  "tile_s": 17.5
+ },
+ {
+  "key": "k_tv",
+  "frames": 330,
+  "build_s": 0.0,
+  "frame_s": 12.39,
+  "render_s": 10.68,
+  "mb": "post",
+  "device": "CPU",
+  "tile": "65.3.22",
+  "tile_s": 203.0
+ },
+ {
+  "key": "k_roar2",
+  "frames": 339,
+  "build_s": 0.0,
+  "frame_s": 37.16,
+  "render_s": 35.46,
+  "mb": "post",
+  "device": "CPU",
+  "tile": "67.16.23",
+  "tile_s": 601.3
+ },
+ {
+  "key": "t_count",
+  "mode": "plate-tile",
+  "tile": "18.1.16",
+  "rows": [
+   162,
+   324
+  ],
+  "tile_s": 375.4
+ },
+ {
+  "key": "t_protest",
+  "mode": "plate-tile",
+  "tile": "30.7.16",
+  "rows": [
+   1134,
+   1296
+  ],
+  "tile_s": 588.4
+ },
+ {
+  "key": "w_post",
+  "mode": "plate-tile",
+  "tile": "41.13.16",
+  "rows": [
+   2106,
+   2268
+  ],
+  "tile_s": 485.5
+ },
+ {
+  "key": "k_busy",
+  "frames": 381,
+  "build_s": 0.0,
+  "frame_s": 39.38,
+  "render_s": 37.69,
+  "mb": "post",
+  "device": "CPU",
+  "tile": "66.19.26",
+  "tile_s": 866.7
+ },
+ {
+  "key": "k_busy",
+  "frames": 381,
+  "build_s": 0.0,
+  "frame_s": 32.81,
+  "render_s": 31.11,
+  "mb": "post",
+  "device": "CPU",
+  "tile": "66.1.26",
+  "tile_s": 528.9
  }
 ]

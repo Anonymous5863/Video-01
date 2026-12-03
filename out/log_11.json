@@ -1,26 +1,124 @@
 [
  {
-  "key": "g_grow",
-  "mode": "plate",
-  "frames": 294,
-  "frame_s": 2.75,
-  "max_hole_pct": 0.136,
-  "total_s": 848.4,
-  "device": "CPU"
+  "key": "e_bang",
+  "mode": "plate-tile",
+  "tile": "63.1.6",
+  "rows": [
+   302,
+   604
+  ],
+  "tile_s": 1357.0
+ },
+ {
+  "key": "g_maze",
+  "mode": "plate-tile",
+  "tile": "21.2.6",
+  "rows": [
+   604,
+   907
+  ],
+  "tile_s": 1348.0
  },
  {
   "key": "e_wreck",
-  "mode": "plate",
-  "frames": 207,
-  "frame_s": 2.8,
-  "max_hole_pct": 0.513,
-  "total_s": 610.6,
-  "device": "CPU"
+  "mode": "plate-tile",
+  "tile": "50.11.16",
+  "rows": [
+   1782,
+   1944
+  ],
+  "tile_s": 300.5
  },
  {
-  "key": "mg_park",
-  "mode": "mg",
-  "frames": 327,
-  "total_s": 481.3
+  "key": "e_wreck",
+  "mode": "plate-tile",
+  "tile": "50.13.16",
+  "rows": [
+   2106,
+   2268
+  ],
+  "tile_s": 244.5
+ },
+ {
+  "key": "e_wreck2",
+  "mode": "plate-tile",
+  "tile": "51.1.16",
+  "rows": [
+   162,
+   324
+  ],
+  "tile_s": 268.5
+ },
+ {
+  "key": "g_density",
+  "frames": 303,
+  "build_s": 0.0,
+  "frame_s": 125.12,
+  "render_s": 123.62,
+  "mb": "post",
+  "device": "CPU",
+  "tile": "7.1.21",
+  "tile_s": 1755.2
+ },
+ {
+  "key": "open_count",
+  "mode": "heal",
+  "rows": [
+   2114,
+   2182
+  ],
+  "tile": "2.h.2114.2182",
+  "tile_s": 633.4
+ },
+ {
+  "key": "g_maze2",
+  "mode": "heal",
+  "rows": [
+   1296,
+   1364
+  ],
+  "tile": "42.h.1296.1364",
+  "tile_s": 630.0
+ },
+ {
+  "key": "t_rulers",
+  "mode": "plate-tile",
+  "tile": "17.11.16",
+  "rows": [
+   1782,
+   1944
+  ],
+  "tile_s": 816.9
+ },
+ {
+  "key": "t_protest",
+  "mode": "plate-tile",
+  "tile": "30.1.16",
+  "rows": [
+   162,
+   324
+  ],
+  "tile_s": 14.0
+ },
+ {
+  "key": "w_post",
+  "mode": "plate-tile",
+  "tile": "41.7.16",
+  "rows": [
+   1134,
+   1296
+  ],
+  "tile_s": 706.8
+ },
+ {
+  "key": "k_busy",
+  "frames": 381,
+  "build_s": 0.0,
+  "frame_s": 60.86,
+  "render_s": 59.06,
+  "mb": "post",
+  "device": "CPU",
+  "tile": "66.13.26",
+  "tile_s": 1228.4
  }
 ]

@@ -1,20 +1,125 @@
 [
  {
-  "key": "e_ghost_far",
-  "mode": "plate",
-  "frames": 273,
-  "frame_s": 3.38,
-  "max_hole_pct": 0.216,
-  "total_s": 972.5,
-  "device": "CPU"
+  "key": "t_opium",
+  "mode": "plate-tile",
+  "tile": "22.0.6",
+  "rows": [
+   0,
+   302
+  ],
+  "tile_s": 1407.5
  },
  {
-  "key": "e_bang",
-  "mode": "plate",
-  "frames": 399,
-  "frame_s": 1.66,
-  "max_hole_pct": 0.0,
-  "total_s": 720.6,
-  "device": "CPU"
+  "key": "g_maze",
+  "mode": "plate-tile",
+  "tile": "21.0.6",
+  "rows": [
+   0,
+   302
+  ],
+  "tile_s": 1227.8
+ },
+ {
+  "key": "e_wreck",
+  "mode": "plate-tile",
+  "tile": "50.8.16",
+  "rows": [
+   1296,
+   1458
+  ],
+  "tile_s": 291.1
+ },
+ {
+  "key": "e_wreck",
+  "mode": "plate-tile",
+  "tile": "50.2.16",
+  "rows": [
+   324,
+   486
+  ],
+  "tile_s": 264.0
+ },
+ {
+  "key": "e_wreck2",
+  "mode": "plate-tile",
+  "tile": "51.14.16",
+  "rows": [
+   2268,
+   2430
+  ],
+  "tile_s": 212.8
+ },
+ {
+  "key": "g_density",
+  "frames": 303,
+  "build_s": 0.0,
+  "frame_s": 117.12,
+  "render_s": 115.51,
+  "mb": "post",
+  "device": "CPU",
+  "tile": "7.18.21",
+  "tile_s": 1760.7
+ },
+ {
+  "key": "g_up",
+  "mode": "heal",
+  "rows": [
+   2455,
+   2523
+  ],
+  "tile": "11.h.2455.2523",
+  "tile_s": 499.5
+ },
+ {
+  "key": "k_turn",
+  "frames": 273,
+  "build_s": 0.0,
+  "frame_s": 38.54,
+  "render_s": 36.83,
+  "mb": "post",
+  "device": "CPU",
+  "tile": "64.5.19",
+  "tile_s": 916.1
+ },
+ {
+  "key": "t_count",
+  "mode": "plate-tile",
+  "tile": "18.8.16",
+  "rows": [
+   1296,
+   1458
+  ],
+  "tile_s": 705.5
+ },
+ {
+  "key": "t_protest",
+  "mode": "plate-tile",
+  "tile": "30.14.16",
+  "rows": [
+   2268,
+   2430
+  ],
+  "tile_s": 404.7
+ },
+ {
+  "key": "e_empty",
+  "mode": "plate-tile",
+  "tile": "47.4.16",
+  "rows": [
+   648,
+   810
+  ],
+  "tile_s": 482.5
+ },
+ {
+  "key": "k_busy",
+  "frames": 381,
+  "build_s": 0.0,
+  "frame_s": 52.38,
+  "render_s": 50.67,
+  "mb": "post",
+  "device": "CPU",
+  "tile": "66.15.26",
+  "tile_s": 1089.5
  }
 ]

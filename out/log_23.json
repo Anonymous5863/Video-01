@@ -1,20 +1,69 @@
 [
  {
-  "key": "open_black",
-  "mode": "plate",
-  "frames": 264,
-  "frame_s": 4.01,
-  "max_hole_pct": 0.065,
-  "total_s": 1097.2,
-  "device": "CPU"
+  "key": "p_goko",
+  "mode": "plate-tile",
+  "tile": "55.5.6",
+  "rows": [
+   1511,
+   1814
+  ],
+  "tile_s": 2121.7
  },
  {
-  "key": "e_jackie",
-  "mode": "plate",
-  "frames": 276,
-  "frame_s": 1.34,
-  "max_hole_pct": 0.0,
-  "total_s": 406.0,
-  "device": "CPU"
+  "key": "p_door",
+  "mode": "plate-tile",
+  "tile": "53.2.6",
+  "rows": [
+   604,
+   907
+  ],
+  "tile_s": 2246.9
+ },
+ {
+  "key": "g_up",
+  "mode": "heal",
+  "rows": [
+   2250,
+   2319
+  ],
+  "tile": "11.h.2250.2319",
+  "tile_s": 831.4
+ },
+ {
+  "key": "k_turn",
+  "frames": 273,
+  "build_s": 0.0,
+  "frame_s": 83.81,
+  "render_s": 81.53,
+  "mb": "post",
+  "device": "CPU",
+  "tile": "64.4.19",
+  "tile_s": 1718.2
+ },
+ {
+  "key": "t_count",
+  "mode": "plate-tile",
+  "tile": "18.7.16",
+  "rows": [
+   1134,
+   1296
+  ],
+  "tile_s": 1045.2
+ },
+ {
+  "key": "t_protest",
+  "mode": "plate-tile",
+  "tile": "30.13.16",
+  "rows": [
+   2106,
+   2268
+  ],
+  "tile_s": 688.8
+ },
+ {
+  "key": "l_lok_office",
+  "mode": "char-tile",
+  "tile": "98.c.neutral.5.8",
+  "tile_s": 528.9
  }
 ]

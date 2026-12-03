@@ -1,26 +1,83 @@
 [
  {
-  "key": "t_after",
-  "mode": "plate",
-  "frames": 294,
-  "frame_s": 2.87,
-  "max_hole_pct": 1.412,
-  "total_s": 891.0,
-  "device": "CPU"
+  "key": "e_heist",
+  "mode": "plate-tile",
+  "tile": "60.1.6",
+  "rows": [
+   302,
+   604
+  ],
+  "tile_s": 1944.7
  },
  {
-  "key": "p_door",
-  "mode": "plate",
-  "frames": 270,
-  "frame_s": 1.86,
-  "max_hole_pct": 0.0,
-  "total_s": 537.0,
-  "device": "CPU"
+  "key": "g_alley",
+  "mode": "plate-tile",
+  "tile": "20.4.6",
+  "rows": [
+   1209,
+   1511
+  ],
+  "tile_s": 1856.5
  },
  {
-  "key": "mg_taps",
-  "mode": "mg",
-  "frames": 339,
-  "total_s": 147.0
+  "key": "g_cap",
+  "mode": "heal",
+  "rows": [
+   1841,
+   1909
+  ],
+  "tile": "3.h.1841.1909",
+  "tile_s": 976.4
+ },
+ {
+  "key": "g_maze2",
+  "mode": "heal",
+  "rows": [
+   1841,
+   1909
+  ],
+  "tile": "42.h.1841.1909",
+  "tile_s": 932.2
+ },
+ {
+  "key": "k_tv",
+  "frames": 330,
+  "build_s": 0.0,
+  "frame_s": 68.76,
+  "render_s": 66.52,
+  "mb": "post",
+  "device": "CPU",
+  "tile": "65.14.22",
+  "tile_s": 1100.5
+ },
+ {
+  "key": "t_rulers",
+  "mode": "plate-tile",
+  "tile": "17.14.16",
+  "rows": [
+   2268,
+   2430
+  ],
+  "tile_s": 1343.5
+ },
+ {
+  "key": "t_protest",
+  "mode": "plate-tile",
+  "tile": "30.4.16",
+  "rows": [
+   648,
+   810
+  ],
+  "tile_s": 363.6
+ },
+ {
+  "key": "w_post",
+  "mode": "plate-tile",
+  "tile": "41.10.16",
+  "rows": [
+   1620,
+   1782
+  ],
+  "tile_s": 1138.9
  }
 ]

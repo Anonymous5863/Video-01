@@ -1,17 +1,79 @@
 [
  {
-  "key": "t_corrupt2",
-  "mode": "plate",
-  "frames": 282,
-  "frame_s": 5.41,
-  "max_hole_pct": 0.914,
-  "total_s": 1575.6,
-  "device": "CPU"
+  "key": "t_opium",
+  "mode": "plate-tile",
+  "tile": "22.3.6",
+  "rows": [
+   907,
+   1209
+  ],
+  "tile_s": 2367.4
  },
  {
-  "key": "mg_k_answer",
-  "mode": "mg",
-  "frames": 312,
-  "total_s": 142.6
+  "key": "e_wreck",
+  "mode": "plate-tile",
+  "tile": "50.0.16",
+  "rows": [
+   0,
+   162
+  ],
+  "tile_s": 144.9
+ },
+ {
+  "key": "e_wreck2",
+  "mode": "plate-tile",
+  "tile": "51.13.16",
+  "rows": [
+   2106,
+   2268
+  ],
+  "tile_s": 367.8
+ },
+ {
+  "key": "g_density",
+  "frames": 303,
+  "build_s": 0.0,
+  "frame_s": 242.94,
+  "render_s": 240.98,
+  "mb": "post",
+  "device": "CPU",
+  "tile": "7.0.21",
+  "tile_s": 3407.4
+ },
+ {
+  "key": "t_count",
+  "mode": "plate-tile",
+  "tile": "18.11.16",
+  "rows": [
+   1782,
+   1944
+  ],
+  "tile_s": 1224.0
+ },
+ {
+  "key": "t_raids",
+  "mode": "plate-tile",
+  "tile": "35.1.16",
+  "rows": [
+   162,
+   324
+  ],
+  "tile_s": 140.0
+ },
+ {
+  "key": "e_empty",
+  "mode": "plate-tile",
+  "tile": "47.7.16",
+  "rows": [
+   1134,
+   1296
+  ],
+  "tile_s": 831.4
+ },
+ {
+  "key": "l_lok_office",
+  "mode": "char-tile",
+  "tile": "98.c.red.0.8",
+  "tile_s": 489.3
  }
 ]

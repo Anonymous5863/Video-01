@@ -1,26 +1,125 @@
 [
  {
-  "key": "g_up",
-  "mode": "plate",
-  "frames": 225,
-  "frame_s": 2.81,
-  "max_hole_pct": 1.396,
-  "total_s": 670.4,
-  "device": "CPU"
+  "key": "t_opium",
+  "mode": "plate-tile",
+  "tile": "22.1.6",
+  "rows": [
+   302,
+   604
+  ],
+  "tile_s": 1495.4
  },
  {
-  "key": "e_myth",
-  "mode": "plate",
-  "frames": 378,
-  "frame_s": 2.69,
-  "max_hole_pct": 45.849,
-  "total_s": 1098.2,
-  "device": "CPU"
+  "key": "w_water",
+  "mode": "plate-tile",
+  "tile": "59.1.6",
+  "rows": [
+   302,
+   604
+  ],
+  "tile_s": 1362.5
  },
  {
-  "key": "mg_lok",
-  "mode": "mg",
-  "frames": 411,
-  "total_s": 264.7
+  "key": "e_wreck",
+  "mode": "plate-tile",
+  "tile": "50.14.16",
+  "rows": [
+   2268,
+   2430
+  ],
+  "tile_s": 232.1
+ },
+ {
+  "key": "e_wreck2",
+  "mode": "plate-tile",
+  "tile": "51.10.16",
+  "rows": [
+   1620,
+   1782
+  ],
+  "tile_s": 211.9
+ },
+ {
+  "key": "e_wreck2",
+  "mode": "plate-tile",
+  "tile": "51.9.16",
+  "rows": [
+   1458,
+   1620
+  ],
+  "tile_s": 212.8
+ },
+ {
+  "key": "g_density",
+  "frames": 303,
+  "build_s": 0.0,
+  "frame_s": 115.39,
+  "render_s": 113.81,
+  "mb": "post",
+  "device": "CPU",
+  "tile": "7.16.21",
+  "tile_s": 1734.6
+ },
+ {
+  "key": "open_count",
+  "mode": "heal",
+  "rows": [
+   1841,
+   1909
+  ],
+  "tile": "2.h.1841.1909",
+  "tile_s": 568.7
+ },
+ {
+  "key": "k_tv",
+  "frames": 330,
+  "build_s": 0.0,
+  "frame_s": 71.74,
+  "render_s": 70.0,
+  "mb": "post",
+  "device": "CPU",
+  "tile": "65.10.22",
+  "tile_s": 1096.9
+ },
+ {
+  "key": "t_rulers",
+  "mode": "plate-tile",
+  "tile": "17.10.16",
+  "rows": [
+   1620,
+   1782
+  ],
+  "tile_s": 801.3
+ },
+ {
+  "key": "t_protest",
+  "mode": "plate-tile",
+  "tile": "30.0.16",
+  "rows": [
+   0,
+   162
+  ],
+  "tile_s": 11.7
+ },
+ {
+  "key": "w_post",
+  "mode": "plate-tile",
+  "tile": "41.6.16",
+  "rows": [
+   972,
+   1134
+  ],
+  "tile_s": 697.4
+ },
+ {
+  "key": "k_busy",
+  "frames": 381,
+  "build_s": 0.0,
+  "frame_s": 59.21,
+  "render_s": 57.51,
+  "mb": "post",
+  "device": "CPU",
+  "tile": "66.12.26",
+  "tile_s": 1193.2
  }
 ]

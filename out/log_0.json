@@ -1,26 +1,100 @@
 [
  {
-  "key": "open_scale",
-  "mode": "plate",
-  "frames": 369,
-  "frame_s": 4.3,
-  "max_hole_pct": 0.288,
-  "total_s": 1657.7,
-  "device": "CPU"
+  "key": "e_heist2",
+  "mode": "plate-tile",
+  "tile": "61.2.6",
+  "rows": [
+   604,
+   907
+  ],
+  "tile_s": 1511.7
  },
  {
-  "key": "g_cap2",
-  "mode": "plate",
-  "frames": 216,
-  "frame_s": 4.45,
-  "max_hole_pct": 3.449,
-  "total_s": 1003.3,
-  "device": "CPU"
+  "key": "w_water",
+  "mode": "plate-tile",
+  "tile": "59.0.6",
+  "rows": [
+   0,
+   302
+  ],
+  "tile_s": 1480.5
  },
  {
-  "key": "mg_33000",
-  "mode": "mg",
-  "frames": 234,
-  "total_s": 95.4
+  "key": "e_wreck",
+  "mode": "plate-tile",
+  "tile": "50.3.16",
+  "rows": [
+   486,
+   648
+  ],
+  "tile_s": 355.6
+ },
+ {
+  "key": "e_wreck2",
+  "mode": "plate-tile",
+  "tile": "51.6.16",
+  "rows": [
+   972,
+   1134
+  ],
+  "tile_s": 311.2
+ },
+ {
+  "key": "g_density",
+  "frames": 303,
+  "build_s": 0.0,
+  "frame_s": 169.49,
+  "render_s": 168.01,
+  "mb": "post",
+  "device": "CPU",
+  "tile": "7.2.21",
+  "tile_s": 2547.2
+ },
+ {
+  "key": "k_tv",
+  "frames": 330,
+  "build_s": 0.0,
+  "frame_s": 46.02,
+  "render_s": 44.31,
+  "mb": "post",
+  "device": "CPU",
+  "tile": "65.0.22",
+  "tile_s": 751.7
+ },
+ {
+  "key": "t_rulers",
+  "mode": "plate-tile",
+  "tile": "17.0.16",
+  "rows": [
+   0,
+   162
+  ],
+  "tile_s": 272.6
+ },
+ {
+  "key": "t_corrupt",
+  "mode": "plate-tile",
+  "tile": "27.6.16",
+  "rows": [
+   972,
+   1134
+  ],
+  "tile_s": 808.8
+ },
+ {
+  "key": "t_raids",
+  "mode": "plate-tile",
+  "tile": "35.12.16",
+  "rows": [
+   1944,
+   2106
+  ],
+  "tile_s": 992.6
+ },
+ {
+  "key": "l_lok_office",
+  "mode": "char-tile",
+  "tile": "98.c.neutral.0.8",
+  "tile_s": 329.9
  }
 ]

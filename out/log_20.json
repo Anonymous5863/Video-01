@@ -1,20 +1,111 @@
 [
  {
-  "key": "g_maze",
-  "mode": "plate",
-  "frames": 240,
-  "frame_s": 1.38,
-  "max_hole_pct": 0.0,
-  "total_s": 363.3,
-  "device": "CPU"
+  "key": "e_heist2",
+  "mode": "plate-tile",
+  "tile": "61.1.6",
+  "rows": [
+   302,
+   604
+  ],
+  "tile_s": 1168.1
  },
  {
-  "key": "w_water",
-  "mode": "plate",
-  "frames": 339,
-  "frame_s": 1.93,
-  "max_hole_pct": 0.0,
-  "total_s": 694.4,
-  "device": "CPU"
+  "key": "p_inside",
+  "mode": "plate-tile",
+  "tile": "54.0.6",
+  "rows": [
+   0,
+   302
+  ],
+  "tile_s": 1165.9
+ },
+ {
+  "key": "p_protect",
+  "mode": "plate-tile",
+  "tile": "56.2.6",
+  "rows": [
+   604,
+   907
+  ],
+  "tile_s": 1353.9
+ },
+ {
+  "key": "g_density",
+  "frames": 303,
+  "build_s": 0.0,
+  "frame_s": 122.48,
+  "render_s": 121.09,
+  "mb": "post",
+  "device": "CPU",
+  "tile": "7.15.21",
+  "tile_s": 1718.5
+ },
+ {
+  "key": "g_up",
+  "mode": "heal",
+  "rows": [
+   1568,
+   1705
+  ],
+  "tile": "11.h.1568.1705",
+  "tile_s": 578.8
+ },
+ {
+  "key": "k_turn",
+  "frames": 273,
+  "build_s": 0.0,
+  "frame_s": 45.71,
+  "render_s": 44.28,
+  "mb": "post",
+  "device": "CPU",
+  "tile": "64.1.19",
+  "tile_s": 953.7
+ },
+ {
+  "key": "t_count",
+  "mode": "plate-tile",
+  "tile": "18.4.16",
+  "rows": [
+   648,
+   810
+  ],
+  "tile_s": 553.5
+ },
+ {
+  "key": "t_protest",
+  "mode": "plate-tile",
+  "tile": "30.10.16",
+  "rows": [
+   1620,
+   1782
+  ],
+  "tile_s": 652.0
+ },
+ {
+  "key": "e_empty",
+  "mode": "plate-tile",
+  "tile": "47.0.16",
+  "rows": [
+   0,
+   162
+  ],
+  "tile_s": 134.5
+ },
+ {
+  "key": "k_busy",
+  "frames": 381,
+  "build_s": 0.0,
+  "frame_s": 38.23,
+  "render_s": 36.8,
+  "mb": "post",
+  "device": "CPU",
+  "tile": "66.22.26",
+  "tile_s": 856.3
+ },
+ {
+  "key": "l_lok_office",
+  "mode": "char-tile",
+  "tile": "98.c.red.3.8",
+  "tile_s": 285.9
  }
 ]
