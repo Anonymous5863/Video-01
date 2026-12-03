@@ -1,0 +1,11 @@
+[
+ {
+  "key": "open_count",
+  "mode": "plate",
+  "frames": 234,
+  "frame_s": 1.34,
+  "max_hole_pct": 0.0,
+  "total_s": 345.8,
+  "device": "CPU"
+ }
+]

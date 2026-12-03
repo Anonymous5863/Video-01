@@ -1,0 +1,11 @@
+[
+ {
+  "key": "t_corrupt",
+  "mode": "plate",
+  "frames": 282,
+  "frame_s": 1.88,
+  "max_hole_pct": 0.0,
+  "total_s": 569.2,
+  "device": "CPU"
+ }
+]

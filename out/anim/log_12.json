@@ -1,0 +1,11 @@
+[
+ {
+  "key": "t_raids",
+  "mode": "plate",
+  "frames": 276,
+  "frame_s": 2.67,
+  "max_hole_pct": 0.0,
+  "total_s": 788.1,
+  "device": "CPU"
+ }
+]

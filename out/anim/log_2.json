@@ -1,0 +1,11 @@
+[
+ {
+  "key": "g_cap",
+  "mode": "plate",
+  "frames": 234,
+  "frame_s": 1.82,
+  "max_hole_pct": 0.0,
+  "total_s": 474.6,
+  "device": "CPU"
+ }
+]

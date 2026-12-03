@@ -1,0 +1,11 @@
+[
+ {
+  "key": "t_rulers",
+  "mode": "plate",
+  "frames": 273,
+  "frame_s": 1.94,
+  "max_hole_pct": 0.0,
+  "total_s": 564.0,
+  "device": "CPU"
+ }
+]

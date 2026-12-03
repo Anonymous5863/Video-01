@@ -1,0 +1,11 @@
+[
+ {
+  "key": "g_roof",
+  "mode": "plate",
+  "frames": 249,
+  "frame_s": 1.34,
+  "max_hole_pct": 0.0,
+  "total_s": 368.7,
+  "device": "CPU"
+ }
+]

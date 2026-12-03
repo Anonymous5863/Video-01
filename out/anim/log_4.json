@@ -1,0 +1,11 @@
+[
+ {
+  "key": "t_vacuum",
+  "mode": "plate",
+  "frames": 405,
+  "frame_s": 1.92,
+  "max_hole_pct": 0.0,
+  "total_s": 829.7,
+  "device": "CPU"
+ }
+]

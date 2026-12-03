@@ -1,0 +1,11 @@
+[
+ {
+  "key": "e_wreck",
+  "mode": "plate",
+  "frames": 207,
+  "frame_s": 3.6,
+  "max_hole_pct": 0.513,
+  "total_s": 784.0,
+  "device": "CPU"
+ }
+]

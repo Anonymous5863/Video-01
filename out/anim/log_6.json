@@ -1,0 +1,11 @@
+[
+ {
+  "key": "e_empty",
+  "mode": "plate",
+  "frames": 198,
+  "frame_s": 1.36,
+  "max_hole_pct": 0.0,
+  "total_s": 295.5,
+  "device": "CPU"
+ }
+]

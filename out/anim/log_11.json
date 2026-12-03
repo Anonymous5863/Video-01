@@ -1,0 +1,11 @@
+[
+ {
+  "key": "t_count",
+  "mode": "plate",
+  "frames": 258,
+  "frame_s": 2.57,
+  "max_hole_pct": 0.0,
+  "total_s": 705.9,
+  "device": "CPU"
+ }
+]
