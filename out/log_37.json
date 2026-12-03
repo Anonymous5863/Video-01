@@ -1,0 +1,17 @@
+[
+ {
+  "key": "g_grow2",
+  "mode": "plate",
+  "frames": 249,
+  "frame_s": 3.53,
+  "max_hole_pct": 0.067,
+  "total_s": 924.7,
+  "device": "CPU"
+ },
+ {
+  "key": "mg_27b",
+  "mode": "mg",
+  "frames": 198,
+  "total_s": 68.7
+ }
+]

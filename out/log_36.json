@@ -1,0 +1,17 @@
+[
+ {
+  "key": "t_takeover",
+  "mode": "plate",
+  "frames": 339,
+  "frame_s": 3.35,
+  "max_hole_pct": 0.994,
+  "total_s": 1184.3,
+  "device": "CPU"
+ },
+ {
+  "key": "mg_154",
+  "mode": "mg",
+  "frames": 258,
+  "total_s": 87.6
+ }
+]

@@ -1,0 +1,17 @@
+[
+ {
+  "key": "l_bigger",
+  "mode": "plate",
+  "frames": 231,
+  "frame_s": 2.27,
+  "max_hole_pct": 1.445,
+  "total_s": 557.6,
+  "device": "CPU"
+ },
+ {
+  "key": "mg_m_1984c",
+  "mode": "mg",
+  "frames": 315,
+  "total_s": 236.2
+ }
+]

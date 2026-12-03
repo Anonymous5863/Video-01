@@ -1,0 +1,17 @@
+[
+ {
+  "key": "l_never",
+  "mode": "plate",
+  "frames": 351,
+  "frame_s": 5.29,
+  "max_hole_pct": 0.242,
+  "total_s": 1905.5,
+  "device": "CPU"
+ },
+ {
+  "key": "mg_m_split",
+  "mode": "mg",
+  "frames": 249,
+  "total_s": 214.9
+ }
+]

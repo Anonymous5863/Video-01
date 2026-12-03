@@ -1,0 +1,26 @@
+[
+ {
+  "key": "g_roof",
+  "mode": "plate",
+  "frames": 249,
+  "frame_s": 3.47,
+  "max_hole_pct": 6.339,
+  "total_s": 904.7,
+  "device": "CPU"
+ },
+ {
+  "key": "g_roof3",
+  "mode": "plate",
+  "frames": 249,
+  "frame_s": 3.5,
+  "max_hole_pct": 10.566,
+  "total_s": 913.4,
+  "device": "CPU"
+ },
+ {
+  "key": "mg_card_lok",
+  "mode": "mg",
+  "frames": 267,
+  "total_s": 121.7
+ }
+]

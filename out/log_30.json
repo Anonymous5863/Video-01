@@ -1,0 +1,17 @@
+[
+ {
+  "key": "t_icac",
+  "mode": "plate",
+  "frames": 240,
+  "frame_s": 3.3,
+  "max_hole_pct": 0.185,
+  "total_s": 826.5,
+  "device": "CPU"
+ },
+ {
+  "key": "mg_m_1984",
+  "mode": "mg",
+  "frames": 246,
+  "total_s": 194.5
+ }
+]

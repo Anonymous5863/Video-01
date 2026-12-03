@@ -1,0 +1,17 @@
+[
+ {
+  "key": "t_raids",
+  "mode": "plate",
+  "frames": 276,
+  "frame_s": 2.92,
+  "max_hole_pct": 5.047,
+  "total_s": 835.8,
+  "device": "CPU"
+ },
+ {
+  "key": "mg_m_split2",
+  "mode": "mg",
+  "frames": 237,
+  "total_s": 155.2
+ }
+]

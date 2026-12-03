@@ -1,0 +1,17 @@
+[
+ {
+  "key": "l_lok",
+  "mode": "plate",
+  "frames": 267,
+  "frame_s": 3.32,
+  "max_hole_pct": 1.529,
+  "total_s": 930.9,
+  "device": "CPU"
+ },
+ {
+  "key": "mg_m_canton",
+  "mode": "mg",
+  "frames": 474,
+  "total_s": 300.1
+ }
+]
