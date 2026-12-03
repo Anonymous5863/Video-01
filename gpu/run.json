@@ -1,5 +1,5 @@
 {
- "jobs": "gpu/jobs/batch7.json",
+ "jobs": "gpu/jobs/batch8.json",
  "kaggle_kernels": 2,
  "kaggle_accel": "NvidiaTeslaT4,NvidiaTeslaP100,NvidiaL4X1",
  "lightning_machine": "T4",
@@ -8,10 +8,13 @@
   "github": 1.0,
   "lightning": 1.0
  },
- "branch": "g-batch7",
+ "branch": "g-batch8",
  "github_runners": 38,
  "roundrobin": false,
  "kaggle_prefix": "kwc-b7",
  "collect_slugs": "kwc-render-1",
- "queue": true
+ "queue": true,
+ "extra_tile_runs": [
+  46937650714
+ ]
 }

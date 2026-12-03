@@ -341,7 +341,8 @@ def stitch_plate(key, Hp, plate_exr):
     seen = np.zeros(Hp, bool)
     for t in sorted(tiles, key=lambda p: int(re.search(r'_tile_\d+_(\d+)_', p).group(1))):
         k, r0, r1, r0p = map(int, re.search(r'_tile_(\d+)_(\d+)_(\d+)_(\d+)\.exr$', t).groups())
-        if seen[r0:r1].any(): continue                  # duplicate (a stolen tile rendered twice): keep the first
+        r1 = min(r1, Hp)
+        if r1 <= r0 or seen[r0:r1].any(): continue                  # duplicate (a stolen tile rendered twice): keep the first
         seen[r0:r1] = True
         rgb, z, _ = X.beauty_depth(t); a = r0 - r0p
         rgb_rows.append(rgb[a:a + (r1 - r0)]); z_rows.append(z[a:a + (r1 - r0)]); got += r1 - r0
@@ -353,8 +354,7 @@ def stitch_plate(key, Hp, plate_exr):
     hdr.write(plate_exr); print(f'{key}: stitched {len(tiles)} strips -> {rgb.shape[1]}x{rgb.shape[0]} plate', flush=True)
 
 
-def render_char_job(job, out, dev):
-    import charshot
+def char_cfg(job, out):
     cfg = dict(job['char'], key=job['key'], out=os.path.join(out, job['key'] + '_tiles'))
     if str(cfg.get('office_tex', '')).startswith('$OFFICE'):          # GitHub machines fetch the CC0 office set themselves
         d = '/tmp/office'
@@ -362,8 +362,23 @@ def render_char_job(job, out, dev):
             subprocess.run(['git', 'clone', '-q', '--depth', '1', '--single-branch', '-b', 'office-assets',
                             f"https://github.com/{os.environ.get('GITHUB_REPOSITORY', 'Anonymous5863/Video-01')}", d], check=True)
         cfg['office_tex'] = os.path.join(d, 'office', 'office_tex')
+    return cfg
+
+
+def render_char_job(job, out, dev):
+    import charshot, glob
+    cfg = char_cfg(job, out)
+    if os.environ.get('KWC_PHASE') == 'B':      # strips were rendered on the queue: find them among the downloaded tiles
+        hits = []
+        for d in os.environ.get('KWC_TILES', '.').split(os.pathsep): hits += glob.glob(os.path.join(d, '**', f"{job['key']}_neutral_tile_*.exr"), recursive=True)
+        if hits:
+            import shutil as _sh
+            os.makedirs(cfg['out'], exist_ok=True)
+            for d in os.environ.get('KWC_TILES', '.').split(os.pathsep):
+                for f in glob.glob(os.path.join(d, '**', f"{job['key']}_*_tile_*.exr"), recursive=True): _sh.copy(f, cfg['out'])
+    have = lambda st: glob.glob(os.path.join(cfg['out'], f"{job['key']}_{st}_tile_*.exr"))
     for st in ('neutral', 'red'):
-        charshot.plate(cfg, st, 0, 1, dev=dev)
+        if not have(st): charshot.plate(cfg, st, 0, 1, dev=dev)
     charshot.film(cfg, out, ffmpeg_bin=ffmpeg()); return dict(key=job['key'], mode='char', device=dev)
 
 
@@ -384,10 +399,12 @@ def render_job(job, out, dev, part=None):
         ob.keyframe_insert('location', frame=i + 1); ob.keyframe_insert('rotation_quaternion', frame=i + 1)
         ob.data.keyframe_insert('lens', frame=i + 1)
     sc.frame_start, sc.frame_end = 1, n; sc.render.fps = fps
+    plane_objs = []
     if job.get('planes'):
         import scenes
         for k, pl in enumerate(job['planes']):
             root = scenes.airliner(f'plane{k}', pl.get('scale', 1.0)); scenes.fly(root, pl['path'], n, pl.get('bank', 25.0))
+            plane_objs += [root] + list(root.children_recursive)
     sc.render.use_motion_blur = job.get('mblur', 0.5) > 0
     sc.render.motion_blur_shutter = job.get('mblur', 0.5)
     sc.render.use_persistent_data = True
@@ -417,15 +434,37 @@ def render_job(job, out, dev, part=None):
     if part:
         k, m = part; lo, hi = n * k // m, n * (k + 1) // m; tag = f'.p{k:03d}'
         if hi <= lo: return dict(key=job['key'], frames=0, part=k)
+    layer = bool(plane_objs) and job.get('layer_split', True) and len(job['cam']) == 1
+    if layer:   # static camera + moving aircraft: path-trace the city ONCE, then only the aircraft per frame (city = holdout)
+        pset = set(plane_objs)
+        for o in plane_objs: o.hide_render = True
+        smp = sc.cycles.samples; sc.cycles.samples = job.get('bg_samples', max(256, smp * 3)); sc.cycles.seed = 11
+        sc.frame_set(lo + 1); bgp = os.path.join(fr, 'bg.exr'); sc.render.filepath = bgp; tb0 = time.time(); safe_render(sc, dev)
+        bg_rgb, bg_z, _ = X.beauty_depth(bgp); print(f"{job['key']} background plate {time.time()-tb0:.0f}s", flush=True)
+        for o in bpy.data.objects:
+            if o.type in ('MESH', 'CURVE', 'CURVES', 'FONT') and o not in pset: o.is_holdout = True
+        for o in plane_objs: o.hide_render = False
+        sc.render.film_transparent = True; sc.cycles.samples = smp
     for i in range(lo, hi):
         ti = time.time(); sc.frame_set(i + 1)
         exr = os.path.join(fr, 'f.exr'); sc.render.filepath = exr
         safe_render(sc, dev); tr = time.time() - ti
         rgb, z, _ = X.beauty_depth(exr)
+        if layer:
+            a = np.clip(rgb[..., 3:4], 0, 1) if rgb.shape[-1] > 3 else np.zeros(rgb.shape[:2] + (1,), np.float32)
+            if vec_blur:
+                vec = X.vectors(exr)
+                if vec is not None:
+                    pre = P.vector_blur(np.dstack([rgb[..., :3], np.ones_like(a)]), vec, job.get('mblur', 0.5))[..., :3]
+                    a = P.vector_blur(np.dstack([np.repeat(a, 3, -1), np.ones_like(a)]), vec, job.get('mblur', 0.5))[..., :1]
+                    rgb = np.dstack([pre, a])
+            if os.environ.get('KWC_DEBUG'): print('layer frame', i, 'rgb ch', rgb.shape, 'alpha sum', float(a.sum()), 'plane rgb max', float(rgb[..., :3].max()), flush=True)
+            comp = rgb[..., :3] + bg_rgb[..., :3] * (1 - a)
+            z = np.where(a[..., 0] > 0.5, z, bg_z); rgb = np.dstack([comp, np.ones_like(a)]).astype(np.float32)
         if rainer is not None:
             ce, ct, cf = cam_at(job, i / max(1, n - 1))
             rgb = rgb.copy(); rgb[..., :3] = rainer.render(rgb[..., :3].astype(np.float32), z, ce, ct, cf, i / fps, intensity=job['rain'].get('intensity', 1.0))
-        if vec_blur:
+        if vec_blur and not layer:
             vec = X.vectors(exr)
             if vec is not None: rgb = P.vector_blur(rgb, vec, job.get('mblur', 0.5))
         if i == 0 and job.get('plate', True) and not tag: shutil.copy(exr, os.path.join(out, job['key'] + '_plate.exr'))
@@ -449,17 +488,38 @@ def render_job(job, out, dev, part=None):
     return dict(key=job['key'], frames=n, build_s=round(tb, 1), frame_s=round(float(np.mean(times)), 2) if times else 0, render_s=round(float(np.mean(rtimes)), 2) if rtimes else 0, mb=job.get('mb_mode', 'post'), device=dev)
 
 
+def heal_rows(job, r0, r1, out, dev):
+    W, H = job.get('res', [1920, 1080]); ps = job.get('plate_scale', 2.0); ov = job.get('overscan', 1.25)
+    e0, t0c, f0 = cam_at(job, job.get('plate_at', 0.5))
+    if job.get('plate_cam'): e0, t0c, f0 = job['plate_cam']
+    Hp = int(H * ps * ov); render_rows(job, r0, r1, Hp, out, dev, e0, t0c, f0, W, H, ps, ov)
+    print(f"{job['key']} healed rows {r0}-{r1} of {Hp}", flush=True); return dict(key=job['key'], mode='heal', rows=[r0, r1])
+
+
 def run_queue(jobs, out, dev, k, nw):
     """Phase A through the shared work-stealing queue (see tilequeue.py)."""
     import tilequeue as Q
     q = Q.Queue(os.environ['KWC_QUEUE'], f'gh{k}'); groups = Q.plan(jobs, nw, GEO_KEYS); log = []; t0 = time.time()
     print(f'queue: {sum(map(len, groups))} tiles in {len(groups)} geometry groups', flush=True)
     for name in q.iterate(groups, k, nw):
-        ji, i, N = map(int, name.split('.')); j = jobs[ji]; ts = time.time()
-        if WORLD_CACHE.get('geo') != tuple(json.dumps(j.get(x), sort_keys=True) for x in GEO_KEYS) or j.get('world') not in ('kwc', 'kwc_full', 'props', 'demolition'):
-            B.reset(); WORLD_CACHE.clear()
-        build_world(j); dev = setup_gpu()
-        r = render_job(j, out, dev, (i, N)); r['tile'] = name; r['tile_s'] = round(time.time() - ts, 1); log.append(r)
+        parts = name.split('.'); ji = int(parts[0]); j = jobs[ji]; ts = time.time()
+        if parts[1] != 'c':
+            if WORLD_CACHE.get('geo') != tuple(json.dumps(j.get(x), sort_keys=True) for x in GEO_KEYS) or j.get('world') not in ('kwc', 'kwc_full', 'props', 'demolition'):
+                B.reset(); WORLD_CACHE.clear()
+            build_world(j)
+        else: WORLD_CACHE.clear()                     # the character set replaces the whole scene
+        dev = setup_gpu()
+        try:
+          if parts[1] == 'c':      # character set: one strip of one lighting state
+            import charshot
+            cfg = char_cfg(j, out); charshot.plate(cfg, parts[2], int(parts[3]), int(parts[4]), dev=dev); r = dict(key=j['key'], mode='char-tile')
+          elif parts[1] == 'h':    # heal tile: exact missing rows of an earlier run's plate
+            r = heal_rows(j, int(parts[2]), int(parts[3]), out, dev)
+          else:
+            r = render_job(j, out, dev, (int(parts[1]), int(parts[2])))
+        except (Exception, SystemExit) as ex:
+            import traceback; traceback.print_exc(); r = dict(key=j['key'], error=str(ex)[:300]); WORLD_CACHE.clear()
+        r['tile'] = name; r['tile_s'] = round(time.time() - ts, 1); log.append(r)
         print('DONE', json.dumps(r), flush=True); json.dump(log, open(os.path.join(out, f'log_{k}.json'), 'w'), indent=1)
     print(f'queue finished: won {q.won} tiles, lost {q.lost} races, {time.time()-t0:.0f}s', flush=True)
 
@@ -488,14 +548,21 @@ def main():
     log = []
     for j in mine:
         if j.get('mode') in ('mg', 'char'):
-            r = render_job(j, out, dev); log.append(r); print('DONE', json.dumps(r), flush=True)
+            try: r = render_job(j, out, dev)
+            except (Exception, SystemExit) as ex:
+                import traceback; traceback.print_exc(); r = dict(key=j['key'], error=str(ex)[:300]); WORLD_CACHE.clear()
+            log.append(r); print('DONE', json.dumps(r), flush=True)
             json.dump(log, open(os.path.join(out, f'log_{k}.json'), 'w'), indent=1); continue
         if not (phase == 'B' and j.get('mode') == 'plate'):
             if WORLD_CACHE.get('geo') != tuple(json.dumps(j.get(k), sort_keys=True) for k in GEO_KEYS) or j.get('world') not in ('kwc', 'kwc_full', 'props', 'demolition'):
                 B.reset(); WORLD_CACHE.clear()
             build_world(j); dev = setup_gpu()
         sliced = (phase == 'A') or (split_frames and j.get('mode') not in ('plate', 'mg'))
-        r = render_job(j, out, dev, (k, nw) if sliced and j.get('mode') != 'mg' else None); log.append(r); print('DONE', json.dumps(r), flush=True)
+        try:
+            r = render_job(j, out, dev, (k, nw) if sliced and j.get('mode') != 'mg' else None)
+        except (Exception, SystemExit) as ex:            # one broken shot must never take the rest of this machine's work down
+            import traceback; traceback.print_exc(); r = dict(key=j['key'], error=str(ex)[:300]); WORLD_CACHE.clear()
+        log.append(r); print('DONE', json.dumps(r), flush=True)
         json.dump(log, open(os.path.join(out, f'log_{k}.json'), 'w'), indent=1)
 
 

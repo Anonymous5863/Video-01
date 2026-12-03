@@ -4,6 +4,7 @@ on:
     branches: [main]
 permissions:
   contents: write
+  actions: read
 concurrency:
   group: gpu-farm-${{ github.sha }}
   cancel-in-progress: false
@@ -145,6 +146,15 @@ jobs:
         with: {python-version: '3.13'}
       - uses: actions/download-artifact@v4
         with: {pattern: 'github-out-*', path: /tmp/tiles, merge-multiple: true}
+      - name: strips from earlier runs (healed plates reuse everything already rendered)
+        shell: bash {0}
+        env: {GH_TOKEN: '${{ github.token }}'}
+        run: |
+          sudo mkdir -p /mnt/prev && sudo chown "$USER" /mnt/prev && mkdir -p /tmp/tiles && ln -sfn /mnt/prev /tmp/tiles/prev
+          for R in $(python3 -c "import json;print(' '.join(map(str,json.load(open('gpu/run.json')).get('extra_tile_runs',[]))))"); do
+            gh run download "$R" -R "${{ github.repository }}" -p 'github-out-*' -D "/mnt/prev/$R" && echo "got strips from run $R" || echo "could not fetch run $R"
+            find "/mnt/prev/$R" -name '*.mp4' -delete                   # only the plate strips are reused
+          done; du -sh /mnt/prev /tmp/tiles; df -h / /mnt | tail -2
       - name: stitch plates + camera moves + motion graphics
         shell: bash {0}
         run: |

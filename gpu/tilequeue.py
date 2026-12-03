@@ -54,16 +54,25 @@ class Queue:
                 if not got and len(left) <= 3: break
 
 
-def plan(jobs, W, geo_keys, frames_per_tile=15):
-    """Tiles grouped by geometry: plates -> 2W padded strips each; animations -> chunks of ~15 frames."""
+def plan(jobs, W, geo_keys, frames_per_tile=15, plate_tiles=16, heal_rows=200):
+    """Tiles grouped by geometry. Plates -> `plate_tiles` strips (big enough that rendering, not scene sync, dominates);
+    plates with `heal` -> only their missing row ranges; animations -> chunks of ~15 frames."""
     def geo(j): return tuple(json.dumps(j.get(x), sort_keys=True) for x in geo_keys)
     groups = {}
     for ji, j in enumerate(jobs):
-        if j.get('mode') == 'mg' or j.get('mode') == 'char': continue
-        if j.get('mode') == 'plate': N = 2 * W
-        else: N = max(1, math.ceil(round(j.get('dur', 4.0) * j.get('fps', 30)) / frames_per_tile))
-        groups.setdefault(geo(j), []).extend(f'{ji}.{i}.{N}' for i in range(N))
-    return [groups[g] for g in sorted(groups)]
+        if j.get('mode') == 'mg': continue
+        if j.get('mode') == 'char':
+            T = j.get('tiles', 8); groups.setdefault(('char', j['key']), []).extend(f'{ji}.c.{st}.{k}.{T}' for st in ('neutral', 'red') for k in range(T)); continue
+        if j.get('mode') == 'plate' and j.get('heal') is not None:
+            names = []
+            for a, b in j['heal']:
+                for r in range(a, b, heal_rows): names.append(f'{ji}.h.{r}.{min(b, r + heal_rows)}')
+        elif j.get('mode') == 'plate':
+            N = j.get('tiles', plate_tiles); names = [f'{ji}.{i}.{N}' for i in range(N)]
+        else:
+            N = max(1, math.ceil(round(j.get('dur', 4.0) * j.get('fps', 30)) / frames_per_tile)); names = [f'{ji}.{i}.{N}' for i in range(N)]
+        groups.setdefault(geo(j), []).extend(names)
+    return [groups[g] for g in sorted(groups, key=lambda g: json.dumps(g))]
 
 
 def cleanup(run):
