@@ -2,7 +2,10 @@ The Kowloon Walled City: 33,000 people, 154 drug dens, two empires, and one smal
 
 CHAPTERS
 00:00 Cold open
-(chapter timestamps are filled in automatically from the final edit)
+01:00 The Loophole
+03:19 The Triads
+08:35 The Monster
+12:18 The End
 
 SOURCES
 - In re Wong Hon (1959), Hong Kong Full Court, habeas corpus application (International Law Reports)
@@ -14,6 +17,11 @@ SOURCES
 - Water supply: Lambot & Girard, "City of Darkness" (1993) / cityofdarkness.co.uk
 - Clearance cost (HK$2.7 billion) and population (33,000, 1987): Hong Kong Government clearance records
 - Crime Story (1993, dir. Kirk Wong)
+- 1955 police report for the Foreign Office (154 drug divans, 7 gambling dens, 13 dog-meat shops, 11 brothels): Lambot & Girard / cityofdarkness.co.uk
+- Unregistered doctors and dentists tolerated by the Medical & Health Department: Hong Kong Government records via cityofdarkness.co.uk
+- Godber sentence (four years, HK$25,000 bribe): Press (NZ), 26 February 1975
+- Clearance and protest camp: South China Morning Post (1992-93); The Times, 3 July 1992
+- South Gate plaques and park opening (22 December 1995, Governor Chris Patten): Leisure and Cultural Services Department
 
 CREDITS
 Music: "Intervention", "The Old Ones", "The Encounter", "Emergent", "Nightfall" by Scott Buckley (www.scottbuckley.com.au), licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/)
