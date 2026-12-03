@@ -178,7 +178,8 @@ for fi in range(NF):
                 sh = 18 if int(tt * FPS) % 2 else -12
                 img = np.dstack([np.roll(img[..., 0], sh, 1), img[..., 1], np.roll(img[..., 2], -sh, 1)])
     for (tc, txt) in caps:
-        if tc <= tt <= tc + 3.6:
+        on_card = (s.get('clip') or '').startswith('M:') or s.get('sting') is not None or s.get('title')
+        if tc <= tt <= tc + 3.6 and not on_card:         # never type a name over a card that already shows it
             u = tt - tc; n = min(len(txt), int(u / 0.035) + 1)                          # typed on, ~28 characters per second
             a = min(1.0, u / 0.12) * min(1.0, (tc + 3.6 - tt) / 0.35)
             P_, (x0, y0) = caption_patch(txt, n); al = P_[..., 3:4] * a; ph, pw = P_.shape[:2]
