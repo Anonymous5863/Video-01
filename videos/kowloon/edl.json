@@ -44,13 +44,13 @@
    "M:k_answer"
   ],
   "010": [
-   "B:x_ring4_01",
+   "B:x_ring4_02",
    "M:doc_b"
   ],
   "011": [
    "B:t_court_v11",
    "B:d_west_k",
-   "B:x_ring4_02"
+   "B:x_ring4_03"
   ],
   "012": [
    "B:e_empty_v11",
@@ -59,11 +59,11 @@
   "013": [
    "B:m_split_v11",
    "B:g_cap2_v11",
-   "B:x_ring4_03",
+   "B:x_ring4_05",
    "B:x_ring00"
   ],
   "014": [
-   "B:x_ring4_05",
+   "B:x_ring4_07",
    "B:M_1941"
   ],
   "015": [
@@ -93,7 +93,7 @@
    "B:n_ring01"
   ],
   "021": [
-   "B:x_ring4_07",
+   "B:x_ring4_08",
    "B:t_rulers_v11"
   ],
   "022": [
@@ -117,18 +117,18 @@
    "B:n_ring07"
   ],
   "024": [
-   "B:x_ring4_08",
+   "B:x_ring4_09",
    "B:t_maze"
   ],
   "n24a": [
    "B:e_announce_v11",
    "B:g_maze2_v11",
-   "B:x_ring4_09"
+   "B:x_ring4_11"
   ],
   "n24b": [
    "B:d_tanks_g",
    "B:d_aerials_k",
-   "B:x_ring4_11"
+   "B:x_ring4_13"
   ],
   "n24c": [
    "B:l_bigger_v11",
@@ -142,7 +142,7 @@
   "026": [
    "M:mg_card_pullinger",
    "B:r_roof00",
-   "B:x_ring4_13"
+   "B:x_ring4_14"
   ],
   "027": [
    "B:n_ring11",
@@ -150,7 +150,7 @@
    "B:r_roof10"
   ],
   "028r": [
-   "B:x_ring4_14",
+   "B:x_ring4_15",
    "B:p_protect"
   ],
   "029": [
@@ -173,7 +173,7 @@
   "032": [
    "B:o_cash2",
    "B:M_godber",
-   "B:x_ring4_15",
+   "B:x_ring4_17",
    "B:t_raids_v11@count=4400000;label=Hong Kong dollars;sub=in six countries;pre=HK$"
   ],
   "033r": [
@@ -212,7 +212,7 @@
   "039": [
    "B:M_lok",
    "B:t_after2_v11",
-   "B:x_ring4_17"
+   "B:x_ring4_19"
   ],
   "040": [
    "B:n_ring2_02",
@@ -255,7 +255,7 @@
   "049": [
    "B:M_approach",
    "B:k_busy",
-   "B:x_ring4_19"
+   "B:x_ring4_20"
   ],
   "050": [
    "B:k_street",
@@ -298,7 +298,7 @@
   "058": [
    "B:r_roof07",
    "B:d_edge_o",
-   "B:x_ring4_20"
+   "B:x_ring4_21"
   ],
   "059": [
    "B:g_bars"
@@ -318,7 +318,7 @@
   "062": [
    "B:M_1984",
    "B:e_deal_v11",
-   "B:x_ring4_21"
+   "B:x_ring4_23"
   ],
   "063": [
    "B:x_ring3_01",
@@ -344,7 +344,7 @@
    "B:n_ring4_06"
   ],
   "066": [
-   "B:x_ring4_23",
+   "B:r_roof13",
    "B:x_ring3_06"
   ],
   "067": [
@@ -354,10 +354,10 @@
   "068": [
    "B:n_ring4_12",
    "B:n_ring4_16",
-   "B:r_roof13"
+   "B:r_roof14"
   ],
   "069": [
-   "B:r_roof14",
+   "B:r_roof15",
    "B:n_ring4_18"
   ],
   "070": [
@@ -371,18 +371,18 @@
   "071a": [
    "B:x_ring3_08",
    "B:x_ring3_09",
-   "B:r_roof15"
+   "B:r_roof16"
   ],
   "072": [
-   "M:mg_park",
-   "B:x_ring3_10"
+   "B:x_ring3_10",
+   "B:x_ring3_11"
   ],
   "073": [
    "M:mg_yamen",
-   "B:x_ring3_11"
+   "B:x_ring3_12"
   ],
   "074": [
-   "B:x_ring3_12",
+   "B:x_ring3_13",
    "B:e_final_v11"
   ],
   "075": [
@@ -391,10 +391,10 @@
  },
  "stings": {
   "0": "B:k_tele",
-  "1": "B:x_ring3_13",
-  "2": "B:x_ring3_14",
+  "1": "B:x_ring3_14",
+  "2": "B:x_ring3_15",
   "3": "B:k_over",
-  "4": "B:x_ring3_15"
+  "4": "B:x_ring4_01"
  },
  "plane_shots": [
   "k_roar",

@@ -1,6 +1,5 @@
 # City of Darkness — narration script (v8: tightened, boring detail cut, stronger facts)
-<!-- One line = one shot group. [shot#id] — every line has a fixed id so edits never renumber recorded takes.
-     Ids ending in r are rewrites; n* are new lines. Every fact checked against sources (see description.md). -->
+<!-- One line = one shot group. [shot#id]: fixed ids, so edits never renumber recorded takes (r = rewrite, n = new). Facts sourced in description.md. -->
 
 ## Cold open
 [open_black#000] In the 1960s, one of the busiest cities in Asia had a hole in it.

@@ -109,6 +109,8 @@ def build_globe(job):
         rm = N.new('ShaderNodeTexImage'); rm.image = img(job['_regmask']); rm.interpolation = 'Linear'; L.new(uv.outputs[0], rm.inputs[0])
         mx = N.new('ShaderNodeMix'); mx.data_type = 'RGBA'; mx.blend_type = 'MIX'
         L.new(rm.outputs['Alpha'], mx.inputs[0]); L.new(col, mx.inputs[6]); L.new(rm.outputs[0], mx.inputs[7]); col = mx.outputs[2]
+    hs = N.new('ShaderNodeHueSaturation'); hs.inputs['Saturation'].default_value = job.get('globe_sat', 0.9); hs.inputs['Value'].default_value = job.get('globe_val', 0.55)
+    L.new(col, hs.inputs['Color']); col = hs.outputs[0]
     L.new(col, bs.inputs['Base Color'])
     out = N.new('ShaderNodeOutputMaterial'); shader = bs.outputs[0]
     if job.get('night', 0) > 0 and os.path.exists(os.path.join(MAP, 'blackmarble.jpg')):
@@ -326,14 +328,19 @@ def render_map_job(job, out, dev='CPU'):
             P = []
             for a, b in zip(rt['pts'][:-1], rt['pts'][1:]): P += gc_points(a, b, arc=rt.get('arc', 0.12))
         else:
-            P = []
-            for a, b in zip(rt['pts'][:-1], rt['pts'][1:]):
-                for s_ in range(40):
-                    u = s_ / 40; lon = a[0] + (b[0] - a[0]) * u; lat = a[1] + (b[1] - a[1]) * u
-                    alt = (a[2] if len(a) > 2 else 0) + ((b[2] if len(b) > 2 else 0) - (a[2] if len(a) > 2 else 0)) * u
-                    P.append(lift(lon, lat, alt))
-            P.append(lift(*rt['pts'][-1][:2], rt['pts'][-1][2] if len(rt['pts'][-1]) > 2 else 0))
-        width = rt.get('width', 0.02 if kind == 'globe' else 0.35)
+            W_ = []
+            for q in rt['pts']:
+                x_, y_ = T.xy(q[0], q[1]); alt = q[2] if len(q) > 2 else 0
+                z_ = alt * T.k * T.exag if len(q) > 2 else T.height(q[0], q[1]) + 0.3
+                W_.append(mathutils.Vector((x_, y_, z_)))
+            W_ = [W_[0]] + W_ + [W_[-1]]; P = []
+            for i_ in range(1, len(W_) - 2):
+                p0, p1, p2, p3 = W_[i_ - 1], W_[i_], W_[i_ + 1], W_[i_ + 2]
+                for s_ in range(48):
+                    t_ = s_ / 48
+                    P.append(0.5 * ((2 * p1) + (-p0 + p2) * t_ + (2 * p0 - 5 * p1 + 4 * p2 - p3) * t_ ** 2 + (-p0 + 3 * p1 - 3 * p2 + p3) * t_ ** 3))
+            P.append(W_[-2])
+        width = rt.get('width', 0.008 if kind == 'globe' else 0.25)
         ob = tube(f'route{i}', [tuple(p) for p in P], mat, width); routes.append((ob, rt, P))
         if rt.get('plane'):
             pm = emit_mat(f'pl{i}', (1, 1, 1), 3.0); rt['_plane'] = plane_mesh(rt.get('plane_scale', 6.0), pm)
