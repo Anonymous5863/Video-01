@@ -1,0 +1,38 @@
+[
+ {
+  "key": "t_raids_v11",
+  "mode": "plate",
+  "frames": 276,
+  "frame_s": 1.86,
+  "max_hole_pct": 0.0,
+  "total_s": 562.8,
+  "device": "CPU"
+ },
+ {
+  "key": "n_ring07",
+  "mode": "plate",
+  "frames": 180,
+  "frame_s": 1.96,
+  "max_hole_pct": 1.072,
+  "total_s": 378.5,
+  "device": "CPU"
+ },
+ {
+  "key": "x_ring3_11",
+  "mode": "plate",
+  "frames": 180,
+  "frame_s": 1.95,
+  "max_hole_pct": 1.804,
+  "total_s": 375.8,
+  "device": "CPU"
+ },
+ {
+  "key": "r_roof09",
+  "mode": "plate",
+  "frames": 180,
+  "frame_s": 1.93,
+  "max_hole_pct": 7.216,
+  "total_s": 376.9,
+  "device": "CPU"
+ }
+]

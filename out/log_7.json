@@ -1,0 +1,38 @@
+[
+ {
+  "key": "g_roof_v11",
+  "mode": "plate",
+  "frames": 249,
+  "frame_s": 1.07,
+  "max_hole_pct": 0.0,
+  "total_s": 291.7,
+  "device": "CPU"
+ },
+ {
+  "key": "d_tele_g",
+  "mode": "plate",
+  "frames": 180,
+  "frame_s": 1.53,
+  "max_hole_pct": 74.022,
+  "total_s": 299.5,
+  "device": "CPU"
+ },
+ {
+  "key": "n_ring2_06",
+  "mode": "plate",
+  "frames": 180,
+  "frame_s": 1.56,
+  "max_hole_pct": 0.222,
+  "total_s": 300.5,
+  "device": "CPU"
+ },
+ {
+  "key": "n_ring4_12",
+  "mode": "plate",
+  "frames": 180,
+  "frame_s": 1.52,
+  "max_hole_pct": 1.124,
+  "total_s": 294.8,
+  "device": "CPU"
+ }
+]

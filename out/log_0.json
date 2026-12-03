@@ -1,0 +1,47 @@
+[
+ {
+  "key": "open_dark_v11",
+  "mode": "plate",
+  "frames": 228,
+  "frame_s": 3.92,
+  "max_hole_pct": 2.5,
+  "total_s": 924.3,
+  "device": "CPU"
+ },
+ {
+  "key": "e_tease_v11",
+  "mode": "plate",
+  "frames": 318,
+  "frame_s": 1.85,
+  "max_hole_pct": 0.477,
+  "total_s": 626.7,
+  "device": "CPU"
+ },
+ {
+  "key": "n_ring17",
+  "mode": "plate",
+  "frames": 180,
+  "frame_s": 2.5,
+  "max_hole_pct": 0.369,
+  "total_s": 477.5,
+  "device": "CPU"
+ },
+ {
+  "key": "x_ring4_05",
+  "mode": "plate",
+  "frames": 180,
+  "frame_s": 1.97,
+  "max_hole_pct": 2.147,
+  "total_s": 380.2,
+  "device": "CPU"
+ },
+ {
+  "key": "r_roof19",
+  "mode": "plate",
+  "frames": 180,
+  "frame_s": 1.96,
+  "max_hole_pct": 6.867,
+  "total_s": 379.3,
+  "device": "CPU"
+ }
+]

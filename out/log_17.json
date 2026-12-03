@@ -1,0 +1,38 @@
+[
+ {
+  "key": "t_rulers_v11",
+  "mode": "plate",
+  "frames": 273,
+  "frame_s": 2.63,
+  "max_hole_pct": 0.0,
+  "total_s": 775.6,
+  "device": "CPU"
+ },
+ {
+  "key": "d_north_o",
+  "mode": "plate",
+  "frames": 180,
+  "frame_s": 2.47,
+  "max_hole_pct": 1.425,
+  "total_s": 473.7,
+  "device": "CPU"
+ },
+ {
+  "key": "x_ring3_00",
+  "mode": "plate",
+  "frames": 180,
+  "frame_s": 2.34,
+  "max_hole_pct": 0.528,
+  "total_s": 449.9,
+  "device": "CPU"
+ },
+ {
+  "key": "n_ring4_22",
+  "mode": "plate",
+  "frames": 180,
+  "frame_s": 2.51,
+  "max_hole_pct": 2.094,
+  "total_s": 488.5,
+  "device": "CPU"
+ }
+]

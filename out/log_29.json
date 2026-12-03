@@ -1,0 +1,38 @@
+[
+ {
+  "key": "t_after2_v11",
+  "mode": "plate",
+  "frames": 210,
+  "frame_s": 1.37,
+  "max_hole_pct": 0.0,
+  "total_s": 313.0,
+  "device": "CPU"
+ },
+ {
+  "key": "x_ring08",
+  "mode": "plate",
+  "frames": 180,
+  "frame_s": 1.83,
+  "max_hole_pct": 0.334,
+  "total_s": 352.7,
+  "device": "CPU"
+ },
+ {
+  "key": "x_ring3_12",
+  "mode": "plate",
+  "frames": 180,
+  "frame_s": 2.0,
+  "max_hole_pct": 1.53,
+  "total_s": 384.4,
+  "device": "CPU"
+ },
+ {
+  "key": "r_roof10",
+  "mode": "plate",
+  "frames": 180,
+  "frame_s": 2.01,
+  "max_hole_pct": 4.99,
+  "total_s": 387.8,
+  "device": "CPU"
+ }
+]

@@ -1,0 +1,38 @@
+[
+ {
+  "key": "t_court_v11",
+  "mode": "plate",
+  "frames": 252,
+  "frame_s": 2.28,
+  "max_hole_pct": 0.332,
+  "total_s": 619.8,
+  "device": "CPU"
+ },
+ {
+  "key": "d_rooftops_n",
+  "mode": "plate",
+  "frames": 180,
+  "frame_s": 2.42,
+  "max_hole_pct": 11.158,
+  "total_s": 472.2,
+  "device": "CPU"
+ },
+ {
+  "key": "x_ring3_03",
+  "mode": "plate",
+  "frames": 180,
+  "frame_s": 2.32,
+  "max_hole_pct": 1.148,
+  "total_s": 449.9,
+  "device": "CPU"
+ },
+ {
+  "key": "r_roof01",
+  "mode": "plate",
+  "frames": 180,
+  "frame_s": 2.43,
+  "max_hole_pct": 5.655,
+  "total_s": 468.0,
+  "device": "CPU"
+ }
+]

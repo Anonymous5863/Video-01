@@ -1,0 +1,38 @@
+[
+ {
+  "key": "g_up_v11",
+  "mode": "plate",
+  "frames": 225,
+  "frame_s": 2.44,
+  "max_hole_pct": 5.174,
+  "total_s": 590.5,
+  "device": "CPU"
+ },
+ {
+  "key": "d_aerials_k",
+  "mode": "plate",
+  "frames": 180,
+  "frame_s": 2.43,
+  "max_hole_pct": 5.037,
+  "total_s": 470.1,
+  "device": "CPU"
+ },
+ {
+  "key": "n_ring2_10",
+  "mode": "plate",
+  "frames": 180,
+  "frame_s": 2.45,
+  "max_hole_pct": 23.733,
+  "total_s": 476.8,
+  "device": "CPU"
+ },
+ {
+  "key": "n_ring4_16",
+  "mode": "plate",
+  "frames": 180,
+  "frame_s": 2.37,
+  "max_hole_pct": 1.043,
+  "total_s": 459.9,
+  "device": "CPU"
+ }
+]
