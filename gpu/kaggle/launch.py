@@ -113,10 +113,7 @@ while len(done) < len(active) and time.time() - t0 < a.wait_min * 60:
     if a.collect_only: break
 for i in active:
     if i not in done: leftover += buckets[i]; subprocess.run(['kaggle', 'kernels', 'delete', slugs[i], '-y'], capture_output=True, text=True)
-for j in leftover:                                                   # CPU-friendly settings for the GitHub fallback
-    if j.get('mode') in ('map3d', 'bars3d'): j['samples'] = min(j.get('samples', 96), 48)
-    elif j.get('mode') not in ('plate', 'char', 'mg'): j['samples'] = min(j.get('samples', 160), 96)
-    j['tier'] = 'github'
+for j in leftover: j['tier'] = 'github'      # identical settings: same renderer, same samples -> the same picture, only slower
 json.dump(leftover, open('/tmp/kaggle_leftover.json', 'w'))
 print('finished', sorted(done), 'of', active, '| handed to GitHub:', [j['key'] for j in leftover])
 sys.exit(0)
