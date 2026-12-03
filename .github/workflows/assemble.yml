@@ -7,6 +7,7 @@ on:
       slug: {description: 'video slug', required: true, default: 'kowloon'}
       branches: {description: 'clip branches, lowest priority first (comma list)', required: true}
       preset: {description: 'x264 preset', required: true, default: 'slow'}
+      limit: {description: 'cut only the first N seconds (preview); empty = whole film', required: false, default: ''}
 permissions:
   contents: write
 jobs:
@@ -36,10 +37,11 @@ jobs:
       - name: cut
         shell: bash {0}
         run: |
-          PRESET=${{ inputs.preset }} python3 tools/assemble.py ${{ inputs.slug }} /tmp/clips /tmp/voice/videos/${{ inputs.slug }}/narr /tmp/assets/out/music /tmp/sfx/sfx /tmp/final/${{ inputs.slug }}.mp4 2>&1 | tail -60
+          LIMIT_SEC=${{ inputs.limit }} PRESET=${{ inputs.preset }} python3 tools/assemble.py ${{ inputs.slug }} /tmp/clips /tmp/voice/videos/${{ inputs.slug }}/narr /tmp/assets/out/music /tmp/sfx/sfx /tmp/final/${{ inputs.slug }}.mp4 2>&1 | tail -60
           ls -la /tmp/final
           python3 tools/qa_video.py /tmp/final/${{ inputs.slug }}.mp4 /tmp/final/${{ inputs.slug }}_timeline.json 2>&1 | tail -40 | tee /tmp/final/qa.txt
       - name: delivery copies (two parts split at the chapter-3 card, each under 500 MB)
+        if: inputs.limit == ''
         shell: bash {0}
         run: |
           cd /tmp/final
