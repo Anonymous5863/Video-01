@@ -1,5 +1,5 @@
 {
- "jobs": "gpu/jobs/kaggle_lok.json",
+ "jobs": "gpu/jobs/batch9.json",
  "kaggle_kernels": 1,
  "kaggle_accel": "NvidiaTeslaT4,NvidiaTeslaP100,NvidiaL4X1",
  "lightning_machine": "T4",
@@ -8,13 +8,14 @@
   "github": 1.0,
   "lightning": 1.0
  },
- "branch": "g-kaggle-lok",
- "github_runners": 38,
+ "branch": "g-batch9",
+ "github_runners": 20,
  "roundrobin": false,
  "kaggle_prefix": "kwc-b9",
  "collect_slugs": "kwc-render-1",
  "queue": true,
  "extra_tile_runs": [
-  46937650714
+  46937650714,
+  47005186000
  ]
 }

@@ -5,7 +5,7 @@ Each job: {key, world, env, night, gain, res, samples, fps, dur, cam:[[eye,tgt,f
            ease, mblur, post:{exposure,fog:[[r,g,b],dens]}, plate:true}
 Writes OUTDIR/<key>.mp4 plus OUTDIR/<key>_plate.exr (first frame beauty+depth) and a log.
 """
-import os, sys, json, time, math, subprocess, shutil
+import os, sys, json, time, math, subprocess, shutil, re
 import numpy as np
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
 import bpy, mathutils
@@ -332,27 +332,33 @@ def render_rows(job, r0, r1, Hp, out, dev, e0, t0c, f0, W, H, ps, ov, pad=32):
     sc.render.filepath = os.path.join(out, f"{job['key']}_tile_{900 + r0 // 8:03d}_{r0}_{r1}_{r0p}.exr"); safe_render(sc, dev); sc.render.use_border = False
 
 
-def stitch_plate(key, Hp, plate_exr):
-    """Join the padded strips rendered across the farm into one plate (beauty + depth), dropping the padding."""
-    import glob, re, OpenEXR
-    tiles = sorted(_tiles(key))
-    if not tiles: raise SystemExit(f'no tiles for {key}')
-    rgb_rows, z_rows, got = [], [], 0
-    seen = np.zeros(Hp, bool)
-    for t in sorted(tiles, key=lambda p: int(re.search(r'_tile_\d+_(\d+)_', p).group(1))):
-        k, r0, r1, r0p = map(int, re.search(r'_tile_(\d+)_(\d+)_(\d+)_(\d+)\.exr$', t).groups())
-        r1 = min(r1, Hp)
-        if r1 <= r0 or seen[r0:r1].any(): continue                  # duplicate (a stolen tile rendered twice): keep the first
-        seen[r0:r1] = True
-        rgb, z, _ = X.beauty_depth(t); a = r0 - r0p
-        rgb_rows.append(rgb[a:a + (r1 - r0)]); z_rows.append(z[a:a + (r1 - r0)]); got += r1 - r0
-    if got != Hp: raise SystemExit(f'{key}: stitched {got} rows, expected {Hp} (missing tiles?)')
-    rgb = np.concatenate(rgb_rows).astype(np.float32); z = np.concatenate(z_rows).astype(np.float32)
-    hdr = OpenEXR.File({'compression': OpenEXR.ZIP_COMPRESSION, 'type': OpenEXR.scanlineimage},
-                       {'ViewLayer.Combined.RGBA': rgb[..., :4] if rgb.shape[-1] >= 4 else np.dstack([rgb, np.ones(rgb.shape[:2], np.float32)]),
-                        'ViewLayer.Depth.Z': z})
-    hdr.write(plate_exr); print(f'{key}: stitched {len(tiles)} strips -> {rgb.shape[1]}x{rgb.shape[0]} plate', flush=True)
+def _tile_rank(path):
+    """Newest work wins: this run's own strips, then earlier runs newest-first (paths .../prev/<run_id>/...)."""
+    m = re.search(r'[\\/]prev[\\/](\d+)[\\/]', path)
+    return (1, -int(m.group(1))) if m else (0, 0)
 
+
+def stitch_plate(key, Hp, plate_exr):
+    """Join padded strips into one plate (beauty + depth). Row by row, the highest-priority strip that has a row wins,
+    so re-rendered strips replace older ones exactly and partial overlaps never leave gaps."""
+    import OpenEXR
+    tiles = sorted(_tiles(key), key=lambda p: (_tile_rank(p), int(re.search(r'_tile_\d+_(\d+)_', p).group(1))))
+    if not tiles: raise SystemExit(f'no tiles for {key}')
+    seen = np.zeros(Hp, bool); rgb_all = z_all = None; used = 0
+    for t in tiles:
+        k, r0, r1, r0p = map(int, re.search(r'_tile_(\d+)_(\d+)_(\d+)_(\d+)\.exr$', t).groups()); r1 = min(r1, Hp)
+        need = ~seen[r0:r1]
+        if r1 <= r0 or not need.any(): continue
+        rgb, z, _ = X.beauty_depth(t); a = r0 - r0p
+        if rgb_all is None:
+            rgb_all = np.zeros((Hp, rgb.shape[1], 4), np.float32); z_all = np.zeros((Hp, rgb.shape[1]), np.float32)
+        rows = np.arange(r0, r1)[need]
+        rgb4 = rgb[..., :4] if rgb.shape[-1] >= 4 else np.dstack([rgb, np.ones(rgb.shape[:2], np.float32)])
+        rgb_all[rows] = rgb4[rows - r0 + a]; z_all[rows] = z[rows - r0 + a]; seen[rows] = True; used += 1
+    if not seen.all(): raise SystemExit(f'{key}: stitched {int(seen.sum())} rows, expected {Hp} (missing tiles?)')
+    hdr = OpenEXR.File({'compression': OpenEXR.ZIP_COMPRESSION, 'type': OpenEXR.scanlineimage},
+                       {'ViewLayer.Combined.RGBA': rgb_all, 'ViewLayer.Depth.Z': z_all})
+    hdr.write(plate_exr); print(f'{key}: stitched {used} strips -> {rgb_all.shape[1]}x{Hp} plate', flush=True)
 
 def char_cfg(job, out):
     cfg = dict(job['char'], key=job['key'], out=os.path.join(out, job['key'] + '_tiles'))
