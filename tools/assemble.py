@@ -97,15 +97,17 @@ for t0n, k in narr:
         caps.append((t0n + T[k]['dur'] * frac - 0.15, txt))
 FONT_M = os.path.join(ROOT, 'render', 'fonts', 'JetBrainsMono-Regular.ttf')
 _capcache = {}
-def caption_layer(txt, n):
+def caption_patch(txt, n):
+    """Small RGBA patch (just the framed caption) + its top-left position; cached per typed length, freed when done."""
     key = (txt, n)
     if key not in _capcache:
-        f = ImageFont.truetype(FONT_M, int(H * 0.034)); im = Image.new('RGBA', (W, H), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
-        x0, y0 = int(W * 0.245), int(H * 0.715); px, py = int(H * 0.012), int(H * 0.008)
-        bw = d.textlength(txt, font=f); asc, desc = f.getmetrics()
-        d.rectangle([x0 - px, y0 - py, x0 + bw + px, y0 + asc + desc + py], fill=(8, 10, 22, 70), outline=(84, 104, 255, 255), width=max(2, H // 400))
-        d.text((x0, y0), txt[:n], font=f, fill=(242, 242, 245, 255))
-        _capcache[key] = np.asarray(im).astype(np.float32) / 255.0
+        f = ImageFont.truetype(FONT_M, int(H * 0.034)); px, py = int(H * 0.012), int(H * 0.008)
+        bw = int(ImageDraw.Draw(Image.new('RGBA', (8, 8))).textlength(txt, font=f)); asc, desc = f.getmetrics()
+        pw, ph = bw + 2 * px + 4, asc + desc + 2 * py + 4
+        im = Image.new('RGBA', (pw, ph), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
+        d.rectangle([0, 0, pw - 1, ph - 1], fill=(8, 10, 22, 70), outline=(84, 104, 255, 255), width=max(2, H // 400))
+        d.text((px + 2, py + 2), txt[:n], font=f, fill=(242, 242, 245, 255))
+        _capcache[key] = (np.asarray(im).astype(np.float32) / 255.0, (int(W * 0.245) - px - 2, int(H * 0.715) - py - 2))
     return _capcache[key]
 if os.environ.get('LIMIT_SEC'): total = min(total, float(os.environ['LIMIT_SEC']))
 print(f'timeline: {total/60:.2f} min, {len(segs)} picture segments, {len(narr)} narration lines')
@@ -123,7 +125,11 @@ readers = {}; overlays = {}
 def rd(cid):
     p = clip_path(cid) if cid else None
     if not p: return None
-    if p not in readers: readers[p] = Reader(p)
+    if p not in readers:
+        while len(readers) >= 6:                      # keep few decoders open: each holds frame pools
+            old_p = next(iter(readers)); readers.pop(old_p).cap.release()
+        readers[p] = Reader(p)
+    else: readers[p] = readers.pop(p)                 # most recently used goes to the back
     return readers[p]
 def seg_frame(s, tt):
     r = rd(s['clip'])
@@ -160,7 +166,6 @@ for fi in range(NF):
         if tr - 0.05 <= tt <= tend:
             rv = clip_path(s['clip'] + '_red') if s.get('clip') else None
             if rv and tt >= tr:                                                          # a truly relit plate exists: cut to it on the glitch
-                if rv not in readers: readers[rv] = Reader(rv)
                 img = seg_frame(dict(s, clip=s['clip'] + '_red'), tt).astype(np.float32)
             else:
                 a = min(1.0, max(0.0, (tt - tr) / 1.0)) * min(1.0, max(0.0, (tend - tt) / 0.6))
@@ -174,8 +179,10 @@ for fi in range(NF):
         if tc <= tt <= tc + 3.6:
             u = tt - tc; n = min(len(txt), int(u / 0.035) + 1)                          # typed on, ~28 characters per second
             a = min(1.0, u / 0.12) * min(1.0, (tc + 3.6 - tt) / 0.35)
-            L_ = caption_layer(txt, n); al = L_[..., 3:4] * a
-            img = img * (1 - al) + L_[..., 2::-1] * 255 * al
+            P_, (x0, y0) = caption_patch(txt, n); al = P_[..., 3:4] * a; ph, pw = P_.shape[:2]
+            reg = img[y0:y0 + ph, x0:x0 + pw]; img[y0:y0 + ph, x0:x0 + pw] = reg * (1 - al) + P_[..., 2::-1] * 255 * al
+        elif tt > tc + 3.6 and any(k[0] == txt for k in _capcache):
+            for k in [k for k in _capcache if k[0] == txt]: del _capcache[k]
     if tt < 1.2: img *= tt / 1.2                                                     # fade up from black
     ff.stdin.write(np.clip(img, 0, 255).astype(np.uint8).tobytes())
     if fi % 900 == 0: print(f'  picture {tt/60:.1f}/{total/60:.1f} min', flush=True)
