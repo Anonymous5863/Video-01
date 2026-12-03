@@ -1,0 +1,19 @@
+name: office-assets
+on:
+  push:
+    branches: [main]
+permissions:
+  contents: write
+jobs:
+  office:
+    if: contains(github.event.head_commit.message, '[office]')
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - shell: bash {0}
+        run: |
+          cd fetch && python3 office.py; mkdir -p /tmp/o && cp -r out/office out/office_tex out/office_hdri /tmp/o/ 2>/dev/null; cd ..
+          find /tmp/o -size +95M -delete; du -sh /tmp/o
+          git config user.name a-bot && git config user.email a@x
+          git checkout -q --orphan office-assets && git rm -rq --cached . && rm -rf office && cp -r /tmp/o office
+          git add office && git commit -qm office && git push -qf origin HEAD:refs/heads/office-assets

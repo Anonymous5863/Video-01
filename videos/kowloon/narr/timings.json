@@ -1,0 +1,704 @@
+{
+ "000": {
+  "shot": "open_black",
+  "text": "In the 1960s, one of the busiest cities in Asia had a hole in it.",
+  "dur": 5.053,
+  "chapter": 0
+ },
+ "001": {
+  "shot": "open_scale",
+  "text": "A patch of land smaller than four football pitches, sitting inside Hong Kong, where nobody could say for sure whose laws applied.",
+  "dur": 8.521,
+  "chapter": 0
+ },
+ "002": {
+  "shot": "t_opium",
+  "text": "Heroin was sold openly in its alleys. The triads didn't hide there. They ran it.",
+  "dur": 5.807,
+  "chapter": 0
+ },
+ "003": {
+  "shot": "open_count",
+  "text": "By the end, thirty-three thousand people lived inside. Stacked fourteen storeys high. Packed so tightly that sunlight never reached the ground.",
+  "dur": 10.157,
+  "chapter": 0
+ },
+ "004": {
+  "shot": "open_dark",
+  "text": "They called it the City of Darkness.",
+  "dur": 2.554,
+  "chapter": 0
+ },
+ "005": {
+  "shot": "open_law",
+  "text": "For almost a hundred years, two empires claimed it, and neither would govern it. The reason comes down to one small building.",
+  "dur": 8.187,
+  "chapter": 0
+ },
+ "006": {
+  "shot": "open_hook",
+  "text": "Today, the city is gone. Every tower, every alley, every room. The only thing still standing is that building.",
+  "dur": 8.609,
+  "chapter": 0
+ },
+ "007": {
+  "shot": "m_1898",
+  "text": "In 1898, China had just lost a war, and Britain wanted more of Hong Kong.",
+  "dur": 6.435,
+  "chapter": 1
+ },
+ "008": {
+  "shot": "f_fort",
+  "text": "So Britain took a ninety-nine-year lease on everything around the colony. More than two hundred islands. Hundreds of villages. But China asked for one exception.",
+  "dur": 11.32,
+  "chapter": 1
+ },
+ "009": {
+  "shot": "f_target",
+  "text": "A small walled fort in Kowloon. Inside were a garrison, a handful of Chinese officials, and their office. The yamen.",
+  "dur": 8.896,
+  "chapter": 1
+ },
+ "010": {
+  "shot": "doc_clause",
+  "text": "The treaty let them stay. One tiny piece of China, left inside British territory.",
+  "dur": 6.621,
+  "chapter": 1
+ },
+ "011": {
+  "shot": "f_troops",
+  "text": "It lasted less than a year. In 1899, rumours spread that Chinese soldiers were gathering inside. British troops marched in, ready for a battle.",
+  "dur": 10.516,
+  "chapter": 1
+ },
+ "012": {
+  "shot": "f_empty",
+  "text": "They found almost no one. The soldiers were gone. The British threw out the officials who were left, and walked away.",
+  "dur": 7.539,
+  "chapter": 1
+ },
+ "013": {
+  "shot": "m_split",
+  "text": "That should have been the end of it. But China never accepted it. The treaty was never changed. And Britain never pushed the question. So the fort just sat there. Claimed by two empires. Governed by neither.",
+  "dur": 14.917,
+  "chapter": 1
+ },
+ "014": {
+  "shot": "w_invasion",
+  "text": "Then Japan invaded. During the Second World War, they tore down the fort's walls and used the stone to extend an airport.",
+  "dur": 8.276,
+  "chapter": 1
+ },
+ "015": {
+  "shot": "w_walls",
+  "text": "The walls disappeared. The legal question didn't.",
+  "dur": 4.072,
+  "chapter": 1
+ },
+ "016": {
+  "shot": "w_refugees",
+  "text": "After the war, hundreds of thousands of people fled China's civil war into Hong Kong. Some of them found a patch of ground that, legally, nobody seemed to own. They built shacks. Then they built on top of the shacks.",
+  "dur": 14.293,
+  "chapter": 1
+ },
+ "017": {
+  "shot": "w_boom",
+  "text": "In 1933, fewer than five hundred people lived there. By 1950, it was seventeen thousand.",
+  "dur": 7.798,
+  "chapter": 1
+ },
+ "018": {
+  "shot": "w_riot",
+  "text": "In 1948, Britain tried to clear them out. The police were met with stones. Days later, across the border in Canton, a mob of thousands burned the British consulate.",
+  "dur": 12.088,
+  "chapter": 1
+ },
+ "019": {
+  "shot": "w_lookaway",
+  "text": "Britain wasn't going to start a diplomatic crisis over a few acres of shacks. So it made a decision that would shape the next forty years. It left the Walled City alone.",
+  "dur": 11.388,
+  "chapter": 1
+ },
+ "020": {
+  "shot": "t_vacuum",
+  "text": "Criminals noticed. If you were wanted in Hong Kong, you could walk a few streets, step into an alley, and disappear into a place the police rarely followed.",
+  "dur": 9.773,
+  "chapter": 2
+ },
+ "021": {
+  "shot": "t_rulers",
+  "text": "The triads moved in. The 14K. The Sun Yee On.",
+  "dur": 5.319,
+  "chapter": 2
+ },
+ "022": {
+  "shot": "t_count",
+  "text": "In 1952, police counted one hundred and fifty-four drug dens inside the walls. One hundred and fifty-four. On less land than four football pitches.",
+  "dur": 11.844,
+  "chapter": 2
+ },
+ "023": {
+  "shot": "t_court",
+  "text": "In 1959, a man accused of murder inside the Walled City argued that Hong Kong had no right to try him. The court ruled that it did. The police could go in.",
+  "dur": 11.524,
+  "chapter": 2
+ },
+ "024": {
+  "shot": "t_tipoff",
+  "text": "They mostly didn't. Every time a raid was planned, the dens already knew.",
+  "dur": 5.289,
+  "chapter": 2
+ },
+ "025": {
+  "shot": "p_boat",
+  "text": "In 1966, someone else walked in. Not a police officer. A twenty-two-year-old music graduate from England.",
+  "dur": 7.718,
+  "chapter": 2
+ },
+ "026": {
+  "shot": "p_ticket",
+  "text": "Her name was Jackie Pullinger. She had bought the cheapest one-way ticket on a boat to Hong Kong. She arrived knowing no one, with one hundred Hong Kong dollars in her pocket.",
+  "dur": 11.06,
+  "chapter": 2
+ },
+ "027": {
+  "shot": "p_inside",
+  "text": "She got a job teaching at a primary school inside the Walled City. Then she opened a youth club. The boys who came were triad members. Many of them were heroin addicts.",
+  "dur": 10.636,
+  "chapter": 2
+ },
+ "028": {
+  "shot": "p_goko",
+  "text": "A stranger, asking questions, in a city run by gangs. It should have ended badly.",
+  "dur": 6.48,
+  "chapter": 2
+ },
+ "029": {
+  "shot": "p_protect",
+  "text": "Instead, the leader of one of the gangs, a man called Goko, sent his own men to stand guard outside her door.",
+  "dur": 7.383,
+  "chapter": 2
+ },
+ "030": {
+  "shot": "p_stay",
+  "text": "She stayed for decades. And she watched what the police couldn't see. Because the police weren't really trying.",
+  "dur": 7.603,
+  "chapter": 2
+ },
+ "031": {
+  "shot": "t_corrupt",
+  "text": "Because by the 1960s, much of the Hong Kong police was being paid by the people it was supposed to arrest. Raids were leaked. Dens closed for an afternoon and reopened that night. Everyone took a cut.",
+  "dur": 13.44,
+  "chapter": 2
+ },
+ "032": {
+  "shot": "t_godber",
+  "text": "Then, in 1973, investigators looked at one of the most senior officers in Kowloon. Chief Superintendent Peter Godber. They found nearly four and a half million Hong Kong dollars, spread across bank accounts in six countries.",
+  "dur": 15.675,
+  "chapter": 2
+ },
+ "033": {
+  "shot": "t_flight",
+  "text": "Before they could charge him, he walked onto a plane and flew to England.",
+  "dur": 4.276,
+  "chapter": 2
+ },
+ "034": {
+  "shot": "t_protest",
+  "text": "Hong Kong was furious. Students marched through the streets with a simple demand. Catch Godber.",
+  "dur": 7.044,
+  "chapter": 2
+ },
+ "035": {
+  "shot": "t_icac",
+  "text": "In 1974, the government created an anti-corruption force that answered only to the Governor. It hunted Godber down in England, brought him back, and put him in prison.",
+  "dur": 10.566,
+  "chapter": 2
+ },
+ "036": {
+  "shot": "l_bigger",
+  "text": "But Godber wasn't the biggest fish. Not even close.",
+  "dur": 3.921,
+  "chapter": 2
+ },
+ "037": {
+  "shot": "l_lok",
+  "text": "Lui Lok had started out shining shoes and pulling rickshaws. He joined the police, rose to detective sergeant, and became one of the so-called Four Great Sergeants who ran the force from the inside.",
+  "dur": 12.422,
+  "chapter": 2
+ },
+ "038": {
+  "shot": "l_500",
+  "text": "Hong Kong gave him a nickname. The five-hundred-million-dollar sergeant.",
+  "dur": 4.705,
+  "chapter": 2
+ },
+ "039": {
+  "shot": "l_flee",
+  "text": "And as the anti-corruption force was being set up, he left. Taiwan first, then Canada. Hong Kong spent decades trying to bring him back.",
+  "dur": 9.918,
+  "chapter": 2
+ },
+ "040": {
+  "shot": "l_never",
+  "text": "It never did. He died in Canada in 2010, at the age of ninety. Never tried. Never jailed.",
+  "dur": 7.927,
+  "chapter": 2
+ },
+ "041": {
+  "shot": "t_raids",
+  "text": "The tip-offs dried up, and the police went in hard. Over three and a half thousand raids on the Walled City. More than two and a half thousand arrests. Nearly eighteen hundred kilos of drugs.",
+  "dur": 13.016,
+  "chapter": 2
+ },
+ "042": {
+  "shot": "t_after",
+  "text": "The triads never fully left. But they had lost control.",
+  "dur": 3.228,
+  "chapter": 2
+ },
+ "043": {
+  "shot": "t_takeover",
+  "text": "And with the criminals pushed back, the city did something nobody had planned. It kept growing.",
+  "dur": 7.52,
+  "chapter": 2
+ },
+ "044": {
+  "shot": "g_up",
+  "text": "There was no room to spread out. So it went up.",
+  "dur": 3.756,
+  "chapter": 3
+ },
+ "045": {
+  "shot": "g_grow",
+  "text": "Around three hundred and fifty buildings. No architects. No permits. No inspections. Built so close together they fused into one solid block of concrete.",
+  "dur": 11.2,
+  "chapter": 3
+ },
+ "046": {
+  "shot": "g_cap",
+  "text": "And every one of them stopped at fourteen storeys.",
+  "dur": 3.462,
+  "chapter": 3
+ },
+ "047": {
+  "shot": "g_jet",
+  "text": "Not because of a building code. Because of the planes. Kai Tak airport was right next door. Any taller, and a jumbo jet coming in to land could hit it.",
+  "dur": 10.132,
+  "chapter": 3
+ },
+ "048": {
+  "shot": "g_jet2",
+  "text": "And these weren't just planes passing overhead.",
+  "dur": 2.669,
+  "chapter": 3
+ },
+ "049": {
+  "shot": "k_turn",
+  "text": "To land at Kai Tak, pilots flew straight at a hillside painted with a giant orange-and-white checkerboard. Then, less than six hundred feet above the city, they threw the plane into a forty-seven-degree turn.",
+  "dur": 12.846,
+  "chapter": 3
+ },
+ "050": {
+  "shot": "k_tv",
+  "text": "Banking a jumbo jet between apartment blocks. So close that passengers could see the televisions in people's living rooms.",
+  "dur": 7.249,
+  "chapter": 3
+ },
+ "051": {
+  "shot": "k_busy",
+  "text": "It was terrifying. It was also the busiest single runway on Earth. Thirty-six landings and take-offs every hour.",
+  "dur": 8.98,
+  "chapter": 3
+ },
+ "052": {
+  "shot": "k_roar",
+  "text": "So every couple of minutes, the Walled City shook. A 747, low enough to read the airline's name.",
+  "dur": 7.504,
+  "chapter": 3
+ },
+ "053": {
+  "shot": "g_alley",
+  "text": "Down below, it was always night. Water dripped from thousands of pipes. Cables hung through the alleys in tangles.",
+  "dur": 8.261,
+  "chapter": 3
+ },
+ "054": {
+  "shot": "w_water",
+  "text": "And that water was its own racket. The government refused to connect the buildings to the mains, because that would have made them legal.",
+  "dur": 7.523,
+  "chapter": 3
+ },
+ "055": {
+  "shot": "w_wells",
+  "text": "So residents pumped murky water up from wells under the city. Or they paid the triads, who tapped the city's mains illegally and sold it back to them.",
+  "dur": 9.748,
+  "chapter": 3
+ },
+ "056": {
+  "shot": "w_pipes",
+  "text": "By 1987, there were just eight public taps. For thirty-three thousand people, and hundreds of factories.",
+  "dur": 7.568,
+  "chapter": 3
+ },
+ "057": {
+  "shot": "w_post",
+  "text": "One postman. Two lifts. And somehow, it worked.",
+  "dur": 3.812,
+  "chapter": 3
+ },
+ "058": {
+  "shot": "g_maze",
+  "text": "You could cross the entire city without touching the ground. Up a stairwell, through a stranger's hallway, across a roof, and down into another building.",
+  "dur": 9.773,
+  "chapter": 3
+ },
+ "059": {
+  "shot": "g_density",
+  "text": "By 1987, it held around forty times as many people per square kilometre as Manhattan.",
+  "dur": 6.356,
+  "chapter": 3
+ },
+ "060": {
+  "shot": "g_roof",
+  "text": "But ask the people who grew up there what they remember, and many of them don't talk about the darkness. They talk about the rooftops. The kites. The neighbours. Many of them say they miss it.",
+  "dur": 11.24,
+  "chapter": 3
+ },
+ "061": {
+  "shot": "e_tease",
+  "text": "But the city only existed because two empires couldn't agree. And that argument was about to end.",
+  "dur": 6.865,
+  "chapter": 3
+ },
+ "062": {
+  "shot": "e_deal",
+  "text": "In 1984, Britain and China agreed that Hong Kong would return to China in 1997. After almost a century, there was nothing left to argue about.",
+  "dur": 11.061,
+  "chapter": 4
+ },
+ "063": {
+  "shot": "e_announce",
+  "text": "In 1987, both governments made the announcement together. The Walled City would be demolished.",
+  "dur": 6.705,
+  "chapter": 4
+ },
+ "064": {
+  "shot": "e_count",
+  "text": "A team went in to count who lived there. They stopped at thirty-three thousand.",
+  "dur": 5.288,
+  "chapter": 4
+ },
+ "065": {
+  "shot": "e_empty",
+  "text": "Every one of them had to go. It took five years, and two point seven billion Hong Kong dollars, to get them out.",
+  "dur": 7.917,
+  "chapter": 4
+ },
+ "066": {
+  "shot": "e_ghost",
+  "text": "For a few months, the most crowded place on Earth stood completely empty.",
+  "dur": 4.989,
+  "chapter": 4
+ },
+ "067": {
+  "shot": "e_myth",
+  "text": "By then it was already a legend. It had appeared in a Jason Bourne novel. Jean-Claude Van Damme had filmed a fight scene there for Bloodsport.",
+  "dur": 8.865,
+  "chapter": 4
+ },
+ "068": {
+  "shot": "e_heist",
+  "text": "In one Hong Kong crime film, a gang of robbers flees into the Walled City, believing no police will ever follow them. In the movie, they're wrong. For years in real life, it was a decent bet.",
+  "dur": 12.377,
+  "chapter": 4
+ },
+ "069": {
+  "shot": "e_jackie",
+  "text": "And before the wrecking crews arrived, someone else got there first. Jackie Chan.",
+  "dur": 5.418,
+  "chapter": 4
+ },
+ "070": {
+  "shot": "e_bang",
+  "text": "He was making a police thriller called Crime Story. For its final scene, the crew took over the deserted Walled City, and blew a building apart on camera.",
+  "dur": 9.573,
+  "chapter": 4
+ },
+ "071": {
+  "shot": "e_wreck",
+  "text": "Then, on the twenty-third of March, 1993, the real demolition began. It took more than a year to bring the city down.",
+  "dur": 8.421,
+  "chapter": 4
+ },
+ "072": {
+  "shot": "e_park",
+  "text": "Today, there's a park where it stood. Ponds. Pavilions. Quiet paths where the alleys used to be.",
+  "dur": 7.176,
+  "chapter": 4
+ },
+ "073": {
+  "shot": "e_yamen",
+  "text": "And in the middle, one old brick building. The yamen. The office that treaty let China keep, back in 1898.",
+  "dur": 8.227,
+  "chapter": 4
+ },
+ "074": {
+  "shot": "e_final",
+  "text": "Every alley, every storey, every one of those thirty-three thousand lives started with the argument over that one building.",
+  "dur": 8.7,
+  "chapter": 4
+ },
+ "075": {
+  "shot": "e_final3",
+  "text": "It was the only thing they kept.",
+  "dur": 2.018,
+  "chapter": 4
+ },
+ "022a": {
+  "shot": "x_report",
+  "text": "That count came from a police report written for the Foreign Office in London, which had started asking questions.",
+  "dur": 6.976,
+  "chapter": 2
+ },
+ "022b": {
+  "shot": "x_vice",
+  "text": "The same report listed seven gambling dens, thirteen dog-meat shops, eleven brothels, and a theatre that put on two striptease shows a day.",
+  "dur": 10.737,
+  "chapter": 2
+ },
+ "022c": {
+  "shot": "x_dog",
+  "text": "Dog meat was illegal in the rest of Hong Kong. Inside the walls, it was on the menu. And most of the customers didn't live there. They walked in from the rest of the city, and walked back out.",
+  "dur": 12.801,
+  "chapter": 2
+ },
+ "030a": {
+  "shot": "x_addicts",
+  "text": "Over the years, thousands of addicts came off heroin in her care. No medication. Just prayer, and a bed in one of her houses.",
+  "dur": 9.614,
+  "chapter": 2
+ },
+ "030b": {
+  "shot": "x_society",
+  "text": "In 1981, that work became the St Stephen's Society. It is still running today.",
+  "dur": 6.819,
+  "chapter": 2
+ },
+ "035a": {
+  "shot": "x_sentence",
+  "text": "In February 1975, he was sentenced to four years.",
+  "dur": 5.121,
+  "chapter": 2
+ },
+ "035b": {
+  "shot": "x_bribe",
+  "text": "Investigators had traced four and a half million dollars. But the charge that put him away was a single bribe. Twenty-five thousand dollars, paid by another officer who wanted a better posting.",
+  "dur": 13.611,
+  "chapter": 2
+ },
+ "042a": {
+  "shot": "x_moved",
+  "text": "The brothels and the drug dens didn't vanish. They moved out, to where the money was.",
+  "dur": 6.088,
+  "chapter": 2
+ },
+ "042b": {
+  "shot": "x_control",
+  "text": "By 1983, the district's police commander could say that crime inside the walls was under control.",
+  "dur": 7.289,
+  "chapter": 2
+ },
+ "053a": {
+  "shot": "x_economy",
+  "text": "And in that darkness, a whole economy ran without a single inspector.",
+  "dur": 5.121,
+  "chapter": 3
+ },
+ "053b": {
+  "shot": "x_doctors",
+  "text": "The government's health officials decided to tolerate the unregistered doctors and dentists practising inside, unless a life was at risk.",
+  "dur": 9.301,
+  "chapter": 3
+ },
+ "053c": {
+  "shot": "x_dentists",
+  "text": "Along Tung Tau Tsuen Road, on the city's outer edge, shop after shop belonged to a dentist.",
+  "dur": 7.054,
+  "chapter": 3
+ },
+ "056a": {
+  "shot": "x_factories",
+  "text": "The food factories clustered around those few taps.",
+  "dur": 3.684,
+  "chapter": 3
+ },
+ "056b": {
+  "shot": "x_hose",
+  "text": "One fish-ball maker ran a hosepipe from the nearest standpipe, along the alleys, and straight into his storage tank.",
+  "dur": 7.786,
+  "chapter": 3
+ },
+ "056c": {
+  "shot": "x_food",
+  "text": "Fish balls. Noodles. Roast meat. Made here, with no health inspector at the door, and sold to restaurants across Hong Kong.",
+  "dur": 9.928,
+  "chapter": 3
+ },
+ "056d": {
+  "shot": "x_rent",
+  "text": "Years later, he said nobody had ever asked him for protection money. The rent was just cheaper.",
+  "dur": 6.819,
+  "chapter": 3
+ },
+ "060a": {
+  "shot": "x_research",
+  "text": "Researchers who later studied residents' own stories reached the same conclusion. Close neighbours. Affordable homes. A better life than the headlines suggested.",
+  "dur": 11.626,
+  "chapter": 3
+ },
+ "064a": {
+  "shot": "x_census",
+  "text": "They sealed off the alleys, and knocked on every single door.",
+  "dur": 4.181,
+  "chapter": 4
+ },
+ "065a": {
+  "shot": "x_forced",
+  "text": "Not everyone went quietly. Some had to be forced out. The last were evicted in July 1992.",
+  "dur": 8.412,
+  "chapter": 4
+ },
+ "065b": {
+  "shot": "x_camp",
+  "text": "A group of them built huts in a garden across the road, and held out for a year, demanding more money. They lost.",
+  "dur": 8.177,
+  "chapter": 4
+ },
+ "071a": {
+  "shot": "x_plaques",
+  "text": "As the last buildings came down, workers found something buried at the site of the old South Gate. Two granite plaques. One read: South Gate. The other: Kowloon Walled City.",
+  "dur": 13.297,
+  "chapter": 4
+ },
+ "072a": {
+  "shot": "x_patten",
+  "text": "It opened in December 1995. The man who opened it was the last British Governor of Hong Kong, Chris Patten.",
+  "dur": 8.412,
+  "chapter": 4
+ },
+ "n02": {
+  "shot": "l_hook",
+  "text": "And the police who were supposed to shut it down were being paid to stay out. One sergeant was said to have made five hundred million dollars.",
+  "dur": 9.066,
+  "chapter": 1
+ },
+ "019r": {
+  "shot": "w_lookaway",
+  "text": "Britain wasn't going to risk a diplomatic crisis over a few acres of shacks. So it simply stopped trying.",
+  "dur": 7.681,
+  "chapter": 2
+ },
+ "n24a": {
+  "shot": "t_shelved",
+  "text": "In 1963, Hong Kong drew up plans to clear the city. Beijing summoned a British diplomat and delivered a formal protest. The plans were shelved.",
+  "dur": 11.861,
+  "chapter": 3
+ },
+ "n24b": {
+  "shot": "t_cannon",
+  "text": "In 1970, officials wanted to remove two old cannon found inside. Communist newspapers objected. The cannon stayed.",
+  "dur": 10.006,
+  "chapter": 3
+ },
+ "n24c": {
+  "shot": "t_memo",
+  "text": "One confidential government memo summed it up in a single sentence. The Walled City in Kowloon is neither walled, nor a city.",
+  "dur": 9.849,
+  "chapter": 3
+ },
+ "028r": {
+  "shot": "p_goko",
+  "text": "A young Englishwoman, alone, asking questions in a city run by heroin gangs.",
+  "dur": 6.584,
+  "chapter": 3
+ },
+ "033r": {
+  "shot": "t_flight",
+  "text": "He was given a week to explain where it came from. He didn't wait. On the eighth of June, he walked into Kai Tak airport, showed a pass that let him skip passport control, and boarded a flight out of Hong Kong.",
+  "dur": 14.003,
+  "chapter": 3
+ },
+ "036r": {
+  "shot": "l_bigger",
+  "text": "Godber had four and a half million. The sergeant the city would call its most corrupt policeman was said to have a hundred times that.",
+  "dur": 9.692,
+  "chapter": 3
+ },
+ "n40": {
+  "shot": "l_film",
+  "text": "In 1991, his story became two blockbuster films, released weeks apart. Andy Lau played him. The real one was in Canada, out of reach.",
+  "dur": 12.017,
+  "chapter": 3
+ },
+ "043r": {
+  "shot": "t_takeover",
+  "text": "But the city itself kept filling up. And there was nowhere left to go but up.",
+  "dur": 5.539,
+  "chapter": 3
+ },
+ "051r": {
+  "shot": "k_busy",
+  "text": "And this was one of the busiest single runways on Earth. Thirty-six landings and take-offs every hour.",
+  "dur": 7.446,
+  "chapter": 4
+ },
+ "n52a": {
+  "shot": "k_storm",
+  "text": "In November 1993, in the middle of a typhoon, a British Airways pilot looked at that approach and refused to land.",
+  "dur": 8.883,
+  "chapter": 4
+ },
+ "n52b": {
+  "shot": "k_harbour",
+  "text": "Minutes later, a brand-new China Airlines 747 tried it anyway. It touched down too late, couldn't stop, and slid off the runway into Victoria Harbour. Everyone on board survived.",
+  "dur": 14.081,
+  "chapter": 4
+ },
+ "n59": {
+  "shot": "g_world",
+  "text": "At that density, every person alive today would fit inside an area the size of Delaware.",
+  "dur": 6.741,
+  "chapter": 4
+ },
+ "n02u": {
+  "shot": "l_hook",
+  "text": "And the police who were supposed to shut it down were being paid to stay out. One sergeant was said to have made five hundred million Hong Kong dollars. Around a hundred million US dollars.",
+  "dur": 12.644,
+  "chapter": 0
+ },
+ "026u": {
+  "shot": "p_ticket",
+  "text": "Her name was Jackie Pullinger. She had bought the cheapest one-way ticket on a boat to Hong Kong. She arrived knowing no one, with one hundred Hong Kong dollars in her pocket. About seventeen US dollars.",
+  "dur": 14.499,
+  "chapter": 2
+ },
+ "032u": {
+  "shot": "t_godber",
+  "text": "Then, in 1973, investigators looked at one of the most senior officers in Kowloon. Chief Superintendent Peter Godber. They found nearly four and a half million Hong Kong dollars. Almost nine hundred thousand US dollars, spread across bank accounts in six countries.",
+  "dur": 19.776,
+  "chapter": 2
+ },
+ "035bu": {
+  "shot": "x_bribe",
+  "text": "Investigators had traced four and a half million dollars. But the charge that put him away was a single bribe. Twenty-five thousand Hong Kong dollars, about five thousand US dollars, paid by another officer who wanted a better posting.",
+  "dur": 16.641,
+  "chapter": 2
+ },
+ "065u": {
+  "shot": "e_empty",
+  "text": "Every one of them had to go. It took five years, and two point seven billion Hong Kong dollars, about three hundred and fifty million US dollars, to get them out.",
+  "dur": 11.939,
+  "chapter": 4
+ }
+}

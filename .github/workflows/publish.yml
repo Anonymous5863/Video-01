@@ -1,0 +1,25 @@
+name: publish
+# Collect a farm run's finished clips (stitch-phase outputs + joined animation slices) and publish them in chunks.
+on:
+  workflow_dispatch:
+    inputs:
+      run_id: {description: 'farm run id', required: true}
+      branch: {description: 'results branch', required: true}
+permissions:
+  contents: write
+  actions: read
+jobs:
+  publish:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - shell: bash {0}
+        env: {GH_TOKEN: '${{ github.token }}'}
+        run: |
+          sudo apt-get update -q > /dev/null 2>&1; sudo apt-get install -y -q ffmpeg > /dev/null 2>&1
+          sudo mkdir -p /mnt/all && sudo chown "$USER" /mnt/all
+          for p in 'anim-out-*' 'github-out-*' 'kaggle-out' 'rescue-out-*'; do gh run download "${{ inputs.run_id }}" -R "${{ github.repository }}" -p "$p" -D /mnt/all/dl || true; done
+          find /mnt/all -name '*.exr' -delete; find /mnt/all -type d -name '*_frames' -prune -exec rm -rf {} +
+          python3 gpu/join_parts.py /mnt/all; find /mnt/all -name '*.mp4' | wc -l; du -sh /mnt/all
+          git config user.name gpu-bot; git config user.email gpu@example.com
+          bash gpu/push_chunks.sh /mnt/all "${{ inputs.branch }}"

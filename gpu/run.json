@@ -1,0 +1,17 @@
+{
+ "jobs": "gpu/jobs/batch11_gh2.json",
+ "kaggle_kernels": 2,
+ "kaggle_accel": "NvidiaTeslaT4",
+ "lightning_machine": "T4",
+ "weights": {
+  "kaggle": 1.0,
+  "github": 1.0,
+  "lightning": 1.0
+ },
+ "branch": "g-batch11-gh2",
+ "github_runners": 38,
+ "roundrobin": false,
+ "kaggle_prefix": "kwc-b11d",
+ "queue": true,
+ "extra_tile_runs": []
+}

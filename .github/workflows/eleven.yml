@@ -1,0 +1,42 @@
+name: elevenlabs-voice
+on:
+  push:
+    branches: [main]
+permissions:
+  contents: write
+concurrency:
+  group: eleven
+  cancel-in-progress: false
+jobs:
+  voice:
+    if: contains(github.event.head_commit.message, '[narrate:') || contains(github.event.head_commit.message, '[audition:') || contains(github.event.head_commit.message, '[retake:') || contains(github.event.head_commit.message, '[voices:') || contains(github.event.head_commit.message, '[pick:') || contains(github.event.head_commit.message, '[qa:') || contains(github.event.head_commit.message, '[recut:')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - name: voice
+        shell: bash {0}
+        env:
+          ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
+          MSG: ${{ github.event.head_commit.message }}
+        run: |
+          [ -n "$ELEVENLABS_API_KEY" ] || { echo "::error::Add the ELEVENLABS_API_KEY repo secret"; exit 1; }
+          pip install -q numpy librosa imageio-ffmpeg faster-whisper num2words
+          TAG=$(echo "$MSG" | grep -o '\[\(narrate\|audition\|retake\|voices\|pick\|qa\|recut\):[^]]*\]' | head -1 | tr -d '[]')
+          MODE=${TAG%%:*}; REST=${TAG#*:}; SLUG=${REST%% *}; IDS=${REST#"$SLUG"}
+          echo "mode=$MODE slug=$SLUG ids=$IDS"; echo "SLUG=$SLUG" >> $GITHUB_ENV
+          # restore earlier takes + cache so nothing is ever paid for twice
+          if git fetch -q origin voice-$SLUG 2>/dev/null; then git checkout -q FETCH_HEAD -- videos/$SLUG/narr 2>/dev/null || true; fi
+          if [ "$MODE" = recut ]; then python3 tools/recut.py videos/$SLUG/narr; MODE=qa; fi
+          if [ "$MODE" != qa ]; then python3 tools/eleven.py $MODE $SLUG $IDS; echo "exit $?" > /tmp/exit; else echo "exit 0" > /tmp/exit; fi; cat /tmp/exit
+          if [ "$MODE" = narrate ] || [ "$MODE" = retake ] || [ "$MODE" = qa ]; then pip install -q faster-whisper num2words imageio-ffmpeg && python3 tools/voice_qa.py $SLUG; fi
+      - name: save takes
+        if: always()
+        shell: bash {0}
+        run: |
+          [ -d videos/$SLUG/narr ] || exit 0
+          cp -r videos/$SLUG/narr /tmp/narr
+          git config user.name voice-bot; git config user.email voice@example.com
+          git checkout -q --orphan voice-$SLUG; git rm -rq --cached .; rm -rf videos; mkdir -p videos/$SLUG; cp -r /tmp/narr videos/$SLUG/narr
+          git add videos && git commit -qm "takes" && git push -f -q origin HEAD:refs/heads/voice-$SLUG
+          grep -q "exit 0" /tmp/exit 2>/dev/null

@@ -1,0 +1,69 @@
+name: assemble
+# Cut the film on a farm machine: clips from results branches (later branches win), narration, score, SFX -> final mp4,
+# QA report, and the video split into <95 MB parts on a branch (git can't hold one big file).
+on:
+  workflow_dispatch:
+    inputs:
+      slug: {description: 'video slug', required: true, default: 'kowloon'}
+      branches: {description: 'clip branches, lowest priority first (comma list)', required: true}
+      preset: {description: 'x264 preset', required: true, default: 'slow'}
+      limit: {description: 'cut only the first N seconds (preview); empty = whole film', required: false, default: ''}
+permissions:
+  contents: write
+jobs:
+  cut:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 340
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.13'}
+      - name: gather
+        shell: bash {0}
+        run: |
+          sudo apt-get update -q > /dev/null 2>&1; sudo apt-get install -y -q ffmpeg > /dev/null 2>&1
+          pip install -q numpy opencv-python-headless pillow
+          R=https://github.com/${{ github.repository }}
+          mkdir -p /tmp/clips
+          IFS=',' read -ra BR <<< "${{ inputs.branches }}"
+          for b in "${BR[@]}"; do
+            rm -rf /tmp/br && git clone -q --depth 1 --single-branch -b "$b" "$R" /tmp/br && \
+              find /tmp/br -name '*.mp4' -exec cp -f {} /tmp/clips/ \; && echo "clips from $b: $(find /tmp/br -name '*.mp4' | wc -l)"
+          done
+          ls /tmp/clips | wc -l
+          git clone -q --depth 1 --single-branch -b voice-${{ inputs.slug }} "$R" /tmp/voice
+          git clone -q --depth 1 --single-branch -b sfx "$R" /tmp/sfx
+          git clone -q --depth 1 --single-branch -b assets "$R" /tmp/assets
+      - name: cut
+        shell: bash {0}
+        run: |
+          FALLBACK=videos/${{ inputs.slug }}/fallback.json LIMIT_SEC=${{ inputs.limit }} PRESET=${{ inputs.preset }} python3 tools/assemble.py ${{ inputs.slug }} /tmp/clips /tmp/voice/videos/${{ inputs.slug }}/narr /tmp/assets/out/music /tmp/sfx/sfx /tmp/final/${{ inputs.slug }}.mp4 2>&1 | tail -60
+          ls -la /tmp/final
+          python3 tools/qa_video.py /tmp/final/${{ inputs.slug }}.mp4 /tmp/final/${{ inputs.slug }}_timeline.json 2>&1 | tail -40 | tee /tmp/final/qa.txt
+      - name: delivery copies (two parts split at the chapter-3 card, each under 500 MB)
+        if: inputs.limit == ''
+        shell: bash {0}
+        run: |
+          cd /tmp/final
+          T=$(python3 -c "import json;t=json.load(open('${{ inputs.slug }}_timeline.json'));s=[x['t0'] for x in t['segs'] if x.get('sting')==3];print(round(s[0]-0.05,2) if s else 0)")
+          D=$(ffprobe -v error -show_entries format=duration -of csv=p=0 ${{ inputs.slug }}.mp4)
+          B1=$(python3 -c "print(int(450e6*8/$T/1000)-200)"); B2=$(python3 -c "print(int(450e6*8/($D-$T)/1000)-200)")
+          echo "split at $T s of $D; bitrates $B1k / $B2k"
+          ffmpeg -v error -y -i ${{ inputs.slug }}.mp4 -t $T -c:v libx264 -preset medium -b:v ${B1}k -maxrate $((B1*12/10))k -bufsize $((B1*2))k -pix_fmt yuv420p -c:a aac -b:a 192k -movflags +faststart deliver_part1.mp4
+          ffmpeg -v error -y -ss $T -i ${{ inputs.slug }}.mp4 -c:v libx264 -preset medium -b:v ${B2}k -maxrate $((B2*12/10))k -bufsize $((B2*2))k -pix_fmt yuv420p -c:a aac -b:a 192k -movflags +faststart deliver_part2.mp4
+          ls -la deliver_part*.mp4
+          for f in deliver_part1 deliver_part2; do split -b 90m -d -a 3 $f.mp4 $f.mp4.part && rm $f.mp4; done
+      - name: publish in parts
+        shell: bash {0}
+        run: |
+          cd /tmp/final && split -b 90m -d -a 3 ${{ inputs.slug }}.mp4 ${{ inputs.slug }}.mp4.part && rm ${{ inputs.slug }}.mp4 && ls -la
+          cd $GITHUB_WORKSPACE && git config user.name cut-bot && git config user.email cut@example.com
+          B="final-${{ inputs.slug }}-${{ github.run_id }}"
+          git checkout -q --orphan "$B" && git rm -rq --cached . && rm -rf final && mkdir -p final
+          git commit -q --allow-empty -m "final cut" && git push -q -f origin HEAD:refs/heads/$B
+          acc=0   # GitHub rejects multi-GB pushes: publish in batches of ~700 MB, delivery parts first
+          for f in $(ls /tmp/final/deliver_* /tmp/final/*.txt /tmp/final/*.json 2>/dev/null) $(ls /tmp/final/${{ inputs.slug }}.mp4.part* 2>/dev/null); do
+            cp "$f" final/ && git add "final/$(basename "$f")"; acc=$((acc + $(stat -c %s "$f")))
+            if [ $acc -gt 700000000 ]; then git commit -qm "final cut (part)" && git push -q origin HEAD:refs/heads/$B && acc=0; fi
+          done
+          git commit -qm "final cut (part)" || true; git push -q origin HEAD:refs/heads/$B && echo "published $B"

@@ -1,0 +1,18 @@
+name: sfx-fetch
+on:
+  push:
+    branches: [main]
+permissions:
+  contents: write
+jobs:
+  sfx:
+    if: contains(github.event.head_commit.message, '[sfx]')
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - shell: bash {0}
+        run: |
+          cd fetch && python3 sfx.py; cp -r out/sfx /tmp/sfx; cd ..
+          git config user.name sfx-bot && git config user.email s@x
+          git checkout -q --orphan sfx && git rm -rq --cached . && rm -rf sfx && cp -r /tmp/sfx sfx
+          git add sfx && git commit -qm sfx && git push -qf origin HEAD:refs/heads/sfx

@@ -1,0 +1,18 @@
+name: mapdata
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  fetch:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - shell: bash {0}
+        run: |
+          pip install -q numpy pillow
+          cp fetch/mapdata.py /tmp/
+          git fetch -q --depth 1 origin assets && git checkout -q -f FETCH_HEAD
+          python3 /tmp/mapdata.py; ls -la out/map
+          find out/map -size +95M -print -delete
+          git config user.name a-bot && git config user.email a@x
+          git add out/map && git commit -qm "map data: Blue/Black Marble, HK terrain + Sentinel-2 cloudless 2016" && git push -q origin HEAD:refs/heads/assets

@@ -1,0 +1,222 @@
+name: gpu-farm
+on:
+  push:
+    branches: [main]
+permissions:
+  contents: write
+  actions: read
+concurrency:
+  group: gpu-farm-${{ github.sha }}
+  cancel-in-progress: false
+jobs:
+  plan:
+    if: contains(github.event.head_commit.message, '[gpu]') || contains(github.event.head_commit.message, '[kaggle]') || contains(github.event.head_commit.message, '[lightning]') || contains(github.event.head_commit.message, '[kcollect]') || contains(github.event.head_commit.message, '[ghcpu]')
+    runs-on: ubuntu-24.04
+    outputs:
+      on: ${{ steps.p.outputs.on }}
+      idx: ${{ steps.m.outputs.idx }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: m
+        run: echo "idx=$(python3 -c "import json;n=json.load(open('gpu/run.json'))['github_runners'];print(json.dumps(list(range(n))))")" >> $GITHUB_OUTPUT
+      - id: p
+        env:
+          MSG: ${{ github.event.head_commit.message }}
+          KU: ${{ secrets.KAGGLE_USERNAME }}
+          KK: ${{ secrets.KAGGLE_KEY }}
+          KT: ${{ secrets.KAGGLE_API_TOKEN }}
+          LK: ${{ secrets.LIGHTNING_API_KEY }}
+        run: |
+          ON=""
+          if [ -n "$KU" ] && { [ -n "$KK" ] || [ -n "$KT" ]; }; then
+            case "$MSG" in *"[gpu]"*|*"[kaggle]"*|*"[kcollect]"*) ON="kaggle";; esac; fi
+          case "$MSG" in *"[gpu]"*|*"[ghcpu]"*) ON="${ON:+$ON,}github";; esac
+          if [ -n "$LK" ]; then
+            case "$MSG" in *"[gpu]"*|*"[lightning]"*) ON="${ON:+$ON,}lightning";; esac; fi
+          echo "services: $ON"; [ -n "$ON" ] || echo "::warning::No GPU service secrets found (KAGGLE_USERNAME+KAGGLE_KEY/KAGGLE_API_TOKEN, LIGHTNING_API_KEY)"
+          echo "on=$ON" >> $GITHUB_OUTPUT
+  kaggle:
+    needs: plan
+    if: contains(needs.plan.outputs.on, 'kaggle')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@v4
+      - name: render on kaggle
+        shell: bash {0}
+        env:
+          KU: ${{ secrets.KAGGLE_USERNAME }}
+          KK: ${{ secrets.KAGGLE_KEY }}
+          KT: ${{ secrets.KAGGLE_API_TOKEN }}
+          MSG: ${{ github.event.head_commit.message }}
+          GH_PUSH_TOKEN: ${{ github.token }}
+        run: |
+          pip install -q kaggle
+          export KAGGLE_USERNAME="$(echo "$KU" | tr -d '[:space:]')"
+          KK="$(echo "$KK" | tr -d '[:space:]')"; KT="$(echo "$KT" | tr -d '[:space:]')"
+          ok() { kaggle kernels list --mine --page-size 1 > /tmp/auth.txt 2>&1; }
+          M=""
+          for TOK in "$KT" "$KK"; do
+            [ -n "$TOK" ] || continue
+            unset KAGGLE_KEY; export KAGGLE_API_TOKEN="$TOK"; if ok; then M="api-token"; break; fi
+            unset KAGGLE_API_TOKEN; export KAGGLE_KEY="$TOK"; if ok; then M="legacy-key"; break; fi
+            unset KAGGLE_KEY; mkdir -p ~/.kaggle; printf '%s' "$TOK" > ~/.kaggle/access_token; chmod 600 ~/.kaggle/access_token
+            if ok; then M="token-file"; break; fi; rm -f ~/.kaggle/access_token
+          done
+          if [ -z "$M" ]; then echo "::error::Kaggle rejected every auth method"; tail -5 /tmp/auth.txt; exit 1; fi
+          echo "kaggle auth OK via $M"
+          WHO=$(kaggle config view 2>/dev/null | grep -i "username" | awk '{print $NF}'); echo "config username: ${WHO:-?} | secret username length ${#KAGGLE_USERNAME}"
+          [ -z "$KAGGLE_USERNAME" ] && [ -n "$WHO" ] && export KAGGLE_USERNAME="$WHO"
+          python3 gpu/split.py gpu/run.json "${{ needs.plan.outputs.on }}" kaggle /tmp/jobs.json
+          N=$(python3 -c "import json;print(json.load(open('gpu/run.json'))['kaggle_kernels'])")
+          A=$(python3 -c "import json;print(json.load(open('gpu/run.json'))['kaggle_accel'])")
+          EXTRA=""; case "$MSG" in *"[kcollect]"*) EXTRA="--collect-only"; CS=$(python3 -c "import json;print(json.load(open('gpu/run.json')).get('collect_slugs',''))"); [ -n "$CS" ] && EXTRA="$EXTRA --slugs $CS";; esac
+          PFX=$(python3 -c "import json;print(json.load(open('gpu/run.json')).get('kaggle_prefix','kwc-render'))")
+          DS=$(python3 -c "import json;print(','.join(json.load(open('gpu/run.json')).get('kaggle_datasets',[])))")
+          python3 gpu/kaggle/launch.py /tmp/jobs.json "$N" /tmp/gout/kaggle --accel "$A" --prefix "$PFX" --datasets "$DS" $EXTRA; echo "launch exit $?"
+          ls -laR /tmp/gout | head -60
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: kaggle-out, path: /tmp/gout, if-no-files-found: ignore}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: kaggle-leftover, path: /tmp/kaggle_leftover.json, if-no-files-found: ignore}
+  lightning:
+    needs: plan
+    if: contains(needs.plan.outputs.on, 'lightning')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@v4
+      - name: render on lightning
+        shell: bash {0}
+        env:
+          LIGHTNING_API_KEY: ${{ secrets.LIGHTNING_API_KEY }}
+          LIGHTNING_USER_ID: ${{ secrets.LIGHTNING_USER_ID }}
+          LIGHTNING_USERNAME: ${{ secrets.LIGHTNING_USERNAME }}
+          LIGHTNING_TEAMSPACE: ${{ secrets.LIGHTNING_TEAMSPACE }}
+        run: |
+          pip install -q lightning-sdk
+          python3 gpu/split.py gpu/run.json "${{ needs.plan.outputs.on }}" lightning /tmp/jobs.json
+          M=$(python3 -c "import json;print(json.load(open('gpu/run.json'))['lightning_machine'])")
+          python3 gpu/lightning/launch.py /tmp/jobs.json /tmp/gout/lightning --machine "$M"; echo "launch exit $?"
+          ls -laR /tmp/gout | head -60
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: lightning-out, path: /tmp/gout, if-no-files-found: ignore}
+  github:
+    needs: plan
+    if: contains(needs.plan.outputs.on, 'github')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 350
+    strategy:
+      fail-fast: false
+      matrix:
+        idx: ${{ fromJSON(needs.plan.outputs.idx) }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.13'}
+      - name: render on github cpu
+        shell: bash {0}
+        run: |
+          python3 gpu/split.py gpu/run.json "${{ needs.plan.outputs.on }}" github /tmp/jobs.json
+          N=$(python3 -c "import json;print(json.load(open('gpu/run.json'))['github_runners'])")
+          python3 -c "import json,sys;sys.exit(0 if json.load(open('/tmp/jobs.json')) else 9)" || { echo "no jobs for the github tier"; exit 0; }
+          sudo apt-get update -q > /dev/null 2>&1; sudo apt-get install -y -q ffmpeg > /dev/null 2>&1 || echo "apt ffmpeg failed; using bundled"
+          pip install -q bpy==5.3.0 numpy opencv-python-headless OpenEXR moderngl pillow imageio-ffmpeg
+          python3 -c "import shutil,imageio_ffmpeg;print('ffmpeg:',shutil.which('ffmpeg') or imageio_ffmpeg.get_ffmpeg_exe())"
+          git clone -q --depth 1 --single-branch -b assets https://github.com/${{ github.repository }} /tmp/assets
+          git config user.name farm-bot; git config user.email farm@example.com
+          Q=""; python3 -c "import json,sys;sys.exit(0 if json.load(open('gpu/run.json')).get('queue',True) else 1)" && Q="${{ github.run_id }}-${{ github.run_attempt }}"
+          KWC_QUEUE="$Q" KWC_PHASE=A KWC_SPLIT=frames ASSETS=/tmp/assets/out python3 gpu/bshot.py /tmp/jobs.json /tmp/gout/github "${{ matrix.idx }}" "$N"; echo "exit $?"
+          rm -rf /tmp/gout/github/*_frames; ls /tmp/gout/github | head -50
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: 'github-out-${{ matrix.idx }}', path: /tmp/gout, if-no-files-found: ignore}
+  animate:
+    needs: [plan, github]
+    if: always() && contains(needs.plan.outputs.on, 'github')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 300
+    strategy:
+      fail-fast: false
+      matrix:
+        idx: ${{ fromJSON(needs.plan.outputs.idx) }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.13'}
+      - uses: actions/download-artifact@v4
+        with: {pattern: 'github-out-*', path: /tmp/tiles, merge-multiple: true}
+      - name: strips from earlier runs (healed plates reuse everything already rendered)
+        shell: bash {0}
+        env: {GH_TOKEN: '${{ github.token }}'}
+        run: |
+          sudo mkdir -p /mnt/prev && sudo chown "$USER" /mnt/prev && mkdir -p /tmp/tiles && ln -sfn /mnt/prev /tmp/tiles/prev
+          for R in $(python3 -c "import json;print(' '.join(map(str,json.load(open('gpu/run.json')).get('extra_tile_runs',[]))))"); do
+            gh run download "$R" -R "${{ github.repository }}" -p 'github-out-*' -D "/mnt/prev/$R" && echo "got strips from run $R" || echo "could not fetch run $R"
+            find "/mnt/prev/$R" -name '*.mp4' -delete                   # only the plate strips are reused
+          done; du -sh /mnt/prev /tmp/tiles; df -h / /mnt | tail -2
+      - name: stitch plates + camera moves + motion graphics
+        shell: bash {0}
+        run: |
+          python3 gpu/split.py gpu/run.json "${{ needs.plan.outputs.on }}" github /tmp/jobs.json
+          N=$(python3 -c "import json;print(json.load(open('gpu/run.json'))['github_runners'])")
+          sudo apt-get update -q > /dev/null 2>&1; sudo apt-get install -y -q ffmpeg > /dev/null 2>&1
+          pip install -q bpy==5.3.0 numpy opencv-python-headless OpenEXR moderngl pillow imageio-ffmpeg
+          ls /tmp/tiles | wc -l
+          git clone -q --depth 1 --single-branch -b assets https://github.com/${{ github.repository }} /tmp/assets   # self-healing may need to render rows
+          KWC_PHASE=B KWC_TILES=/tmp/tiles ASSETS=/tmp/assets/out python3 gpu/bshot.py /tmp/jobs.json /tmp/gout/anim "${{ matrix.idx }}" "$N"; echo "exit $?"
+          rm -rf /tmp/gout/anim/*_frames /tmp/gout/anim/*_plate.exr; ls /tmp/gout/anim | head -40
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: 'anim-out-${{ matrix.idx }}', path: /tmp/gout, if-no-files-found: ignore}
+  kfall:
+    # guarantee: anything Kaggle could not start (queue, quota, slot cap) or failed renders here, frame-split over 20 machines
+    needs: [plan, kaggle]
+    if: always() && contains(needs.plan.outputs.on, 'kaggle')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 350
+    strategy:
+      fail-fast: false
+      matrix:
+        idx: [0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.13'}
+      - uses: actions/download-artifact@v4
+        continue-on-error: true
+        with: {name: kaggle-leftover, path: /tmp/kl}
+      - name: render what Kaggle could not
+        shell: bash {0}
+        run: |
+          python3 -c "import json,sys;sys.exit(0 if json.load(open('/tmp/kl/kaggle_leftover.json')) else 9)" 2>/dev/null || { echo "Kaggle rendered everything"; exit 0; }
+          sudo apt-get update -q > /dev/null 2>&1; sudo apt-get install -y -q ffmpeg > /dev/null 2>&1
+          pip install -q bpy==5.3.0 numpy opencv-python-headless OpenEXR moderngl pillow imageio-ffmpeg
+          git clone -q --depth 1 --single-branch -b assets https://github.com/${{ github.repository }} /tmp/assets
+          KWC_SPLIT=frames ASSETS=/tmp/assets/out python3 gpu/bshot.py /tmp/kl/kaggle_leftover.json /tmp/gout/kfall "${{ matrix.idx }}" 20; echo "exit $?"
+          rm -rf /tmp/gout/kfall/*_frames; ls /tmp/gout/kfall | head -40
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: 'kfall-out-${{ matrix.idx }}', path: /tmp/gout, if-no-files-found: ignore}
+  publish:
+    needs: [plan, kaggle, lightning, github, animate, kfall]
+    if: always() && needs.plan.outputs.on != ''
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: {path: /tmp/all, merge-multiple: true}
+      - name: drop plate strips (only finished clips are published)
+        run: find /tmp/all -name '*_tile_*.exr' -delete; find /tmp/all -name '*.exr' -size +90M -delete; du -sh /tmp/all
+      - shell: bash {0}
+        run: |
+          B=$(python3 -c "import json;print(json.load(open('gpu/run.json'))['branch'])")-${{ github.run_id }}
+          [ -d /tmp/all ] || { echo "nothing to publish"; exit 0; }
+          sudo apt-get update -q > /dev/null 2>&1; sudo apt-get install -y -q ffmpeg > /dev/null 2>&1; python3 gpu/join_parts.py /tmp/all
+          find /tmp/all -size +95M -print -delete
+          git config user.name gpu-bot; git config user.email gpu@example.com
+          (cd gpu && python3 -c "import tilequeue as Q;print('released', Q.cleanup('${{ github.run_id }}-${{ github.run_attempt }}'), 'queue claims')") || true
+          bash gpu/push_chunks.sh /tmp/all "$B"

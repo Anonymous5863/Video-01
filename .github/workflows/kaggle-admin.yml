@@ -1,0 +1,29 @@
+name: kaggle-admin
+on:
+  workflow_dispatch:
+    inputs:
+      cmd: {description: 'status | delete', default: 'status'}
+      slugs: {description: 'kernel names to delete (space separated)', default: ''}
+permissions:
+  contents: read
+jobs:
+  admin:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - shell: bash {0}
+        env:
+          KU: ${{ secrets.KAGGLE_USERNAME }}
+          KK: ${{ secrets.KAGGLE_KEY }}
+          KT: ${{ secrets.KAGGLE_API_TOKEN }}
+        run: |
+          pip install -q kaggle
+          export KAGGLE_USERNAME="$(echo "$KU" | tr -d '[:space:]')"
+          KK="$(echo "$KK" | tr -d '[:space:]')"; KT="$(echo "$KT" | tr -d '[:space:]')"
+          for TOK in "$KT" "$KK"; do [ -n "$TOK" ] || continue
+            export KAGGLE_API_TOKEN="$TOK"; kaggle kernels list --mine --page-size 1 >/dev/null 2>&1 && break
+            unset KAGGLE_API_TOKEN; export KAGGLE_KEY="$TOK"; kaggle kernels list --mine --page-size 1 >/dev/null 2>&1 && break; unset KAGGLE_KEY; done
+          if [ "${{ inputs.cmd }}" = delete ]; then for n in ${{ inputs.slugs }}; do echo "deleting $KAGGLE_USERNAME/$n"; yes | kaggle kernels delete "$KAGGLE_USERNAME/$n" -y 2>&1 || yes | kaggle kernels delete "$KAGGLE_USERNAME/$n" 2>&1; done; fi
+          kaggle kernels list --mine --page-size 40 --sort-by dateRun 2>&1 | head -45
+          for s in $(kaggle kernels list --mine --page-size 40 --csv 2>/dev/null | tail -n +2 | cut -d, -f1); do
+            echo "== $s: $(kaggle kernels status $s 2>&1 | tail -1)"; done
