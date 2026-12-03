@@ -1,0 +1,26 @@
+[
+ {
+  "key": "g_cap",
+  "mode": "plate",
+  "frames": 234,
+  "frame_s": 3.32,
+  "max_hole_pct": 11.698,
+  "total_s": 813.3,
+  "device": "CPU"
+ },
+ {
+  "key": "g_maze2",
+  "mode": "plate",
+  "frames": 228,
+  "frame_s": 3.44,
+  "max_hole_pct": 9.116,
+  "total_s": 824.1,
+  "device": "CPU"
+ },
+ {
+  "key": "mg_card_icac",
+  "mode": "mg",
+  "frames": 240,
+  "total_s": 102.6
+ }
+]

@@ -1,0 +1,17 @@
+[
+ {
+  "key": "t_corrupt2",
+  "mode": "plate",
+  "frames": 282,
+  "frame_s": 5.41,
+  "max_hole_pct": 0.914,
+  "total_s": 1575.6,
+  "device": "CPU"
+ },
+ {
+  "key": "mg_k_answer",
+  "mode": "mg",
+  "frames": 312,
+  "total_s": 142.6
+ }
+]

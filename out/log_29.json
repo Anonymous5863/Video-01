@@ -1,0 +1,17 @@
+[
+ {
+  "key": "t_protest",
+  "mode": "plate",
+  "frames": 324,
+  "frame_s": 3.44,
+  "max_hole_pct": 5.434,
+  "total_s": 1162.0,
+  "device": "CPU"
+ },
+ {
+  "key": "mg_m_1941",
+  "mode": "mg",
+  "frames": 360,
+  "total_s": 224.2
+ }
+]

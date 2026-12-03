@@ -1,0 +1,20 @@
+[
+ {
+  "key": "t_maze",
+  "mode": "plate",
+  "frames": 189,
+  "frame_s": 1.88,
+  "max_hole_pct": 0.0,
+  "total_s": 383.5,
+  "device": "CPU"
+ },
+ {
+  "key": "e_heist2",
+  "mode": "plate",
+  "frames": 267,
+  "frame_s": 1.33,
+  "max_hole_pct": 0.0,
+  "total_s": 389.8,
+  "device": "CPU"
+ }
+]

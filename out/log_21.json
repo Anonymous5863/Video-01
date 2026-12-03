@@ -1,0 +1,20 @@
+[
+ {
+  "key": "t_opium",
+  "mode": "plate",
+  "frames": 288,
+  "frame_s": 1.87,
+  "max_hole_pct": 0.0,
+  "total_s": 579.4,
+  "device": "CPU"
+ },
+ {
+  "key": "e_heist",
+  "mode": "plate",
+  "frames": 267,
+  "frame_s": 1.35,
+  "max_hole_pct": 0.0,
+  "total_s": 396.7,
+  "device": "CPU"
+ }
+]

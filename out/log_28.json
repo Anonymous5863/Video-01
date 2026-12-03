@@ -1,0 +1,17 @@
+[
+ {
+  "key": "t_godber",
+  "mode": "plate",
+  "frames": 315,
+  "frame_s": 4.77,
+  "max_hole_pct": 1.184,
+  "total_s": 1550.5,
+  "device": "CPU"
+ },
+ {
+  "key": "mg_m_1898",
+  "mode": "mg",
+  "frames": 249,
+  "total_s": 208.6
+ }
+]
