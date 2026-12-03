@@ -136,6 +136,14 @@ def apply_dof(ob, job):
     ob.data.dof.use_dof = True; ob.data.dof.aperture_fstop = d['fstop']; ob.data.dof.focus_distance = d['focus']; ob.data.dof.aperture_blades = 7
 
 
+def clean_state():
+    """Undo anything a previous tile may have left on this machine's cached scene (layer-split cut-outs, transparency)."""
+    for o in bpy.data.objects:
+        if getattr(o, 'is_holdout', False): o.is_holdout = False
+    try: bpy.context.scene.render.film_transparent = False
+    except Exception: pass
+
+
 def set_cam(ob, eye, tgt, fov):
     E = mathutils.Vector((eye[0], -eye[2], eye[1])); T = mathutils.Vector((tgt[0], -tgt[2], tgt[1]))
     ob.location = E; ob.rotation_mode = 'QUATERNION'
@@ -163,6 +171,7 @@ def render_plate_job(job, out, dev, part=None):
     import plate2d, cv2
     t0 = time.time(); sc = bpy.context.scene
     if os.environ.get('KWC_PHASE') != 'B': build_world(job)
+    clean_state()
     W, H = job.get('res', [1920, 1080]); fps = job.get('fps', 30); n = max(1, int(round(job.get('dur', 4.0) * fps)))
     ps = job.get('plate_scale', 2.0); ov = job.get('overscan', 1.25)
     e0, t0c, f0 = cam_at(job, job.get('plate_at', 0.5))         # mid-move camera by default: smallest parallax error both ways
@@ -314,7 +323,7 @@ def missing_rows(key, Hp):
 
 
 def render_rows(job, r0, r1, Hp, out, dev, e0, t0c, f0, W, H, ps, ov, pad=32):
-    sc = bpy.context.scene; r0p, r1p = max(0, r0 - pad), min(Hp, r1 + pad)
+    clean_state(); sc = bpy.context.scene; r0p, r1p = max(0, r0 - pad), min(Hp, r1 + pad)
     ob = B.camera(e0, t0c, f0, res=(int(W * ps), int(H * ps)), overscan=ov); ob.data.clip_start = job.get('near', 0.05); apply_dof(ob, job)
     sc.render.use_motion_blur = False; sc.view_layers[0].use_pass_z = True
     sc.cycles.samples = job.get('samples', 512); sc.cycles.use_adaptive_sampling = True; sc.cycles.adaptive_threshold = job.get('noise', 0.01); sc.cycles.seed = 3
@@ -393,7 +402,7 @@ def render_job(job, out, dev, part=None):
     if job.get('mode') == 'char': return render_char_job(job, out, dev)
     if job.get('mode') == 'plate': return render_plate_job(job, out, dev, part)
     t0 = time.time(); build_world(job); tb = time.time() - t0
-    sc = bpy.context.scene
+    sc = bpy.context.scene; clean_state()
     W, H = job.get('res', [1920, 1080]); fps = job.get('fps', 30)
     n = max(1, int(round(job.get('dur', 4.0) * fps)))
     ob = B.camera((0, 10, 10), (0, 0, 0), 40, res=(W, H))
@@ -406,6 +415,8 @@ def render_job(job, out, dev, part=None):
         ob.data.keyframe_insert('lens', frame=i + 1)
     sc.frame_start, sc.frame_end = 1, n; sc.render.fps = fps
     plane_objs = []
+    for o in [o for o in bpy.data.objects if o.parent is None and o.name.startswith('plane')]:   # aircraft from an earlier tile
+        for c in list(o.children_recursive) + [o]: bpy.data.objects.remove(c, do_unlink=True)
     if job.get('planes'):
         import scenes
         for k, pl in enumerate(job['planes']):
