@@ -21,12 +21,11 @@ jobs:
           ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
         run: |
           git fetch -q origin outbid-voice 2>/dev/null && git checkout -q FETCH_HEAD -- outbid 2>/dev/null || true
-          pip install -q faster-whisper
           python3 tools/outbid_voice.py
       - name: save
         if: always()
         run: |
-          [ -d outbid/voice ] || exit 0
+          [ -d outbid ] || exit 0
           cp -r outbid /tmp/outbid
           git config user.name voice-bot; git config user.email voice@example.com
           git checkout -q --orphan outbid-voice; git rm -rq --cached .; rm -rf outbid; cp -r /tmp/outbid outbid
