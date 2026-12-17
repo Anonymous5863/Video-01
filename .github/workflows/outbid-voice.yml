@@ -1,0 +1,33 @@
+name: outbid-voice
+# The Judge's announcer lines for Outbid. Runs only on a commit whose message contains [outbid-voice].
+# Takes are pushed to the outbid-voice branch; the key never leaves GitHub's secrets.
+on:
+  push:
+    branches: [main]
+permissions:
+  contents: write
+concurrency:
+  group: outbid-voice
+  cancel-in-progress: false
+jobs:
+  voice:
+    if: contains(github.event.head_commit.message, '[outbid-voice]')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: lines
+        env:
+          ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
+        run: |
+          git fetch -q origin outbid-voice 2>/dev/null && git checkout -q FETCH_HEAD -- outbid 2>/dev/null || true
+          pip install -q faster-whisper
+          python3 tools/outbid_voice.py
+      - name: save
+        if: always()
+        run: |
+          [ -d outbid/voice ] || exit 0
+          cp -r outbid /tmp/outbid
+          git config user.name voice-bot; git config user.email voice@example.com
+          git checkout -q --orphan outbid-voice; git rm -rq --cached .; rm -rf outbid; cp -r /tmp/outbid outbid
+          git add outbid && git commit -qm "Outbid announcer takes" && git push -f -q origin HEAD:refs/heads/outbid-voice
