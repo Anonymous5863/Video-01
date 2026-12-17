@@ -28,5 +28,5 @@ jobs:
           [ -d outbid ] || exit 0
           cp -r outbid /tmp/outbid
           git config user.name voice-bot; git config user.email voice@example.com
-          git checkout -q --orphan outbid-voice; git rm -rq --cached .; rm -rf outbid; cp -r /tmp/outbid outbid
+          git checkout -qf --orphan outbid-voice; git rm -rqf --cached . >/dev/null; rm -rf outbid; cp -r /tmp/outbid outbid
           git add outbid && git commit -qm "Outbid announcer takes" && git push -f -q origin HEAD:refs/heads/outbid-voice

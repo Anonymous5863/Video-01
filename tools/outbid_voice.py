@@ -14,10 +14,9 @@ LINES = {
     'split':  'And the winner, by split decision...',
     'maj':    'And the winner, by majority decision...',
     'draw':   'This one is scored... a draw.',
-    'nodec':  'No decision. It\u2019s a draw.',
 }
 VOICES = {'brian': 'nPczCjzI2devNBz1zQrb', 'adam': 'pNInz6obpgDQGcFmaJgB', 'bill': 'pqHfZKP75CvOlQylNhV4',
-          'alice': 'Xb7hH8MSUJpSbSDYk0k2', 'jessica': 'cgSgspJ2msm6clMCkdW5', 'matilda': 'XrExE9yKIg1WjnnlVkGX'}
+          'alice': 'Xb7hH8MSUJpSbSDYk0k2', 'laura': 'FGY2WhTYpPnrIDTdsKH5', 'matilda': 'XrExE9yKIg1WjnnlVkGX'}
 # sound effects: three takes each, the game picks by measurement
 SFX = {'bell': ('A single boxing ring bell strike, clean bright brass bell, one hit ringing out, arena', 2.5),
        'crowd': ('Arena crowd erupting in a short cheer that swells and fades, warm, distant, no music', 3.0)}
