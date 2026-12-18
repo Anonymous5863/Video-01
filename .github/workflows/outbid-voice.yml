@@ -11,9 +11,9 @@ concurrency:
   cancel-in-progress: false
 jobs:
   voice:
-    if: contains(github.event.head_commit.message, '[outbid-voice]')
+    if: contains(github.event.head_commit.message, '[outbid-voice]') || contains(github.event.head_commit.message, '[outbid-sound]')
     runs-on: ubuntu-24.04
-    timeout-minutes: 20
+    timeout-minutes: 40
     steps:
       - uses: actions/checkout@v4
       - name: lines
@@ -21,7 +21,7 @@ jobs:
           ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
         run: |
           git fetch -q origin outbid-voice 2>/dev/null && git checkout -q FETCH_HEAD -- outbid 2>/dev/null || true
-          python3 tools/outbid_voice.py
+          if ${{ contains(github.event.head_commit.message, '[outbid-sound]') }}; then python3 tools/outbid_sound.py; else python3 tools/outbid_voice.py; fi
       - name: save
         if: always()
         run: |
@@ -29,4 +29,4 @@ jobs:
           cp -r outbid /tmp/outbid
           git config user.name voice-bot; git config user.email voice@example.com
           git checkout -qf --orphan outbid-voice; git rm -rqf --cached . >/dev/null; rm -rf outbid; cp -r /tmp/outbid outbid
-          git add outbid && git commit -qm "Outbid announcer takes" && git push -f -q origin HEAD:refs/heads/outbid-voice
+          git add outbid && git commit -qm "Outbid announcer and sound takes" && git push -f -q origin HEAD:refs/heads/outbid-voice
