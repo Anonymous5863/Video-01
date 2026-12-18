@@ -23,7 +23,7 @@ SFX = {
     'ooh':    ('A boxing arena crowd reacting together with a tense rising "ooh", short, no music, no announcer', 1.6),
     'glint':  ('A delicate shimmering sparkle, a single soft magical glint, short, high and clean', 1.0),
 }
-TAIL = 'Instrumental only. Film score, recorded orchestra, Hans Zimmer style. Starts immediately, ends cleanly, no fade-in.'
+TAIL = 'Instrumental only. Modern film score, recorded orchestra, big low brass and strings. Starts immediately, ends cleanly, no fade-in.'
 MUSIC = {
     'bed':  ('Tense underscore in D minor: low staccato strings in a steady pulse, a soft ticking, a low taiko heartbeat, '
              'suspense held level the whole time, no melody, no build, no ending. ' + TAIL.replace(', ends cleanly', ''), 8000),
