@@ -51,9 +51,10 @@ def credits():
 
 
 def make(path, fn):
-    if os.path.exists(path): return 0
+    if os.path.exists(path) and os.path.getsize(path) > 1000: return 0
     try:
-        open(path, 'wb').write(fn()); print('made', path, flush=True); return 1
+        data = fn()
+        open(path, 'wb').write(data); print('made', path, flush=True); return 1
     except urllib.error.HTTPError as e:
         print('failed', path, e.code, e.read()[:400], flush=True); return 0
 
