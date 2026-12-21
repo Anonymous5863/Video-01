@@ -1,0 +1,83 @@
+{
+ "before": {
+  "tier": "starter",
+  "character_count": 11024,
+  "character_limit": 39854,
+  "next_character_count_reset_unix": 1798898978
+ },
+ "sfx": {
+  "deal": [
+   "A single playing card dealt onto a felt card table: a crisp paper flick and a soft landing, close-up, dry studio recording, no room, no music",
+   0.7
+  ],
+  "flip": [
+   "A single stiff playing card flipped face up and snapped down onto a felt table, crisp, close-up, dry studio recording, no room, no music",
+   0.6
+  ],
+  "chip": [
+   "One clay poker chip set down on a felt table, a single soft click, quiet, close-up, dry studio recording, no room, no music",
+   0.5
+  ],
+  "gavel": [
+   "An auctioneer's wooden gavel striking a sound block once, a solid tight knock, close-up, dry studio recording, no room, no music",
+   0.8
+  ],
+  "pass": [
+   "A soft quick airy swish, like a hand waving something away, subtle, close-up, dry studio recording, no room, no music",
+   0.5
+  ],
+  "tap": [
+   "A tiny soft wooden tap, a subtle interface click, very short, close-up, dry studio recording, no room, no music",
+   0.5
+  ],
+  "tick": [
+   "A single crisp mechanical stopwatch tick, close-up, dry studio recording, no room, no music",
+   0.5
+  ],
+  "card": [
+   "A judge's scorecard, a stiff card, slapped face up onto a wooden table, crisp and decisive, close-up, dry studio recording, no room, no music",
+   0.6
+  ],
+  "impact": [
+   "A deep cinematic impact: one heavy low boom with sub bass and a short dark tail, film trailer hit",
+   2.0
+  ],
+  "cheer": [
+   "A boxing arena crowd erupting into a big cheer and applause, then settling, no music, no announcer",
+   4.0
+  ],
+  "ooh": [
+   "A boxing arena crowd reacting together with a tense rising \"ooh\", short, no music, no announcer",
+   1.6
+  ],
+  "glint": [
+   "A delicate shimmering sparkle, a single soft magical glint, short, high and clean",
+   1.0
+  ]
+ },
+ "music": {
+  "bed": [
+   "Tense underscore in D minor: low staccato strings in a steady pulse, a soft ticking, a low taiko heartbeat, suspense held level the whole time, no melody, no build, no ending. Instrumental only. Modern film score, recorded orchestra, big low brass and strings. Starts immediately, no fade-in.",
+   8000
+  ],
+  "win": [
+   "A short triumphant sting in D major: strings and French horns rise in one breath into a single big sustained major chord that rings out. Instrumental only. Modern film score, recorded orchestra, big low brass and strings. Starts immediately, ends cleanly, no fade-in.",
+   5000
+  ],
+  "lose": [
+   "A short gentle sting in D minor: soft low strings and a solo cello sigh down to a quiet minor chord. Instrumental only. Modern film score, recorded orchestra, big low brass and strings. Starts immediately, ends cleanly, no fade-in.",
+   4000
+  ],
+  "draw": [
+   "A short sting: strings swell to an unresolved suspended chord and hang there, neither happy nor sad. Instrumental only. Modern film score, recorded orchestra, big low brass and strings. Starts immediately, ends cleanly, no fade-in.",
+   4000
+  ]
+ },
+ "after": {
+  "tier": "starter",
+  "character_count": 11024,
+  "character_limit": 39854,
+  "next_character_count_reset_unix": 1798898978
+ },
+ "made": 12
+}
