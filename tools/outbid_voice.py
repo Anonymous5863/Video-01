@@ -10,6 +10,9 @@ KEY = os.environ.get('ELEVENLABS_API_KEY', '').strip()
 OUT = 'outbid/voice'
 LINES = {
     'cards':  'We go to the scorecards.',
+    'seen':   'The judges have seen enough.',
+    'six':    'Six judges. One decision.',
+    'hear':   "Let's hear from the judges.",
     'unan':   'And the winner, by unanimous decision...',
     'split':  'And the winner, by split decision...',
     'maj':    'And the winner, by majority decision...',
