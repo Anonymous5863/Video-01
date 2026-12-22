@@ -1,0 +1,33 @@
+name: emote-sound
+# Sound effects for the Outbid emotes. Runs only on the emote-sounds branch. The key never leaves GitHub's secrets.
+on:
+  push:
+    branches: [emote-sounds]
+permissions:
+  contents: write
+concurrency:
+  group: emote-sound
+  cancel-in-progress: false
+jobs:
+  sound:
+    if: contains(github.event.head_commit.message, '[emote-sound]')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - name: takes
+        env:
+          ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
+        run: |
+          git fetch -q origin emote-sounds-out 2>/dev/null && git checkout -q FETCH_HEAD -- emote_sfx 2>/dev/null || true
+          mkdir -p emote_sfx; set -o pipefail; python3 tools/emote_sound.py 2>&1 | tee emote_sfx/run.txt
+      - name: judge
+        continue-on-error: true
+        run: |
+          pip install -q torch --index-url https://download.pytorch.org/whl/cpu && pip install -q transformers librosa && python3 tools/emote_judge.py 2>&1 | tail -5 | tee -a emote_sfx/run.txt
+      - name: save
+        if: always()
+        run: |
+          cp -r emote_sfx /tmp/e; git config user.name voice-bot; git config user.email voice@example.com
+          git checkout -qf --orphan emote-sounds-out; git rm -rqf --cached . >/dev/null; rm -rf emote_sfx; cp -r /tmp/e emote_sfx
+          git add emote_sfx && git commit -qm "Emote sound takes" && git push -f -q origin HEAD:refs/heads/emote-sounds-out
