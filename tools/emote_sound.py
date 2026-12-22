@@ -7,6 +7,18 @@ V = 'voiced by one small cocky cartoon villain with a low raspy gravelly throat'
 DRY = 'close-up, dry, punchy mobile game sound, no music, no reverb, no background noise'
 # id: (prompt, seconds, takes)
 S = {
+ 'sobb':  (f'A grown man crying like a baby, comically over the top: a high wobbly wail "waaah-hah-hah-haaah" breaking into wet hiccuping sobs, cartoon character, sad and pathetic, not laughing, {DRY}', 2.0, 8),
+ 'yawnb': (f'A person doing one very big sleepy yawn: a slow deep breath in, a wide open "haaaaaAAAAaahhh" sliding down, ending in a soft little sigh, clean smooth voice, funny cartoon character, {DRY}', 2.4, 8),
+ 'groanb':(f'A fed-up person letting out one long flat disappointed "ughhhhh" that sinks lower and lower, clean voice, funny cartoon character, {DRY}', 1.6, 6),
+ 'popb':  ('A finger popped out of a mouth: one loud round hollow "pop", close microphone, dry, no music', 1.0, 5),
+ 'slapb': ('One loud sharp slap of a bare palm against skin, close microphone, very crisp and meaty, single hit, dry, no music', 1.0, 6),
+ 'steam': ('A loud burst of hot steam blasting from a train whistle valve, strong and sharp, fading quickly, close, no whistle tone, no music', 1.4, 5),
+ 'boom':  ('One tight deep punchy kick of sub bass, a single short cinematic hit with a hard attack, no tail, no music', 1.0, 5),
+ 'horns': ('A short triumphant two-note medieval brass fanfare "ba-DAAH", bold trumpets and low horns with one snare hit, cocky, cartoon game victory, ends clean', 1.4, 6),
+ 'kissb': (f'One very loud long juicy cartoon smooch: lips squeezed tight with a rising squeaky suction, then a big wet popping smack, {DRY}', 1.2, 6),
+ 'riffle':('A magician sprays a whole deck of cards from one hand to the other: one loud fast crisp riffle burst, close microphone, dry, no music', 1.0, 5),
+ 'tickb': ('A loud grandfather clock ticking slowly, three clear wooden tick-tocks, close microphone, dry, no music', 1.6, 4),
+ 'chimeb':('One warm magical love chime, a soft quick rising sparkle of three notes, cute, short, ends clean', 1.0, 4),
  'laugh':  (f'A mean mocking laugh, {V}: three short tight punches "heh, heh, heh" and then one big loud open-mouthed "HAAAW", {DRY}', 1.5, 9),
  'chuckle':(f'One very short smug nasal chuckle, a single "hmph-heh", {V}, {DRY}', 0.8, 5),
  'gavel':  ('One massive wooden gavel slam on a hardwood block: a tight hard crack with a deep short sub thump under it, one single hit, dry, no ring, no reverb, no music', 1.0, 6),
