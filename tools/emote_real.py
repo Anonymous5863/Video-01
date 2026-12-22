@@ -16,6 +16,9 @@ LINE = {
 }
 R = 'realistic foley recording, natural, close microphone, no music'
 FX = {
+ 'mwah':     ('A woman blowing a kiss: a playful, clear "mwah!", real human voice and lips, close microphone, no music', 1.0, 6),
+ 'smack2':   ('Kissing sound: one loud long lip smack on a cheek, sound library recording, no music', 0.9, 6),
+ 'peck':     ('Single quick kiss, soft lips smacking apart with a clear squeaky smack, sound library recording, no music', 0.7, 6),
  'laughman': ('Sound library recording of a real man with a deep voice laughing hard at someone, genuine loud belly laugh, close microphone, no music', 2.8, 8),
  'laughguys':('Sound library recording of a group of guys in a room bursting out laughing at their friend, genuine loud laughter, no music', 2.8, 7),
  'baby':     ('Sound library recording of a real baby crying loudly, full wailing cry, close microphone, no music', 2.2, 7),
