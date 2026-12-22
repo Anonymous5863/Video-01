@@ -16,6 +16,18 @@ LINE = {
 }
 R = 'realistic foley recording, natural, close microphone, no music'
 FX = {
+ 'laughman': ('Sound library recording of a real man with a deep voice laughing hard at someone, genuine loud belly laugh, close microphone, no music', 2.8, 8),
+ 'laughguys':('Sound library recording of a group of guys in a room bursting out laughing at their friend, genuine loud laughter, no music', 2.8, 7),
+ 'baby':     ('Sound library recording of a real baby crying loudly, full wailing cry, close microphone, no music', 2.2, 7),
+ 'kettle':   ('Sound library recording of a real stovetop kettle coming to the boil, the whistle rises fast in pitch and volume into a loud piercing shriek, no music', 1.6, 6),
+ 'subhit':   ('One huge deep bass boom impact, very low sub drop with a dark reverberant tail, clean and powerful, single hit, no music', 2.0, 6),
+ 'gasps':    ('Sound library recording of a live audience gasping loudly in shock all together, then silence, no music', 1.6, 6),
+ 'clap':     ('Sound library recording of one man clapping very slowly and sarcastically in a quiet empty hall, separate loud single claps, no music', 3.0, 5),
+ 'aww':      ('Sound library recording of a live audience groaning together in disappointment, a falling "ohhh", no music', 2.0, 6),
+ 'oooh':     ('Sound library recording of a rowdy group of young guys reacting to a brutal roast with one loud long "OOOOOOH!", no music', 2.2, 8),
+ 'gavelc':   ('Sound library recording of a judge banging a wooden gavel once in a courtroom, loud solid bang with natural room echo, no music', 1.8, 6),
+ 'smooch':   ('Sound library recording of a woman giving one loud wet kiss, lips smacking, very close microphone, no music', 1.0, 8),
+ 'violin':   ('Solo violin playing one short slow heartbreaking sad phrase, real recording, close', 2.4, 4),
  'gavel':  (f'A judge strikes a real heavy wooden gavel once on its sound block in a quiet wood-panelled courtroom, solid and loud with a natural short room, {R}', 1.4, 5),
  'floor':  (f'A real heavy wooden mallet dropped on a wooden stage floor, one hard knock and a short tumble, {R}', 1.5, 6),
  'slap':   (f'A person slaps their own forehead hard with an open palm, one real skin slap, {R}', 1.0, 6),
