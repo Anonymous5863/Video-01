@@ -20,7 +20,7 @@ jobs:
           ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
         run: |
           git fetch -q origin emote-sounds-out && for d in emote_sfx emote_real emote_cast; do git checkout -q FETCH_HEAD -- $d 2>/dev/null || true; done
-          mkdir -p emote_cast; set -o pipefail; python3 tools/emote_cast.py 2>&1 | tee emote_cast/run.txt
+          mkdir -p emote_cast; set -o pipefail; pip install -q librosa; python3 tools/emote_cast.py 2>&1 | tee emote_cast/run.txt
       - name: judge
         continue-on-error: true
         run: |
