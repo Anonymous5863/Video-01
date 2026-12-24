@@ -19,15 +19,15 @@ jobs:
         env:
           ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
         run: |
-          git fetch -q origin emote-sounds-out && for d in emote_sfx emote_real emote_cast; do git checkout -q FETCH_HEAD -- $d 2>/dev/null || true; done
-          mkdir -p emote_cast; set -o pipefail; pip install -q librosa; python3 tools/emote_cast.py 2>&1 | tee emote_cast/run.txt
+          git fetch -q origin emote-sounds-out && for d in emote_sfx emote_real emote_cast emote_laugh; do git checkout -q FETCH_HEAD -- $d 2>/dev/null || true; done
+          mkdir -p emote_laugh; set -o pipefail; python3 tools/emote_laughs.py 2>&1 | tee emote_laugh/run.txt
       - name: judge
         continue-on-error: true
         run: |
-          pip install -q torch --index-url https://download.pytorch.org/whl/cpu && pip install -q transformers librosa && python3 tools/emote_judge3.py 2>&1 | tail -5 | tee -a emote_cast/run.txt
+          pip install -q torch --index-url https://download.pytorch.org/whl/cpu && pip install -q transformers librosa && python3 tools/emote_laugh_judge.py 2>&1 | tail -4 | tee -a emote_laugh/run.txt
       - name: save
         if: always()
         run: |
-          mkdir -p /tmp/k; for d in emote_sfx emote_real emote_cast; do [ -d $d ] && cp -r $d /tmp/k/; done; git config user.name voice-bot; git config user.email voice@example.com
-          git checkout -qf --orphan emote-sounds-out; git rm -rqf --cached . >/dev/null; rm -rf emote_sfx emote_real emote_cast; cp -r /tmp/k/* .
+          mkdir -p /tmp/k; for d in emote_sfx emote_real emote_cast emote_laugh; do [ -d $d ] && cp -r $d /tmp/k/; done; git config user.name voice-bot; git config user.email voice@example.com
+          git checkout -qf --orphan emote-sounds-out; git rm -rqf --cached . >/dev/null; rm -rf emote_sfx emote_real emote_cast emote_laugh; cp -r /tmp/k/* .
           git add emote_* && git commit -qm "Emote sound takes" && git push -f -q origin HEAD:refs/heads/emote-sounds-out
