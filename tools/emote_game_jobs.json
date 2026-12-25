@@ -1,116 +1,152 @@
 [
 [
-"McryA_0",
+"QyawS_0",
 "2.0",
 "sfx",
-"man crying loudly and dramatically like a sore loser, waah hah hah, isolated vocal, studio recording"
+"man doing a squeaky high-pitched yawn, isolated vocal, studio recording"
 ],
 [
-"McryA_1",
+"QyawS_1",
 "2.0",
 "sfx",
-"man crying loudly and dramatically like a sore loser, waah hah hah, isolated vocal, studio recording"
+"man doing a squeaky high-pitched yawn, isolated vocal, studio recording"
 ],
 [
-"McryA_2",
-"2.0",
+"QyawL_0",
+"2.4",
 "sfx",
-"man crying loudly and dramatically like a sore loser, waah hah hah, isolated vocal, studio recording"
+"huge lazy yawn ending with lip smacking, isolated vocal, studio recording"
 ],
 [
-"McryB_0",
-"2.0",
+"QyawL_1",
+"2.4",
 "sfx",
-"man pretending to cry, mocking someone, boo hoo hoo, isolated vocal, studio recording"
+"huge lazy yawn ending with lip smacking, isolated vocal, studio recording"
 ],
 [
-"McryB_1",
-"2.0",
+"Qahem_0",
+"1.4",
 "sfx",
-"man pretending to cry, mocking someone, boo hoo hoo, isolated vocal, studio recording"
+"man clearing his throat impatiently, ahem, ahem, isolated vocal, studio recording"
 ],
 [
-"McryB_2",
-"2.0",
+"Qahem_1",
+"1.4",
 "sfx",
-"man pretending to cry, mocking someone, boo hoo hoo, isolated vocal, studio recording"
+"man clearing his throat impatiently, ahem, ahem, isolated vocal, studio recording"
 ],
 [
-"McryC_0",
-"2.0",
+"Qdrum_0",
+"1.6",
 "sfx",
-"grown man bawling his eyes out, isolated vocal, studio recording"
+"fingers drumming impatiently on a wooden table, close microphone"
 ],
 [
-"McryC_1",
-"2.0",
+"Qdrum_1",
+"1.6",
 "sfx",
-"grown man bawling his eyes out, isolated vocal, studio recording"
+"fingers drumming impatiently on a wooden table, close microphone"
 ],
 [
-"McryC_2",
-"2.0",
+"Qhold_0",
+"2.2",
 "sfx",
-"grown man bawling his eyes out, isolated vocal, studio recording"
+"smooth jazzy elevator waiting music, short clip"
 ],
 [
-"MtskA_0",
+"Qhold_1",
+"2.2",
+"sfx",
+"smooth jazzy elevator waiting music, short clip"
+],
+[
+"Qboom_0",
 "1.2",
 "sfx",
-"man tutting, tsk tsk tsk, close microphone"
+"deep cinematic bass boom hit with short echo"
 ],
 [
-"MtskA_1",
+"Qboom_1",
 "1.2",
 "sfx",
-"man tutting, tsk tsk tsk, close microphone"
+"deep cinematic bass boom hit with short echo"
 ],
 [
-"MtskB_0",
-"1.2",
+"Qslap_0",
+"0.8",
 "sfx",
-"disappointed tongue clicking, tsk tsk tsk, dry studio recording"
+"one hard loud slap on bare skin, close microphone"
 ],
 [
-"MtskB_1",
-"1.2",
+"Qslap_1",
+"0.8",
 "sfx",
-"disappointed tongue clicking, tsk tsk tsk, dry studio recording"
+"one hard loud slap on bare skin, close microphone"
 ],
 [
-"MsnoA_0",
-"1.8",
+"Qslap_2",
+"0.8",
 "sfx",
-"man snoring loudly, one big snore, isolated vocal, studio recording"
+"one hard loud slap on bare skin, close microphone"
 ],
 [
-"MsnoA_1",
-"1.8",
+"Qscr_0",
+"0.9",
 "sfx",
-"man snoring loudly, one big snore, isolated vocal, studio recording"
+"vinyl record scratch stop, dry"
 ],
 [
-"MsnoB_0",
-"1.8",
-"sfx",
-"loud funny snore, man asleep with his mouth open, isolated vocal, studio recording"
+"Qcallum_bruh",
+"callum",
+"eleven_v3",
+"[deadpan, disappointed] Bruh."
 ],
 [
-"MsnoB_1",
-"1.8",
-"sfx",
-"loud funny snore, man asleep with his mouth open, isolated vocal, studio recording"
+"Qadam_bruh",
+"adam",
+"eleven_v3",
+"[deadpan, disappointed] Bruh."
 ],
 [
-"MyawA_0",
-"2.0",
-"sfx",
-"man yawning loudly on purpose, bored and rude, isolated vocal, studio recording"
+"Qbrian_bruh",
+"brian",
+"eleven_v3",
+"[deadpan, disappointed] Bruh."
 ],
 [
-"MyawA_1",
-"2.0",
-"sfx",
-"man yawning loudly on purpose, bored and rude, isolated vocal, studio recording"
+"Qliam_bruh",
+"liam",
+"eleven_v3",
+"[deadpan, disappointed] Bruh."
+],
+[
+"Qcharlie_bruh",
+"charlie",
+"eleven_v3",
+"[deadpan, disappointed] Bruh."
+],
+[
+"Qharry_bruh",
+"harry",
+"eleven_v3",
+"[deadpan, disappointed] Bruh."
+],
+[
+"Qcallum_wow",
+"callum",
+"eleven_v3",
+"[sarcastic, unimpressed] Wow."
+],
+[
+"Qadam_wow",
+"adam",
+"eleven_v3",
+"[sarcastic, unimpressed] Wow."
+],
+[
+"Qcharlie_wow",
+"charlie",
+"eleven_v3",
+"[sarcastic, unimpressed] Wow."
 ]
 ]
