@@ -1,0 +1,201 @@
+{
+ "before": {
+  "tier": "starter",
+  "character_count": 13629,
+  "character_limit": 39854
+ },
+ "after": {
+  "tier": "starter",
+  "character_count": 13629,
+  "character_limit": 39854
+ },
+ "made": 68,
+ "estimate": 3952.0,
+ "prompts": {
+  "sobb": [
+   "A grown man crying like a baby, comically over the top: a high wobbly wail \"waaah-hah-hah-haaah\" breaking into wet hiccuping sobs, cartoon character, sad and pathetic, not laughing, close-up, dry, punchy mobile game sound, no music, no reverb, no background noise",
+   2.0,
+   8
+  ],
+  "yawnb": [
+   "A person doing one very big sleepy yawn: a slow deep breath in, a wide open \"haaaaaAAAAaahhh\" sliding down, ending in a soft little sigh, clean smooth voice, funny cartoon character, close-up, dry, punchy mobile game sound, no music, no reverb, no background noise",
+   2.4,
+   8
+  ],
+  "groanb": [
+   "A fed-up person letting out one long flat disappointed \"ughhhhh\" that sinks lower and lower, clean voice, funny cartoon character, close-up, dry, punchy mobile game sound, no music, no reverb, no background noise",
+   1.6,
+   6
+  ],
+  "popb": [
+   "A finger popped out of a mouth: one loud round hollow \"pop\", close microphone, dry, no music",
+   1.0,
+   5
+  ],
+  "slapb": [
+   "One loud sharp slap of a bare palm against skin, close microphone, very crisp and meaty, single hit, dry, no music",
+   1.0,
+   6
+  ],
+  "steam": [
+   "A loud burst of hot steam blasting from a train whistle valve, strong and sharp, fading quickly, close, no whistle tone, no music",
+   1.4,
+   5
+  ],
+  "boom": [
+   "One tight deep punchy kick of sub bass, a single short cinematic hit with a hard attack, no tail, no music",
+   1.0,
+   5
+  ],
+  "horns": [
+   "A short triumphant two-note medieval brass fanfare \"ba-DAAH\", bold trumpets and low horns with one snare hit, cocky, cartoon game victory, ends clean",
+   1.4,
+   6
+  ],
+  "kissb": [
+   "One very loud long juicy cartoon smooch: lips squeezed tight with a rising squeaky suction, then a big wet popping smack, close-up, dry, punchy mobile game sound, no music, no reverb, no background noise",
+   1.2,
+   6
+  ],
+  "riffle": [
+   "A magician sprays a whole deck of cards from one hand to the other: one loud fast crisp riffle burst, close microphone, dry, no music",
+   1.0,
+   5
+  ],
+  "tickb": [
+   "A loud grandfather clock ticking slowly, three clear wooden tick-tocks, close microphone, dry, no music",
+   1.6,
+   4
+  ],
+  "chimeb": [
+   "One warm magical love chime, a soft quick rising sparkle of three notes, cute, short, ends clean",
+   1.0,
+   4
+  ],
+  "laugh": [
+   "A mean mocking laugh, voiced by one small cocky cartoon villain with a low raspy gravelly throat: three short tight punches \"heh, heh, heh\" and then one big loud open-mouthed \"HAAAW\", close-up, dry, punchy mobile game sound, no music, no reverb, no background noise",
+   1.5,
+   9
+  ],
+  "chuckle": [
+   "One very short smug nasal chuckle, a single \"hmph-heh\", voiced by one small cocky cartoon villain with a low raspy gravelly throat, close-up, dry, punchy mobile game sound, no music, no reverb, no background noise",
+   0.8,
+   5
+  ],
+  "gavel": [
+   "One massive wooden gavel slam on a hardwood block: a tight hard crack with a deep short sub thump under it, one single hit, dry, no ring, no reverb, no music",
+   1.0,
+   6
+  ],
+  "drop": [
+   "A heavy wooden gavel dropped onto a hard stage floor: one loud woody clunk, then one smaller bounce, then stillness, dry, close, no music",
+   1.2,
+   6
+  ],
+  "clothhand": [
+   "A gloved hand opening and letting go of a wooden handle, one tiny soft release, very short, dry, no music",
+   0.5,
+   2
+  ],
+  "windup": [
+   "A quick heavy wooden mallet swung up through the air: one short thick whoosh rising in pitch, dry, no music",
+   0.6,
+   4
+  ],
+  "stab": [
+   "One single short punchy stab of low brass and war drum hitting together, bold and cocky, medieval cartoon game, stops dead",
+   1.0,
+   5
+  ],
+  "sob": [
+   "Pathetic exaggerated cartoon sobbing, a wobbly whimpering \"huu-huu-huuuu\" with a wet sniff at the end, voiced by one small cocky cartoon villain with a low raspy gravelly throat, close-up, dry, punchy mobile game sound, no music, no reverb, no background noise",
+   2.0,
+   7
+  ],
+  "water": [
+   "A steady small stream of water pouring onto wet stone, constant level, close, no birds, no music",
+   2.0,
+   3
+  ],
+  "growl": [
+   "Growling through clenched teeth, starts low and swells into fury, \"grrrRRRRR\", voiced by one small cocky cartoon villain with a low raspy gravelly throat, close-up, dry, punchy mobile game sound, no music, no reverb, no background noise",
+   1.2,
+   7
+  ],
+  "blow": [
+   "A pressure lid blowing off a boiling pot: one tight hard metallic pop followed at once by a sharp burst of steam hissing out, dry, no music",
+   1.2,
+   5
+  ],
+  "scream": [
+   "A tiny sharp gasp and then a sudden short panicked comedy scream \"WAAAAH!\", voiced by one small cocky cartoon villain with a low raspy gravelly throat, close-up, dry, punchy mobile game sound, no music, no reverb, no background noise",
+   1.4,
+   7
+  ],
+  "cards": [
+   "A whole deck of stiff playing cards springing up and bursting out all at once, fast crisp flutter, dry, no music",
+   0.8,
+   4
+  ],
+  "thump": [
+   "A soft heavy body squashing down on a table, one short padded thud, dry, no music",
+   0.5,
+   3
+  ],
+  "pop": [
+   "One clean tight round cork pop, bright and snappy, very short, dry, no music",
+   0.5,
+   4
+  ],
+  "ting": [
+   "One tiny bright metallic tooth sparkle \"ting\", clean and high, very short, dry, no music",
+   0.8,
+   4
+  ],
+  "mmhm": [
+   "One slow sarcastic self-satisfied \"mmm-hmmm\", mouth closed, voiced by one small cocky cartoon villain with a low raspy gravelly throat, close-up, dry, punchy mobile game sound, no music, no reverb, no background noise",
+   1.0,
+   6
+  ],
+  "slap": [
+   "One crisp loud open-hand slap on a forehead, meaty and tight, dry, no reverb, no music",
+   0.5,
+   5
+  ],
+  "groan": [
+   "One long tired deeply disappointed groan falling in pitch, \"uuuuuugh\", voiced by one small cocky cartoon villain with a low raspy gravelly throat, close-up, dry, punchy mobile game sound, no music, no reverb, no background noise",
+   1.6,
+   7
+  ],
+  "tick": [
+   "Three slow clear ticks of a big mechanical pocket watch, close, dry, no music",
+   1.2,
+   4
+  ],
+  "swish": [
+   "One quick cloth sleeve swish of an arm lifting, short, dry, no music",
+   0.5,
+   3
+  ],
+  "yawn": [
+   "One huge lazy open-mouthed bored yawn, \"aaaaAAAAAHHhhh\", rising then sinking, voiced by one small cocky cartoon villain with a low raspy gravelly throat, close-up, dry, punchy mobile game sound, no music, no reverb, no background noise",
+   2.0,
+   7
+  ],
+  "kiss": [
+   "A big exaggerated cartoon kiss: a short squeezed \"mmmm\" and then one loud juicy lip smack \"MWAH\", close-up, dry, punchy mobile game sound, no music, no reverb, no background noise",
+   1.0,
+   8
+  ],
+  "heart": [
+   "Two soft round deep cartoon heartbeats, \"bu-bum\", plump and warm, dry, no music",
+   0.8,
+   4
+  ],
+  "bubbles": [
+   "A tiny quick cluster of four small bubble pops, light and cute, very short, dry, no music",
+   0.5,
+   3
+  ]
+ }
+}

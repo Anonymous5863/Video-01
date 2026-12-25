@@ -1,0 +1,3710 @@
+{
+ "imp_groan_0.mp3": [
+  {
+   "a": 0.16,
+   "b": 1.04,
+   "tags": {
+    "Babbling": 0.335,
+    "Baby cry, infant cry": 0.136,
+    "Speech": 0.115,
+    "Giggle": 0.038,
+    "Baby laughter": 0.03,
+    "Child speech, kid speaking": 0.03,
+    "Crying, sobbing": 0.028,
+    "Inside, small room": 0.015
+   }
+  },
+  {
+   "a": 1.84,
+   "b": 3.02,
+   "tags": {
+    "Speech": 0.645,
+    "Meow": 0.516,
+    "Child speech, kid speaking": 0.162,
+    "Cat": 0.093,
+    "Domestic animals, pets": 0.063,
+    "Animal": 0.026,
+    "Music": 0.021,
+    "Babbling": 0.019
+   }
+  },
+  {
+   "a": 3.72,
+   "b": 4.2,
+   "tags": {
+    "Caw": 0.14,
+    "Gasp": 0.097,
+    "Speech": 0.079,
+    "Crow": 0.057,
+    "Animal": 0.051,
+    "Groan": 0.046,
+    "Grunt": 0.042,
+    "Screaming": 0.041
+   }
+  },
+  {
+   "a": 4.9,
+   "b": 5.73,
+   "tags": {
+    "Speech": 0.765,
+    "Bleat": 0.299,
+    "Sheep": 0.203,
+    "Child speech, kid speaking": 0.072,
+    "Music": 0.059,
+    "Animal": 0.037,
+    "Child singing": 0.026,
+    "Sound effect": 0.025
+   }
+  },
+  {
+   "a": 6.78,
+   "b": 7.62,
+   "tags": {
+    "Speech": 0.14,
+    "Baby cry, infant cry": 0.105,
+    "Wail, moan": 0.054,
+    "Gasp": 0.051,
+    "Babbling": 0.05,
+    "Groan": 0.032,
+    "Whimper": 0.029,
+    "Sigh": 0.021
+   }
+  },
+  {
+   "a": 8.15,
+   "b": 9.52,
+   "tags": {
+    "Meow": 0.768,
+    "Speech": 0.656,
+    "Cat": 0.241,
+    "Domestic animals, pets": 0.172,
+    "Animal": 0.086,
+    "Baby cry, infant cry": 0.051,
+    "Child speech, kid speaking": 0.048,
+    "Whimper": 0.035
+   }
+  }
+ ],
+ "imp_groan_1.mp3": [
+  {
+   "a": 0.16,
+   "b": 0.99,
+   "tags": {
+    "Speech": 0.31,
+    "Baby cry, infant cry": 0.093,
+    "Babbling": 0.087,
+    "Child speech, kid speaking": 0.066,
+    "Meow": 0.055,
+    "Music": 0.017,
+    "Crying, sobbing": 0.016,
+    "Sound effect": 0.014
+   }
+  },
+  {
+   "a": 1.77,
+   "b": 2.92,
+   "tags": {
+    "Speech": 0.632,
+    "Meow": 0.207,
+    "Child speech, kid speaking": 0.071,
+    "Whimper": 0.045,
+    "Cat": 0.044,
+    "Domestic animals, pets": 0.028,
+    "Baby cry, infant cry": 0.028,
+    "Child singing": 0.018
+   }
+  },
+  {
+   "a": 3.36,
+   "b": 4.19,
+   "tags": {
+    "Gasp": 0.313,
+    "Wail, moan": 0.074,
+    "Babbling": 0.056,
+    "Sigh": 0.048,
+    "Baby cry, infant cry": 0.032,
+    "Groan": 0.031,
+    "Whimper": 0.026,
+    "Speech": 0.025
+   }
+  },
+  {
+   "a": 4.57,
+   "b": 5.2,
+   "tags": {
+    "Speech": 0.816,
+    "Grunt": 0.089,
+    "Child speech, kid speaking": 0.065,
+    "Sound effect": 0.052,
+    "Gasp": 0.039,
+    "Music": 0.031,
+    "Groan": 0.027,
+    "Slap, smack": 0.022
+   }
+  },
+  {
+   "a": 5.96,
+   "b": 6.95,
+   "tags": {
+    "Baby cry, infant cry": 0.157,
+    "Speech": 0.112,
+    "Wail, moan": 0.053,
+    "Groan": 0.034,
+    "Babbling": 0.026,
+    "Whimper": 0.023,
+    "Crying, sobbing": 0.015,
+    "Music": 0.014
+   }
+  },
+  {
+   "a": 7.5,
+   "b": 8.78,
+   "tags": {
+    "Meow": 0.898,
+    "Speech": 0.782,
+    "Cat": 0.479,
+    "Domestic animals, pets": 0.469,
+    "Animal": 0.211,
+    "Child speech, kid speaking": 0.074,
+    "Music": 0.035,
+    "Caterwaul": 0.033
+   }
+  }
+ ],
+ "imp_groan_2.mp3": [
+  {
+   "a": 0.16,
+   "b": 1.04,
+   "tags": {
+    "Speech": 0.153,
+    "Grunt": 0.073,
+    "Groan": 0.056,
+    "Sound effect": 0.049,
+    "Baby cry, infant cry": 0.03,
+    "Meow": 0.025,
+    "Music": 0.018,
+    "Wail, moan": 0.015
+   }
+  },
+  {
+   "a": 1.79,
+   "b": 3.3,
+   "tags": {
+    "Speech": 0.697,
+    "Wail, moan": 0.23,
+    "Meow": 0.089,
+    "Whimper": 0.062,
+    "Baby cry, infant cry": 0.022,
+    "Cat": 0.018,
+    "Groan": 0.017,
+    "Sound effect": 0.013
+   }
+  },
+  {
+   "a": 4.03,
+   "b": 6.09,
+   "tags": {
+    "Speech": 0.866,
+    "Child speech, kid speaking": 0.339,
+    "Meow": 0.075,
+    "Music": 0.033,
+    "Child singing": 0.019,
+    "Music for children": 0.018,
+    "Groan": 0.017,
+    "Baby cry, infant cry": 0.015
+   }
+  },
+  {
+   "a": 6.92,
+   "b": 7.64,
+   "tags": {
+    "Gasp": 0.392,
+    "Sigh": 0.261,
+    "Groan": 0.145,
+    "Speech": 0.109,
+    "Wail, moan": 0.03,
+    "Baby cry, infant cry": 0.025,
+    "Whimper": 0.015,
+    "Babbling": 0.014
+   }
+  },
+  {
+   "a": 8.04,
+   "b": 9.47,
+   "tags": {
+    "Meow": 0.881,
+    "Cat": 0.705,
+    "Domestic animals, pets": 0.636,
+    "Speech": 0.609,
+    "Animal": 0.35,
+    "Caterwaul": 0.083,
+    "Baby cry, infant cry": 0.026,
+    "Music": 0.02
+   }
+  }
+ ],
+ "imp_kiss_0.mp3": [
+  {
+   "a": 0.19,
+   "b": 2.75,
+   "tags": {
+    "Speech": 0.212,
+    "Whimper": 0.096,
+    "Groan": 0.072,
+    "Screaming": 0.046,
+    "Animal": 0.045,
+    "Baby cry, infant cry": 0.041,
+    "Meow": 0.038,
+    "Domestic animals, pets": 0.038
+   }
+  },
+  {
+   "a": 3.08,
+   "b": 3.53,
+   "tags": {
+    "Gasp": 0.209,
+    "Sneeze": 0.112,
+    "Groan": 0.034,
+    "Speech": 0.031,
+    "Screaming": 0.02,
+    "Animal": 0.014,
+    "Sound effect": 0.014,
+    "Sigh": 0.013
+   }
+  },
+  {
+   "a": 3.84,
+   "b": 4.79,
+   "tags": {
+    "Wail, moan": 0.269,
+    "Baby cry, infant cry": 0.152,
+    "Whimper": 0.129,
+    "Speech": 0.054,
+    "Groan": 0.032,
+    "Crying, sobbing": 0.031,
+    "Gasp": 0.027,
+    "Screaming": 0.014
+   }
+  }
+ ],
+ "imp_kiss_1.mp3": [
+  {
+   "a": 0.18,
+   "b": 0.94,
+   "tags": {
+    "Speech": 0.13,
+    "Whimper": 0.111,
+    "Baby cry, infant cry": 0.097,
+    "Gasp": 0.041,
+    "Wail, moan": 0.038,
+    "Quack": 0.034,
+    "Groan": 0.021,
+    "Animal": 0.018
+   }
+  },
+  {
+   "a": 1.67,
+   "b": 2.28,
+   "tags": {
+    "Meow": 0.454,
+    "Cat": 0.403,
+    "Domestic animals, pets": 0.382,
+    "Animal": 0.279,
+    "Caterwaul": 0.086,
+    "Whimper": 0.04,
+    "Speech": 0.033,
+    "Frog": 0.015
+   }
+  },
+  {
+   "a": 2.85,
+   "b": 3.14,
+   "tags": {
+    "Siren": 0.658,
+    "Civil defense siren": 0.186,
+    "Emergency vehicle": 0.091,
+    "Police car (siren)": 0.09,
+    "Fire engine, fire truck (siren)": 0.033,
+    "Speech": 0.03,
+    "Music": 0.01,
+    "Buzzer": 0.009
+   }
+  },
+  {
+   "a": 3.49,
+   "b": 3.67,
+   "tags": {
+    "Animal": 0.077,
+    "Speech": 0.059,
+    "Domestic animals, pets": 0.051,
+    "Cat": 0.045,
+    "Quack": 0.044,
+    "Meow": 0.039,
+    "Sneeze": 0.026,
+    "Sound effect": 0.024
+   }
+  },
+  {
+   "a": 4.38,
+   "b": 4.98,
+   "tags": {
+    "Animal": 0.253,
+    "Meow": 0.21,
+    "Domestic animals, pets": 0.119,
+    "Cat": 0.093,
+    "Caw": 0.081,
+    "Whimper": 0.075,
+    "Crow": 0.065,
+    "Wail, moan": 0.042
+   }
+  },
+  {
+   "a": 5.71,
+   "b": 6.24,
+   "tags": {
+    "Meow": 0.254,
+    "Domestic animals, pets": 0.209,
+    "Wail, moan": 0.206,
+    "Animal": 0.141,
+    "Cat": 0.118,
+    "Whimper": 0.095,
+    "Speech": 0.067,
+    "Baby cry, infant cry": 0.056
+   }
+  },
+  {
+   "a": 7.07,
+   "b": 7.53,
+   "tags": {
+    "Domestic animals, pets": 0.246,
+    "Animal": 0.19,
+    "Baby cry, infant cry": 0.136,
+    "Whimper": 0.1,
+    "Howl": 0.077,
+    "Meow": 0.066,
+    "Canidae, dogs, wolves": 0.065,
+    "Wail, moan": 0.054
+   }
+  },
+  {
+   "a": 7.86,
+   "b": 8.04,
+   "tags": {
+    "Gasp": 0.109,
+    "Speech": 0.105,
+    "Hiccup": 0.075,
+    "Throat clearing": 0.044,
+    "Male speech, man speaking": 0.042,
+    "Sneeze": 0.038,
+    "Sigh": 0.019,
+    "Sound effect": 0.014
+   }
+  }
+ ],
+ "imp_kiss_2.mp3": [
+  {
+   "a": 0.18,
+   "b": 0.97,
+   "tags": {
+    "Meow": 0.322,
+    "Domestic animals, pets": 0.262,
+    "Cat": 0.219,
+    "Animal": 0.178,
+    "Whimper": 0.15,
+    "Speech": 0.079,
+    "Baby cry, infant cry": 0.078,
+    "Crying, sobbing": 0.032
+   }
+  },
+  {
+   "a": 1.3,
+   "b": 3.0,
+   "tags": {
+    "Whimper": 0.329,
+    "Baby cry, infant cry": 0.31,
+    "Crying, sobbing": 0.062,
+    "Animal": 0.054,
+    "Wail, moan": 0.043,
+    "Domestic animals, pets": 0.034,
+    "Speech": 0.023,
+    "Squeak": 0.022
+   }
+  },
+  {
+   "a": 3.35,
+   "b": 4.16,
+   "tags": {
+    "Baby cry, infant cry": 0.285,
+    "Crying, sobbing": 0.09,
+    "Speech": 0.079,
+    "Animal": 0.064,
+    "Meow": 0.057,
+    "Sound effect": 0.054,
+    "Frog": 0.051,
+    "Whimper": 0.031
+   }
+  },
+  {
+   "a": 4.57,
+   "b": 5.07,
+   "tags": {
+    "Squeak": 0.28,
+    "Sound effect": 0.09,
+    "Whistle": 0.073,
+    "Meow": 0.027,
+    "Screaming": 0.025,
+    "Squeal": 0.023,
+    "Frog": 0.021,
+    "Whistling": 0.02
+   }
+  },
+  {
+   "a": 5.52,
+   "b": 6.55,
+   "tags": {
+    "Meow": 0.101,
+    "Domestic animals, pets": 0.096,
+    "Squeak": 0.092,
+    "Wail, moan": 0.076,
+    "Whimper": 0.07,
+    "Animal": 0.053,
+    "Screaming": 0.052,
+    "Baby cry, infant cry": 0.05
+   }
+  }
+ ],
+ "imp_laugh_0.mp3": [
+  {
+   "a": 0.28,
+   "b": 1.85,
+   "tags": {
+    "Speech": 0.732,
+    "Giggle": 0.091,
+    "Sound effect": 0.069,
+    "Music": 0.04,
+    "Oink": 0.036,
+    "Child speech, kid speaking": 0.023,
+    "Ringtone": 0.016,
+    "Grunt": 0.012
+   }
+  },
+  {
+   "a": 2.16,
+   "b": 7.16,
+   "tags": {
+    "Speech": 0.276,
+    "Baby cry, infant cry": 0.184,
+    "Giggle": 0.179,
+    "Baby laughter": 0.071,
+    "Whimper": 0.061,
+    "Laughter": 0.036,
+    "Crying, sobbing": 0.03,
+    "Snicker": 0.021
+   }
+  }
+ ],
+ "imp_laugh_1.mp3": [
+  {
+   "a": 0.41,
+   "b": 1.49,
+   "tags": {
+    "Speech": 0.498,
+    "Giggle": 0.222,
+    "Whimper": 0.107,
+    "Snicker": 0.038,
+    "Chuckle, chortle": 0.037,
+    "Throat clearing": 0.034,
+    "Gasp": 0.029,
+    "Slap, smack": 0.027
+   }
+  },
+  {
+   "a": 1.81,
+   "b": 3.98,
+   "tags": {
+    "Speech": 0.351,
+    "Giggle": 0.236,
+    "Baby cry, infant cry": 0.064,
+    "Whimper": 0.048,
+    "Sound effect": 0.032,
+    "Baby laughter": 0.028,
+    "Snicker": 0.017,
+    "Child speech, kid speaking": 0.017
+   }
+  },
+  {
+   "a": 4.46,
+   "b": 5.44,
+   "tags": {
+    "Giggle": 0.125,
+    "Sound effect": 0.06,
+    "Squeak": 0.054,
+    "Music": 0.052,
+    "Speech": 0.045,
+    "Snicker": 0.02,
+    "Laughter": 0.019,
+    "Baby laughter": 0.018
+   }
+  },
+  {
+   "a": 5.88,
+   "b": 8.03,
+   "tags": {
+    "Speech": 0.772,
+    "Oink": 0.061,
+    "Child speech, kid speaking": 0.058,
+    "Sound effect": 0.048,
+    "Giggle": 0.044,
+    "Music": 0.026,
+    "Whimper": 0.014,
+    "Meow": 0.013
+   }
+  },
+  {
+   "a": 8.42,
+   "b": 9.47,
+   "tags": {
+    "Speech": 0.201,
+    "Sound effect": 0.089,
+    "Giggle": 0.07,
+    "Baby cry, infant cry": 0.052,
+    "Whimper": 0.03,
+    "Music": 0.024,
+    "Oink": 0.018,
+    "Squeak": 0.014
+   }
+  }
+ ],
+ "imp_laugh_2.mp3": [
+  {
+   "a": 0.27,
+   "b": 0.92,
+   "tags": {
+    "Gasp": 0.555,
+    "Speech": 0.075,
+    "Snort": 0.06,
+    "Snicker": 0.046,
+    "Sound effect": 0.044,
+    "Giggle": 0.028,
+    "Music": 0.027,
+    "Chuckle, chortle": 0.019
+   }
+  },
+  {
+   "a": 1.26,
+   "b": 2.0,
+   "tags": {
+    "Squeak": 0.204,
+    "Giggle": 0.142,
+    "Speech": 0.058,
+    "Sound effect": 0.045,
+    "Snicker": 0.022,
+    "Chuckle, chortle": 0.018,
+    "Baby laughter": 0.014,
+    "Laughter": 0.014
+   }
+  },
+  {
+   "a": 2.34,
+   "b": 3.25,
+   "tags": {
+    "Speech": 0.393,
+    "Giggle": 0.249,
+    "Sound effect": 0.04,
+    "Oink": 0.029,
+    "Child speech, kid speaking": 0.025,
+    "Music": 0.018,
+    "Whimper": 0.014,
+    "Baby laughter": 0.013
+   }
+  },
+  {
+   "a": 3.68,
+   "b": 4.32,
+   "tags": {
+    "Squeak": 0.632,
+    "Sound effect": 0.151,
+    "Giggle": 0.073,
+    "Speech": 0.048,
+    "Music": 0.03,
+    "Baby laughter": 0.025,
+    "Laughter": 0.015,
+    "Snicker": 0.011
+   }
+  },
+  {
+   "a": 4.63,
+   "b": 5.64,
+   "tags": {
+    "Quack": 0.183,
+    "Snicker": 0.155,
+    "Giggle": 0.147,
+    "Speech": 0.081,
+    "Sound effect": 0.071,
+    "Chuckle, chortle": 0.044,
+    "Duck": 0.031,
+    "Laughter": 0.026
+   }
+  },
+  {
+   "a": 5.96,
+   "b": 6.5,
+   "tags": {
+    "Speech": 0.731,
+    "Grunt": 0.034,
+    "Giggle": 0.034,
+    "Sound effect": 0.034,
+    "Child speech, kid speaking": 0.028,
+    "Oink": 0.021,
+    "Music": 0.019,
+    "Quack": 0.015
+   }
+  },
+  {
+   "a": 6.83,
+   "b": 7.6,
+   "tags": {
+    "Giggle": 0.139,
+    "Quack": 0.108,
+    "Speech": 0.086,
+    "Sound effect": 0.043,
+    "Squeak": 0.028,
+    "Snicker": 0.028,
+    "Music": 0.017,
+    "Chuckle, chortle": 0.017
+   }
+  }
+ ],
+ "imp_outbid_0.mp3": [
+  {
+   "a": 0.14,
+   "b": 1.65,
+   "tags": {
+    "Caw": 0.353,
+    "Crow": 0.189,
+    "Speech": 0.158,
+    "Quack": 0.082,
+    "Animal": 0.079,
+    "Grunt": 0.027,
+    "Sound effect": 0.026,
+    "Duck": 0.016
+   }
+  },
+  {
+   "a": 2.13,
+   "b": 4.18,
+   "tags": {
+    "Speech": 0.647,
+    "Child speech, kid speaking": 0.068,
+    "Oink": 0.066,
+    "Bleat": 0.054,
+    "Baby cry, infant cry": 0.05,
+    "Grunt": 0.042,
+    "Quack": 0.038,
+    "Meow": 0.032
+   }
+  },
+  {
+   "a": 4.5,
+   "b": 5.51,
+   "tags": {
+    "Speech": 0.499,
+    "Quack": 0.193,
+    "Caw": 0.078,
+    "Grunt": 0.067,
+    "Crow": 0.052,
+    "Animal": 0.05,
+    "Sound effect": 0.038,
+    "Meow": 0.025
+   }
+  }
+ ],
+ "imp_outbid_1.mp3": [
+  {
+   "a": 0.14,
+   "b": 0.77,
+   "tags": {
+    "Quack": 0.149,
+    "Speech": 0.1,
+    "Caw": 0.087,
+    "Grunt": 0.065,
+    "Crow": 0.045,
+    "Sound effect": 0.037,
+    "Animal": 0.036,
+    "Duck": 0.029
+   }
+  },
+  {
+   "a": 1.09,
+   "b": 1.86,
+   "tags": {
+    "Grunt": 0.29,
+    "Speech": 0.257,
+    "Plop": 0.095,
+    "Sound effect": 0.089,
+    "Boing": 0.046,
+    "Oink": 0.044,
+    "Quack": 0.043,
+    "Fart": 0.026
+   }
+  },
+  {
+   "a": 2.3,
+   "b": 3.57,
+   "tags": {
+    "Baby cry, infant cry": 0.29,
+    "Speech": 0.252,
+    "Whimper": 0.153,
+    "Meow": 0.075,
+    "Crying, sobbing": 0.065,
+    "Grunt": 0.046,
+    "Animal": 0.037,
+    "Groan": 0.032
+   }
+  },
+  {
+   "a": 4.01,
+   "b": 4.95,
+   "tags": {
+    "Speech": 0.321,
+    "Grunt": 0.105,
+    "Quack": 0.059,
+    "Sound effect": 0.04,
+    "Oink": 0.028,
+    "Groan": 0.024,
+    "Baby cry, infant cry": 0.021,
+    "Gasp": 0.017
+   }
+  },
+  {
+   "a": 5.45,
+   "b": 5.63,
+   "tags": {
+    "Caw": 0.142,
+    "Gasp": 0.129,
+    "Crow": 0.07,
+    "Speech": 0.045,
+    "Wail, moan": 0.019,
+    "Groan": 0.019,
+    "Whimper": 0.017,
+    "Animal": 0.017
+   }
+  },
+  {
+   "a": 6.04,
+   "b": 6.56,
+   "tags": {
+    "Quack": 0.35,
+    "Grunt": 0.232,
+    "Speech": 0.116,
+    "Sound effect": 0.08,
+    "Duck": 0.034,
+    "Fart": 0.025,
+    "Music": 0.022,
+    "Animal": 0.016
+   }
+  }
+ ],
+ "imp_outbid_2.mp3": [
+  {
+   "a": 0.26,
+   "b": 1.82,
+   "tags": {
+    "Speech": 0.547,
+    "Quack": 0.258,
+    "Grunt": 0.118,
+    "Sound effect": 0.054,
+    "Duck": 0.032,
+    "Oink": 0.032,
+    "Caw": 0.023,
+    "Crow": 0.015
+   }
+  },
+  {
+   "a": 2.14,
+   "b": 4.3,
+   "tags": {
+    "Speech": 0.571,
+    "Grunt": 0.107,
+    "Oink": 0.104,
+    "Sound effect": 0.058,
+    "Quack": 0.049,
+    "Child speech, kid speaking": 0.03,
+    "Meow": 0.02,
+    "Bleat": 0.018
+   }
+  },
+  {
+   "a": 5.23,
+   "b": 5.83,
+   "tags": {
+    "Speech": 0.682,
+    "Quack": 0.207,
+    "Grunt": 0.067,
+    "Fart": 0.034,
+    "Sound effect": 0.033,
+    "Meow": 0.029,
+    "Child speech, kid speaking": 0.027,
+    "Duck": 0.025
+   }
+  }
+ ],
+ "imp_rage_0.mp3": [
+  {
+   "a": 0.24,
+   "b": 1.81,
+   "tags": {
+    "Screaming": 0.414,
+    "Baby cry, infant cry": 0.045,
+    "Squeak": 0.032,
+    "Crying, sobbing": 0.025,
+    "Speech": 0.024,
+    "Sound effect": 0.017,
+    "Domestic animals, pets": 0.015,
+    "Animal": 0.015
+   }
+  },
+  {
+   "a": 2.72,
+   "b": 3.56,
+   "tags": {
+    "Speech": 0.174,
+    "Screaming": 0.088,
+    "Sigh": 0.065,
+    "Gasp": 0.056,
+    "Groan": 0.055,
+    "Grunt": 0.037,
+    "Yell": 0.021,
+    "Bleat": 0.021
+   }
+  },
+  {
+   "a": 4.29,
+   "b": 5.22,
+   "tags": {
+    "Speech": 0.155,
+    "Groan": 0.076,
+    "Gasp": 0.034,
+    "Screaming": 0.031,
+    "Music": 0.024,
+    "Grunt": 0.024,
+    "Sound effect": 0.016,
+    "Meow": 0.015
+   }
+  },
+  {
+   "a": 5.62,
+   "b": 6.37,
+   "tags": {
+    "Meow": 0.189,
+    "Baby cry, infant cry": 0.091,
+    "Animal": 0.055,
+    "Grunt": 0.053,
+    "Speech": 0.045,
+    "Domestic animals, pets": 0.045,
+    "Sound effect": 0.04,
+    "Crying, sobbing": 0.038
+   }
+  },
+  {
+   "a": 6.88,
+   "b": 7.38,
+   "tags": {
+    "Gasp": 0.653,
+    "Sigh": 0.356,
+    "Groan": 0.091,
+    "Speech": 0.022,
+    "Sneeze": 0.012,
+    "Sound effect": 0.009,
+    "Music": 0.008,
+    "Snort": 0.006
+   }
+  },
+  {
+   "a": 7.74,
+   "b": 8.52,
+   "tags": {
+    "Speech": 0.292,
+    "Grunt": 0.04,
+    "Sound effect": 0.026,
+    "Quack": 0.02,
+    "Caw": 0.019,
+    "Baby cry, infant cry": 0.017,
+    "Music": 0.016,
+    "Child speech, kid speaking": 0.014
+   }
+  }
+ ],
+ "imp_rage_1.mp3": [
+  {
+   "a": 0.22,
+   "b": 1.69,
+   "tags": {
+    "Screaming": 0.52,
+    "Squeak": 0.045,
+    "Frog": 0.029,
+    "Baby cry, infant cry": 0.028,
+    "Crying, sobbing": 0.024,
+    "Sound effect": 0.023,
+    "Meow": 0.021,
+    "Speech": 0.02
+   }
+  },
+  {
+   "a": 2.66,
+   "b": 3.63,
+   "tags": {
+    "Grunt": 0.092,
+    "Screaming": 0.092,
+    "Sound effect": 0.081,
+    "Bleat": 0.075,
+    "Meow": 0.057,
+    "Speech": 0.055,
+    "Groan": 0.046,
+    "Animal": 0.032
+   }
+  },
+  {
+   "a": 4.3,
+   "b": 5.06,
+   "tags": {
+    "Speech": 0.165,
+    "Groan": 0.046,
+    "Grunt": 0.043,
+    "Gasp": 0.042,
+    "Sound effect": 0.03,
+    "Screaming": 0.027,
+    "Sigh": 0.022,
+    "Music": 0.021
+   }
+  },
+  {
+   "a": 5.52,
+   "b": 6.06,
+   "tags": {
+    "Caw": 0.136,
+    "Baby cry, infant cry": 0.111,
+    "Animal": 0.103,
+    "Crow": 0.088,
+    "Crying, sobbing": 0.052,
+    "Speech": 0.045,
+    "Screaming": 0.041,
+    "Domestic animals, pets": 0.021
+   }
+  },
+  {
+   "a": 6.68,
+   "b": 7.18,
+   "tags": {
+    "Gasp": 0.15,
+    "Groan": 0.045,
+    "Bleat": 0.037,
+    "Sound effect": 0.034,
+    "Whimper": 0.029,
+    "Speech": 0.019,
+    "Grunt": 0.019,
+    "Baby cry, infant cry": 0.017
+   }
+  },
+  {
+   "a": 7.52,
+   "b": 8.45,
+   "tags": {
+    "Screaming": 0.105,
+    "Speech": 0.098,
+    "Bleat": 0.061,
+    "Groan": 0.052,
+    "Grunt": 0.05,
+    "Yell": 0.03,
+    "Gasp": 0.026,
+    "Sigh": 0.024
+   }
+  }
+ ],
+ "imp_rage_2.mp3": [
+  {
+   "a": 0.16,
+   "b": 1.56,
+   "tags": {
+    "Baby cry, infant cry": 0.352,
+    "Screaming": 0.144,
+    "Crying, sobbing": 0.111,
+    "Whimper": 0.066,
+    "Speech": 0.04,
+    "Bleat": 0.033,
+    "Animal": 0.019,
+    "Meow": 0.018
+   }
+  },
+  {
+   "a": 2.0,
+   "b": 2.84,
+   "tags": {
+    "Grunt": 0.073,
+    "Speech": 0.059,
+    "Wail, moan": 0.044,
+    "Groan": 0.039,
+    "Caw": 0.03,
+    "Baby cry, infant cry": 0.029,
+    "Screaming": 0.026,
+    "Bleat": 0.025
+   }
+  },
+  {
+   "a": 4.04,
+   "b": 5.15,
+   "tags": {
+    "Screaming": 0.381,
+    "Bleat": 0.252,
+    "Animal": 0.189,
+    "Sheep": 0.148,
+    "Goat": 0.099,
+    "Domestic animals, pets": 0.058,
+    "Speech": 0.047,
+    "Baby cry, infant cry": 0.043
+   }
+  },
+  {
+   "a": 5.6,
+   "b": 6.43,
+   "tags": {
+    "Animal": 0.425,
+    "Meow": 0.266,
+    "Domestic animals, pets": 0.257,
+    "Bleat": 0.145,
+    "Cat": 0.142,
+    "Sheep": 0.064,
+    "Screaming": 0.043,
+    "Baby cry, infant cry": 0.041
+   }
+  },
+  {
+   "a": 6.98,
+   "b": 7.51,
+   "tags": {
+    "Speech": 0.124,
+    "Screaming": 0.092,
+    "Gasp": 0.071,
+    "Groan": 0.055,
+    "Grunt": 0.029,
+    "Baby cry, infant cry": 0.029,
+    "Bleat": 0.027,
+    "Yell": 0.016
+   }
+  },
+  {
+   "a": 7.97,
+   "b": 8.75,
+   "tags": {
+    "Bleat": 0.084,
+    "Screaming": 0.074,
+    "Baby cry, infant cry": 0.065,
+    "Caw": 0.053,
+    "Animal": 0.041,
+    "Crow": 0.038,
+    "Speech": 0.037,
+    "Grunt": 0.033
+   }
+  }
+ ],
+ "imp_scream_0.mp3": [
+  {
+   "a": 0.22,
+   "b": 1.01,
+   "tags": {
+    "Whimper": 0.216,
+    "Baby cry, infant cry": 0.128,
+    "Animal": 0.085,
+    "Sound effect": 0.069,
+    "Screaming": 0.067,
+    "Bleat": 0.064,
+    "Domestic animals, pets": 0.06,
+    "Gasp": 0.055
+   }
+  },
+  {
+   "a": 1.48,
+   "b": 2.04,
+   "tags": {
+    "Animal": 0.071,
+    "Sound effect": 0.043,
+    "Whimper": 0.033,
+    "Gasp": 0.032,
+    "Domestic animals, pets": 0.029,
+    "Meow": 0.019,
+    "Oink": 0.018,
+    "Music": 0.018
+   }
+  },
+  {
+   "a": 2.66,
+   "b": 3.49,
+   "tags": {
+    "Gasp": 0.664,
+    "Sigh": 0.188,
+    "Whimper": 0.061,
+    "Wail, moan": 0.023,
+    "Groan": 0.015,
+    "Speech": 0.012,
+    "Sneeze": 0.009,
+    "Music": 0.008
+   }
+  },
+  {
+   "a": 4.03,
+   "b": 4.45,
+   "tags": {
+    "Owl": 0.103,
+    "Squeal": 0.082,
+    "Sound effect": 0.02,
+    "Music": 0.014,
+    "Speech": 0.008,
+    "Wheeze": 0.006,
+    "Gasp": 0.005,
+    "Bird": 0.005
+   }
+  },
+  {
+   "a": 5.15,
+   "b": 5.92,
+   "tags": {
+    "Meow": 0.121,
+    "Whimper": 0.096,
+    "Baby cry, infant cry": 0.091,
+    "Wail, moan": 0.082,
+    "Animal": 0.071,
+    "Domestic animals, pets": 0.051,
+    "Frog": 0.044,
+    "Sound effect": 0.041
+   }
+  },
+  {
+   "a": 6.56,
+   "b": 6.95,
+   "tags": {
+    "Speech": 0.133,
+    "Whimper": 0.062,
+    "Baby cry, infant cry": 0.052,
+    "Wail, moan": 0.049,
+    "Crying, sobbing": 0.029,
+    "Gasp": 0.025,
+    "Music": 0.023,
+    "Babbling": 0.02
+   }
+  }
+ ],
+ "imp_scream_1.mp3": [
+  {
+   "a": 0.21,
+   "b": 0.89,
+   "tags": {
+    "Meow": 0.207,
+    "Domestic animals, pets": 0.185,
+    "Animal": 0.144,
+    "Cat": 0.103,
+    "Whimper": 0.066,
+    "Baby cry, infant cry": 0.05,
+    "Sound effect": 0.049,
+    "Frog": 0.027
+   }
+  },
+  {
+   "a": 1.28,
+   "b": 1.78,
+   "tags": {
+    "Meow": 0.236,
+    "Cat": 0.089,
+    "Animal": 0.077,
+    "Boing": 0.073,
+    "Sound effect": 0.058,
+    "Domestic animals, pets": 0.05,
+    "Music": 0.029,
+    "Speech": 0.027
+   }
+  },
+  {
+   "a": 2.47,
+   "b": 2.67,
+   "tags": {
+    "Gasp": 0.474,
+    "Caw": 0.239,
+    "Crow": 0.185,
+    "Snort": 0.02,
+    "Speech": 0.019,
+    "Sigh": 0.017,
+    "Animal": 0.015,
+    "Music": 0.01
+   }
+  },
+  {
+   "a": 2.97,
+   "b": 3.45,
+   "tags": {
+    "Squeak": 0.308,
+    "Fowl": 0.068,
+    "Squeal": 0.036,
+    "Air horn, truck horn": 0.023,
+    "Sound effect": 0.017,
+    "Wail, moan": 0.013,
+    "Speech": 0.012,
+    "Bird": 0.012
+   }
+  },
+  {
+   "a": 3.94,
+   "b": 4.35,
+   "tags": {
+    "Grunt": 0.198,
+    "Speech": 0.126,
+    "Sound effect": 0.076,
+    "Meow": 0.072,
+    "Animal": 0.043,
+    "Groan": 0.043,
+    "Gasp": 0.04,
+    "Screaming": 0.034
+   }
+  },
+  {
+   "a": 4.96,
+   "b": 5.75,
+   "tags": {
+    "Meow": 0.129,
+    "Baby cry, infant cry": 0.107,
+    "Speech": 0.075,
+    "Whimper": 0.056,
+    "Domestic animals, pets": 0.048,
+    "Sound effect": 0.047,
+    "Wail, moan": 0.044,
+    "Animal": 0.034
+   }
+  },
+  {
+   "a": 6.26,
+   "b": 6.58,
+   "tags": {
+    "Wail, moan": 0.125,
+    "Baby cry, infant cry": 0.089,
+    "Whimper": 0.063,
+    "Speech": 0.049,
+    "Gasp": 0.039,
+    "Music": 0.039,
+    "Giggle": 0.037,
+    "Crying, sobbing": 0.028
+   }
+  }
+ ],
+ "imp_scream_2.mp3": [
+  {
+   "a": 0.23,
+   "b": 1.31,
+   "tags": {
+    "Meow": 0.45,
+    "Domestic animals, pets": 0.202,
+    "Cat": 0.181,
+    "Animal": 0.127,
+    "Baby cry, infant cry": 0.103,
+    "Whimper": 0.045,
+    "Screaming": 0.037,
+    "Speech": 0.035
+   }
+  },
+  {
+   "a": 1.77,
+   "b": 2.27,
+   "tags": {
+    "Meow": 0.333,
+    "Cat": 0.189,
+    "Animal": 0.075,
+    "Domestic animals, pets": 0.058,
+    "Sound effect": 0.05,
+    "Wail, moan": 0.03,
+    "Caterwaul": 0.017,
+    "Grunt": 0.013
+   }
+  },
+  {
+   "a": 4.14,
+   "b": 4.59,
+   "tags": {
+    "Air horn, truck horn": 0.052,
+    "Speech": 0.046,
+    "Squeak": 0.039,
+    "Wail, moan": 0.037,
+    "Sound effect": 0.034,
+    "Outside, urban or manmade": 0.019,
+    "Meow": 0.014,
+    "Oink": 0.013
+   }
+  },
+  {
+   "a": 5.52,
+   "b": 6.12,
+   "tags": {
+    "Speech": 0.331,
+    "Meow": 0.263,
+    "Baby cry, infant cry": 0.075,
+    "Domestic animals, pets": 0.063,
+    "Whimper": 0.051,
+    "Animal": 0.048,
+    "Sound effect": 0.048,
+    "Cat": 0.042
+   }
+  },
+  {
+   "a": 6.64,
+   "b": 7.72,
+   "tags": {
+    "Meow": 0.367,
+    "Cat": 0.123,
+    "Domestic animals, pets": 0.095,
+    "Animal": 0.073,
+    "Wail, moan": 0.069,
+    "Sound effect": 0.046,
+    "Screaming": 0.034,
+    "Baby cry, infant cry": 0.019
+   }
+  },
+  {
+   "a": 8.16,
+   "b": 8.56,
+   "tags": {
+    "Speech": 0.275,
+    "Child speech, kid speaking": 0.116,
+    "Meow": 0.082,
+    "Wail, moan": 0.079,
+    "Baby cry, infant cry": 0.07,
+    "Babbling": 0.043,
+    "Whimper": 0.035,
+    "Crying, sobbing": 0.031
+   }
+  }
+ ],
+ "imp_smug_0.mp3": [
+  {
+   "a": 0.26,
+   "b": 3.19,
+   "tags": {
+    "Speech": 0.34,
+    "Groan": 0.05,
+    "Grunt": 0.037,
+    "Bellow": 0.034,
+    "Sound effect": 0.03,
+    "Yell": 0.021,
+    "Sigh": 0.02,
+    "Bleat": 0.02
+   }
+  },
+  {
+   "a": 3.73,
+   "b": 5.37,
+   "tags": {
+    "Speech": 0.606,
+    "Sound effect": 0.037,
+    "Music": 0.025,
+    "Grunt": 0.017,
+    "Quack": 0.016,
+    "Child speech, kid speaking": 0.016,
+    "Giggle": 0.014,
+    "Oink": 0.01
+   }
+  },
+  {
+   "a": 5.7,
+   "b": 6.83,
+   "tags": {
+    "Speech": 0.261,
+    "Child speech, kid speaking": 0.06,
+    "Music": 0.027,
+    "Babbling": 0.027,
+    "Quack": 0.025,
+    "Grunt": 0.024,
+    "Meow": 0.021,
+    "Sound effect": 0.016
+   }
+  },
+  {
+   "a": 7.32,
+   "b": 7.62,
+   "tags": {
+    "Quack": 0.135,
+    "Bleat": 0.086,
+    "Speech": 0.075,
+    "Sound effect": 0.073,
+    "Giggle": 0.045,
+    "Duck": 0.032,
+    "Animal": 0.032,
+    "Snicker": 0.032
+   }
+  }
+ ],
+ "imp_smug_1.mp3": [
+  {
+   "a": 0.26,
+   "b": 2.66,
+   "tags": {
+    "Speech": 0.544,
+    "Throat clearing": 0.044,
+    "Sigh": 0.032,
+    "Groan": 0.015,
+    "Whoop": 0.012,
+    "Bellow": 0.012,
+    "Quack": 0.011,
+    "Music": 0.011
+   }
+  },
+  {
+   "a": 3.3,
+   "b": 4.88,
+   "tags": {
+    "Speech": 0.604,
+    "Grunt": 0.052,
+    "Sound effect": 0.039,
+    "Sigh": 0.037,
+    "Quack": 0.028,
+    "Music": 0.014,
+    "Oink": 0.011,
+    "Groan": 0.011
+   }
+  },
+  {
+   "a": 5.24,
+   "b": 6.76,
+   "tags": {
+    "Speech": 0.159,
+    "Caw": 0.075,
+    "Crow": 0.037,
+    "Groan": 0.022,
+    "Sigh": 0.019,
+    "Grunt": 0.014,
+    "Gasp": 0.014,
+    "Music": 0.012
+   }
+  }
+ ],
+ "imp_smug_2.mp3": [
+  {
+   "a": 0.22,
+   "b": 2.91,
+   "tags": {
+    "Speech": 0.164,
+    "Sigh": 0.161,
+    "Groan": 0.084,
+    "Gasp": 0.064,
+    "Throat clearing": 0.024,
+    "Giggle": 0.008,
+    "Sneeze": 0.007,
+    "Quack": 0.006
+   }
+  },
+  {
+   "a": 3.46,
+   "b": 6.08,
+   "tags": {
+    "Speech": 0.605,
+    "Groan": 0.052,
+    "Grunt": 0.045,
+    "Sound effect": 0.041,
+    "Sigh": 0.037,
+    "Quack": 0.026,
+    "Speech synthesizer": 0.02,
+    "Music": 0.013
+   }
+  },
+  {
+   "a": 6.99,
+   "b": 7.24,
+   "tags": {
+    "Caw": 0.204,
+    "Gasp": 0.176,
+    "Crow": 0.116,
+    "Sigh": 0.049,
+    "Speech": 0.049,
+    "Quack": 0.041,
+    "Grunt": 0.034,
+    "Animal": 0.03
+   }
+  }
+ ],
+ "imp_yawn_0.mp3": [
+  {
+   "a": 0.18,
+   "b": 2.08,
+   "tags": {
+    "Baby cry, infant cry": 0.713,
+    "Whimper": 0.147,
+    "Crying, sobbing": 0.104,
+    "Speech": 0.066,
+    "Wail, moan": 0.054,
+    "Sound effect": 0.016,
+    "Music": 0.011,
+    "Bleat": 0.008
+   }
+  },
+  {
+   "a": 2.71,
+   "b": 3.68,
+   "tags": {
+    "Baby cry, infant cry": 0.257,
+    "Speech": 0.067,
+    "Wail, moan": 0.049,
+    "Crying, sobbing": 0.045,
+    "Whimper": 0.032,
+    "Meow": 0.026,
+    "Groan": 0.023,
+    "Sigh": 0.018
+   }
+  },
+  {
+   "a": 4.44,
+   "b": 6.13,
+   "tags": {
+    "Baby cry, infant cry": 0.391,
+    "Whimper": 0.089,
+    "Crying, sobbing": 0.073,
+    "Speech": 0.039,
+    "Wail, moan": 0.029,
+    "Sound effect": 0.028,
+    "Groan": 0.027,
+    "Screaming": 0.024
+   }
+  },
+  {
+   "a": 6.93,
+   "b": 8.13,
+   "tags": {
+    "Baby cry, infant cry": 0.34,
+    "Speech": 0.126,
+    "Crying, sobbing": 0.068,
+    "Whimper": 0.028,
+    "Babbling": 0.026,
+    "Sound effect": 0.023,
+    "Giggle": 0.023,
+    "Child speech, kid speaking": 0.017
+   }
+  },
+  {
+   "a": 8.67,
+   "b": 9.21,
+   "tags": {
+    "Grunt": 0.564,
+    "Sigh": 0.237,
+    "Speech": 0.223,
+    "Groan": 0.156,
+    "Sound effect": 0.102,
+    "Male speech, man speaking": 0.02,
+    "Gasp": 0.019,
+    "Music": 0.011
+   }
+  },
+  {
+   "a": 9.94,
+   "b": 10.59,
+   "tags": {
+    "Caw": 0.228,
+    "Crow": 0.154,
+    "Animal": 0.056,
+    "Speech": 0.05,
+    "Baby cry, infant cry": 0.033,
+    "Wail, moan": 0.025,
+    "Grunt": 0.024,
+    "Meow": 0.022
+   }
+  }
+ ],
+ "imp_yawn_1.mp3": [
+  {
+   "a": 0.18,
+   "b": 1.66,
+   "tags": {
+    "Baby cry, infant cry": 0.736,
+    "Whimper": 0.215,
+    "Crying, sobbing": 0.095,
+    "Speech": 0.034,
+    "Wail, moan": 0.014,
+    "Music": 0.011,
+    "Sound effect": 0.007,
+    "Giggle": 0.004
+   }
+  },
+  {
+   "a": 2.81,
+   "b": 3.45,
+   "tags": {
+    "Baby cry, infant cry": 0.348,
+    "Whimper": 0.056,
+    "Wail, moan": 0.055,
+    "Crying, sobbing": 0.052,
+    "Speech": 0.046,
+    "Babbling": 0.029,
+    "Groan": 0.018,
+    "Sigh": 0.016
+   }
+  },
+  {
+   "a": 5.14,
+   "b": 6.66,
+   "tags": {
+    "Baby cry, infant cry": 0.605,
+    "Whimper": 0.194,
+    "Crying, sobbing": 0.095,
+    "Speech": 0.094,
+    "Wail, moan": 0.086,
+    "Babbling": 0.02,
+    "Sound effect": 0.014,
+    "Music": 0.012
+   }
+  },
+  {
+   "a": 7.71,
+   "b": 9.18,
+   "tags": {
+    "Baby cry, infant cry": 0.403,
+    "Wail, moan": 0.086,
+    "Speech": 0.084,
+    "Crying, sobbing": 0.075,
+    "Babbling": 0.073,
+    "Whimper": 0.067,
+    "Giggle": 0.015,
+    "Music": 0.013
+   }
+  },
+  {
+   "a": 9.53,
+   "b": 10.14,
+   "tags": {
+    "Speech": 0.209,
+    "Wail, moan": 0.167,
+    "Groan": 0.086,
+    "Grunt": 0.071,
+    "Sound effect": 0.053,
+    "Gasp": 0.034,
+    "Fart": 0.027,
+    "Sigh": 0.026
+   }
+  },
+  {
+   "a": 11.48,
+   "b": 12.31,
+   "tags": {
+    "Baby cry, infant cry": 0.233,
+    "Speech": 0.085,
+    "Wail, moan": 0.072,
+    "Babbling": 0.06,
+    "Crying, sobbing": 0.029,
+    "Whimper": 0.025,
+    "Meow": 0.023,
+    "Music": 0.017
+   }
+  }
+ ],
+ "imp_yawn_2.mp3": [
+  {
+   "a": 0.15,
+   "b": 1.53,
+   "tags": {
+    "Baby cry, infant cry": 0.301,
+    "Speech": 0.07,
+    "Crying, sobbing": 0.064,
+    "Wail, moan": 0.051,
+    "Sound effect": 0.03,
+    "Whimper": 0.027,
+    "Babbling": 0.021,
+    "Music": 0.014
+   }
+  },
+  {
+   "a": 2.49,
+   "b": 3.19,
+   "tags": {
+    "Speech": 0.098,
+    "Sigh": 0.069,
+    "Baby cry, infant cry": 0.06,
+    "Caw": 0.041,
+    "Grunt": 0.032,
+    "Sound effect": 0.031,
+    "Gasp": 0.027,
+    "Crying, sobbing": 0.017
+   }
+  },
+  {
+   "a": 4.21,
+   "b": 5.71,
+   "tags": {
+    "Baby cry, infant cry": 0.299,
+    "Speech": 0.087,
+    "Wail, moan": 0.076,
+    "Babbling": 0.05,
+    "Whimper": 0.046,
+    "Crying, sobbing": 0.041,
+    "Groan": 0.024,
+    "Sound effect": 0.016
+   }
+  },
+  {
+   "a": 6.81,
+   "b": 8.91,
+   "tags": {
+    "Baby cry, infant cry": 0.286,
+    "Wail, moan": 0.119,
+    "Whimper": 0.058,
+    "Speech": 0.056,
+    "Babbling": 0.051,
+    "Crying, sobbing": 0.034,
+    "Groan": 0.028,
+    "Sound effect": 0.015
+   }
+  },
+  {
+   "a": 10.04,
+   "b": 10.84,
+   "tags": {
+    "Grunt": 0.081,
+    "Speech": 0.069,
+    "Caw": 0.058,
+    "Bleat": 0.038,
+    "Crow": 0.03,
+    "Sound effect": 0.029,
+    "Groan": 0.024,
+    "Animal": 0.023
+   }
+  }
+ ],
+ "kid_groan_0.mp3": [
+  {
+   "a": 0.17,
+   "b": 0.67,
+   "tags": {
+    "Gasp": 0.093,
+    "Baby cry, infant cry": 0.054,
+    "Speech": 0.049,
+    "Sigh": 0.046,
+    "Groan": 0.037,
+    "Crying, sobbing": 0.031,
+    "Wail, moan": 0.027,
+    "Laughter": 0.016
+   }
+  },
+  {
+   "a": 1.19,
+   "b": 2.56,
+   "tags": {
+    "Baby cry, infant cry": 0.346,
+    "Speech": 0.282,
+    "Crying, sobbing": 0.063,
+    "Meow": 0.056,
+    "Child speech, kid speaking": 0.05,
+    "Babbling": 0.048,
+    "Whimper": 0.038,
+    "Wail, moan": 0.026
+   }
+  },
+  {
+   "a": 3.08,
+   "b": 3.65,
+   "tags": {
+    "Baby cry, infant cry": 0.554,
+    "Crying, sobbing": 0.135,
+    "Speech": 0.077,
+    "Whimper": 0.048,
+    "Bleat": 0.027,
+    "Wail, moan": 0.013,
+    "Music": 0.01,
+    "Sound effect": 0.009
+   }
+  },
+  {
+   "a": 4.16,
+   "b": 4.94,
+   "tags": {
+    "Speech": 0.579,
+    "Baby cry, infant cry": 0.221,
+    "Babbling": 0.111,
+    "Child speech, kid speaking": 0.084,
+    "Crying, sobbing": 0.045,
+    "Whimper": 0.038,
+    "Bleat": 0.031,
+    "Music": 0.021
+   }
+  },
+  {
+   "a": 5.73,
+   "b": 6.46,
+   "tags": {
+    "Baby cry, infant cry": 0.518,
+    "Crying, sobbing": 0.069,
+    "Speech": 0.061,
+    "Whimper": 0.051,
+    "Babbling": 0.03,
+    "Bleat": 0.025,
+    "Music": 0.022,
+    "Wail, moan": 0.019
+   }
+  },
+  {
+   "a": 6.95,
+   "b": 8.08,
+   "tags": {
+    "Meow": 0.683,
+    "Speech": 0.262,
+    "Cat": 0.216,
+    "Baby cry, infant cry": 0.178,
+    "Domestic animals, pets": 0.173,
+    "Animal": 0.11,
+    "Whimper": 0.069,
+    "Sound effect": 0.044
+   }
+  }
+ ],
+ "kid_groan_1.mp3": [
+  {
+   "a": 0.18,
+   "b": 0.83,
+   "tags": {
+    "Gasp": 0.164,
+    "Sigh": 0.141,
+    "Speech": 0.101,
+    "Groan": 0.097,
+    "Wail, moan": 0.026,
+    "Baby cry, infant cry": 0.021,
+    "Music": 0.018,
+    "Male speech, man speaking": 0.018
+   }
+  },
+  {
+   "a": 1.78,
+   "b": 2.88,
+   "tags": {
+    "Speech": 0.625,
+    "Baby cry, infant cry": 0.334,
+    "Child speech, kid speaking": 0.112,
+    "Meow": 0.104,
+    "Crying, sobbing": 0.085,
+    "Whimper": 0.069,
+    "Babbling": 0.065,
+    "Wail, moan": 0.044
+   }
+  },
+  {
+   "a": 3.69,
+   "b": 4.49,
+   "tags": {
+    "Baby cry, infant cry": 0.58,
+    "Crying, sobbing": 0.135,
+    "Speech": 0.098,
+    "Whimper": 0.086,
+    "Sound effect": 0.009,
+    "Wail, moan": 0.008,
+    "Bleat": 0.008,
+    "Music": 0.007
+   }
+  },
+  {
+   "a": 5.37,
+   "b": 5.93,
+   "tags": {
+    "Speech": 0.588,
+    "Bleat": 0.098,
+    "Child speech, kid speaking": 0.058,
+    "Sheep": 0.042,
+    "Babbling": 0.02,
+    "Sound effect": 0.019,
+    "Gasp": 0.019,
+    "Meow": 0.018
+   }
+  },
+  {
+   "a": 7.0,
+   "b": 7.74,
+   "tags": {
+    "Baby cry, infant cry": 0.312,
+    "Speech": 0.084,
+    "Crying, sobbing": 0.048,
+    "Gasp": 0.043,
+    "Whimper": 0.036,
+    "Wail, moan": 0.025,
+    "Groan": 0.024,
+    "Babbling": 0.021
+   }
+  },
+  {
+   "a": 8.56,
+   "b": 9.69,
+   "tags": {
+    "Speech": 0.595,
+    "Meow": 0.565,
+    "Baby cry, infant cry": 0.123,
+    "Cat": 0.111,
+    "Domestic animals, pets": 0.095,
+    "Animal": 0.058,
+    "Whimper": 0.046,
+    "Child speech, kid speaking": 0.02
+   }
+  }
+ ],
+ "kid_groan_2.mp3": [
+  {
+   "a": 0.26,
+   "b": 1.08,
+   "tags": {
+    "Baby cry, infant cry": 0.138,
+    "Groan": 0.084,
+    "Speech": 0.076,
+    "Sigh": 0.05,
+    "Gasp": 0.044,
+    "Wail, moan": 0.032,
+    "Whimper": 0.028,
+    "Crying, sobbing": 0.028
+   }
+  },
+  {
+   "a": 2.02,
+   "b": 3.35,
+   "tags": {
+    "Speech": 0.458,
+    "Baby cry, infant cry": 0.266,
+    "Babbling": 0.211,
+    "Child speech, kid speaking": 0.198,
+    "Whimper": 0.069,
+    "Meow": 0.055,
+    "Crying, sobbing": 0.03,
+    "Wail, moan": 0.024
+   }
+  },
+  {
+   "a": 3.92,
+   "b": 4.66,
+   "tags": {
+    "Baby cry, infant cry": 0.075,
+    "Screaming": 0.072,
+    "Speech": 0.036,
+    "Animal": 0.033,
+    "Caw": 0.03,
+    "Meow": 0.027,
+    "Whimper": 0.027,
+    "Bleat": 0.026
+   }
+  },
+  {
+   "a": 5.29,
+   "b": 6.02,
+   "tags": {
+    "Speech": 0.322,
+    "Baby cry, infant cry": 0.151,
+    "Meow": 0.095,
+    "Babbling": 0.086,
+    "Whimper": 0.042,
+    "Bleat": 0.041,
+    "Crying, sobbing": 0.03,
+    "Domestic animals, pets": 0.03
+   }
+  },
+  {
+   "a": 6.88,
+   "b": 7.62,
+   "tags": {
+    "Baby cry, infant cry": 0.287,
+    "Speech": 0.056,
+    "Crying, sobbing": 0.044,
+    "Whimper": 0.043,
+    "Gasp": 0.026,
+    "Sigh": 0.02,
+    "Groan": 0.017,
+    "Wail, moan": 0.017
+   }
+  },
+  {
+   "a": 8.49,
+   "b": 9.96,
+   "tags": {
+    "Meow": 0.705,
+    "Speech": 0.189,
+    "Cat": 0.143,
+    "Domestic animals, pets": 0.133,
+    "Animal": 0.11,
+    "Wail, moan": 0.081,
+    "Baby cry, infant cry": 0.08,
+    "Sound effect": 0.043
+   }
+  }
+ ],
+ "kid_kiss_0.mp3": [
+  {
+   "a": 0.23,
+   "b": 1.32,
+   "tags": {
+    "Speech": 0.229,
+    "Wail, moan": 0.158,
+    "Baby cry, infant cry": 0.142,
+    "Screaming": 0.065,
+    "Whimper": 0.051,
+    "Groan": 0.044,
+    "Crying, sobbing": 0.043,
+    "Meow": 0.035
+   }
+  },
+  {
+   "a": 2.85,
+   "b": 3.65,
+   "tags": {
+    "Animal": 0.224,
+    "Caw": 0.131,
+    "Meow": 0.097,
+    "Speech": 0.088,
+    "Cat": 0.075,
+    "Crow": 0.072,
+    "Baby cry, infant cry": 0.068,
+    "Domestic animals, pets": 0.055
+   }
+  },
+  {
+   "a": 4.72,
+   "b": 5.67,
+   "tags": {
+    "Caw": 0.128,
+    "Animal": 0.091,
+    "Speech": 0.062,
+    "Crow": 0.06,
+    "Screaming": 0.034,
+    "Wail, moan": 0.027,
+    "Whimper": 0.026,
+    "Domestic animals, pets": 0.013
+   }
+  },
+  {
+   "a": 6.69,
+   "b": 7.47,
+   "tags": {
+    "Caw": 0.08,
+    "Whimper": 0.063,
+    "Screaming": 0.054,
+    "Baby cry, infant cry": 0.051,
+    "Speech": 0.049,
+    "Animal": 0.043,
+    "Crow": 0.041,
+    "Wail, moan": 0.031
+   }
+  },
+  {
+   "a": 8.25,
+   "b": 9.13,
+   "tags": {
+    "Caw": 0.425,
+    "Crow": 0.257,
+    "Animal": 0.072,
+    "Speech": 0.062,
+    "Whimper": 0.02,
+    "Music": 0.02,
+    "Wail, moan": 0.016,
+    "Baby cry, infant cry": 0.013
+   }
+  }
+ ],
+ "kid_kiss_1.mp3": [
+  {
+   "a": 0.17,
+   "b": 1.33,
+   "tags": {
+    "Wail, moan": 0.243,
+    "Whimper": 0.135,
+    "Baby cry, infant cry": 0.081,
+    "Speech": 0.075,
+    "Groan": 0.04,
+    "Screaming": 0.038,
+    "Gasp": 0.037,
+    "Sneeze": 0.025
+   }
+  },
+  {
+   "a": 3.07,
+   "b": 3.64,
+   "tags": {
+    "Animal": 0.427,
+    "Domestic animals, pets": 0.354,
+    "Dog": 0.151,
+    "Howl": 0.121,
+    "Canidae, dogs, wolves": 0.114,
+    "Speech": 0.045,
+    "Meow": 0.035,
+    "Squeak": 0.033
+   }
+  },
+  {
+   "a": 4.8,
+   "b": 5.51,
+   "tags": {
+    "Animal": 0.101,
+    "Domestic animals, pets": 0.091,
+    "Squeak": 0.066,
+    "Dog": 0.042,
+    "Sneeze": 0.041,
+    "Whimper": 0.034,
+    "Speech": 0.03,
+    "Canidae, dogs, wolves": 0.028
+   }
+  },
+  {
+   "a": 6.57,
+   "b": 7.26,
+   "tags": {
+    "Domestic animals, pets": 0.318,
+    "Animal": 0.258,
+    "Dog": 0.113,
+    "Squeak": 0.101,
+    "Whimper": 0.097,
+    "Canidae, dogs, wolves": 0.058,
+    "Howl": 0.047,
+    "Wail, moan": 0.04
+   }
+  },
+  {
+   "a": 8.99,
+   "b": 9.47,
+   "tags": {
+    "Caw": 0.251,
+    "Crow": 0.158,
+    "Speech": 0.119,
+    "Animal": 0.049,
+    "Wail, moan": 0.037,
+    "Music": 0.028,
+    "Groan": 0.027,
+    "Screaming": 0.015
+   }
+  },
+  {
+   "a": 10.5,
+   "b": 11.39,
+   "tags": {
+    "Domestic animals, pets": 0.108,
+    "Sneeze": 0.094,
+    "Animal": 0.088,
+    "Squeak": 0.044,
+    "Squawk": 0.042,
+    "Speech": 0.04,
+    "Dog": 0.028,
+    "Bark": 0.026
+   }
+  }
+ ],
+ "kid_kiss_2.mp3": [
+  {
+   "a": 0.16,
+   "b": 1.37,
+   "tags": {
+    "Screaming": 0.187,
+    "Baby cry, infant cry": 0.149,
+    "Speech": 0.145,
+    "Meow": 0.074,
+    "Crying, sobbing": 0.045,
+    "Cat": 0.034,
+    "Whimper": 0.032,
+    "Child speech, kid speaking": 0.029
+   }
+  },
+  {
+   "a": 2.35,
+   "b": 2.99,
+   "tags": {
+    "Speech": 0.608,
+    "Baby cry, infant cry": 0.12,
+    "Child speech, kid speaking": 0.048,
+    "Groan": 0.035,
+    "Wail, moan": 0.033,
+    "Whimper": 0.031,
+    "Music": 0.024,
+    "Meow": 0.02
+   }
+  },
+  {
+   "a": 3.86,
+   "b": 4.99,
+   "tags": {
+    "Speech": 0.253,
+    "Baby cry, infant cry": 0.119,
+    "Screaming": 0.063,
+    "Whimper": 0.037,
+    "Groan": 0.029,
+    "Child speech, kid speaking": 0.024,
+    "Meow": 0.021,
+    "Music": 0.019
+   }
+  },
+  {
+   "a": 5.87,
+   "b": 6.64,
+   "tags": {
+    "Baby cry, infant cry": 0.267,
+    "Speech": 0.1,
+    "Screaming": 0.091,
+    "Whimper": 0.079,
+    "Wail, moan": 0.057,
+    "Crying, sobbing": 0.057,
+    "Groan": 0.046,
+    "Music": 0.022
+   }
+  },
+  {
+   "a": 7.4,
+   "b": 8.04,
+   "tags": {
+    "Baby cry, infant cry": 0.426,
+    "Speech": 0.196,
+    "Whimper": 0.1,
+    "Crying, sobbing": 0.086,
+    "Wail, moan": 0.061,
+    "Groan": 0.037,
+    "Screaming": 0.021,
+    "Music": 0.02
+   }
+  },
+  {
+   "a": 8.74,
+   "b": 9.71,
+   "tags": {
+    "Baby cry, infant cry": 0.671,
+    "Crying, sobbing": 0.121,
+    "Whimper": 0.115,
+    "Speech": 0.079,
+    "Wail, moan": 0.038,
+    "Music": 0.017,
+    "Babbling": 0.016,
+    "Screaming": 0.013
+   }
+  }
+ ],
+ "kid_laugh_0.mp3": [
+  {
+   "a": 0.16,
+   "b": 1.11,
+   "tags": {
+    "Speech": 0.228,
+    "Giggle": 0.183,
+    "Squeak": 0.067,
+    "Sound effect": 0.054,
+    "Snicker": 0.04,
+    "Chuckle, chortle": 0.021,
+    "Music": 0.019,
+    "Fowl": 0.015
+   }
+  },
+  {
+   "a": 1.43,
+   "b": 2.39,
+   "tags": {
+    "Speech": 0.63,
+    "Giggle": 0.163,
+    "Squeak": 0.028,
+    "Sound effect": 0.027,
+    "Music": 0.024,
+    "Chuckle, chortle": 0.018,
+    "Snicker": 0.018,
+    "Child speech, kid speaking": 0.017
+   }
+  },
+  {
+   "a": 2.87,
+   "b": 4.19,
+   "tags": {
+    "Speech": 0.187,
+    "Squeak": 0.116,
+    "Sound effect": 0.073,
+    "Music": 0.071,
+    "Giggle": 0.039,
+    "Ringtone": 0.03,
+    "Quack": 0.009,
+    "Funny music": 0.008
+   }
+  },
+  {
+   "a": 4.73,
+   "b": 5.64,
+   "tags": {
+    "Giggle": 0.276,
+    "Squeak": 0.159,
+    "Speech": 0.092,
+    "Baby cry, infant cry": 0.061,
+    "Baby laughter": 0.04,
+    "Sound effect": 0.031,
+    "Laughter": 0.028,
+    "Music": 0.027
+   }
+  },
+  {
+   "a": 6.28,
+   "b": 7.73,
+   "tags": {
+    "Speech": 0.351,
+    "Sound effect": 0.113,
+    "Fowl": 0.051,
+    "Oink": 0.025,
+    "Child speech, kid speaking": 0.022,
+    "Female speech, woman speaking": 0.02,
+    "Whimper": 0.02,
+    "Giggle": 0.018
+   }
+  },
+  {
+   "a": 8.12,
+   "b": 8.77,
+   "tags": {
+    "Speech": 0.689,
+    "Music": 0.149,
+    "Sound effect": 0.064,
+    "Child speech, kid speaking": 0.029,
+    "Grunt": 0.018,
+    "Boing": 0.016,
+    "Giggle": 0.013,
+    "Squeak": 0.012
+   }
+  },
+  {
+   "a": 9.27,
+   "b": 10.54,
+   "tags": {
+    "Speech": 0.559,
+    "Sound effect": 0.103,
+    "Giggle": 0.051,
+    "Child speech, kid speaking": 0.047,
+    "Oink": 0.03,
+    "Music": 0.03,
+    "Grunt": 0.028,
+    "Baby cry, infant cry": 0.014
+   }
+  }
+ ],
+ "kid_laugh_1.mp3": [
+  {
+   "a": 0.28,
+   "b": 4.12,
+   "tags": {
+    "Speech": 0.439,
+    "Sound effect": 0.073,
+    "Giggle": 0.046,
+    "Quack": 0.042,
+    "Music": 0.034,
+    "Oink": 0.022,
+    "Whimper": 0.017,
+    "Baby cry, infant cry": 0.017
+   }
+  },
+  {
+   "a": 4.59,
+   "b": 5.7,
+   "tags": {
+    "Squeak": 0.169,
+    "Sound effect": 0.13,
+    "Speech": 0.063,
+    "Giggle": 0.061,
+    "Music": 0.033,
+    "Boing": 0.012,
+    "Snicker": 0.01,
+    "Laughter": 0.01
+   }
+  },
+  {
+   "a": 6.05,
+   "b": 7.37,
+   "tags": {
+    "Speech": 0.1,
+    "Giggle": 0.088,
+    "Sound effect": 0.063,
+    "Grunt": 0.034,
+    "Snicker": 0.031,
+    "Squeak": 0.027,
+    "Music": 0.022,
+    "Quack": 0.016
+   }
+  },
+  {
+   "a": 7.77,
+   "b": 8.45,
+   "tags": {
+    "Speech": 0.466,
+    "Giggle": 0.041,
+    "Music": 0.036,
+    "Baby cry, infant cry": 0.034,
+    "Sound effect": 0.022,
+    "Child speech, kid speaking": 0.016,
+    "Grunt": 0.011,
+    "Quack": 0.01
+   }
+  },
+  {
+   "a": 8.94,
+   "b": 10.04,
+   "tags": {
+    "Speech": 0.249,
+    "Sound effect": 0.095,
+    "Grunt": 0.077,
+    "Squeak": 0.046,
+    "Giggle": 0.04,
+    "Quack": 0.038,
+    "Oink": 0.025,
+    "Music": 0.025
+   }
+  }
+ ],
+ "kid_laugh_2.mp3": [
+  {
+   "a": 0.17,
+   "b": 1.15,
+   "tags": {
+    "Speech": 0.472,
+    "Sound effect": 0.117,
+    "Giggle": 0.072,
+    "Quack": 0.066,
+    "Squeak": 0.02,
+    "Grunt": 0.02,
+    "Boing": 0.018,
+    "Oink": 0.018
+   }
+  },
+  {
+   "a": 1.46,
+   "b": 2.27,
+   "tags": {
+    "Speech": 0.257,
+    "Giggle": 0.132,
+    "Sound effect": 0.08,
+    "Snicker": 0.043,
+    "Chuckle, chortle": 0.031,
+    "Music": 0.031,
+    "Quack": 0.025,
+    "Grunt": 0.017
+   }
+  },
+  {
+   "a": 2.58,
+   "b": 3.59,
+   "tags": {
+    "Speech": 0.698,
+    "Quack": 0.075,
+    "Grunt": 0.058,
+    "Sound effect": 0.049,
+    "Giggle": 0.038,
+    "Oink": 0.038,
+    "Music": 0.028,
+    "Child speech, kid speaking": 0.026
+   }
+  },
+  {
+   "a": 4.09,
+   "b": 4.81,
+   "tags": {
+    "Speech": 0.261,
+    "Sound effect": 0.104,
+    "Giggle": 0.091,
+    "Grunt": 0.037,
+    "Music": 0.03,
+    "Squeak": 0.013,
+    "Chuckle, chortle": 0.01,
+    "Boing": 0.009
+   }
+  },
+  {
+   "a": 5.17,
+   "b": 6.46,
+   "tags": {
+    "Snicker": 0.105,
+    "Giggle": 0.09,
+    "Sound effect": 0.06,
+    "Speech": 0.035,
+    "Squeak": 0.034,
+    "Laughter": 0.031,
+    "Chuckle, chortle": 0.031,
+    "Quack": 0.028
+   }
+  },
+  {
+   "a": 6.78,
+   "b": 7.45,
+   "tags": {
+    "Speech": 0.212,
+    "Sound effect": 0.059,
+    "Grunt": 0.05,
+    "Squeak": 0.028,
+    "Music": 0.026,
+    "Boing": 0.021,
+    "Oink": 0.014,
+    "Giggle": 0.009
+   }
+  },
+  {
+   "a": 7.82,
+   "b": 8.78,
+   "tags": {
+    "Speech": 0.147,
+    "Giggle": 0.078,
+    "Sound effect": 0.071,
+    "Grunt": 0.045,
+    "Quack": 0.026,
+    "Squeak": 0.026,
+    "Music": 0.024,
+    "Snicker": 0.023
+   }
+  }
+ ],
+ "kid_outbid_0.mp3": [
+  {
+   "a": 0.16,
+   "b": 1.95,
+   "tags": {
+    "Speech": 0.604,
+    "Quack": 0.151,
+    "Grunt": 0.078,
+    "Child speech, kid speaking": 0.048,
+    "Sound effect": 0.047,
+    "Oink": 0.025,
+    "Meow": 0.023,
+    "Yell": 0.018
+   }
+  },
+  {
+   "a": 2.4,
+   "b": 3.71,
+   "tags": {
+    "Speech": 0.41,
+    "Baby cry, infant cry": 0.099,
+    "Grunt": 0.09,
+    "Sound effect": 0.053,
+    "Child singing": 0.045,
+    "Whimper": 0.043,
+    "Meow": 0.041,
+    "Groan": 0.032
+   }
+  },
+  {
+   "a": 4.3,
+   "b": 5.19,
+   "tags": {
+    "Speech": 0.484,
+    "Grunt": 0.184,
+    "Quack": 0.051,
+    "Sound effect": 0.044,
+    "Groan": 0.031,
+    "Sigh": 0.023,
+    "Male speech, man speaking": 0.016,
+    "Caw": 0.014
+   }
+  },
+  {
+   "a": 5.63,
+   "b": 6.93,
+   "tags": {
+    "Caw": 0.159,
+    "Speech": 0.154,
+    "Grunt": 0.126,
+    "Crow": 0.092,
+    "Sigh": 0.048,
+    "Sound effect": 0.041,
+    "Groan": 0.04,
+    "Quack": 0.038
+   }
+  }
+ ],
+ "kid_outbid_1.mp3": [
+  {
+   "a": 0.27,
+   "b": 1.95,
+   "tags": {
+    "Grunt": 0.366,
+    "Speech": 0.323,
+    "Quack": 0.182,
+    "Sound effect": 0.078,
+    "Animal": 0.031,
+    "Groan": 0.03,
+    "Duck": 0.027,
+    "Oink": 0.023
+   }
+  },
+  {
+   "a": 2.25,
+   "b": 3.26,
+   "tags": {
+    "Speech": 0.662,
+    "Baby cry, infant cry": 0.129,
+    "Child speech, kid speaking": 0.085,
+    "Whimper": 0.055,
+    "Child singing": 0.04,
+    "Meow": 0.039,
+    "Sound effect": 0.037,
+    "Oink": 0.037
+   }
+  },
+  {
+   "a": 3.64,
+   "b": 4.58,
+   "tags": {
+    "Grunt": 0.226,
+    "Speech": 0.192,
+    "Quack": 0.054,
+    "Sigh": 0.046,
+    "Sound effect": 0.035,
+    "Gasp": 0.031,
+    "Groan": 0.024,
+    "Male speech, man speaking": 0.02
+   }
+  },
+  {
+   "a": 4.89,
+   "b": 6.13,
+   "tags": {
+    "Speech": 0.578,
+    "Grunt": 0.186,
+    "Quack": 0.08,
+    "Sound effect": 0.072,
+    "Sigh": 0.035,
+    "Oink": 0.032,
+    "Groan": 0.031,
+    "Child speech, kid speaking": 0.023
+   }
+  }
+ ],
+ "kid_outbid_2.mp3": [
+  {
+   "a": 0.14,
+   "b": 1.08,
+   "tags": {
+    "Quack": 0.325,
+    "Speech": 0.164,
+    "Grunt": 0.155,
+    "Duck": 0.061,
+    "Animal": 0.06,
+    "Caw": 0.045,
+    "Sound effect": 0.042,
+    "Crow": 0.021
+   }
+  },
+  {
+   "a": 1.49,
+   "b": 2.42,
+   "tags": {
+    "Speech": 0.337,
+    "Grunt": 0.061,
+    "Sound effect": 0.053,
+    "Quack": 0.046,
+    "Caw": 0.024,
+    "Squawk": 0.015,
+    "Music": 0.014,
+    "Crow": 0.012
+   }
+  },
+  {
+   "a": 3.03,
+   "b": 4.08,
+   "tags": {
+    "Speech": 0.47,
+    "Child singing": 0.084,
+    "Sound effect": 0.049,
+    "Meow": 0.042,
+    "Music": 0.039,
+    "Quack": 0.031,
+    "Whoop": 0.029,
+    "Yell": 0.026
+   }
+  },
+  {
+   "a": 4.4,
+   "b": 5.46,
+   "tags": {
+    "Speech": 0.255,
+    "Grunt": 0.237,
+    "Sound effect": 0.059,
+    "Quack": 0.052,
+    "Sigh": 0.048,
+    "Groan": 0.042,
+    "Plop": 0.024,
+    "Gasp": 0.017
+   }
+  },
+  {
+   "a": 5.79,
+   "b": 7.07,
+   "tags": {
+    "Speech": 0.468,
+    "Grunt": 0.136,
+    "Quack": 0.104,
+    "Groan": 0.074,
+    "Sound effect": 0.043,
+    "Sigh": 0.03,
+    "Bleat": 0.025,
+    "Gasp": 0.019
+   }
+  }
+ ],
+ "kid_rage_0.mp3": [
+  {
+   "a": 0.26,
+   "b": 2.04,
+   "tags": {
+    "Baby cry, infant cry": 0.226,
+    "Whimper": 0.184,
+    "Domestic animals, pets": 0.102,
+    "Screaming": 0.096,
+    "Animal": 0.062,
+    "Squeak": 0.061,
+    "Wail, moan": 0.058,
+    "Crying, sobbing": 0.054
+   }
+  },
+  {
+   "a": 3.32,
+   "b": 4.02,
+   "tags": {
+    "Bleat": 0.571,
+    "Sheep": 0.211,
+    "Speech": 0.21,
+    "Baby cry, infant cry": 0.101,
+    "Whimper": 0.022,
+    "Screaming": 0.019,
+    "Crying, sobbing": 0.015,
+    "Goat": 0.015
+   }
+  },
+  {
+   "a": 4.76,
+   "b": 5.1,
+   "tags": {
+    "Baby cry, infant cry": 0.114,
+    "Bleat": 0.083,
+    "Animal": 0.062,
+    "Whimper": 0.06,
+    "Sheep": 0.051,
+    "Screaming": 0.042,
+    "Speech": 0.042,
+    "Crying, sobbing": 0.032
+   }
+  },
+  {
+   "a": 5.45,
+   "b": 6.2,
+   "tags": {
+    "Animal": 0.123,
+    "Bleat": 0.118,
+    "Screaming": 0.109,
+    "Baby cry, infant cry": 0.057,
+    "Meow": 0.046,
+    "Sheep": 0.045,
+    "Domestic animals, pets": 0.041,
+    "Sound effect": 0.03
+   }
+  },
+  {
+   "a": 6.81,
+   "b": 8.52,
+   "tags": {
+    "Groan": 0.201,
+    "Speech": 0.126,
+    "Grunt": 0.113,
+    "Screaming": 0.094,
+    "Baby cry, infant cry": 0.073,
+    "Bleat": 0.062,
+    "Sound effect": 0.046,
+    "Wail, moan": 0.035
+   }
+  }
+ ],
+ "kid_rage_1.mp3": [
+  {
+   "a": 0.25,
+   "b": 1.8,
+   "tags": {
+    "Screaming": 0.18,
+    "Baby cry, infant cry": 0.103,
+    "Speech": 0.051,
+    "Frog": 0.049,
+    "Mosquito": 0.046,
+    "Insect": 0.042,
+    "Whimper": 0.035,
+    "Crying, sobbing": 0.024
+   }
+  },
+  {
+   "a": 2.28,
+   "b": 3.01,
+   "tags": {
+    "Screaming": 0.17,
+    "Grunt": 0.113,
+    "Speech": 0.098,
+    "Bleat": 0.093,
+    "Groan": 0.078,
+    "Sigh": 0.031,
+    "Gasp": 0.031,
+    "Animal": 0.031
+   }
+  },
+  {
+   "a": 4.03,
+   "b": 4.99,
+   "tags": {
+    "Screaming": 0.086,
+    "Squeak": 0.072,
+    "Baby cry, infant cry": 0.035,
+    "Speech": 0.033,
+    "Wail, moan": 0.026,
+    "Sound effect": 0.023,
+    "Groan": 0.018,
+    "Whimper": 0.016
+   }
+  },
+  {
+   "a": 5.8,
+   "b": 6.58,
+   "tags": {
+    "Caw": 0.077,
+    "Animal": 0.064,
+    "Baby cry, infant cry": 0.057,
+    "Crow": 0.055,
+    "Screaming": 0.044,
+    "Crying, sobbing": 0.027,
+    "Sound effect": 0.026,
+    "Bleat": 0.022
+   }
+  },
+  {
+   "a": 7.49,
+   "b": 8.16,
+   "tags": {
+    "Baby cry, infant cry": 0.108,
+    "Groan": 0.056,
+    "Screaming": 0.048,
+    "Whimper": 0.046,
+    "Bleat": 0.043,
+    "Wail, moan": 0.041,
+    "Gasp": 0.038,
+    "Sound effect": 0.033
+   }
+  },
+  {
+   "a": 8.52,
+   "b": 9.38,
+   "tags": {
+    "Bleat": 0.105,
+    "Screaming": 0.08,
+    "Grunt": 0.078,
+    "Animal": 0.067,
+    "Speech": 0.058,
+    "Groan": 0.046,
+    "Baby cry, infant cry": 0.043,
+    "Caw": 0.033
+   }
+  }
+ ],
+ "kid_rage_2.mp3": [
+  {
+   "a": 0.24,
+   "b": 2.11,
+   "tags": {
+    "Screaming": 0.606,
+    "Baby cry, infant cry": 0.121,
+    "Bleat": 0.104,
+    "Animal": 0.052,
+    "Speech": 0.043,
+    "Sheep": 0.035,
+    "Goat": 0.029,
+    "Whimper": 0.025
+   }
+  },
+  {
+   "a": 2.72,
+   "b": 3.73,
+   "tags": {
+    "Baby cry, infant cry": 0.313,
+    "Meow": 0.231,
+    "Speech": 0.17,
+    "Cat": 0.056,
+    "Crying, sobbing": 0.048,
+    "Animal": 0.039,
+    "Domestic animals, pets": 0.03,
+    "Music": 0.029
+   }
+  },
+  {
+   "a": 4.23,
+   "b": 4.93,
+   "tags": {
+    "Caw": 0.203,
+    "Crow": 0.108,
+    "Animal": 0.081,
+    "Screaming": 0.07,
+    "Speech": 0.05,
+    "Grunt": 0.044,
+    "Baby cry, infant cry": 0.041,
+    "Bleat": 0.033
+   }
+  },
+  {
+   "a": 5.54,
+   "b": 7.36,
+   "tags": {
+    "Baby cry, infant cry": 0.198,
+    "Speech": 0.052,
+    "Groan": 0.045,
+    "Meow": 0.044,
+    "Crying, sobbing": 0.034,
+    "Wail, moan": 0.034,
+    "Whimper": 0.03,
+    "Sigh": 0.016
+   }
+  }
+ ],
+ "kid_scream_0.mp3": [
+  {
+   "a": 0.16,
+   "b": 0.96,
+   "tags": {
+    "Screaming": 0.121,
+    "Grunt": 0.09,
+    "Animal": 0.077,
+    "Sound effect": 0.043,
+    "Meow": 0.037,
+    "Bleat": 0.034,
+    "Domestic animals, pets": 0.034,
+    "Cat": 0.032
+   }
+  },
+  {
+   "a": 1.35,
+   "b": 1.8,
+   "tags": {
+    "Speech": 0.1,
+    "Meow": 0.088,
+    "Sound effect": 0.055,
+    "Bleat": 0.045,
+    "Animal": 0.033,
+    "Wail, moan": 0.03,
+    "Whimper": 0.025,
+    "Grunt": 0.024
+   }
+  },
+  {
+   "a": 2.57,
+   "b": 2.82,
+   "tags": {
+    "Gasp": 0.518,
+    "Sigh": 0.109,
+    "Caw": 0.034,
+    "Throat clearing": 0.021,
+    "Speech": 0.02,
+    "Sound effect": 0.018,
+    "Groan": 0.016,
+    "Male speech, man speaking": 0.016
+   }
+  },
+  {
+   "a": 3.18,
+   "b": 3.61,
+   "tags": {
+    "Gasp": 0.168,
+    "Speech": 0.06,
+    "Groan": 0.055,
+    "Sigh": 0.045,
+    "Baby cry, infant cry": 0.037,
+    "Wail, moan": 0.029,
+    "Whimper": 0.029,
+    "Crying, sobbing": 0.021
+   }
+  },
+  {
+   "a": 4.48,
+   "b": 5.0,
+   "tags": {
+    "Speech": 0.23,
+    "Grunt": 0.114,
+    "Quack": 0.061,
+    "Sound effect": 0.037,
+    "Music": 0.028,
+    "Groan": 0.027,
+    "Meow": 0.027,
+    "Child speech, kid speaking": 0.026
+   }
+  },
+  {
+   "a": 5.82,
+   "b": 6.66,
+   "tags": {
+    "Baby cry, infant cry": 0.598,
+    "Speech": 0.193,
+    "Whimper": 0.156,
+    "Crying, sobbing": 0.104,
+    "Wail, moan": 0.052,
+    "Babbling": 0.017,
+    "Music": 0.016,
+    "Sound effect": 0.016
+   }
+  },
+  {
+   "a": 7.05,
+   "b": 7.44,
+   "tags": {
+    "Speech": 0.225,
+    "Grunt": 0.074,
+    "Groan": 0.069,
+    "Sound effect": 0.034,
+    "Gasp": 0.033,
+    "Sigh": 0.027,
+    "Oink": 0.018,
+    "Music": 0.017
+   }
+  }
+ ],
+ "kid_scream_1.mp3": [
+  {
+   "a": 0.16,
+   "b": 0.77,
+   "tags": {
+    "Bleat": 0.231,
+    "Animal": 0.221,
+    "Sheep": 0.087,
+    "Caw": 0.078,
+    "Screaming": 0.069,
+    "Crow": 0.051,
+    "Grunt": 0.047,
+    "Domestic animals, pets": 0.043
+   }
+  },
+  {
+   "a": 1.48,
+   "b": 1.8,
+   "tags": {
+    "Speech": 0.183,
+    "Sound effect": 0.08,
+    "Grunt": 0.07,
+    "Bleat": 0.032,
+    "Meow": 0.031,
+    "Boing": 0.031,
+    "Animal": 0.025,
+    "Wail, moan": 0.018
+   }
+  },
+  {
+   "a": 3.04,
+   "b": 3.78,
+   "tags": {
+    "Baby cry, infant cry": 0.196,
+    "Whimper": 0.095,
+    "Crying, sobbing": 0.087,
+    "Speech": 0.083,
+    "Gasp": 0.053,
+    "Wail, moan": 0.05,
+    "Sigh": 0.024,
+    "Groan": 0.023
+   }
+  },
+  {
+   "a": 4.86,
+   "b": 5.16,
+   "tags": {
+    "Caw": 0.231,
+    "Crow": 0.174,
+    "Animal": 0.107,
+    "Sound effect": 0.067,
+    "Bleat": 0.064,
+    "Grunt": 0.045,
+    "Gasp": 0.039,
+    "Sheep": 0.021
+   }
+  },
+  {
+   "a": 6.3,
+   "b": 6.9,
+   "tags": {
+    "Baby cry, infant cry": 0.233,
+    "Whimper": 0.093,
+    "Speech": 0.074,
+    "Crying, sobbing": 0.065,
+    "Bleat": 0.035,
+    "Sound effect": 0.032,
+    "Groan": 0.028,
+    "Wail, moan": 0.024
+   }
+  },
+  {
+   "a": 7.95,
+   "b": 8.26,
+   "tags": {
+    "Speech": 0.243,
+    "Wail, moan": 0.039,
+    "Fart": 0.034,
+    "Baby cry, infant cry": 0.032,
+    "Child speech, kid speaking": 0.024,
+    "Music": 0.024,
+    "Giggle": 0.017,
+    "Whimper": 0.015
+   }
+  }
+ ],
+ "kid_scream_2.mp3": [
+  {
+   "a": 0.17,
+   "b": 1.17,
+   "tags": {
+    "Meow": 0.77,
+    "Cat": 0.769,
+    "Domestic animals, pets": 0.699,
+    "Animal": 0.684,
+    "Caterwaul": 0.103,
+    "Sound effect": 0.024,
+    "Screaming": 0.02,
+    "Speech": 0.016
+   }
+  },
+  {
+   "a": 1.6,
+   "b": 2.04,
+   "tags": {
+    "Meow": 0.474,
+    "Speech": 0.362,
+    "Cat": 0.099,
+    "Domestic animals, pets": 0.058,
+    "Sound effect": 0.034,
+    "Animal": 0.028,
+    "Child speech, kid speaking": 0.027,
+    "Music": 0.017
+   }
+  },
+  {
+   "a": 2.59,
+   "b": 2.78,
+   "tags": {
+    "Gasp": 0.768,
+    "Sigh": 0.036,
+    "Wail, moan": 0.02,
+    "Snort": 0.02,
+    "Speech": 0.018,
+    "Whimper": 0.018,
+    "Throat clearing": 0.012,
+    "Caw": 0.012
+   }
+  },
+  {
+   "a": 3.23,
+   "b": 3.73,
+   "tags": {
+    "Speech": 0.394,
+    "Baby cry, infant cry": 0.102,
+    "Child speech, kid speaking": 0.061,
+    "Wail, moan": 0.045,
+    "Whimper": 0.041,
+    "Babbling": 0.036,
+    "Giggle": 0.033,
+    "Meow": 0.033
+   }
+  },
+  {
+   "a": 4.64,
+   "b": 5.18,
+   "tags": {
+    "Speech": 0.194,
+    "Bleat": 0.116,
+    "Baby cry, infant cry": 0.055,
+    "Grunt": 0.047,
+    "Meow": 0.045,
+    "Sheep": 0.043,
+    "Sound effect": 0.039,
+    "Whimper": 0.032
+   }
+  },
+  {
+   "a": 5.97,
+   "b": 6.75,
+   "tags": {
+    "Meow": 0.266,
+    "Sound effect": 0.095,
+    "Mosquito": 0.085,
+    "Cat": 0.056,
+    "Animal": 0.051,
+    "Frog": 0.051,
+    "Speech": 0.038,
+    "Fly, housefly": 0.036
+   }
+  },
+  {
+   "a": 7.14,
+   "b": 7.65,
+   "tags": {
+    "Speech": 0.377,
+    "Meow": 0.046,
+    "Child speech, kid speaking": 0.046,
+    "Baby cry, infant cry": 0.041,
+    "Wail, moan": 0.025,
+    "Whimper": 0.024,
+    "Sound effect": 0.022,
+    "Fart": 0.017
+   }
+  }
+ ],
+ "kid_smug_0.mp3": [
+  {
+   "a": 0.14,
+   "b": 3.04,
+   "tags": {
+    "Speech": 0.475,
+    "Baby cry, infant cry": 0.233,
+    "Giggle": 0.232,
+    "Baby laughter": 0.135,
+    "Child speech, kid speaking": 0.069,
+    "Babbling": 0.06,
+    "Whimper": 0.028,
+    "Laughter": 0.021
+   }
+  },
+  {
+   "a": 3.55,
+   "b": 4.19,
+   "tags": {
+    "Speech": 0.303,
+    "Giggle": 0.077,
+    "Music": 0.025,
+    "Baby cry, infant cry": 0.02,
+    "Sound effect": 0.017,
+    "Throat clearing": 0.015,
+    "Baby laughter": 0.013,
+    "Child speech, kid speaking": 0.012
+   }
+  },
+  {
+   "a": 4.49,
+   "b": 5.35,
+   "tags": {
+    "Speech": 0.217,
+    "Baby cry, infant cry": 0.163,
+    "Whimper": 0.12,
+    "Sound effect": 0.044,
+    "Wail, moan": 0.036,
+    "Music": 0.029,
+    "Giggle": 0.022,
+    "Child speech, kid speaking": 0.022
+   }
+  },
+  {
+   "a": 5.88,
+   "b": 6.87,
+   "tags": {
+    "Speech": 0.234,
+    "Grunt": 0.125,
+    "Sound effect": 0.047,
+    "Caw": 0.04,
+    "Quack": 0.034,
+    "Music": 0.03,
+    "Crow": 0.024,
+    "Boing": 0.021
+   }
+  },
+  {
+   "a": 7.4,
+   "b": 7.66,
+   "tags": {
+    "Gasp": 0.142,
+    "Speech": 0.046,
+    "Groan": 0.036,
+    "Grunt": 0.026,
+    "Sound effect": 0.018,
+    "Crying, sobbing": 0.017,
+    "Sigh": 0.016,
+    "Baby cry, infant cry": 0.016
+   }
+  }
+ ],
+ "kid_smug_1.mp3": [
+  {
+   "a": 0.14,
+   "b": 2.04,
+   "tags": {
+    "Speech": 0.202,
+    "Baby cry, infant cry": 0.049,
+    "Giggle": 0.049,
+    "Groan": 0.043,
+    "Sound effect": 0.026,
+    "Whimper": 0.022,
+    "Gasp": 0.021,
+    "Sigh": 0.021
+   }
+  },
+  {
+   "a": 2.36,
+   "b": 3.3,
+   "tags": {
+    "Speech": 0.632,
+    "Child speech, kid speaking": 0.064,
+    "Music": 0.036,
+    "Meow": 0.034,
+    "Grunt": 0.033,
+    "Quack": 0.022,
+    "Animal": 0.021,
+    "Groan": 0.017
+   }
+  },
+  {
+   "a": 3.8,
+   "b": 4.44,
+   "tags": {
+    "Giggle": 0.23,
+    "Baby laughter": 0.11,
+    "Speech": 0.055,
+    "Laughter": 0.042,
+    "Baby cry, infant cry": 0.023,
+    "Music": 0.022,
+    "Belly laugh": 0.021,
+    "Chuckle, chortle": 0.018
+   }
+  },
+  {
+   "a": 5.04,
+   "b": 6.04,
+   "tags": {
+    "Speech": 0.392,
+    "Sound effect": 0.045,
+    "Grunt": 0.039,
+    "Baby cry, infant cry": 0.038,
+    "Music": 0.036,
+    "Groan": 0.033,
+    "Sigh": 0.028,
+    "Child speech, kid speaking": 0.022
+   }
+  },
+  {
+   "a": 6.69,
+   "b": 7.96,
+   "tags": {
+    "Speech": 0.346,
+    "Grunt": 0.044,
+    "Child speech, kid speaking": 0.035,
+    "Sound effect": 0.032,
+    "Meow": 0.029,
+    "Quack": 0.027,
+    "Music": 0.024,
+    "Caw": 0.013
+   }
+  },
+  {
+   "a": 8.43,
+   "b": 8.75,
+   "tags": {
+    "Caw": 0.148,
+    "Crow": 0.073,
+    "Speech": 0.048,
+    "Quack": 0.034,
+    "Baby cry, infant cry": 0.026,
+    "Animal": 0.025,
+    "Gasp": 0.018,
+    "Crying, sobbing": 0.016
+   }
+  }
+ ],
+ "kid_smug_2.mp3": [
+  {
+   "a": 0.15,
+   "b": 1.81,
+   "tags": {
+    "Giggle": 0.147,
+    "Baby cry, infant cry": 0.139,
+    "Baby laughter": 0.08,
+    "Speech": 0.068,
+    "Laughter": 0.054,
+    "Whimper": 0.051,
+    "Chuckle, chortle": 0.02,
+    "Belly laugh": 0.016
+   }
+  },
+  {
+   "a": 2.16,
+   "b": 3.0,
+   "tags": {
+    "Speech": 0.646,
+    "Child speech, kid speaking": 0.076,
+    "Rain on surface": 0.058,
+    "Music": 0.053,
+    "Baby cry, infant cry": 0.036,
+    "Raindrop": 0.032,
+    "Meow": 0.029,
+    "Rain": 0.027
+   }
+  },
+  {
+   "a": 3.47,
+   "b": 3.99,
+   "tags": {
+    "Speech": 0.193,
+    "Giggle": 0.086,
+    "Sound effect": 0.054,
+    "Music": 0.041,
+    "Grunt": 0.027,
+    "Sigh": 0.018,
+    "Baby laughter": 0.017,
+    "Quack": 0.015
+   }
+  },
+  {
+   "a": 4.32,
+   "b": 5.26,
+   "tags": {
+    "Speech": 0.461,
+    "Sound effect": 0.097,
+    "Fart": 0.03,
+    "Meow": 0.021,
+    "Child speech, kid speaking": 0.02,
+    "Music": 0.019,
+    "Female speech, woman speaking": 0.018,
+    "Whimper": 0.018
+   }
+  },
+  {
+   "a": 5.66,
+   "b": 6.69,
+   "tags": {
+    "Speech": 0.333,
+    "Grunt": 0.099,
+    "Quack": 0.035,
+    "Sound effect": 0.027,
+    "Caw": 0.021,
+    "Child speech, kid speaking": 0.019,
+    "Meow": 0.019,
+    "Sigh": 0.018
+   }
+  },
+  {
+   "a": 7.01,
+   "b": 7.42,
+   "tags": {
+    "Caw": 0.105,
+    "Speech": 0.101,
+    "Baby cry, infant cry": 0.051,
+    "Crow": 0.048,
+    "Quack": 0.032,
+    "Grunt": 0.031,
+    "Groan": 0.021,
+    "Sound effect": 0.02
+   }
+  }
+ ],
+ "kid_yawn_0.mp3": [
+  {
+   "a": 0.12,
+   "b": 1.26,
+   "tags": {
+    "Baby cry, infant cry": 0.731,
+    "Whimper": 0.168,
+    "Crying, sobbing": 0.115,
+    "Speech": 0.073,
+    "Wail, moan": 0.016,
+    "Giggle": 0.012,
+    "Screaming": 0.011,
+    "Bleat": 0.008
+   }
+  },
+  {
+   "a": 2.43,
+   "b": 3.08,
+   "tags": {
+    "Caw": 0.459,
+    "Crow": 0.285,
+    "Speech": 0.064,
+    "Animal": 0.053,
+    "Gasp": 0.027,
+    "Baby cry, infant cry": 0.018,
+    "Groan": 0.016,
+    "Screaming": 0.016
+   }
+  },
+  {
+   "a": 3.9,
+   "b": 5.24,
+   "tags": {
+    "Baby cry, infant cry": 0.645,
+    "Speech": 0.118,
+    "Whimper": 0.111,
+    "Crying, sobbing": 0.06,
+    "Bleat": 0.047,
+    "Screaming": 0.018,
+    "Sheep": 0.018,
+    "Music": 0.012
+   }
+  },
+  {
+   "a": 6.19,
+   "b": 7.35,
+   "tags": {
+    "Speech": 0.184,
+    "Throat clearing": 0.106,
+    "Baby cry, infant cry": 0.073,
+    "Gasp": 0.022,
+    "Giggle": 0.021,
+    "Whimper": 0.02,
+    "Sigh": 0.014,
+    "Male speech, man speaking": 0.013
+   }
+  },
+  {
+   "a": 9.39,
+   "b": 10.08,
+   "tags": {
+    "Speech": 0.088,
+    "Baby cry, infant cry": 0.059,
+    "Wail, moan": 0.059,
+    "Groan": 0.056,
+    "Grunt": 0.049,
+    "Caw": 0.027,
+    "Sound effect": 0.023,
+    "Crying, sobbing": 0.015
+   }
+  }
+ ],
+ "kid_yawn_1.mp3": [
+  {
+   "a": 0.15,
+   "b": 1.28,
+   "tags": {
+    "Speech": 0.309,
+    "Baby cry, infant cry": 0.07,
+    "Sound effect": 0.069,
+    "Grunt": 0.027,
+    "Child speech, kid speaking": 0.027,
+    "Music": 0.022,
+    "Quack": 0.019,
+    "Bleat": 0.019
+   }
+  },
+  {
+   "a": 2.18,
+   "b": 2.95,
+   "tags": {
+    "Speech": 0.196,
+    "Baby cry, infant cry": 0.12,
+    "Grunt": 0.063,
+    "Sound effect": 0.056,
+    "Boing": 0.051,
+    "Music": 0.034,
+    "Crying, sobbing": 0.028,
+    "Quack": 0.021
+   }
+  },
+  {
+   "a": 4.0,
+   "b": 5.38,
+   "tags": {
+    "Baby cry, infant cry": 0.488,
+    "Crying, sobbing": 0.096,
+    "Whimper": 0.077,
+    "Speech": 0.069,
+    "Sound effect": 0.027,
+    "Screaming": 0.021,
+    "Wail, moan": 0.016,
+    "Groan": 0.016
+   }
+  },
+  {
+   "a": 6.29,
+   "b": 7.44,
+   "tags": {
+    "Speech": 0.585,
+    "Baby cry, infant cry": 0.284,
+    "Whimper": 0.05,
+    "Child speech, kid speaking": 0.035,
+    "Crying, sobbing": 0.032,
+    "Music": 0.017,
+    "Wail, moan": 0.014,
+    "Quack": 0.014
+   }
+  },
+  {
+   "a": 7.81,
+   "b": 8.09,
+   "tags": {
+    "Boing": 0.178,
+    "Grunt": 0.178,
+    "Speech": 0.148,
+    "Sound effect": 0.083,
+    "Music": 0.044,
+    "Quack": 0.016,
+    "Fart": 0.015,
+    "Music for children": 0.013
+   }
+  },
+  {
+   "a": 9.08,
+   "b": 9.89,
+   "tags": {
+    "Caw": 0.11,
+    "Grunt": 0.059,
+    "Baby cry, infant cry": 0.051,
+    "Crow": 0.048,
+    "Speech": 0.044,
+    "Sound effect": 0.031,
+    "Animal": 0.027,
+    "Wail, moan": 0.02
+   }
+  }
+ ],
+ "kid_yawn_2.mp3": [
+  {
+   "a": 0.15,
+   "b": 1.33,
+   "tags": {
+    "Baby cry, infant cry": 0.747,
+    "Crying, sobbing": 0.147,
+    "Whimper": 0.14,
+    "Speech": 0.04,
+    "Wail, moan": 0.031,
+    "Sound effect": 0.008,
+    "Music": 0.007,
+    "Giggle": 0.005
+   }
+  },
+  {
+   "a": 1.71,
+   "b": 2.51,
+   "tags": {
+    "Grunt": 0.135,
+    "Speech": 0.079,
+    "Baby cry, infant cry": 0.077,
+    "Sound effect": 0.061,
+    "Caw": 0.037,
+    "Groan": 0.032,
+    "Quack": 0.027,
+    "Crying, sobbing": 0.027
+   }
+  },
+  {
+   "a": 2.88,
+   "b": 4.44,
+   "tags": {
+    "Baby cry, infant cry": 0.262,
+    "Speech": 0.164,
+    "Whimper": 0.076,
+    "Sound effect": 0.034,
+    "Groan": 0.029,
+    "Crying, sobbing": 0.028,
+    "Screaming": 0.02,
+    "Wail, moan": 0.018
+   }
+  },
+  {
+   "a": 4.99,
+   "b": 6.45,
+   "tags": {
+    "Baby cry, infant cry": 0.319,
+    "Whimper": 0.155,
+    "Speech": 0.15,
+    "Wail, moan": 0.078,
+    "Crying, sobbing": 0.057,
+    "Groan": 0.036,
+    "Sound effect": 0.026,
+    "Caw": 0.023
+   }
+  },
+  {
+   "a": 7.02,
+   "b": 7.95,
+   "tags": {
+    "Baby cry, infant cry": 0.354,
+    "Crying, sobbing": 0.089,
+    "Whimper": 0.07,
+    "Speech": 0.051,
+    "Sound effect": 0.035,
+    "Grunt": 0.03,
+    "Bleat": 0.026,
+    "Animal": 0.024
+   }
+  }
+ ]
+}

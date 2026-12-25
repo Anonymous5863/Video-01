@@ -1,0 +1,12 @@
+credits used at start 27086
+after casting 27086
+imp preview pitch Hz [(388.3560415145456, 1), (543.6576529868571, 2), (604.1059251959634, 0)]
+kid preview pitch Hz [(326.8550246733414, 1), (515.4349554157479, 2), (590.5445773550523, 0)]
+failed /text-to-voice/design 403 b'{"detail":{"type":"authorization_error","code":"forbidden","message":"Sorry, this prompt potentially doesn\'t follow our safety guidelines and therefore has been blocked.","status":"blocked_generation","request_id":"6ce8bfd6b833dab6988c878efe1c799f"}}'
+failed /text-to-voice/design 403 b'{"detail":{"type":"authorization_error","code":"forbidden","message":"Sorry, this prompt potentially doesn\'t follow our safety guidelines and therefore has been blocked.","status":"blocked_generation","request_id":"dc13b867b655a7fe4348eb32e0c4145b"}}'
+files 204 credits used at end 30096
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+/home/runner/.local/lib/python3.12/site-packages/transformers/audio_utils.py:860: UserWarning: At least one mel filter has all zero values. The value for `num_mel_filters` (128) may be set too high. Or, the value for `num_frequency_bins` (257) may be set too low.
+  warnings.warn(
+Loading weights:   0%|          | 0/203 [00:00<?, ?it/s]Loading weights: 100%|██████████| 203/203 [00:00<00:00, 6331.00it/s]
+48 files 258 performances

@@ -1,0 +1,5 @@
+takes 196 estimated credits 3952.0 {'tier': 'starter', 'character_count': 13629, 'character_limit': 39854}
+made 68 {'tier': 'starter', 'character_count': 13629, 'character_limit': 39854}
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights:   0%|          | 0/555 [00:00<?, ?it/s]Loading weights: 100%|██████████| 555/555 [00:00<00:00, 25511.12it/s]
+209 scored

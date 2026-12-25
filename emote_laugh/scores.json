@@ -1,0 +1,1766 @@
+{
+ "bill0_3": {
+  "tags": {
+   "Snicker": 0.176,
+   "Giggle": 0.144,
+   "Chuckle, chortle": 0.086,
+   "Throat clearing": 0.08,
+   "Speech": 0.072,
+   "Laughter": 0.036,
+   "Sound effect": 0.019
+  },
+  "clap": {
+   "real": 0.3,
+   "smug": 0.13,
+   "cartoon": 0.38,
+   "robot": -0.11,
+   "words": -0.26,
+   "crowd": 0.06,
+   "cough": -0.03,
+   "noise": -0.25
+  }
+ },
+ "bill0_4": {
+  "tags": {
+   "Gasp": 0.076,
+   "Snicker": 0.067,
+   "Throat clearing": 0.051,
+   "Chuckle, chortle": 0.045,
+   "Groan": 0.028,
+   "Sound effect": 0.024,
+   "Laughter": 0.022
+  },
+  "clap": {
+   "real": 0.31,
+   "smug": 0.18,
+   "cartoon": 0.42,
+   "robot": -0.08,
+   "words": -0.25,
+   "crowd": 0.11,
+   "cough": -0.02,
+   "noise": -0.21
+  }
+ },
+ "bill1_3": {
+  "tags": {
+   "Speech": 0.179,
+   "Groan": 0.112,
+   "Sigh": 0.07,
+   "Gasp": 0.067,
+   "Sound effect": 0.02,
+   "Grunt": 0.02,
+   "Snicker": 0.013
+  },
+  "clap": {
+   "real": 0.33,
+   "smug": 0.16,
+   "cartoon": 0.42,
+   "robot": -0.06,
+   "words": -0.21,
+   "crowd": 0.07,
+   "cough": 0.0,
+   "noise": -0.24
+  }
+ },
+ "bill1_4": {
+  "tags": {
+   "Gasp": 0.172,
+   "Groan": 0.14,
+   "Sigh": 0.109,
+   "Speech": 0.055,
+   "Throat clearing": 0.026,
+   "Grunt": 0.013,
+   "Sound effect": 0.011
+  },
+  "clap": {
+   "real": 0.33,
+   "smug": 0.2,
+   "cartoon": 0.41,
+   "robot": -0.15,
+   "words": -0.24,
+   "crowd": 0.1,
+   "cough": 0.03,
+   "noise": -0.2
+  }
+ },
+ "bill2_3": {
+  "tags": {
+   "Throat clearing": 0.172,
+   "Sigh": 0.081,
+   "Gasp": 0.054,
+   "Snicker": 0.042,
+   "Cough": 0.038,
+   "Speech": 0.027,
+   "Sound effect": 0.024
+  },
+  "clap": {
+   "real": 0.25,
+   "smug": 0.15,
+   "cartoon": 0.34,
+   "robot": -0.15,
+   "words": -0.24,
+   "crowd": 0.01,
+   "cough": -0.04,
+   "noise": -0.31
+  }
+ },
+ "bill2_4": {
+  "tags": {
+   "Gasp": 0.214,
+   "Throat clearing": 0.058,
+   "Sigh": 0.056,
+   "Groan": 0.052,
+   "Speech": 0.027,
+   "Male speech, man speaking": 0.024,
+   "Snicker": 0.022
+  },
+  "clap": {
+   "real": 0.26,
+   "smug": 0.17,
+   "cartoon": 0.39,
+   "robot": -0.15,
+   "words": -0.27,
+   "crowd": 0.06,
+   "cough": 0.08,
+   "noise": -0.21
+  }
+ },
+ "charlie0_3": {
+  "tags": {
+   "Gasp": 0.101,
+   "Snicker": 0.09,
+   "Chuckle, chortle": 0.056,
+   "Speech": 0.027,
+   "Laughter": 0.026,
+   "Sigh": 0.024,
+   "Male speech, man speaking": 0.015
+  },
+  "clap": {
+   "real": 0.33,
+   "smug": 0.2,
+   "cartoon": 0.4,
+   "robot": -0.16,
+   "words": -0.24,
+   "crowd": 0.07,
+   "cough": -0.04,
+   "noise": -0.28
+  }
+ },
+ "charlie0_4": {
+  "tags": {
+   "Snicker": 0.129,
+   "Chuckle, chortle": 0.097,
+   "Gasp": 0.042,
+   "Speech": 0.035,
+   "Laughter": 0.032,
+   "Throat clearing": 0.032,
+   "Giggle": 0.022
+  },
+  "clap": {
+   "real": 0.37,
+   "smug": 0.24,
+   "cartoon": 0.4,
+   "robot": -0.11,
+   "words": -0.17,
+   "crowd": 0.18,
+   "cough": -0.02,
+   "noise": -0.18
+  }
+ },
+ "charlie1_3": {
+  "tags": {
+   "Sigh": 0.349,
+   "Gasp": 0.171,
+   "Male speech, man speaking": 0.04,
+   "Speech": 0.032,
+   "Throat clearing": 0.027,
+   "Sound effect": 0.012,
+   "Groan": 0.011
+  },
+  "clap": {
+   "real": 0.34,
+   "smug": 0.14,
+   "cartoon": 0.36,
+   "robot": -0.16,
+   "words": -0.26,
+   "crowd": 0.03,
+   "cough": 0.0,
+   "noise": -0.3
+  }
+ },
+ "charlie1_4": {
+  "tags": {
+   "Sigh": 0.324,
+   "Gasp": 0.307,
+   "Speech": 0.129,
+   "Groan": 0.017,
+   "Male speech, man speaking": 0.015,
+   "Snicker": 0.009,
+   "Inside, small room": 0.008
+  },
+  "clap": {
+   "real": 0.37,
+   "smug": 0.19,
+   "cartoon": 0.39,
+   "robot": -0.13,
+   "words": -0.21,
+   "crowd": 0.1,
+   "cough": 0.06,
+   "noise": -0.22
+  }
+ },
+ "charlie2_3": {
+  "tags": {
+   "Gasp": 0.159,
+   "Throat clearing": 0.116,
+   "Sigh": 0.115,
+   "Speech": 0.034,
+   "Sound effect": 0.017,
+   "Snicker": 0.016,
+   "Male speech, man speaking": 0.016
+  },
+  "clap": {
+   "real": 0.27,
+   "smug": 0.17,
+   "cartoon": 0.37,
+   "robot": -0.12,
+   "words": -0.17,
+   "crowd": 0.04,
+   "cough": 0.01,
+   "noise": -0.25
+  }
+ },
+ "charlie2_4": {
+  "tags": {
+   "Gasp": 0.318,
+   "Speech": 0.065,
+   "Snort": 0.046,
+   "Throat clearing": 0.037,
+   "Snicker": 0.027,
+   "Groan": 0.027,
+   "Male speech, man speaking": 0.02
+  },
+  "clap": {
+   "real": 0.28,
+   "smug": 0.18,
+   "cartoon": 0.41,
+   "robot": -0.12,
+   "words": -0.22,
+   "crowd": 0.1,
+   "cough": 0.05,
+   "noise": -0.2
+  }
+ },
+ "chris0_3": {
+  "tags": {
+   "Throat clearing": 0.173,
+   "Speech": 0.092,
+   "Snicker": 0.085,
+   "Chuckle, chortle": 0.075,
+   "Male speech, man speaking": 0.032,
+   "Sound effect": 0.031,
+   "Laughter": 0.019
+  },
+  "clap": {
+   "real": 0.31,
+   "smug": 0.17,
+   "cartoon": 0.37,
+   "robot": -0.04,
+   "words": -0.14,
+   "crowd": 0.07,
+   "cough": -0.06,
+   "noise": -0.26
+  }
+ },
+ "chris0_4": {
+  "tags": {
+   "Gasp": 0.098,
+   "Caw": 0.073,
+   "Speech": 0.04,
+   "Groan": 0.035,
+   "Sound effect": 0.029,
+   "Grunt": 0.028,
+   "Crow": 0.026
+  },
+  "clap": {
+   "real": 0.36,
+   "smug": 0.22,
+   "cartoon": 0.43,
+   "robot": -0.07,
+   "words": -0.24,
+   "crowd": 0.14,
+   "cough": -0.06,
+   "noise": -0.18
+  }
+ },
+ "chris1_3": {
+  "tags": {
+   "Sigh": 0.382,
+   "Speech": 0.128,
+   "Gasp": 0.087,
+   "Groan": 0.032,
+   "Male speech, man speaking": 0.032,
+   "Sound effect": 0.032,
+   "Grunt": 0.032
+  },
+  "clap": {
+   "real": 0.26,
+   "smug": 0.12,
+   "cartoon": 0.33,
+   "robot": -0.08,
+   "words": -0.24,
+   "crowd": -0.01,
+   "cough": -0.02,
+   "noise": -0.31
+  }
+ },
+ "chris1_4": {
+  "tags": {
+   "Speech": 0.266,
+   "Sigh": 0.14,
+   "Groan": 0.08,
+   "Grunt": 0.051,
+   "Gasp": 0.033,
+   "Sound effect": 0.025,
+   "Male speech, man speaking": 0.013
+  },
+  "clap": {
+   "real": 0.36,
+   "smug": 0.2,
+   "cartoon": 0.43,
+   "robot": -0.13,
+   "words": -0.23,
+   "crowd": 0.12,
+   "cough": 0.02,
+   "noise": -0.2
+  }
+ },
+ "chris2_3": {
+  "tags": {
+   "Grunt": 0.169,
+   "Speech": 0.119,
+   "Snicker": 0.069,
+   "Sound effect": 0.065,
+   "Throat clearing": 0.049,
+   "Chuckle, chortle": 0.043,
+   "Male speech, man speaking": 0.026
+  },
+  "clap": {
+   "real": 0.3,
+   "smug": 0.15,
+   "cartoon": 0.39,
+   "robot": -0.01,
+   "words": -0.19,
+   "crowd": 0.03,
+   "cough": -0.02,
+   "noise": -0.27
+  }
+ },
+ "chris2_4": {
+  "tags": {
+   "Grunt": 0.202,
+   "Speech": 0.166,
+   "Oink": 0.148,
+   "Snicker": 0.053,
+   "Gasp": 0.032,
+   "Chuckle, chortle": 0.026,
+   "Laughter": 0.024
+  },
+  "clap": {
+   "real": 0.31,
+   "smug": 0.2,
+   "cartoon": 0.43,
+   "robot": -0.13,
+   "words": -0.24,
+   "crowd": 0.08,
+   "cough": 0.02,
+   "noise": -0.22
+  }
+ },
+ "daniel0_3": {
+  "tags": {
+   "Snicker": 0.084,
+   "Giggle": 0.045,
+   "Speech": 0.045,
+   "Chuckle, chortle": 0.032,
+   "Throat clearing": 0.029,
+   "Sound effect": 0.025,
+   "Laughter": 0.022
+  },
+  "clap": {
+   "real": 0.32,
+   "smug": 0.15,
+   "cartoon": 0.43,
+   "robot": -0.06,
+   "words": -0.22,
+   "crowd": 0.03,
+   "cough": -0.06,
+   "noise": -0.28
+  }
+ },
+ "daniel0_4": {
+  "tags": {
+   "Snicker": 0.126,
+   "Chuckle, chortle": 0.058,
+   "Throat clearing": 0.039,
+   "Giggle": 0.029,
+   "Gasp": 0.024,
+   "Laughter": 0.022,
+   "Speech": 0.018
+  },
+  "clap": {
+   "real": 0.34,
+   "smug": 0.2,
+   "cartoon": 0.45,
+   "robot": -0.1,
+   "words": -0.21,
+   "crowd": 0.13,
+   "cough": -0.02,
+   "noise": -0.21
+  }
+ },
+ "daniel1_3": {
+  "tags": {
+   "Snicker": 0.057,
+   "Groan": 0.042,
+   "Throat clearing": 0.031,
+   "Speech": 0.03,
+   "Sound effect": 0.029,
+   "Giggle": 0.026,
+   "Chuckle, chortle": 0.018
+  },
+  "clap": {
+   "real": 0.31,
+   "smug": 0.14,
+   "cartoon": 0.42,
+   "robot": -0.06,
+   "words": -0.25,
+   "crowd": 0.03,
+   "cough": -0.09,
+   "noise": -0.29
+  }
+ },
+ "daniel1_4": {
+  "tags": {
+   "Sigh": 0.566,
+   "Gasp": 0.273,
+   "Groan": 0.055,
+   "Speech": 0.025,
+   "Male speech, man speaking": 0.011,
+   "Sound effect": 0.009,
+   "Breathing": 0.006
+  },
+  "clap": {
+   "real": 0.32,
+   "smug": 0.18,
+   "cartoon": 0.43,
+   "robot": -0.14,
+   "words": -0.25,
+   "crowd": 0.11,
+   "cough": 0.08,
+   "noise": -0.2
+  }
+ },
+ "daniel2_3": {
+  "tags": {
+   "Snicker": 0.167,
+   "Chuckle, chortle": 0.097,
+   "Sigh": 0.072,
+   "Sound effect": 0.056,
+   "Gasp": 0.048,
+   "Throat clearing": 0.038,
+   "Laughter": 0.038
+  },
+  "clap": {
+   "real": 0.32,
+   "smug": 0.19,
+   "cartoon": 0.41,
+   "robot": -0.16,
+   "words": -0.23,
+   "crowd": 0.06,
+   "cough": 0.0,
+   "noise": -0.31
+  }
+ },
+ "daniel2_4": {
+  "tags": {
+   "Gasp": 0.223,
+   "Groan": 0.053,
+   "Throat clearing": 0.042,
+   "Sigh": 0.041,
+   "Snicker": 0.038,
+   "Sneeze": 0.021,
+   "Sound effect": 0.021
+  },
+  "clap": {
+   "real": 0.25,
+   "smug": 0.13,
+   "cartoon": 0.41,
+   "robot": -0.14,
+   "words": -0.3,
+   "crowd": 0.02,
+   "cough": 0.09,
+   "noise": -0.23
+  }
+ },
+ "eric0_3": {
+  "tags": {
+   "Snicker": 0.202,
+   "Chuckle, chortle": 0.106,
+   "Laughter": 0.028,
+   "Giggle": 0.028,
+   "Sound effect": 0.026,
+   "Speech": 0.025,
+   "Quack": 0.02
+  },
+  "clap": {
+   "real": 0.29,
+   "smug": 0.13,
+   "cartoon": 0.4,
+   "robot": -0.05,
+   "words": -0.24,
+   "crowd": 0.05,
+   "cough": -0.06,
+   "noise": -0.25
+  }
+ },
+ "eric0_4": {
+  "tags": {
+   "Snicker": 0.156,
+   "Throat clearing": 0.107,
+   "Chuckle, chortle": 0.085,
+   "Laughter": 0.028,
+   "Giggle": 0.027,
+   "Speech": 0.021,
+   "Sound effect": 0.019
+  },
+  "clap": {
+   "real": 0.29,
+   "smug": 0.17,
+   "cartoon": 0.41,
+   "robot": -0.09,
+   "words": -0.26,
+   "crowd": 0.07,
+   "cough": -0.05,
+   "noise": -0.23
+  }
+ },
+ "eric1_3": {
+  "tags": {
+   "Sigh": 0.208,
+   "Speech": 0.146,
+   "Groan": 0.101,
+   "Gasp": 0.081,
+   "Male speech, man speaking": 0.011,
+   "Snicker": 0.009,
+   "Sound effect": 0.009
+  },
+  "clap": {
+   "real": 0.36,
+   "smug": 0.23,
+   "cartoon": 0.45,
+   "robot": -0.11,
+   "words": -0.24,
+   "crowd": 0.08,
+   "cough": 0.0,
+   "noise": -0.24
+  }
+ },
+ "eric1_4": {
+  "tags": {
+   "Gasp": 0.25,
+   "Sigh": 0.194,
+   "Groan": 0.078,
+   "Speech": 0.035,
+   "Throat clearing": 0.014,
+   "Sound effect": 0.01,
+   "Male speech, man speaking": 0.007
+  },
+  "clap": {
+   "real": 0.3,
+   "smug": 0.14,
+   "cartoon": 0.37,
+   "robot": -0.17,
+   "words": -0.28,
+   "crowd": 0.03,
+   "cough": 0.03,
+   "noise": -0.25
+  }
+ },
+ "eric2_3": {
+  "tags": {
+   "Sigh": 0.647,
+   "Speech": 0.1,
+   "Male speech, man speaking": 0.071,
+   "Gasp": 0.061,
+   "Sound effect": 0.017,
+   "Groan": 0.017,
+   "Throat clearing": 0.015
+  },
+  "clap": {
+   "real": 0.23,
+   "smug": 0.14,
+   "cartoon": 0.32,
+   "robot": -0.16,
+   "words": -0.16,
+   "crowd": 0.0,
+   "cough": 0.04,
+   "noise": -0.27
+  }
+ },
+ "eric2_4": {
+  "tags": {
+   "Throat clearing": 0.239,
+   "Gasp": 0.132,
+   "Sigh": 0.04,
+   "Groan": 0.023,
+   "Male speech, man speaking": 0.02,
+   "Snicker": 0.018,
+   "Sound effect": 0.017
+  },
+  "clap": {
+   "real": 0.27,
+   "smug": 0.17,
+   "cartoon": 0.42,
+   "robot": -0.14,
+   "words": -0.28,
+   "crowd": 0.06,
+   "cough": 0.06,
+   "noise": -0.23
+  }
+ },
+ "fxa_0": {
+  "tags": {
+   "Snicker": 0.403,
+   "Chuckle, chortle": 0.257,
+   "Laughter": 0.069,
+   "Giggle": 0.031,
+   "Speech": 0.024,
+   "Sound effect": 0.023,
+   "Gasp": 0.013
+  },
+  "clap": {
+   "real": 0.33,
+   "smug": 0.16,
+   "cartoon": 0.37,
+   "robot": -0.13,
+   "words": -0.21,
+   "crowd": 0.09,
+   "cough": -0.06,
+   "noise": -0.24
+  }
+ },
+ "fxa_1": {
+  "tags": {
+   "Snicker": 0.308,
+   "Chuckle, chortle": 0.156,
+   "Laughter": 0.052,
+   "Fart": 0.037,
+   "Giggle": 0.029,
+   "Sound effect": 0.019,
+   "Speech": 0.019
+  },
+  "clap": {
+   "real": 0.37,
+   "smug": 0.19,
+   "cartoon": 0.41,
+   "robot": -0.07,
+   "words": -0.18,
+   "crowd": 0.14,
+   "cough": 0.01,
+   "noise": -0.22
+  }
+ },
+ "fxa_2": {
+  "tags": {
+   "Snicker": 0.312,
+   "Chuckle, chortle": 0.163,
+   "Laughter": 0.054,
+   "Fart": 0.038,
+   "Giggle": 0.031,
+   "Sound effect": 0.03,
+   "Grunt": 0.027
+  },
+  "clap": {
+   "real": 0.37,
+   "smug": 0.21,
+   "cartoon": 0.4,
+   "robot": -0.08,
+   "words": -0.18,
+   "crowd": 0.15,
+   "cough": -0.02,
+   "noise": -0.23
+  }
+ },
+ "fxa_3": {
+  "tags": {
+   "Gasp": 0.068,
+   "Snicker": 0.059,
+   "Chuckle, chortle": 0.034,
+   "Speech": 0.031,
+   "Sound effect": 0.029,
+   "Sigh": 0.029,
+   "Groan": 0.028
+  },
+  "clap": {
+   "real": 0.34,
+   "smug": 0.2,
+   "cartoon": 0.39,
+   "robot": -0.04,
+   "words": -0.2,
+   "crowd": 0.1,
+   "cough": 0.02,
+   "noise": -0.21
+  }
+ },
+ "fxa_4": {
+  "tags": {
+   "Snicker": 0.208,
+   "Chuckle, chortle": 0.079,
+   "Laughter": 0.042,
+   "Giggle": 0.027,
+   "Sound effect": 0.026,
+   "Quack": 0.026,
+   "Speech": 0.026
+  },
+  "clap": {
+   "real": 0.37,
+   "smug": 0.21,
+   "cartoon": 0.42,
+   "robot": -0.03,
+   "words": -0.1,
+   "crowd": 0.15,
+   "cough": 0.0,
+   "noise": -0.17
+  }
+ },
+ "fxa_5": {
+  "tags": {
+   "Snicker": 0.38,
+   "Chuckle, chortle": 0.21,
+   "Speech": 0.065,
+   "Laughter": 0.049,
+   "Giggle": 0.027,
+   "Sound effect": 0.019,
+   "Male speech, man speaking": 0.015
+  },
+  "clap": {
+   "real": 0.36,
+   "smug": 0.19,
+   "cartoon": 0.41,
+   "robot": -0.1,
+   "words": -0.19,
+   "crowd": 0.1,
+   "cough": -0.02,
+   "noise": -0.24
+  }
+ },
+ "fxb_0": {
+  "tags": {
+   "Sigh": 0.112,
+   "Groan": 0.095,
+   "Speech": 0.083,
+   "Gasp": 0.063,
+   "Grunt": 0.061,
+   "Male speech, man speaking": 0.035,
+   "Snicker": 0.034
+  },
+  "clap": {
+   "real": 0.32,
+   "smug": 0.18,
+   "cartoon": 0.4,
+   "robot": 0.06,
+   "words": -0.1,
+   "crowd": 0.12,
+   "cough": 0.03,
+   "noise": -0.15
+  }
+ },
+ "fxb_1": {
+  "tags": {
+   "Sigh": 0.154,
+   "Grunt": 0.117,
+   "Speech": 0.084,
+   "Male speech, man speaking": 0.081,
+   "Snicker": 0.063,
+   "Chuckle, chortle": 0.034,
+   "Gasp": 0.031
+  },
+  "clap": {
+   "real": 0.29,
+   "smug": 0.16,
+   "cartoon": 0.39,
+   "robot": -0.03,
+   "words": -0.16,
+   "crowd": 0.06,
+   "cough": -0.01,
+   "noise": -0.2
+  }
+ },
+ "fxb_2": {
+  "tags": {
+   "Snicker": 0.174,
+   "Grunt": 0.153,
+   "Groan": 0.08,
+   "Gasp": 0.065,
+   "Sound effect": 0.056,
+   "Speech": 0.056,
+   "Throat clearing": 0.046
+  },
+  "clap": {
+   "real": 0.34,
+   "smug": 0.21,
+   "cartoon": 0.45,
+   "robot": 0.05,
+   "words": -0.13,
+   "crowd": 0.11,
+   "cough": 0.01,
+   "noise": -0.17
+  }
+ },
+ "fxb_3": {
+  "tags": {
+   "Gasp": 0.268,
+   "Sigh": 0.164,
+   "Groan": 0.058,
+   "Speech": 0.051,
+   "Male speech, man speaking": 0.04,
+   "Grunt": 0.039,
+   "Snort": 0.033
+  },
+  "clap": {
+   "real": 0.31,
+   "smug": 0.16,
+   "cartoon": 0.38,
+   "robot": -0.03,
+   "words": -0.17,
+   "crowd": 0.06,
+   "cough": -0.0,
+   "noise": -0.2
+  }
+ },
+ "fxb_4": {
+  "tags": {
+   "Groan": 0.186,
+   "Speech": 0.14,
+   "Gasp": 0.137,
+   "Sigh": 0.073,
+   "Male speech, man speaking": 0.054,
+   "Throat clearing": 0.048,
+   "Sound effect": 0.029
+  },
+  "clap": {
+   "real": 0.27,
+   "smug": 0.15,
+   "cartoon": 0.35,
+   "robot": 0.05,
+   "words": -0.07,
+   "crowd": 0.07,
+   "cough": 0.07,
+   "noise": -0.13
+  }
+ },
+ "fxb_5": {
+  "tags": {
+   "Grunt": 0.129,
+   "Sigh": 0.126,
+   "Gasp": 0.094,
+   "Groan": 0.086,
+   "Male speech, man speaking": 0.058,
+   "Sound effect": 0.045,
+   "Speech": 0.034
+  },
+  "clap": {
+   "real": 0.3,
+   "smug": 0.18,
+   "cartoon": 0.41,
+   "robot": -0.03,
+   "words": -0.13,
+   "crowd": 0.05,
+   "cough": 0.01,
+   "noise": -0.18
+  }
+ },
+ "fxc_0": {
+  "tags": {
+   "Snicker": 0.427,
+   "Chuckle, chortle": 0.231,
+   "Laughter": 0.079,
+   "Giggle": 0.057,
+   "Slap, smack": 0.026,
+   "Speech": 0.025,
+   "Throat clearing": 0.017
+  },
+  "clap": {
+   "real": 0.35,
+   "smug": 0.25,
+   "cartoon": 0.41,
+   "robot": -0.1,
+   "words": -0.19,
+   "crowd": 0.18,
+   "cough": 0.0,
+   "noise": -0.14
+  }
+ },
+ "fxc_1": {
+  "tags": {
+   "Gasp": 0.126,
+   "Snicker": 0.124,
+   "Chuckle, chortle": 0.046,
+   "Laughter": 0.039,
+   "Sound effect": 0.025,
+   "Music": 0.021,
+   "Groan": 0.018
+  },
+  "clap": {
+   "real": 0.33,
+   "smug": 0.2,
+   "cartoon": 0.35,
+   "robot": -0.09,
+   "words": -0.17,
+   "crowd": 0.18,
+   "cough": 0.05,
+   "noise": -0.21
+  }
+ },
+ "fxc_2": {
+  "tags": {
+   "Snicker": 0.416,
+   "Chuckle, chortle": 0.176,
+   "Laughter": 0.086,
+   "Giggle": 0.075,
+   "Speech": 0.016,
+   "Sound effect": 0.015,
+   "Belly laugh": 0.014
+  },
+  "clap": {
+   "real": 0.35,
+   "smug": 0.24,
+   "cartoon": 0.41,
+   "robot": -0.06,
+   "words": -0.14,
+   "crowd": 0.16,
+   "cough": 0.04,
+   "noise": -0.16
+  }
+ },
+ "fxc_3": {
+  "tags": {
+   "Snicker": 0.264,
+   "Chuckle, chortle": 0.111,
+   "Laughter": 0.057,
+   "Gasp": 0.056,
+   "Giggle": 0.039,
+   "Speech": 0.029,
+   "Music": 0.015
+  },
+  "clap": {
+   "real": 0.34,
+   "smug": 0.21,
+   "cartoon": 0.38,
+   "robot": -0.08,
+   "words": -0.21,
+   "crowd": 0.13,
+   "cough": 0.01,
+   "noise": -0.21
+  }
+ },
+ "fxc_4": {
+  "tags": {
+   "Snicker": 0.145,
+   "Gasp": 0.071,
+   "Speech": 0.055,
+   "Chuckle, chortle": 0.052,
+   "Groan": 0.029,
+   "Laughter": 0.029,
+   "Giggle": 0.025
+  },
+  "clap": {
+   "real": 0.36,
+   "smug": 0.22,
+   "cartoon": 0.37,
+   "robot": -0.1,
+   "words": -0.2,
+   "crowd": 0.18,
+   "cough": -0.01,
+   "noise": -0.21
+  }
+ },
+ "fxc_5": {
+  "tags": {
+   "Snicker": 0.414,
+   "Chuckle, chortle": 0.2,
+   "Laughter": 0.138,
+   "Giggle": 0.087,
+   "Belly laugh": 0.021,
+   "Slap, smack": 0.016,
+   "Sound effect": 0.013
+  },
+  "clap": {
+   "real": 0.36,
+   "smug": 0.22,
+   "cartoon": 0.43,
+   "robot": 0.02,
+   "words": -0.21,
+   "crowd": 0.2,
+   "cough": -0.06,
+   "noise": -0.15
+  }
+ },
+ "fxd_0": {
+  "tags": {
+   "Snicker": 0.12,
+   "Speech": 0.088,
+   "Male speech, man speaking": 0.075,
+   "Grunt": 0.054,
+   "Throat clearing": 0.051,
+   "Sound effect": 0.05,
+   "Chuckle, chortle": 0.044
+  },
+  "clap": {
+   "real": 0.34,
+   "smug": 0.2,
+   "cartoon": 0.39,
+   "robot": 0.05,
+   "words": -0.12,
+   "crowd": 0.07,
+   "cough": 0.03,
+   "noise": -0.22
+  }
+ },
+ "fxd_1": {
+  "tags": {
+   "Grunt": 0.442,
+   "Sound effect": 0.128,
+   "Snicker": 0.101,
+   "Speech": 0.093,
+   "Male speech, man speaking": 0.055,
+   "Chuckle, chortle": 0.044,
+   "Sigh": 0.023
+  },
+  "clap": {
+   "real": 0.43,
+   "smug": 0.28,
+   "cartoon": 0.49,
+   "robot": -0.02,
+   "words": -0.09,
+   "crowd": 0.18,
+   "cough": 0.1,
+   "noise": -0.12
+  }
+ },
+ "fxd_2": {
+  "tags": {
+   "Speech": 0.131,
+   "Snicker": 0.074,
+   "Throat clearing": 0.062,
+   "Male speech, man speaking": 0.044,
+   "Gasp": 0.032,
+   "Grunt": 0.031,
+   "Chuckle, chortle": 0.029
+  },
+  "clap": {
+   "real": 0.39,
+   "smug": 0.24,
+   "cartoon": 0.45,
+   "robot": -0.08,
+   "words": -0.17,
+   "crowd": 0.13,
+   "cough": 0.01,
+   "noise": -0.18
+  }
+ },
+ "fxd_3": {
+  "tags": {
+   "Snicker": 0.34,
+   "Chuckle, chortle": 0.17,
+   "Sound effect": 0.05,
+   "Speech": 0.05,
+   "Laughter": 0.044,
+   "Giggle": 0.025,
+   "Grunt": 0.025
+  },
+  "clap": {
+   "real": 0.33,
+   "smug": 0.19,
+   "cartoon": 0.38,
+   "robot": -0.0,
+   "words": -0.12,
+   "crowd": 0.08,
+   "cough": 0.04,
+   "noise": -0.2
+  }
+ },
+ "fxd_4": {
+  "tags": {
+   "Snicker": 0.275,
+   "Chuckle, chortle": 0.131,
+   "Laughter": 0.035,
+   "Throat clearing": 0.03,
+   "Speech": 0.025,
+   "Grunt": 0.023,
+   "Sound effect": 0.023
+  },
+  "clap": {
+   "real": 0.34,
+   "smug": 0.18,
+   "cartoon": 0.42,
+   "robot": -0.03,
+   "words": -0.17,
+   "crowd": 0.06,
+   "cough": -0.0,
+   "noise": -0.22
+  }
+ },
+ "fxd_5": {
+  "tags": {
+   "Speech": 0.053,
+   "Sound effect": 0.03,
+   "Snicker": 0.029,
+   "Male speech, man speaking": 0.029,
+   "Sigh": 0.024,
+   "Burping, eructation": 0.019,
+   "Gasp": 0.019
+  },
+  "clap": {
+   "real": 0.3,
+   "smug": 0.21,
+   "cartoon": 0.34,
+   "robot": -0.02,
+   "words": -0.13,
+   "crowd": 0.06,
+   "cough": 0.13,
+   "noise": -0.18
+  }
+ },
+ "fxe_0": {
+  "tags": {
+   "Snicker": 0.588,
+   "Chuckle, chortle": 0.365,
+   "Laughter": 0.137,
+   "Giggle": 0.036,
+   "Speech": 0.018,
+   "Sound effect": 0.018,
+   "Belly laugh": 0.011
+  },
+  "clap": {
+   "real": 0.37,
+   "smug": 0.23,
+   "cartoon": 0.41,
+   "robot": -0.1,
+   "words": -0.2,
+   "crowd": 0.12,
+   "cough": 0.03,
+   "noise": -0.18
+  }
+ },
+ "fxe_1": {
+  "tags": {
+   "Snicker": 0.424,
+   "Chuckle, chortle": 0.227,
+   "Laughter": 0.065,
+   "Giggle": 0.043,
+   "Quack": 0.016,
+   "Sound effect": 0.015,
+   "Baby laughter": 0.015
+  },
+  "clap": {
+   "real": 0.31,
+   "smug": 0.18,
+   "cartoon": 0.37,
+   "robot": -0.03,
+   "words": -0.16,
+   "crowd": 0.09,
+   "cough": 0.0,
+   "noise": -0.22
+  }
+ },
+ "fxe_2": {
+  "tags": {
+   "Snicker": 0.427,
+   "Chuckle, chortle": 0.191,
+   "Laughter": 0.076,
+   "Sound effect": 0.052,
+   "Giggle": 0.046,
+   "Speech": 0.022,
+   "Throat clearing": 0.013
+  },
+  "clap": {
+   "real": 0.34,
+   "smug": 0.19,
+   "cartoon": 0.35,
+   "robot": -0.02,
+   "words": -0.12,
+   "crowd": 0.1,
+   "cough": 0.13,
+   "noise": -0.19
+  }
+ },
+ "fxe_3": {
+  "tags": {
+   "Snicker": 0.22,
+   "Chuckle, chortle": 0.181,
+   "Laughter": 0.065,
+   "Speech": 0.035,
+   "Throat clearing": 0.03,
+   "Giggle": 0.03,
+   "Sound effect": 0.026
+  },
+  "clap": {
+   "real": 0.33,
+   "smug": 0.18,
+   "cartoon": 0.36,
+   "robot": -0.03,
+   "words": -0.13,
+   "crowd": 0.09,
+   "cough": 0.02,
+   "noise": -0.2
+  }
+ },
+ "fxe_4": {
+  "tags": {
+   "Snicker": 0.103,
+   "Chuckle, chortle": 0.066,
+   "Sound effect": 0.062,
+   "Speech": 0.023,
+   "Oink": 0.022,
+   "Animal": 0.02,
+   "Sawing": 0.018
+  },
+  "clap": {
+   "real": 0.21,
+   "smug": 0.08,
+   "cartoon": 0.21,
+   "robot": 0.01,
+   "words": -0.19,
+   "crowd": 0.05,
+   "cough": -0.04,
+   "noise": -0.19
+  }
+ },
+ "fxe_5": {
+  "tags": {
+   "Snicker": 0.487,
+   "Chuckle, chortle": 0.295,
+   "Laughter": 0.162,
+   "Giggle": 0.08,
+   "Sound effect": 0.048,
+   "Belly laugh": 0.02,
+   "Baby laughter": 0.018
+  },
+  "clap": {
+   "real": 0.37,
+   "smug": 0.17,
+   "cartoon": 0.37,
+   "robot": -0.14,
+   "words": -0.28,
+   "crowd": 0.11,
+   "cough": 0.02,
+   "noise": -0.19
+  }
+ },
+ "george0_3": {
+  "tags": {
+   "Snicker": 0.253,
+   "Chuckle, chortle": 0.097,
+   "Sound effect": 0.059,
+   "Giggle": 0.051,
+   "Laughter": 0.042,
+   "Throat clearing": 0.032,
+   "Speech": 0.014
+  },
+  "clap": {
+   "real": 0.32,
+   "smug": 0.17,
+   "cartoon": 0.42,
+   "robot": -0.05,
+   "words": -0.21,
+   "crowd": 0.05,
+   "cough": -0.05,
+   "noise": -0.24
+  }
+ },
+ "george0_4": {
+  "tags": {
+   "Snicker": 0.094,
+   "Gasp": 0.053,
+   "Throat clearing": 0.04,
+   "Chuckle, chortle": 0.038,
+   "Laughter": 0.029,
+   "Giggle": 0.023,
+   "Sound effect": 0.022
+  },
+  "clap": {
+   "real": 0.37,
+   "smug": 0.25,
+   "cartoon": 0.45,
+   "robot": -0.16,
+   "words": -0.25,
+   "crowd": 0.12,
+   "cough": 0.06,
+   "noise": -0.2
+  }
+ },
+ "george1_3": {
+  "tags": {
+   "Sigh": 0.423,
+   "Gasp": 0.154,
+   "Sound effect": 0.023,
+   "Groan": 0.021,
+   "Speech": 0.02,
+   "Male speech, man speaking": 0.015,
+   "Snort": 0.011
+  },
+  "clap": {
+   "real": 0.34,
+   "smug": 0.13,
+   "cartoon": 0.37,
+   "robot": -0.15,
+   "words": -0.26,
+   "crowd": 0.04,
+   "cough": -0.0,
+   "noise": -0.32
+  }
+ },
+ "george1_4": {
+  "tags": {
+   "Gasp": 0.315,
+   "Sigh": 0.209,
+   "Groan": 0.078,
+   "Sound effect": 0.01,
+   "Throat clearing": 0.01,
+   "Speech": 0.009,
+   "Breathing": 0.004
+  },
+  "clap": {
+   "real": 0.32,
+   "smug": 0.14,
+   "cartoon": 0.37,
+   "robot": -0.2,
+   "words": -0.27,
+   "crowd": 0.03,
+   "cough": 0.01,
+   "noise": -0.26
+  }
+ },
+ "george2_3": {
+  "tags": {
+   "Throat clearing": 0.164,
+   "Snicker": 0.049,
+   "Cough": 0.048,
+   "Sigh": 0.033,
+   "Chuckle, chortle": 0.03,
+   "Speech": 0.029,
+   "Laughter": 0.021
+  },
+  "clap": {
+   "real": 0.35,
+   "smug": 0.23,
+   "cartoon": 0.46,
+   "robot": -0.08,
+   "words": -0.2,
+   "crowd": 0.11,
+   "cough": 0.05,
+   "noise": -0.28
+  }
+ },
+ "george2_4": {
+  "tags": {
+   "Gasp": 0.269,
+   "Throat clearing": 0.111,
+   "Groan": 0.08,
+   "Sneeze": 0.04,
+   "Cough": 0.036,
+   "Snicker": 0.034,
+   "Sigh": 0.021
+  },
+  "clap": {
+   "real": 0.32,
+   "smug": 0.2,
+   "cartoon": 0.45,
+   "robot": -0.11,
+   "words": -0.22,
+   "crowd": 0.06,
+   "cough": 0.13,
+   "noise": -0.22
+  }
+ },
+ "liam0_3": {
+  "tags": {
+   "Snicker": 0.413,
+   "Chuckle, chortle": 0.218,
+   "Laughter": 0.093,
+   "Giggle": 0.072,
+   "Speech": 0.027,
+   "Throat clearing": 0.027,
+   "Sound effect": 0.016
+  },
+  "clap": {
+   "real": 0.37,
+   "smug": 0.22,
+   "cartoon": 0.44,
+   "robot": -0.07,
+   "words": -0.21,
+   "crowd": 0.12,
+   "cough": -0.01,
+   "noise": -0.2
+  }
+ },
+ "liam0_4": {
+  "tags": {
+   "Snicker": 0.214,
+   "Chuckle, chortle": 0.127,
+   "Giggle": 0.059,
+   "Laughter": 0.057,
+   "Speech": 0.056,
+   "Sound effect": 0.023,
+   "Throat clearing": 0.02
+  },
+  "clap": {
+   "real": 0.32,
+   "smug": 0.19,
+   "cartoon": 0.41,
+   "robot": -0.05,
+   "words": -0.18,
+   "crowd": 0.09,
+   "cough": -0.03,
+   "noise": -0.22
+  }
+ },
+ "liam1_3": {
+  "tags": {
+   "Sigh": 0.345,
+   "Gasp": 0.255,
+   "Speech": 0.123,
+   "Groan": 0.041,
+   "Male speech, man speaking": 0.011,
+   "Whimper": 0.009,
+   "Inside, small room": 0.008
+  },
+  "clap": {
+   "real": 0.37,
+   "smug": 0.19,
+   "cartoon": 0.39,
+   "robot": -0.14,
+   "words": -0.21,
+   "crowd": 0.03,
+   "cough": 0.06,
+   "noise": -0.3
+  }
+ },
+ "liam1_4": {
+  "tags": {
+   "Gasp": 0.174,
+   "Groan": 0.046,
+   "Snicker": 0.037,
+   "Speech": 0.036,
+   "Laughter": 0.014,
+   "Sigh": 0.013,
+   "Giggle": 0.011
+  },
+  "clap": {
+   "real": 0.33,
+   "smug": 0.2,
+   "cartoon": 0.42,
+   "robot": -0.12,
+   "words": -0.17,
+   "crowd": 0.09,
+   "cough": 0.09,
+   "noise": -0.2
+  }
+ },
+ "liam2_3": {
+  "tags": {
+   "Speech": 0.395,
+   "Sigh": 0.286,
+   "Gasp": 0.201,
+   "Male speech, man speaking": 0.1,
+   "Groan": 0.02,
+   "Whimper": 0.019,
+   "Narration, monologue": 0.012
+  },
+  "clap": {
+   "real": 0.35,
+   "smug": 0.29,
+   "cartoon": 0.45,
+   "robot": -0.08,
+   "words": -0.05,
+   "crowd": 0.13,
+   "cough": 0.08,
+   "noise": -0.21
+  }
+ },
+ "liam2_4": {
+  "tags": {
+   "Gasp": 0.234,
+   "Sigh": 0.052,
+   "Snicker": 0.039,
+   "Sneeze": 0.024,
+   "Speech": 0.024,
+   "Chuckle, chortle": 0.024,
+   "Laughter": 0.018
+  },
+  "clap": {
+   "real": 0.35,
+   "smug": 0.24,
+   "cartoon": 0.41,
+   "robot": -0.14,
+   "words": -0.17,
+   "crowd": 0.13,
+   "cough": 0.08,
+   "noise": -0.2
+  }
+ },
+ "roger0_3": {
+  "tags": {
+   "Sigh": 0.091,
+   "Speech": 0.072,
+   "Male speech, man speaking": 0.044,
+   "Sound effect": 0.034,
+   "Gasp": 0.03,
+   "Grunt": 0.023,
+   "Chuckle, chortle": 0.016
+  },
+  "clap": {
+   "real": 0.3,
+   "smug": 0.15,
+   "cartoon": 0.4,
+   "robot": -0.06,
+   "words": -0.23,
+   "crowd": 0.03,
+   "cough": -0.07,
+   "noise": -0.32
+  }
+ },
+ "roger0_4": {
+  "tags": {
+   "Snicker": 0.106,
+   "Grunt": 0.105,
+   "Speech": 0.045,
+   "Gasp": 0.041,
+   "Chuckle, chortle": 0.039,
+   "Sound effect": 0.037,
+   "Sigh": 0.034
+  },
+  "clap": {
+   "real": 0.31,
+   "smug": 0.17,
+   "cartoon": 0.35,
+   "robot": -0.14,
+   "words": -0.23,
+   "crowd": 0.07,
+   "cough": -0.06,
+   "noise": -0.25
+  }
+ },
+ "roger1_3": {
+  "tags": {
+   "Speech": 0.101,
+   "Sigh": 0.085,
+   "Groan": 0.074,
+   "Sound effect": 0.024,
+   "Grunt": 0.024,
+   "Giggle": 0.023,
+   "Gasp": 0.023
+  },
+  "clap": {
+   "real": 0.31,
+   "smug": 0.14,
+   "cartoon": 0.4,
+   "robot": 0.03,
+   "words": -0.2,
+   "crowd": 0.02,
+   "cough": -0.06,
+   "noise": -0.25
+  }
+ },
+ "roger1_4": {
+  "tags": {
+   "Sigh": 0.285,
+   "Gasp": 0.154,
+   "Groan": 0.064,
+   "Sound effect": 0.024,
+   "Speech": 0.022,
+   "Throat clearing": 0.015,
+   "Grunt": 0.008
+  },
+  "clap": {
+   "real": 0.31,
+   "smug": 0.18,
+   "cartoon": 0.4,
+   "robot": -0.18,
+   "words": -0.26,
+   "crowd": 0.09,
+   "cough": 0.06,
+   "noise": -0.23
+  }
+ },
+ "roger2_3": {
+  "tags": {
+   "Sigh": 0.623,
+   "Male speech, man speaking": 0.05,
+   "Gasp": 0.046,
+   "Sound effect": 0.037,
+   "Throat clearing": 0.034,
+   "Speech": 0.03,
+   "Groan": 0.019
+  },
+  "clap": {
+   "real": 0.27,
+   "smug": 0.15,
+   "cartoon": 0.31,
+   "robot": -0.18,
+   "words": -0.22,
+   "crowd": 0.0,
+   "cough": 0.0,
+   "noise": -0.33
+  }
+ },
+ "roger2_4": {
+  "tags": {
+   "Gasp": 0.28,
+   "Sigh": 0.187,
+   "Throat clearing": 0.066,
+   "Sound effect": 0.035,
+   "Groan": 0.029,
+   "Male speech, man speaking": 0.021,
+   "Snicker": 0.018
+  },
+  "clap": {
+   "real": 0.32,
+   "smug": 0.23,
+   "cartoon": 0.44,
+   "robot": -0.15,
+   "words": -0.23,
+   "crowd": 0.07,
+   "cough": 0.08,
+   "noise": -0.25
+  }
+ },
+ "will0_3": {
+  "tags": {
+   "Sigh": 0.577,
+   "Gasp": 0.118,
+   "Throat clearing": 0.029,
+   "Male speech, man speaking": 0.025,
+   "Speech": 0.022,
+   "Sound effect": 0.013,
+   "Breathing": 0.009
+  },
+  "clap": {
+   "real": 0.28,
+   "smug": 0.11,
+   "cartoon": 0.34,
+   "robot": -0.21,
+   "words": -0.31,
+   "crowd": 0.02,
+   "cough": -0.02,
+   "noise": -0.27
+  }
+ },
+ "will0_4": {
+  "tags": {
+   "Snicker": 0.099,
+   "Gasp": 0.096,
+   "Grunt": 0.056,
+   "Speech": 0.04,
+   "Sigh": 0.037,
+   "Sound effect": 0.032,
+   "Chuckle, chortle": 0.03
+  },
+  "clap": {
+   "real": 0.32,
+   "smug": 0.17,
+   "cartoon": 0.35,
+   "robot": -0.17,
+   "words": -0.21,
+   "crowd": 0.1,
+   "cough": -0.04,
+   "noise": -0.28
+  }
+ },
+ "will1_3": {
+  "tags": {
+   "Sigh": 0.684,
+   "Gasp": 0.138,
+   "Speech": 0.031,
+   "Throat clearing": 0.019,
+   "Male speech, man speaking": 0.014,
+   "Sound effect": 0.012,
+   "Groan": 0.01
+  },
+  "clap": {
+   "real": 0.27,
+   "smug": 0.09,
+   "cartoon": 0.35,
+   "robot": -0.12,
+   "words": -0.29,
+   "crowd": 0.0,
+   "cough": -0.03,
+   "noise": -0.32
+  }
+ },
+ "will1_4": {
+  "tags": {
+   "Gasp": 0.177,
+   "Sigh": 0.165,
+   "Groan": 0.054,
+   "Snicker": 0.032,
+   "Speech": 0.025,
+   "Sound effect": 0.013,
+   "Male speech, man speaking": 0.009
+  },
+  "clap": {
+   "real": 0.32,
+   "smug": 0.15,
+   "cartoon": 0.36,
+   "robot": -0.22,
+   "words": -0.3,
+   "crowd": 0.08,
+   "cough": -0.05,
+   "noise": -0.23
+  }
+ },
+ "will2_3": {
+  "tags": {
+   "Speech": 0.131,
+   "Sound effect": 0.088,
+   "Sigh": 0.078,
+   "Throat clearing": 0.073,
+   "Male speech, man speaking": 0.057,
+   "Gasp": 0.037,
+   "Snicker": 0.022
+  },
+  "clap": {
+   "real": 0.17,
+   "smug": 0.06,
+   "cartoon": 0.24,
+   "robot": -0.02,
+   "words": -0.18,
+   "crowd": -0.07,
+   "cough": 0.0,
+   "noise": -0.33
+  }
+ },
+ "will2_4": {
+  "tags": {
+   "Gasp": 0.222,
+   "Throat clearing": 0.177,
+   "Sound effect": 0.032,
+   "Sigh": 0.029,
+   "Snicker": 0.029,
+   "Cough": 0.027,
+   "Male speech, man speaking": 0.026
+  },
+  "clap": {
+   "real": 0.27,
+   "smug": 0.17,
+   "cartoon": 0.32,
+   "robot": -0.24,
+   "words": -0.26,
+   "crowd": 0.06,
+   "cough": 0.09,
+   "noise": -0.23
+  }
+ }
+}

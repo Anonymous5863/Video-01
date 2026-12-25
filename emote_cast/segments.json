@@ -1,0 +1,8502 @@
+{
+ "boss_groan_0.mp3": [
+  {
+   "a": 0.16,
+   "b": 1.37,
+   "tags": {
+    "Grunt": 0.598,
+    "Groan": 0.205,
+    "Sound effect": 0.112,
+    "Gasp": 0.061,
+    "Speech": 0.058,
+    "Sigh": 0.056,
+    "Livestock, farm animals, working animals": 0.03,
+    "Burping, eructation": 0.029
+   }
+  },
+  {
+   "a": 2.08,
+   "b": 3.55,
+   "tags": {
+    "Sigh": 0.53,
+    "Gasp": 0.195,
+    "Speech": 0.165,
+    "Groan": 0.145,
+    "Grunt": 0.094,
+    "Male speech, man speaking": 0.074,
+    "Sound effect": 0.046,
+    "Wail, moan": 0.034
+   }
+  },
+  {
+   "a": 4.67,
+   "b": 5.43,
+   "tags": {
+    "Sigh": 0.246,
+    "Groan": 0.228,
+    "Gasp": 0.129,
+    "Grunt": 0.121,
+    "Male speech, man speaking": 0.102,
+    "Speech": 0.068,
+    "Sound effect": 0.051,
+    "Burping, eructation": 0.026
+   }
+  },
+  {
+   "a": 6.3,
+   "b": 7.57,
+   "tags": {
+    "Speech": 0.523,
+    "Grunt": 0.167,
+    "Sound effect": 0.087,
+    "Gasp": 0.061,
+    "Male speech, man speaking": 0.061,
+    "Groan": 0.048,
+    "Yell": 0.024,
+    "Music": 0.021
+   }
+  },
+  {
+   "a": 8.53,
+   "b": 9.6,
+   "tags": {
+    "Groan": 0.405,
+    "Gasp": 0.151,
+    "Grunt": 0.146,
+    "Sound effect": 0.102,
+    "Speech": 0.076,
+    "Sigh": 0.071,
+    "Male speech, man speaking": 0.048,
+    "Wail, moan": 0.046
+   }
+  }
+ ],
+ "boss_groan_1.mp3": [
+  {
+   "a": 0.16,
+   "b": 1.88,
+   "tags": {
+    "Sigh": 0.218,
+    "Groan": 0.211,
+    "Gasp": 0.2,
+    "Sound effect": 0.112,
+    "Grunt": 0.066,
+    "Male speech, man speaking": 0.035,
+    "Snort": 0.032,
+    "Roar": 0.027
+   }
+  },
+  {
+   "a": 2.51,
+   "b": 4.15,
+   "tags": {
+    "Groan": 0.26,
+    "Sigh": 0.244,
+    "Grunt": 0.09,
+    "Sound effect": 0.061,
+    "Gasp": 0.052,
+    "Speech": 0.026,
+    "Wail, moan": 0.023,
+    "Caw": 0.019
+   }
+  },
+  {
+   "a": 5.31,
+   "b": 6.57,
+   "tags": {
+    "Sigh": 0.656,
+    "Gasp": 0.174,
+    "Groan": 0.108,
+    "Grunt": 0.088,
+    "Speech": 0.086,
+    "Sound effect": 0.054,
+    "Male speech, man speaking": 0.047,
+    "Snort": 0.039
+   }
+  },
+  {
+   "a": 7.34,
+   "b": 8.54,
+   "tags": {
+    "Speech": 0.528,
+    "Grunt": 0.233,
+    "Gasp": 0.114,
+    "Sound effect": 0.112,
+    "Male speech, man speaking": 0.092,
+    "Groan": 0.021,
+    "Music": 0.016,
+    "Narration, monologue": 0.014
+   }
+  },
+  {
+   "a": 9.56,
+   "b": 10.61,
+   "tags": {
+    "Sigh": 0.606,
+    "Gasp": 0.494,
+    "Male speech, man speaking": 0.061,
+    "Sound effect": 0.048,
+    "Groan": 0.039,
+    "Speech": 0.028,
+    "Grunt": 0.021,
+    "Snort": 0.015
+   }
+  }
+ ],
+ "boss_groan_2.mp3": [
+  {
+   "a": 0.17,
+   "b": 1.49,
+   "tags": {
+    "Grunt": 0.464,
+    "Gasp": 0.151,
+    "Groan": 0.099,
+    "Sound effect": 0.081,
+    "Sigh": 0.075,
+    "Burping, eructation": 0.07,
+    "Male speech, man speaking": 0.057,
+    "Speech": 0.034
+   }
+  },
+  {
+   "a": 2.17,
+   "b": 4.09,
+   "tags": {
+    "Speech": 0.374,
+    "Groan": 0.144,
+    "Grunt": 0.124,
+    "Sound effect": 0.097,
+    "Wail, moan": 0.059,
+    "Sigh": 0.053,
+    "Gasp": 0.051,
+    "Male speech, man speaking": 0.033
+   }
+  },
+  {
+   "a": 5.29,
+   "b": 6.2,
+   "tags": {
+    "Gasp": 0.305,
+    "Groan": 0.17,
+    "Sigh": 0.132,
+    "Speech": 0.117,
+    "Grunt": 0.112,
+    "Wail, moan": 0.095,
+    "Sound effect": 0.069,
+    "Male speech, man speaking": 0.061
+   }
+  },
+  {
+   "a": 7.47,
+   "b": 8.76,
+   "tags": {
+    "Speech": 0.544,
+    "Gasp": 0.178,
+    "Grunt": 0.155,
+    "Male speech, man speaking": 0.101,
+    "Groan": 0.074,
+    "Sound effect": 0.07,
+    "Sigh": 0.036,
+    "Music": 0.013
+   }
+  },
+  {
+   "a": 9.63,
+   "b": 10.75,
+   "tags": {
+    "Gasp": 0.257,
+    "Sigh": 0.172,
+    "Grunt": 0.169,
+    "Groan": 0.163,
+    "Sound effect": 0.07,
+    "Speech": 0.038,
+    "Male speech, man speaking": 0.036,
+    "Snort": 0.024
+   }
+  }
+ ],
+ "boss_kiss_0.mp3": [
+  {
+   "a": 0.16,
+   "b": 1.41,
+   "tags": {
+    "Groan": 0.259,
+    "Speech": 0.258,
+    "Wail, moan": 0.135,
+    "Grunt": 0.056,
+    "Sound effect": 0.039,
+    "Whimper": 0.038,
+    "Gasp": 0.034,
+    "Screaming": 0.033
+   }
+  },
+  {
+   "a": 3.28,
+   "b": 3.91,
+   "tags": {
+    "Grunt": 0.632,
+    "Groan": 0.277,
+    "Burping, eructation": 0.213,
+    "Speech": 0.202,
+    "Music": 0.037,
+    "Gasp": 0.033,
+    "Sigh": 0.032,
+    "Oink": 0.031
+   }
+  },
+  {
+   "a": 6.2,
+   "b": 7.38,
+   "tags": {
+    "Groan": 0.248,
+    "Speech": 0.223,
+    "Grunt": 0.147,
+    "Wail, moan": 0.086,
+    "Gasp": 0.051,
+    "Whimper": 0.046,
+    "Baby cry, infant cry": 0.041,
+    "Sigh": 0.04
+   }
+  },
+  {
+   "a": 8.93,
+   "b": 10.55,
+   "tags": {
+    "Speech": 0.461,
+    "Groan": 0.121,
+    "Sound effect": 0.034,
+    "Inside, small room": 0.027,
+    "Screaming": 0.021,
+    "Sigh": 0.02,
+    "Bellow": 0.014,
+    "Siren": 0.013
+   }
+  },
+  {
+   "a": 12.75,
+   "b": 13.13,
+   "tags": {
+    "Speech": 0.562,
+    "Male speech, man speaking": 0.053,
+    "Music": 0.049,
+    "Grunt": 0.036,
+    "Gasp": 0.023,
+    "Sound effect": 0.021,
+    "Sigh": 0.019,
+    "Throat clearing": 0.012
+   }
+  }
+ ],
+ "boss_kiss_1.mp3": [
+  {
+   "a": 0.24,
+   "b": 1.53,
+   "tags": {
+    "Groan": 0.535,
+    "Sigh": 0.168,
+    "Speech": 0.123,
+    "Sound effect": 0.061,
+    "Gasp": 0.059,
+    "Grunt": 0.041,
+    "Wail, moan": 0.034,
+    "Screaming": 0.021
+   }
+  },
+  {
+   "a": 2.65,
+   "b": 3.07,
+   "tags": {
+    "Speech": 0.708,
+    "Male speech, man speaking": 0.093,
+    "Gasp": 0.093,
+    "Sigh": 0.093,
+    "Groan": 0.049,
+    "Grunt": 0.048,
+    "Sound effect": 0.037,
+    "Bellow": 0.022
+   }
+  },
+  {
+   "a": 4.57,
+   "b": 4.98,
+   "tags": {
+    "Speech": 0.506,
+    "Burping, eructation": 0.287,
+    "Male speech, man speaking": 0.092,
+    "Music": 0.038,
+    "Sigh": 0.037,
+    "Grunt": 0.023,
+    "Gasp": 0.02,
+    "Sound effect": 0.01
+   }
+  },
+  {
+   "a": 6.05,
+   "b": 6.55,
+   "tags": {
+    "Speech": 0.122,
+    "Sound effect": 0.04,
+    "Meow": 0.028,
+    "Music": 0.025,
+    "Grunt": 0.023,
+    "Frog": 0.022,
+    "Boing": 0.02,
+    "Groan": 0.019
+   }
+  },
+  {
+   "a": 7.03,
+   "b": 7.46,
+   "tags": {
+    "Speech": 0.793,
+    "Grunt": 0.082,
+    "Male speech, man speaking": 0.082,
+    "Sigh": 0.038,
+    "Gasp": 0.037,
+    "Bellow": 0.034,
+    "Whoop": 0.028,
+    "Burping, eructation": 0.028
+   }
+  },
+  {
+   "a": 8.62,
+   "b": 8.83,
+   "tags": {
+    "Speech": 0.75,
+    "Male speech, man speaking": 0.268,
+    "Throat clearing": 0.099,
+    "Gasp": 0.076,
+    "Grunt": 0.048,
+    "Sound effect": 0.041,
+    "Sigh": 0.033,
+    "Burping, eructation": 0.026
+   }
+  }
+ ],
+ "boss_kiss_2.mp3": [
+  {
+   "a": 0.15,
+   "b": 1.71,
+   "tags": {
+    "Groan": 0.331,
+    "Wail, moan": 0.3,
+    "Speech": 0.148,
+    "Gasp": 0.041,
+    "Whimper": 0.039,
+    "Baby cry, infant cry": 0.031,
+    "Sound effect": 0.031,
+    "Sigh": 0.027
+   }
+  },
+  {
+   "a": 3.16,
+   "b": 3.58,
+   "tags": {
+    "Speech": 0.741,
+    "Sigh": 0.164,
+    "Gasp": 0.107,
+    "Groan": 0.06,
+    "Grunt": 0.058,
+    "Male speech, man speaking": 0.031,
+    "Sound effect": 0.026,
+    "Caw": 0.025
+   }
+  },
+  {
+   "a": 4.6,
+   "b": 5.87,
+   "tags": {
+    "Speech": 0.253,
+    "Groan": 0.235,
+    "Wail, moan": 0.06,
+    "Sigh": 0.058,
+    "Yell": 0.026,
+    "Baby cry, infant cry": 0.026,
+    "Grunt": 0.023,
+    "Bellow": 0.023
+   }
+  },
+  {
+   "a": 6.53,
+   "b": 8.32,
+   "tags": {
+    "Wail, moan": 0.308,
+    "Groan": 0.228,
+    "Speech": 0.22,
+    "Baby cry, infant cry": 0.054,
+    "Sigh": 0.034,
+    "Whimper": 0.029,
+    "Yell": 0.018,
+    "Gasp": 0.017
+   }
+  },
+  {
+   "a": 9.49,
+   "b": 9.89,
+   "tags": {
+    "Speech": 0.433,
+    "Groan": 0.121,
+    "Wail, moan": 0.11,
+    "Gasp": 0.058,
+    "Sigh": 0.054,
+    "Male speech, man speaking": 0.039,
+    "Music": 0.03,
+    "Throat clearing": 0.023
+   }
+  }
+ ],
+ "boss_laugh_0.mp3": [
+  {
+   "a": 0.17,
+   "b": 0.54,
+   "tags": {
+    "Speech": 0.265,
+    "Grunt": 0.12,
+    "Sound effect": 0.062,
+    "Sigh": 0.057,
+    "Caw": 0.027,
+    "Quack": 0.021,
+    "Male speech, man speaking": 0.02,
+    "Crow": 0.02
+   }
+  },
+  {
+   "a": 0.97,
+   "b": 1.8,
+   "tags": {
+    "Snicker": 0.309,
+    "Giggle": 0.214,
+    "Chuckle, chortle": 0.144,
+    "Laughter": 0.089,
+    "Speech": 0.051,
+    "Sound effect": 0.033,
+    "Throat clearing": 0.02,
+    "Baby laughter": 0.019
+   }
+  },
+  {
+   "a": 2.15,
+   "b": 3.68,
+   "tags": {
+    "Speech": 0.156,
+    "Giggle": 0.056,
+    "Snicker": 0.031,
+    "Baby cry, infant cry": 0.027,
+    "Whimper": 0.026,
+    "Sound effect": 0.018,
+    "Bleat": 0.016,
+    "Caw": 0.015
+   }
+  },
+  {
+   "a": 4.03,
+   "b": 5.28,
+   "tags": {
+    "Snicker": 0.488,
+    "Chuckle, chortle": 0.204,
+    "Laughter": 0.121,
+    "Giggle": 0.118,
+    "Sound effect": 0.022,
+    "Baby laughter": 0.018,
+    "Throat clearing": 0.012,
+    "Belly laugh": 0.011
+   }
+  },
+  {
+   "a": 8.36,
+   "b": 8.99,
+   "tags": {
+    "Speech": 0.109,
+    "Caw": 0.103,
+    "Sigh": 0.079,
+    "Crow": 0.065,
+    "Grunt": 0.055,
+    "Groan": 0.047,
+    "Sound effect": 0.037,
+    "Male speech, man speaking": 0.02
+   }
+  }
+ ],
+ "boss_laugh_1.mp3": [
+  {
+   "a": 0.16,
+   "b": 0.58,
+   "tags": {
+    "Speech": 0.561,
+    "Grunt": 0.127,
+    "Male speech, man speaking": 0.066,
+    "Gasp": 0.052,
+    "Sound effect": 0.05,
+    "Sigh": 0.047,
+    "Yell": 0.023,
+    "Groan": 0.021
+   }
+  },
+  {
+   "a": 0.95,
+   "b": 2.0,
+   "tags": {
+    "Snicker": 0.37,
+    "Giggle": 0.17,
+    "Chuckle, chortle": 0.126,
+    "Laughter": 0.094,
+    "Baby laughter": 0.032,
+    "Sound effect": 0.031,
+    "Belly laugh": 0.018,
+    "Speech": 0.017
+   }
+  },
+  {
+   "a": 2.31,
+   "b": 3.67,
+   "tags": {
+    "Throat clearing": 0.158,
+    "Snicker": 0.059,
+    "Sound effect": 0.04,
+    "Giggle": 0.026,
+    "Speech": 0.025,
+    "Chuckle, chortle": 0.021,
+    "Laughter": 0.02,
+    "Groan": 0.019
+   }
+  },
+  {
+   "a": 4.11,
+   "b": 5.07,
+   "tags": {
+    "Snicker": 0.272,
+    "Giggle": 0.183,
+    "Chuckle, chortle": 0.167,
+    "Laughter": 0.089,
+    "Speech": 0.082,
+    "Throat clearing": 0.048,
+    "Baby laughter": 0.021,
+    "Belly laugh": 0.019
+   }
+  },
+  {
+   "a": 5.43,
+   "b": 7.02,
+   "tags": {
+    "Snicker": 0.11,
+    "Speech": 0.077,
+    "Giggle": 0.059,
+    "Laughter": 0.036,
+    "Chuckle, chortle": 0.031,
+    "Throat clearing": 0.021,
+    "Sound effect": 0.02,
+    "Baby cry, infant cry": 0.014
+   }
+  },
+  {
+   "a": 10.76,
+   "b": 11.48,
+   "tags": {
+    "Caw": 0.314,
+    "Crow": 0.188,
+    "Speech": 0.057,
+    "Groan": 0.039,
+    "Sound effect": 0.035,
+    "Grunt": 0.029,
+    "Animal": 0.025,
+    "Gasp": 0.018
+   }
+  }
+ ],
+ "boss_laugh_2.mp3": [
+  {
+   "a": 0.18,
+   "b": 0.61,
+   "tags": {
+    "Speech": 0.072,
+    "Groan": 0.067,
+    "Gasp": 0.044,
+    "Wail, moan": 0.037,
+    "Caw": 0.031,
+    "Sigh": 0.028,
+    "Crow": 0.02,
+    "Sound effect": 0.013
+   }
+  },
+  {
+   "a": 0.95,
+   "b": 1.9,
+   "tags": {
+    "Snicker": 0.319,
+    "Giggle": 0.146,
+    "Chuckle, chortle": 0.12,
+    "Speech": 0.067,
+    "Sound effect": 0.065,
+    "Laughter": 0.054,
+    "Quack": 0.014,
+    "Male speech, man speaking": 0.013
+   }
+  },
+  {
+   "a": 2.32,
+   "b": 4.07,
+   "tags": {
+    "Speech": 0.073,
+    "Sound effect": 0.071,
+    "Snicker": 0.053,
+    "Groan": 0.034,
+    "Giggle": 0.032,
+    "Grunt": 0.028,
+    "Throat clearing": 0.02,
+    "Quack": 0.02
+   }
+  },
+  {
+   "a": 4.87,
+   "b": 7.16,
+   "tags": {
+    "Speech": 0.088,
+    "Sound effect": 0.076,
+    "Snicker": 0.045,
+    "Bellow": 0.032,
+    "Yell": 0.03,
+    "Giggle": 0.029,
+    "Whoop": 0.028,
+    "Groan": 0.017
+   }
+  },
+  {
+   "a": 10.65,
+   "b": 11.6,
+   "tags": {
+    "Speech": 0.172,
+    "Caw": 0.112,
+    "Crow": 0.036,
+    "Baby cry, infant cry": 0.035,
+    "Groan": 0.031,
+    "Sigh": 0.024,
+    "Gasp": 0.019,
+    "Music": 0.018
+   }
+  }
+ ],
+ "boss_outbid_0.mp3": [
+  {
+   "a": 0.11,
+   "b": 1.15,
+   "tags": {
+    "Groan": 0.353,
+    "Grunt": 0.185,
+    "Speech": 0.116,
+    "Sound effect": 0.057,
+    "Sigh": 0.054,
+    "Male speech, man speaking": 0.026,
+    "Yell": 0.02,
+    "Gasp": 0.018
+   }
+  },
+  {
+   "a": 1.7,
+   "b": 2.83,
+   "tags": {
+    "Speech": 0.446,
+    "Grunt": 0.128,
+    "Groan": 0.121,
+    "Quack": 0.054,
+    "Yell": 0.047,
+    "Sound effect": 0.046,
+    "Bellow": 0.032,
+    "Male speech, man speaking": 0.026
+   }
+  },
+  {
+   "a": 3.81,
+   "b": 4.92,
+   "tags": {
+    "Groan": 0.271,
+    "Sigh": 0.262,
+    "Grunt": 0.22,
+    "Speech": 0.169,
+    "Gasp": 0.073,
+    "Male speech, man speaking": 0.068,
+    "Sound effect": 0.065,
+    "Wail, moan": 0.025
+   }
+  },
+  {
+   "a": 6.0,
+   "b": 7.25,
+   "tags": {
+    "Grunt": 0.234,
+    "Groan": 0.205,
+    "Sigh": 0.112,
+    "Speech": 0.099,
+    "Gasp": 0.062,
+    "Sound effect": 0.049,
+    "Male speech, man speaking": 0.02,
+    "Yell": 0.015
+   }
+  },
+  {
+   "a": 8.18,
+   "b": 8.86,
+   "tags": {
+    "Speech": 0.576,
+    "Grunt": 0.234,
+    "Sound effect": 0.116,
+    "Male speech, man speaking": 0.078,
+    "Narration, monologue": 0.028,
+    "Sigh": 0.027,
+    "Boing": 0.02,
+    "Quack": 0.019
+   }
+  },
+  {
+   "a": 9.55,
+   "b": 9.77,
+   "tags": {
+    "Speech": 0.366,
+    "Gasp": 0.16,
+    "Throat clearing": 0.07,
+    "Grunt": 0.07,
+    "Male speech, man speaking": 0.06,
+    "Groan": 0.041,
+    "Sound effect": 0.034,
+    "Sigh": 0.03
+   }
+  }
+ ],
+ "boss_outbid_1.mp3": [
+  {
+   "a": 0.09,
+   "b": 0.97,
+   "tags": {
+    "Grunt": 0.348,
+    "Speech": 0.344,
+    "Quack": 0.146,
+    "Groan": 0.092,
+    "Sound effect": 0.06,
+    "Male speech, man speaking": 0.043,
+    "Sigh": 0.033,
+    "Duck": 0.019
+   }
+  },
+  {
+   "a": 1.43,
+   "b": 2.48,
+   "tags": {
+    "Speech": 0.255,
+    "Groan": 0.16,
+    "Grunt": 0.158,
+    "Sigh": 0.083,
+    "Sound effect": 0.036,
+    "Male speech, man speaking": 0.024,
+    "Gasp": 0.022,
+    "Yell": 0.016
+   }
+  },
+  {
+   "a": 3.18,
+   "b": 4.2,
+   "tags": {
+    "Speech": 0.535,
+    "Grunt": 0.2,
+    "Sigh": 0.154,
+    "Groan": 0.119,
+    "Male speech, man speaking": 0.099,
+    "Sound effect": 0.045,
+    "Gasp": 0.041,
+    "Quack": 0.035
+   }
+  },
+  {
+   "a": 5.01,
+   "b": 6.33,
+   "tags": {
+    "Speech": 0.283,
+    "Groan": 0.198,
+    "Grunt": 0.102,
+    "Sigh": 0.092,
+    "Yell": 0.056,
+    "Gasp": 0.036,
+    "Sound effect": 0.035,
+    "Whoop": 0.033
+   }
+  },
+  {
+   "a": 6.79,
+   "b": 7.18,
+   "tags": {
+    "Quack": 0.748,
+    "Duck": 0.299,
+    "Animal": 0.11,
+    "Speech": 0.09,
+    "Sound effect": 0.064,
+    "Caw": 0.061,
+    "Crow": 0.031,
+    "Bleat": 0.031
+   }
+  },
+  {
+   "a": 7.49,
+   "b": 7.97,
+   "tags": {
+    "Quack": 0.369,
+    "Speech": 0.142,
+    "Sound effect": 0.122,
+    "Grunt": 0.118,
+    "Duck": 0.088,
+    "Animal": 0.056,
+    "Music": 0.022,
+    "Caw": 0.015
+   }
+  },
+  {
+   "a": 8.52,
+   "b": 8.78,
+   "tags": {
+    "Groan": 0.157,
+    "Speech": 0.112,
+    "Gasp": 0.084,
+    "Throat clearing": 0.079,
+    "Grunt": 0.048,
+    "Sound effect": 0.027,
+    "Male speech, man speaking": 0.021,
+    "Sigh": 0.018
+   }
+  }
+ ],
+ "boss_outbid_2.mp3": [
+  {
+   "a": 0.12,
+   "b": 0.85,
+   "tags": {
+    "Speech": 0.616,
+    "Grunt": 0.338,
+    "Groan": 0.072,
+    "Male speech, man speaking": 0.07,
+    "Sound effect": 0.063,
+    "Quack": 0.05,
+    "Sigh": 0.036,
+    "Gasp": 0.022
+   }
+  },
+  {
+   "a": 1.37,
+   "b": 2.33,
+   "tags": {
+    "Speech": 0.282,
+    "Groan": 0.121,
+    "Grunt": 0.076,
+    "Sigh": 0.061,
+    "Caw": 0.041,
+    "Music": 0.034,
+    "Sound effect": 0.032,
+    "Yell": 0.031
+   }
+  },
+  {
+   "a": 3.2,
+   "b": 4.63,
+   "tags": {
+    "Speech": 0.314,
+    "Grunt": 0.313,
+    "Groan": 0.217,
+    "Sigh": 0.14,
+    "Male speech, man speaking": 0.075,
+    "Sound effect": 0.07,
+    "Quack": 0.043,
+    "Wail, moan": 0.022
+   }
+  },
+  {
+   "a": 5.65,
+   "b": 6.68,
+   "tags": {
+    "Grunt": 0.318,
+    "Speech": 0.309,
+    "Groan": 0.118,
+    "Sigh": 0.077,
+    "Sound effect": 0.072,
+    "Quack": 0.041,
+    "Male speech, man speaking": 0.032,
+    "Yell": 0.027
+   }
+  },
+  {
+   "a": 7.59,
+   "b": 8.2,
+   "tags": {
+    "Speech": 0.5,
+    "Grunt": 0.393,
+    "Male speech, man speaking": 0.111,
+    "Sound effect": 0.096,
+    "Quack": 0.037,
+    "Groan": 0.034,
+    "Gasp": 0.032,
+    "Narration, monologue": 0.027
+   }
+  },
+  {
+   "a": 8.76,
+   "b": 8.97,
+   "tags": {
+    "Gasp": 0.186,
+    "Speech": 0.079,
+    "Groan": 0.067,
+    "Throat clearing": 0.066,
+    "Quack": 0.057,
+    "Sound effect": 0.032,
+    "Grunt": 0.031,
+    "Male speech, man speaking": 0.025
+   }
+  }
+ ],
+ "boss_rage_0.mp3": [
+  {
+   "a": 0.89,
+   "b": 2.52,
+   "tags": {
+    "Grunt": 0.64,
+    "Groan": 0.254,
+    "Sound effect": 0.203,
+    "Speech": 0.045,
+    "Burping, eructation": 0.03,
+    "Roar": 0.021,
+    "Wail, moan": 0.02,
+    "Music": 0.017
+   }
+  },
+  {
+   "a": 2.93,
+   "b": 4.29,
+   "tags": {
+    "Grunt": 0.133,
+    "Groan": 0.115,
+    "Speech": 0.093,
+    "Sigh": 0.082,
+    "Screaming": 0.047,
+    "Sound effect": 0.034,
+    "Gasp": 0.025,
+    "Burping, eructation": 0.021
+   }
+  },
+  {
+   "a": 5.29,
+   "b": 6.51,
+   "tags": {
+    "Grunt": 0.753,
+    "Groan": 0.266,
+    "Sound effect": 0.108,
+    "Gasp": 0.05,
+    "Speech": 0.042,
+    "Male speech, man speaking": 0.035,
+    "Oink": 0.027,
+    "Sigh": 0.017
+   }
+  },
+  {
+   "a": 7.26,
+   "b": 8.7,
+   "tags": {
+    "Groan": 0.284,
+    "Grunt": 0.277,
+    "Speech": 0.096,
+    "Sound effect": 0.09,
+    "Sigh": 0.077,
+    "Screaming": 0.043,
+    "Gasp": 0.032,
+    "Male speech, man speaking": 0.023
+   }
+  },
+  {
+   "a": 9.28,
+   "b": 10.5,
+   "tags": {
+    "Groan": 0.245,
+    "Sigh": 0.113,
+    "Grunt": 0.1,
+    "Speech": 0.08,
+    "Gasp": 0.046,
+    "Sound effect": 0.042,
+    "Male speech, man speaking": 0.021,
+    "Wail, moan": 0.019
+   }
+  }
+ ],
+ "boss_rage_1.mp3": [
+  {
+   "a": 0.99,
+   "b": 1.85,
+   "tags": {
+    "Burping, eructation": 0.23,
+    "Music": 0.208,
+    "Gasp": 0.071,
+    "Speech": 0.063,
+    "Male speech, man speaking": 0.044,
+    "Sigh": 0.043,
+    "Sound effect": 0.041,
+    "Musical instrument": 0.027
+   }
+  },
+  {
+   "a": 3.21,
+   "b": 4.56,
+   "tags": {
+    "Grunt": 0.34,
+    "Groan": 0.263,
+    "Screaming": 0.11,
+    "Sound effect": 0.107,
+    "Speech": 0.07,
+    "Gasp": 0.033,
+    "Sigh": 0.026,
+    "Yell": 0.021
+   }
+  },
+  {
+   "a": 5.55,
+   "b": 6.18,
+   "tags": {
+    "Grunt": 0.27,
+    "Burping, eructation": 0.11,
+    "Music": 0.084,
+    "Speech": 0.083,
+    "Sound effect": 0.08,
+    "Sigh": 0.057,
+    "Gasp": 0.038,
+    "Male speech, man speaking": 0.032
+   }
+  },
+  {
+   "a": 7.57,
+   "b": 8.79,
+   "tags": {
+    "Groan": 0.302,
+    "Grunt": 0.169,
+    "Screaming": 0.105,
+    "Speech": 0.096,
+    "Gasp": 0.074,
+    "Sound effect": 0.03,
+    "Sigh": 0.029,
+    "Yell": 0.01
+   }
+  },
+  {
+   "a": 9.49,
+   "b": 10.61,
+   "tags": {
+    "Groan": 0.213,
+    "Sigh": 0.157,
+    "Speech": 0.075,
+    "Grunt": 0.054,
+    "Gasp": 0.053,
+    "Yell": 0.04,
+    "Screaming": 0.038,
+    "Sound effect": 0.034
+   }
+  }
+ ],
+ "boss_rage_2.mp3": [
+  {
+   "a": 1.71,
+   "b": 2.13,
+   "tags": {
+    "Sound effect": 0.223,
+    "Speech": 0.118,
+    "Music": 0.104,
+    "Grunt": 0.084,
+    "Sonar": 0.042,
+    "Ringtone": 0.023,
+    "Gasp": 0.021,
+    "Beep, bleep": 0.013
+   }
+  },
+  {
+   "a": 2.71,
+   "b": 4.34,
+   "tags": {
+    "Grunt": 0.227,
+    "Sigh": 0.158,
+    "Groan": 0.151,
+    "Sound effect": 0.144,
+    "Speech": 0.086,
+    "Gasp": 0.04,
+    "Screaming": 0.03,
+    "Male speech, man speaking": 0.029
+   }
+  },
+  {
+   "a": 6.4,
+   "b": 6.59,
+   "tags": {
+    "Grunt": 0.337,
+    "Burping, eructation": 0.178,
+    "Speech": 0.102,
+    "Gasp": 0.068,
+    "Snort": 0.054,
+    "Music": 0.049,
+    "Groan": 0.04,
+    "Sigh": 0.037
+   }
+  },
+  {
+   "a": 7.48,
+   "b": 8.69,
+   "tags": {
+    "Grunt": 0.578,
+    "Groan": 0.395,
+    "Sound effect": 0.104,
+    "Sigh": 0.071,
+    "Speech": 0.061,
+    "Screaming": 0.031,
+    "Gasp": 0.025,
+    "Music": 0.021
+   }
+  },
+  {
+   "a": 9.52,
+   "b": 10.49,
+   "tags": {
+    "Grunt": 0.237,
+    "Groan": 0.195,
+    "Sigh": 0.101,
+    "Speech": 0.048,
+    "Sound effect": 0.047,
+    "Gasp": 0.03,
+    "Wail, moan": 0.022,
+    "Screaming": 0.011
+   }
+  }
+ ],
+ "boss_scream_0.mp3": [
+  {
+   "a": 0.1,
+   "b": 1.22,
+   "tags": {
+    "Screaming": 0.219,
+    "Speech": 0.114,
+    "Groan": 0.098,
+    "Yell": 0.039,
+    "Gasp": 0.028,
+    "Bleat": 0.028,
+    "Baby cry, infant cry": 0.024,
+    "Whoop": 0.022
+   }
+  },
+  {
+   "a": 1.58,
+   "b": 3.24,
+   "tags": {
+    "Gasp": 0.441,
+    "Sigh": 0.128,
+    "Groan": 0.092,
+    "Sound effect": 0.05,
+    "Grunt": 0.029,
+    "Speech": 0.015,
+    "Throat clearing": 0.015,
+    "Male speech, man speaking": 0.008
+   }
+  },
+  {
+   "a": 3.7,
+   "b": 4.61,
+   "tags": {
+    "Screaming": 0.389,
+    "Groan": 0.197,
+    "Speech": 0.099,
+    "Yell": 0.093,
+    "Grunt": 0.047,
+    "Sound effect": 0.031,
+    "Whoop": 0.028,
+    "Bellow": 0.027
+   }
+  },
+  {
+   "a": 5.27,
+   "b": 5.87,
+   "tags": {
+    "Speech": 0.41,
+    "Grunt": 0.086,
+    "Yell": 0.086,
+    "Groan": 0.082,
+    "Sound effect": 0.071,
+    "Whoop": 0.046,
+    "Bellow": 0.034,
+    "Wail, moan": 0.027
+   }
+  },
+  {
+   "a": 6.63,
+   "b": 8.65,
+   "tags": {
+    "Speech": 0.188,
+    "Groan": 0.183,
+    "Screaming": 0.054,
+    "Bleat": 0.054,
+    "Yell": 0.046,
+    "Sigh": 0.039,
+    "Gasp": 0.036,
+    "Sound effect": 0.033
+   }
+  }
+ ],
+ "boss_scream_1.mp3": [
+  {
+   "a": 0.21,
+   "b": 1.56,
+   "tags": {
+    "Screaming": 0.214,
+    "Groan": 0.118,
+    "Speech": 0.098,
+    "Bleat": 0.051,
+    "Sheep": 0.023,
+    "Yell": 0.017,
+    "Gasp": 0.016,
+    "Grunt": 0.015
+   }
+  },
+  {
+   "a": 2.34,
+   "b": 3.45,
+   "tags": {
+    "Sigh": 0.576,
+    "Gasp": 0.154,
+    "Groan": 0.122,
+    "Speech": 0.086,
+    "Grunt": 0.06,
+    "Male speech, man speaking": 0.027,
+    "Sound effect": 0.025,
+    "Throat clearing": 0.019
+   }
+  },
+  {
+   "a": 4.28,
+   "b": 5.48,
+   "tags": {
+    "Speech": 0.274,
+    "Sigh": 0.238,
+    "Groan": 0.238,
+    "Grunt": 0.137,
+    "Gasp": 0.118,
+    "Yell": 0.054,
+    "Male speech, man speaking": 0.027,
+    "Sound effect": 0.026
+   }
+  },
+  {
+   "a": 6.25,
+   "b": 7.09,
+   "tags": {
+    "Speech": 0.096,
+    "Yell": 0.073,
+    "Screaming": 0.061,
+    "Bellow": 0.04,
+    "Caw": 0.039,
+    "Groan": 0.036,
+    "Whoop": 0.03,
+    "Sound effect": 0.022
+   }
+  },
+  {
+   "a": 8.07,
+   "b": 8.45,
+   "tags": {
+    "Speech": 0.412,
+    "Gasp": 0.117,
+    "Groan": 0.081,
+    "Sigh": 0.053,
+    "Male speech, man speaking": 0.032,
+    "Sound effect": 0.032,
+    "Throat clearing": 0.031,
+    "Grunt": 0.023
+   }
+  }
+ ],
+ "boss_scream_2.mp3": [
+  {
+   "a": 0.2,
+   "b": 1.68,
+   "tags": {
+    "Speech": 0.064,
+    "Screaming": 0.044,
+    "Baby cry, infant cry": 0.044,
+    "Gasp": 0.041,
+    "Whimper": 0.041,
+    "Groan": 0.032,
+    "Wail, moan": 0.02,
+    "Sound effect": 0.015
+   }
+  },
+  {
+   "a": 2.36,
+   "b": 2.79,
+   "tags": {
+    "Speech": 0.263,
+    "Wail, moan": 0.162,
+    "Groan": 0.098,
+    "Throat clearing": 0.077,
+    "Gasp": 0.065,
+    "Whimper": 0.035,
+    "Sigh": 0.021,
+    "Sound effect": 0.019
+   }
+  },
+  {
+   "a": 3.59,
+   "b": 4.66,
+   "tags": {
+    "Speech": 0.102,
+    "Groan": 0.09,
+    "Wail, moan": 0.066,
+    "Sigh": 0.039,
+    "Yell": 0.036,
+    "Screaming": 0.029,
+    "Gasp": 0.023,
+    "Sound effect": 0.018
+   }
+  },
+  {
+   "a": 5.71,
+   "b": 6.22,
+   "tags": {
+    "Speech": 0.258,
+    "Yell": 0.177,
+    "Whoop": 0.082,
+    "Bellow": 0.07,
+    "Sound effect": 0.068,
+    "Grunt": 0.068,
+    "Groan": 0.067,
+    "Gasp": 0.055
+   }
+  },
+  {
+   "a": 7.29,
+   "b": 8.6,
+   "tags": {
+    "Wail, moan": 0.193,
+    "Whimper": 0.16,
+    "Baby cry, infant cry": 0.152,
+    "Speech": 0.122,
+    "Sound effect": 0.031,
+    "Groan": 0.027,
+    "Yell": 0.017,
+    "Screaming": 0.012
+   }
+  },
+  {
+   "a": 9.43,
+   "b": 9.92,
+   "tags": {
+    "Gasp": 0.13,
+    "Throat clearing": 0.112,
+    "Speech": 0.081,
+    "Groan": 0.063,
+    "Wail, moan": 0.042,
+    "Sigh": 0.036,
+    "Whimper": 0.021,
+    "Giggle": 0.015
+   }
+  }
+ ],
+ "boss_smug_0.mp3": [
+  {
+   "a": 0.34,
+   "b": 1.04,
+   "tags": {
+    "Snicker": 0.346,
+    "Chuckle, chortle": 0.243,
+    "Giggle": 0.088,
+    "Laughter": 0.068,
+    "Throat clearing": 0.039,
+    "Speech": 0.023,
+    "Slap, smack": 0.019,
+    "Quack": 0.018
+   }
+  },
+  {
+   "a": 1.62,
+   "b": 2.28,
+   "tags": {
+    "Speech": 0.099,
+    "Sound effect": 0.076,
+    "Groan": 0.052,
+    "Grunt": 0.039,
+    "Giggle": 0.032,
+    "Sigh": 0.029,
+    "Snicker": 0.025,
+    "Gasp": 0.022
+   }
+  },
+  {
+   "a": 3.32,
+   "b": 4.28,
+   "tags": {
+    "Speech": 0.283,
+    "Sound effect": 0.072,
+    "Beep, bleep": 0.067,
+    "Quack": 0.043,
+    "Buzzer": 0.032,
+    "Music": 0.026,
+    "Grunt": 0.015,
+    "Male speech, man speaking": 0.014
+   }
+  },
+  {
+   "a": 5.04,
+   "b": 6.65,
+   "tags": {
+    "Groan": 0.34,
+    "Grunt": 0.264,
+    "Speech": 0.221,
+    "Sigh": 0.077,
+    "Sound effect": 0.049,
+    "Yell": 0.027,
+    "Gasp": 0.016,
+    "Whoop": 0.015
+   }
+  },
+  {
+   "a": 7.86,
+   "b": 8.34,
+   "tags": {
+    "Speech": 0.104,
+    "Snicker": 0.098,
+    "Quack": 0.072,
+    "Chuckle, chortle": 0.062,
+    "Sound effect": 0.045,
+    "Laughter": 0.042,
+    "Giggle": 0.039,
+    "Male speech, man speaking": 0.032
+   }
+  },
+  {
+   "a": 9.2,
+   "b": 9.54,
+   "tags": {
+    "Caw": 0.37,
+    "Crow": 0.238,
+    "Groan": 0.046,
+    "Speech": 0.044,
+    "Gasp": 0.042,
+    "Animal": 0.02,
+    "Sound effect": 0.019,
+    "Grunt": 0.018
+   }
+  }
+ ],
+ "boss_smug_1.mp3": [
+  {
+   "a": 0.77,
+   "b": 1.77,
+   "tags": {
+    "Throat clearing": 0.068,
+    "Speech": 0.057,
+    "Sound effect": 0.056,
+    "Quack": 0.053,
+    "Snicker": 0.044,
+    "Chuckle, chortle": 0.035,
+    "Male speech, man speaking": 0.033,
+    "Grunt": 0.026
+   }
+  },
+  {
+   "a": 2.4,
+   "b": 3.26,
+   "tags": {
+    "Quack": 0.361,
+    "Sound effect": 0.083,
+    "Grunt": 0.083,
+    "Speech": 0.068,
+    "Duck": 0.037,
+    "Snicker": 0.029,
+    "Music": 0.028,
+    "Chuckle, chortle": 0.017
+   }
+  },
+  {
+   "a": 4.0,
+   "b": 5.09,
+   "tags": {
+    "Sound effect": 0.137,
+    "Speech": 0.101,
+    "Mantra": 0.071,
+    "Male singing": 0.047,
+    "Male speech, man speaking": 0.039,
+    "Music": 0.032,
+    "Gasp": 0.031,
+    "Grunt": 0.031
+   }
+  },
+  {
+   "a": 5.81,
+   "b": 6.21,
+   "tags": {
+    "Gasp": 0.38,
+    "Sigh": 0.194,
+    "Speech": 0.112,
+    "Male speech, man speaking": 0.075,
+    "Groan": 0.073,
+    "Grunt": 0.069,
+    "Caw": 0.059,
+    "Crow": 0.034
+   }
+  },
+  {
+   "a": 6.52,
+   "b": 7.14,
+   "tags": {
+    "Sigh": 0.438,
+    "Grunt": 0.161,
+    "Gasp": 0.133,
+    "Speech": 0.117,
+    "Male speech, man speaking": 0.101,
+    "Sound effect": 0.079,
+    "Groan": 0.077,
+    "Caw": 0.03
+   }
+  },
+  {
+   "a": 8.46,
+   "b": 8.98,
+   "tags": {
+    "Speech": 0.243,
+    "Grunt": 0.137,
+    "Sound effect": 0.1,
+    "Quack": 0.083,
+    "Snicker": 0.073,
+    "Male speech, man speaking": 0.072,
+    "Chuckle, chortle": 0.066,
+    "Music": 0.02
+   }
+  },
+  {
+   "a": 9.84,
+   "b": 10.05,
+   "tags": {
+    "Grunt": 0.268,
+    "Speech": 0.192,
+    "Male speech, man speaking": 0.086,
+    "Sound effect": 0.074,
+    "Gasp": 0.041,
+    "Burping, eructation": 0.031,
+    "Groan": 0.024,
+    "Chuckle, chortle": 0.019
+   }
+  }
+ ],
+ "boss_smug_2.mp3": [
+  {
+   "a": 0.61,
+   "b": 1.5,
+   "tags": {
+    "Snicker": 0.221,
+    "Speech": 0.097,
+    "Chuckle, chortle": 0.084,
+    "Sound effect": 0.06,
+    "Grunt": 0.04,
+    "Giggle": 0.037,
+    "Throat clearing": 0.036,
+    "Male speech, man speaking": 0.035
+   }
+  },
+  {
+   "a": 2.07,
+   "b": 2.66,
+   "tags": {
+    "Grunt": 0.356,
+    "Speech": 0.178,
+    "Sound effect": 0.159,
+    "Quack": 0.074,
+    "Music": 0.043,
+    "Male speech, man speaking": 0.02,
+    "Groan": 0.014,
+    "Speech synthesizer": 0.013
+   }
+  },
+  {
+   "a": 5.25,
+   "b": 6.9,
+   "tags": {
+    "Sigh": 0.466,
+    "Speech": 0.296,
+    "Groan": 0.266,
+    "Grunt": 0.121,
+    "Male speech, man speaking": 0.056,
+    "Gasp": 0.046,
+    "Sound effect": 0.032,
+    "Yell": 0.009
+   }
+  },
+  {
+   "a": 7.74,
+   "b": 8.35,
+   "tags": {
+    "Throat clearing": 0.12,
+    "Snicker": 0.066,
+    "Speech": 0.041,
+    "Chuckle, chortle": 0.04,
+    "Gasp": 0.039,
+    "Male speech, man speaking": 0.038,
+    "Sound effect": 0.034,
+    "Grunt": 0.023
+   }
+  },
+  {
+   "a": 9.02,
+   "b": 9.24,
+   "tags": {
+    "Speech": 0.119,
+    "Gasp": 0.118,
+    "Throat clearing": 0.065,
+    "Chuckle, chortle": 0.042,
+    "Snicker": 0.036,
+    "Giggle": 0.035,
+    "Music": 0.021,
+    "Male speech, man speaking": 0.02
+   }
+  }
+ ],
+ "boss_sob_0.mp3": [
+  {
+   "a": 0.16,
+   "b": 2.37,
+   "tags": {
+    "Throat clearing": 0.446,
+    "Speech": 0.065,
+    "Groan": 0.061,
+    "Gasp": 0.03,
+    "Cough": 0.025,
+    "Sound effect": 0.018,
+    "Snicker": 0.016,
+    "Male speech, man speaking": 0.014
+   }
+  },
+  {
+   "a": 3.14,
+   "b": 4.69,
+   "tags": {
+    "Throat clearing": 0.46,
+    "Sound effect": 0.08,
+    "Cough": 0.047,
+    "Speech": 0.042,
+    "Giggle": 0.031,
+    "Snicker": 0.024,
+    "Whoop": 0.02,
+    "Male speech, man speaking": 0.018
+   }
+  },
+  {
+   "a": 5.86,
+   "b": 7.03,
+   "tags": {
+    "Sigh": 0.307,
+    "Groan": 0.15,
+    "Gasp": 0.084,
+    "Wail, moan": 0.041,
+    "Speech": 0.04,
+    "Sound effect": 0.032,
+    "Screaming": 0.021,
+    "Grunt": 0.017
+   }
+  },
+  {
+   "a": 7.33,
+   "b": 8.66,
+   "tags": {
+    "Giggle": 0.172,
+    "Throat clearing": 0.158,
+    "Speech": 0.088,
+    "Snicker": 0.076,
+    "Chuckle, chortle": 0.038,
+    "Sound effect": 0.025,
+    "Laughter": 0.024,
+    "Belly laugh": 0.013
+   }
+  },
+  {
+   "a": 9.56,
+   "b": 11.02,
+   "tags": {
+    "Snicker": 0.092,
+    "Speech": 0.081,
+    "Sound effect": 0.078,
+    "Giggle": 0.057,
+    "Throat clearing": 0.04,
+    "Chuckle, chortle": 0.028,
+    "Laughter": 0.024,
+    "Slap, smack": 0.024
+   }
+  }
+ ],
+ "boss_sob_1.mp3": [
+  {
+   "a": 0.2,
+   "b": 3.07,
+   "tags": {
+    "Speech": 0.16,
+    "Groan": 0.143,
+    "Snicker": 0.038,
+    "Yell": 0.034,
+    "Whoop": 0.032,
+    "Screaming": 0.022,
+    "Bellow": 0.021,
+    "Sound effect": 0.02
+   }
+  },
+  {
+   "a": 3.74,
+   "b": 5.42,
+   "tags": {
+    "Speech": 0.212,
+    "Groan": 0.141,
+    "Yell": 0.085,
+    "Whoop": 0.069,
+    "Bellow": 0.068,
+    "Sound effect": 0.062,
+    "Sigh": 0.06,
+    "Grunt": 0.052
+   }
+  },
+  {
+   "a": 6.48,
+   "b": 7.84,
+   "tags": {
+    "Speech": 0.223,
+    "Groan": 0.208,
+    "Grunt": 0.163,
+    "Yell": 0.105,
+    "Sigh": 0.05,
+    "Bellow": 0.045,
+    "Whoop": 0.044,
+    "Screaming": 0.042
+   }
+  },
+  {
+   "a": 8.41,
+   "b": 9.7,
+   "tags": {
+    "Speech": 0.127,
+    "Giggle": 0.076,
+    "Snicker": 0.066,
+    "Sound effect": 0.056,
+    "Throat clearing": 0.033,
+    "Chuckle, chortle": 0.03,
+    "Grunt": 0.026,
+    "Whoop": 0.02
+   }
+  },
+  {
+   "a": 10.49,
+   "b": 11.93,
+   "tags": {
+    "Speech": 0.166,
+    "Throat clearing": 0.077,
+    "Sigh": 0.056,
+    "Groan": 0.052,
+    "Sound effect": 0.043,
+    "Whoop": 0.041,
+    "Grunt": 0.041,
+    "Bellow": 0.035
+   }
+  }
+ ],
+ "boss_sob_2.mp3": [
+  {
+   "a": 0.18,
+   "b": 2.36,
+   "tags": {
+    "Throat clearing": 0.143,
+    "Snicker": 0.11,
+    "Groan": 0.048,
+    "Laughter": 0.039,
+    "Speech": 0.029,
+    "Sound effect": 0.026,
+    "Chuckle, chortle": 0.024,
+    "Cough": 0.02
+   }
+  },
+  {
+   "a": 2.96,
+   "b": 4.55,
+   "tags": {
+    "Throat clearing": 0.276,
+    "Snicker": 0.093,
+    "Sound effect": 0.047,
+    "Giggle": 0.042,
+    "Speech": 0.034,
+    "Chuckle, chortle": 0.027,
+    "Cough": 0.024,
+    "Laughter": 0.024
+   }
+  },
+  {
+   "a": 5.22,
+   "b": 6.17,
+   "tags": {
+    "Groan": 0.197,
+    "Sigh": 0.167,
+    "Wail, moan": 0.111,
+    "Sound effect": 0.08,
+    "Grunt": 0.052,
+    "Speech": 0.041,
+    "Whimper": 0.02,
+    "Gasp": 0.018
+   }
+  },
+  {
+   "a": 6.84,
+   "b": 8.32,
+   "tags": {
+    "Snicker": 0.247,
+    "Sound effect": 0.164,
+    "Chuckle, chortle": 0.069,
+    "Laughter": 0.034,
+    "Giggle": 0.024,
+    "Grunt": 0.023,
+    "Speech": 0.021,
+    "Quack": 0.019
+   }
+  },
+  {
+   "a": 9.19,
+   "b": 10.76,
+   "tags": {
+    "Throat clearing": 0.191,
+    "Snicker": 0.073,
+    "Giggle": 0.053,
+    "Laughter": 0.045,
+    "Speech": 0.044,
+    "Chuckle, chortle": 0.029,
+    "Cough": 0.018,
+    "Sound effect": 0.016
+   }
+  }
+ ],
+ "boss_yawn_0.mp3": [
+  {
+   "a": 0.15,
+   "b": 2.01,
+   "tags": {
+    "Speech": 0.213,
+    "Groan": 0.172,
+    "Sound effect": 0.134,
+    "Grunt": 0.129,
+    "Wail, moan": 0.046,
+    "Sigh": 0.042,
+    "Male speech, man speaking": 0.027,
+    "Caw": 0.015
+   }
+  },
+  {
+   "a": 2.75,
+   "b": 3.03,
+   "tags": {
+    "Speech": 0.196,
+    "Gasp": 0.159,
+    "Male speech, man speaking": 0.109,
+    "Sound effect": 0.058,
+    "Grunt": 0.057,
+    "Music": 0.045,
+    "Sigh": 0.036,
+    "Groan": 0.035
+   }
+  },
+  {
+   "a": 4.64,
+   "b": 5.64,
+   "tags": {
+    "Grunt": 0.339,
+    "Sigh": 0.204,
+    "Speech": 0.15,
+    "Groan": 0.148,
+    "Male speech, man speaking": 0.088,
+    "Sound effect": 0.067,
+    "Gasp": 0.061,
+    "Burping, eructation": 0.049
+   }
+  },
+  {
+   "a": 7.6,
+   "b": 9.15,
+   "tags": {
+    "Groan": 0.247,
+    "Speech": 0.11,
+    "Grunt": 0.104,
+    "Sound effect": 0.085,
+    "Wail, moan": 0.076,
+    "Sigh": 0.041,
+    "Male speech, man speaking": 0.036,
+    "Bellow": 0.031
+   }
+  },
+  {
+   "a": 9.89,
+   "b": 10.14,
+   "tags": {
+    "Gasp": 0.231,
+    "Speech": 0.113,
+    "Sigh": 0.111,
+    "Grunt": 0.095,
+    "Groan": 0.079,
+    "Male speech, man speaking": 0.067,
+    "Sound effect": 0.048,
+    "Music": 0.033
+   }
+  },
+  {
+   "a": 12.18,
+   "b": 13.32,
+   "tags": {
+    "Speech": 0.218,
+    "Caw": 0.192,
+    "Sigh": 0.108,
+    "Groan": 0.096,
+    "Grunt": 0.087,
+    "Crow": 0.079,
+    "Sound effect": 0.036,
+    "Gasp": 0.035
+   }
+  }
+ ],
+ "boss_yawn_1.mp3": [
+  {
+   "a": 0.18,
+   "b": 2.04,
+   "tags": {
+    "Groan": 0.185,
+    "Speech": 0.159,
+    "Wail, moan": 0.145,
+    "Grunt": 0.06,
+    "Sigh": 0.054,
+    "Sound effect": 0.044,
+    "Male speech, man speaking": 0.041,
+    "Whimper": 0.026
+   }
+  },
+  {
+   "a": 3.84,
+   "b": 5.2,
+   "tags": {
+    "Groan": 0.419,
+    "Sigh": 0.159,
+    "Grunt": 0.156,
+    "Sound effect": 0.103,
+    "Speech": 0.073,
+    "Screaming": 0.033,
+    "Gasp": 0.032,
+    "Wail, moan": 0.015
+   }
+  },
+  {
+   "a": 6.65,
+   "b": 8.34,
+   "tags": {
+    "Groan": 0.218,
+    "Speech": 0.139,
+    "Grunt": 0.118,
+    "Sound effect": 0.067,
+    "Sigh": 0.043,
+    "Wail, moan": 0.039,
+    "Male speech, man speaking": 0.033,
+    "Gasp": 0.017
+   }
+  },
+  {
+   "a": 9.81,
+   "b": 10.87,
+   "tags": {
+    "Sigh": 0.306,
+    "Groan": 0.176,
+    "Grunt": 0.077,
+    "Speech": 0.06,
+    "Sound effect": 0.05,
+    "Gasp": 0.043,
+    "Bellow": 0.022,
+    "Male speech, man speaking": 0.021
+   }
+  }
+ ],
+ "boss_yawn_2.mp3": [
+  {
+   "a": 0.13,
+   "b": 2.7,
+   "tags": {
+    "Groan": 0.446,
+    "Sigh": 0.14,
+    "Speech": 0.118,
+    "Grunt": 0.068,
+    "Sound effect": 0.034,
+    "Gasp": 0.033,
+    "Yell": 0.022,
+    "Screaming": 0.016
+   }
+  },
+  {
+   "a": 3.87,
+   "b": 4.89,
+   "tags": {
+    "Groan": 0.436,
+    "Sigh": 0.245,
+    "Grunt": 0.218,
+    "Speech": 0.143,
+    "Sound effect": 0.051,
+    "Gasp": 0.046,
+    "Screaming": 0.024,
+    "Music": 0.023
+   }
+  },
+  {
+   "a": 5.4,
+   "b": 7.68,
+   "tags": {
+    "Groan": 0.432,
+    "Sigh": 0.167,
+    "Grunt": 0.095,
+    "Speech": 0.091,
+    "Sound effect": 0.041,
+    "Wail, moan": 0.02,
+    "Gasp": 0.01,
+    "Baby cry, infant cry": 0.009
+   }
+  },
+  {
+   "a": 8.87,
+   "b": 9.86,
+   "tags": {
+    "Sigh": 0.471,
+    "Grunt": 0.456,
+    "Speech": 0.2,
+    "Groan": 0.127,
+    "Sound effect": 0.07,
+    "Gasp": 0.047,
+    "Male speech, man speaking": 0.033,
+    "Burping, eructation": 0.015
+   }
+  }
+ ],
+ "brute_groan_0.mp3": [
+  {
+   "a": 0.15,
+   "b": 1.31,
+   "tags": {
+    "Burping, eructation": 0.4,
+    "Grunt": 0.16,
+    "Male speech, man speaking": 0.098,
+    "Sound effect": 0.07,
+    "Sigh": 0.066,
+    "Speech": 0.064,
+    "Groan": 0.028,
+    "Gasp": 0.02
+   }
+  },
+  {
+   "a": 2.63,
+   "b": 4.29,
+   "tags": {
+    "Speech": 0.338,
+    "Grunt": 0.207,
+    "Sound effect": 0.123,
+    "Male speech, man speaking": 0.094,
+    "Gasp": 0.06,
+    "Wail, moan": 0.054,
+    "Groan": 0.042,
+    "Music": 0.036
+   }
+  },
+  {
+   "a": 5.1,
+   "b": 6.37,
+   "tags": {
+    "Sigh": 0.134,
+    "Grunt": 0.125,
+    "Groan": 0.097,
+    "Sound effect": 0.089,
+    "Burping, eructation": 0.08,
+    "Male speech, man speaking": 0.07,
+    "Speech": 0.041,
+    "Gasp": 0.03
+   }
+  },
+  {
+   "a": 7.09,
+   "b": 8.85,
+   "tags": {
+    "Speech": 0.565,
+    "Grunt": 0.148,
+    "Gasp": 0.121,
+    "Male speech, man speaking": 0.105,
+    "Sound effect": 0.061,
+    "Sigh": 0.043,
+    "Groan": 0.031,
+    "Music": 0.017
+   }
+  },
+  {
+   "a": 9.71,
+   "b": 10.96,
+   "tags": {
+    "Burping, eructation": 0.81,
+    "Speech": 0.055,
+    "Male speech, man speaking": 0.038,
+    "Sound effect": 0.016,
+    "Grunt": 0.013,
+    "Music": 0.009,
+    "Sigh": 0.008,
+    "Gasp": 0.004
+   }
+  }
+ ],
+ "brute_groan_1.mp3": [
+  {
+   "a": 0.14,
+   "b": 1.99,
+   "tags": {
+    "Gasp": 0.175,
+    "Sigh": 0.112,
+    "Burping, eructation": 0.11,
+    "Sound effect": 0.057,
+    "Grunt": 0.051,
+    "Snort": 0.05,
+    "Male speech, man speaking": 0.049,
+    "Speech": 0.025
+   }
+  },
+  {
+   "a": 2.87,
+   "b": 4.87,
+   "tags": {
+    "Speech": 0.347,
+    "Groan": 0.109,
+    "Wail, moan": 0.073,
+    "Grunt": 0.071,
+    "Sound effect": 0.066,
+    "Male speech, man speaking": 0.048,
+    "Gasp": 0.047,
+    "Sigh": 0.044
+   }
+  },
+  {
+   "a": 5.48,
+   "b": 6.85,
+   "tags": {
+    "Sigh": 0.591,
+    "Gasp": 0.159,
+    "Male speech, man speaking": 0.146,
+    "Sound effect": 0.102,
+    "Groan": 0.07,
+    "Speech": 0.04,
+    "Burping, eructation": 0.037,
+    "Grunt": 0.032
+   }
+  },
+  {
+   "a": 7.52,
+   "b": 8.95,
+   "tags": {
+    "Speech": 0.618,
+    "Grunt": 0.248,
+    "Male speech, man speaking": 0.11,
+    "Gasp": 0.062,
+    "Sound effect": 0.06,
+    "Groan": 0.041,
+    "Music": 0.018,
+    "Sigh": 0.017
+   }
+  },
+  {
+   "a": 9.61,
+   "b": 11.57,
+   "tags": {
+    "Burping, eructation": 0.226,
+    "Sound effect": 0.092,
+    "Groan": 0.065,
+    "Male speech, man speaking": 0.063,
+    "Grunt": 0.062,
+    "Speech": 0.058,
+    "Gasp": 0.043,
+    "Sigh": 0.04
+   }
+  }
+ ],
+ "brute_groan_2.mp3": [
+  {
+   "a": 0.13,
+   "b": 1.42,
+   "tags": {
+    "Grunt": 0.189,
+    "Groan": 0.115,
+    "Burping, eructation": 0.106,
+    "Sound effect": 0.104,
+    "Sigh": 0.103,
+    "Male speech, man speaking": 0.083,
+    "Gasp": 0.048,
+    "Speech": 0.034
+   }
+  },
+  {
+   "a": 2.19,
+   "b": 3.93,
+   "tags": {
+    "Speech": 0.375,
+    "Grunt": 0.127,
+    "Sound effect": 0.087,
+    "Gasp": 0.08,
+    "Wail, moan": 0.077,
+    "Groan": 0.064,
+    "Male speech, man speaking": 0.046,
+    "Burping, eructation": 0.043
+   }
+  },
+  {
+   "a": 5.56,
+   "b": 7.0,
+   "tags": {
+    "Burping, eructation": 0.58,
+    "Grunt": 0.235,
+    "Sound effect": 0.063,
+    "Sigh": 0.06,
+    "Male speech, man speaking": 0.052,
+    "Speech": 0.042,
+    "Gasp": 0.042,
+    "Groan": 0.034
+   }
+  },
+  {
+   "a": 7.53,
+   "b": 8.96,
+   "tags": {
+    "Speech": 0.505,
+    "Grunt": 0.144,
+    "Sound effect": 0.101,
+    "Male speech, man speaking": 0.083,
+    "Gasp": 0.042,
+    "Music": 0.037,
+    "Groan": 0.036,
+    "Male singing": 0.022
+   }
+  },
+  {
+   "a": 10.04,
+   "b": 11.27,
+   "tags": {
+    "Burping, eructation": 0.363,
+    "Grunt": 0.217,
+    "Sound effect": 0.06,
+    "Male speech, man speaking": 0.053,
+    "Sigh": 0.044,
+    "Gasp": 0.033,
+    "Groan": 0.03,
+    "Speech": 0.029
+   }
+  }
+ ],
+ "brute_kiss_0.mp3": [
+  {
+   "a": 0.15,
+   "b": 1.99,
+   "tags": {
+    "Grunt": 0.334,
+    "Sound effect": 0.144,
+    "Burping, eructation": 0.119,
+    "Sigh": 0.11,
+    "Groan": 0.105,
+    "Male speech, man speaking": 0.072,
+    "Speech": 0.05,
+    "Gasp": 0.023
+   }
+  },
+  {
+   "a": 3.01,
+   "b": 4.11,
+   "tags": {
+    "Speech": 0.345,
+    "Burping, eructation": 0.262,
+    "Grunt": 0.188,
+    "Sigh": 0.158,
+    "Male speech, man speaking": 0.134,
+    "Groan": 0.051,
+    "Sound effect": 0.026,
+    "Gasp": 0.024
+   }
+  },
+  {
+   "a": 4.65,
+   "b": 6.58,
+   "tags": {
+    "Grunt": 0.35,
+    "Burping, eructation": 0.17,
+    "Sound effect": 0.11,
+    "Groan": 0.095,
+    "Speech": 0.052,
+    "Male speech, man speaking": 0.032,
+    "Music": 0.029,
+    "Sigh": 0.022
+   }
+  },
+  {
+   "a": 7.2,
+   "b": 9.63,
+   "tags": {
+    "Grunt": 0.43,
+    "Burping, eructation": 0.267,
+    "Groan": 0.212,
+    "Sound effect": 0.096,
+    "Speech": 0.027,
+    "Male speech, man speaking": 0.024,
+    "Roar": 0.017,
+    "Sigh": 0.014
+   }
+  },
+  {
+   "a": 10.73,
+   "b": 11.73,
+   "tags": {
+    "Burping, eructation": 0.384,
+    "Grunt": 0.149,
+    "Speech": 0.089,
+    "Sound effect": 0.085,
+    "Gasp": 0.051,
+    "Male speech, man speaking": 0.047,
+    "Music": 0.043,
+    "Sigh": 0.04
+   }
+  }
+ ],
+ "brute_kiss_1.mp3": [
+  {
+   "a": 0.15,
+   "b": 2.03,
+   "tags": {
+    "Burping, eructation": 0.427,
+    "Grunt": 0.146,
+    "Sound effect": 0.064,
+    "Groan": 0.056,
+    "Male speech, man speaking": 0.044,
+    "Speech": 0.041,
+    "Gasp": 0.019,
+    "Sigh": 0.019
+   }
+  },
+  {
+   "a": 3.01,
+   "b": 4.27,
+   "tags": {
+    "Speech": 0.16,
+    "Burping, eructation": 0.146,
+    "Grunt": 0.142,
+    "Male speech, man speaking": 0.113,
+    "Groan": 0.087,
+    "Sound effect": 0.066,
+    "Sigh": 0.036,
+    "Wail, moan": 0.035
+   }
+  },
+  {
+   "a": 5.41,
+   "b": 6.8,
+   "tags": {
+    "Burping, eructation": 0.618,
+    "Grunt": 0.203,
+    "Groan": 0.042,
+    "Sound effect": 0.041,
+    "Speech": 0.04,
+    "Male speech, man speaking": 0.038,
+    "Gasp": 0.016,
+    "Music": 0.016
+   }
+  },
+  {
+   "a": 7.98,
+   "b": 10.6,
+   "tags": {
+    "Burping, eructation": 0.328,
+    "Grunt": 0.266,
+    "Sound effect": 0.079,
+    "Groan": 0.068,
+    "Speech": 0.044,
+    "Sigh": 0.039,
+    "Male speech, man speaking": 0.035,
+    "Gasp": 0.026
+   }
+  },
+  {
+   "a": 11.2,
+   "b": 12.35,
+   "tags": {
+    "Burping, eructation": 0.452,
+    "Grunt": 0.125,
+    "Speech": 0.093,
+    "Male speech, man speaking": 0.055,
+    "Sound effect": 0.049,
+    "Groan": 0.028,
+    "Sigh": 0.018,
+    "Gasp": 0.014
+   }
+  }
+ ],
+ "brute_kiss_2.mp3": [
+  {
+   "a": 0.14,
+   "b": 2.03,
+   "tags": {
+    "Burping, eructation": 0.282,
+    "Grunt": 0.202,
+    "Sound effect": 0.116,
+    "Groan": 0.051,
+    "Speech": 0.047,
+    "Male speech, man speaking": 0.04,
+    "Sigh": 0.023,
+    "Gasp": 0.018
+   }
+  },
+  {
+   "a": 3.19,
+   "b": 4.43,
+   "tags": {
+    "Burping, eructation": 0.33,
+    "Grunt": 0.172,
+    "Sound effect": 0.075,
+    "Speech": 0.072,
+    "Male speech, man speaking": 0.069,
+    "Groan": 0.059,
+    "Sigh": 0.025,
+    "Gasp": 0.019
+   }
+  },
+  {
+   "a": 5.46,
+   "b": 7.45,
+   "tags": {
+    "Grunt": 0.414,
+    "Burping, eructation": 0.305,
+    "Speech": 0.129,
+    "Sound effect": 0.09,
+    "Groan": 0.081,
+    "Male speech, man speaking": 0.053,
+    "Gasp": 0.018,
+    "Sigh": 0.015
+   }
+  },
+  {
+   "a": 8.31,
+   "b": 10.6,
+   "tags": {
+    "Burping, eructation": 0.21,
+    "Grunt": 0.156,
+    "Sound effect": 0.114,
+    "Groan": 0.081,
+    "Speech": 0.038,
+    "Male speech, man speaking": 0.021,
+    "Sigh": 0.021,
+    "Music": 0.015
+   }
+  },
+  {
+   "a": 11.19,
+   "b": 12.19,
+   "tags": {
+    "Grunt": 0.354,
+    "Speech": 0.274,
+    "Burping, eructation": 0.144,
+    "Male speech, man speaking": 0.123,
+    "Sound effect": 0.062,
+    "Sigh": 0.057,
+    "Gasp": 0.013,
+    "Music": 0.012
+   }
+  }
+ ],
+ "brute_laugh_0.mp3": [
+  {
+   "a": 0.14,
+   "b": 2.93,
+   "tags": {
+    "Burping, eructation": 0.161,
+    "Grunt": 0.147,
+    "Groan": 0.099,
+    "Speech": 0.051,
+    "Sound effect": 0.035,
+    "Throat clearing": 0.019,
+    "Male speech, man speaking": 0.016,
+    "Sigh": 0.011
+   }
+  },
+  {
+   "a": 3.31,
+   "b": 5.3,
+   "tags": {
+    "Burping, eructation": 0.381,
+    "Grunt": 0.281,
+    "Speech": 0.083,
+    "Sound effect": 0.059,
+    "Groan": 0.024,
+    "Music": 0.02,
+    "Male speech, man speaking": 0.019,
+    "Throat clearing": 0.011
+   }
+  },
+  {
+   "a": 5.69,
+   "b": 8.42,
+   "tags": {
+    "Burping, eructation": 0.46,
+    "Speech": 0.28,
+    "Grunt": 0.063,
+    "Male speech, man speaking": 0.025,
+    "Groan": 0.015,
+    "Sound effect": 0.015,
+    "Throat clearing": 0.008,
+    "Music": 0.005
+   }
+  },
+  {
+   "a": 8.97,
+   "b": 9.22,
+   "tags": {
+    "Burping, eructation": 0.183,
+    "Grunt": 0.171,
+    "Gasp": 0.114,
+    "Male speech, man speaking": 0.055,
+    "Speech": 0.053,
+    "Sound effect": 0.038,
+    "Sigh": 0.033,
+    "Throat clearing": 0.026
+   }
+  },
+  {
+   "a": 9.99,
+   "b": 10.35,
+   "tags": {
+    "Burping, eructation": 0.499,
+    "Speech": 0.074,
+    "Male speech, man speaking": 0.051,
+    "Music": 0.037,
+    "Gasp": 0.037,
+    "Grunt": 0.03,
+    "Sound effect": 0.028,
+    "Throat clearing": 0.008
+   }
+  },
+  {
+   "a": 11.27,
+   "b": 11.87,
+   "tags": {
+    "Burping, eructation": 0.514,
+    "Music": 0.156,
+    "Speech": 0.136,
+    "Male speech, man speaking": 0.051,
+    "Grunt": 0.046,
+    "Sound effect": 0.014,
+    "Gasp": 0.013,
+    "Musical instrument": 0.008
+   }
+  },
+  {
+   "a": 12.36,
+   "b": 13.48,
+   "tags": {
+    "Burping, eructation": 0.397,
+    "Male speech, man speaking": 0.076,
+    "Speech": 0.059,
+    "Sound effect": 0.047,
+    "Grunt": 0.037,
+    "Music": 0.017,
+    "Sigh": 0.015,
+    "Gasp": 0.012
+   }
+  }
+ ],
+ "brute_laugh_1.mp3": [
+  {
+   "a": 0.14,
+   "b": 2.5,
+   "tags": {
+    "Throat clearing": 0.339,
+    "Burping, eructation": 0.058,
+    "Speech": 0.054,
+    "Sound effect": 0.046,
+    "Grunt": 0.043,
+    "Male speech, man speaking": 0.033,
+    "Groan": 0.029,
+    "Cough": 0.012
+   }
+  },
+  {
+   "a": 2.82,
+   "b": 4.76,
+   "tags": {
+    "Speech": 0.296,
+    "Grunt": 0.244,
+    "Groan": 0.051,
+    "Sound effect": 0.047,
+    "Male speech, man speaking": 0.041,
+    "Burping, eructation": 0.019,
+    "Throat clearing": 0.019,
+    "Gasp": 0.017
+   }
+  },
+  {
+   "a": 5.31,
+   "b": 7.79,
+   "tags": {
+    "Grunt": 0.165,
+    "Sound effect": 0.089,
+    "Burping, eructation": 0.085,
+    "Music": 0.071,
+    "Speech": 0.049,
+    "Groan": 0.032,
+    "Throat clearing": 0.027,
+    "Male speech, man speaking": 0.021
+   }
+  },
+  {
+   "a": 8.69,
+   "b": 9.04,
+   "tags": {
+    "Burping, eructation": 0.245,
+    "Male speech, man speaking": 0.126,
+    "Grunt": 0.113,
+    "Throat clearing": 0.106,
+    "Sigh": 0.066,
+    "Speech": 0.056,
+    "Gasp": 0.052,
+    "Sound effect": 0.024
+   }
+  },
+  {
+   "a": 9.8,
+   "b": 10.12,
+   "tags": {
+    "Burping, eructation": 0.596,
+    "Male speech, man speaking": 0.083,
+    "Speech": 0.064,
+    "Sound effect": 0.037,
+    "Grunt": 0.029,
+    "Music": 0.026,
+    "Sigh": 0.024,
+    "Gasp": 0.023
+   }
+  },
+  {
+   "a": 10.98,
+   "b": 11.34,
+   "tags": {
+    "Burping, eructation": 0.524,
+    "Male speech, man speaking": 0.088,
+    "Speech": 0.072,
+    "Grunt": 0.04,
+    "Throat clearing": 0.038,
+    "Gasp": 0.028,
+    "Sound effect": 0.021,
+    "Sigh": 0.019
+   }
+  },
+  {
+   "a": 12.05,
+   "b": 13.25,
+   "tags": {
+    "Burping, eructation": 0.191,
+    "Male speech, man speaking": 0.124,
+    "Sigh": 0.082,
+    "Grunt": 0.078,
+    "Sound effect": 0.069,
+    "Speech": 0.054,
+    "Groan": 0.048,
+    "Gasp": 0.013
+   }
+  }
+ ],
+ "brute_laugh_2.mp3": [
+  {
+   "a": 0.13,
+   "b": 2.52,
+   "tags": {
+    "Grunt": 0.177,
+    "Speech": 0.109,
+    "Groan": 0.063,
+    "Sound effect": 0.06,
+    "Burping, eructation": 0.054,
+    "Male speech, man speaking": 0.04,
+    "Throat clearing": 0.026,
+    "Sigh": 0.025
+   }
+  },
+  {
+   "a": 2.96,
+   "b": 5.06,
+   "tags": {
+    "Grunt": 0.292,
+    "Burping, eructation": 0.178,
+    "Speech": 0.098,
+    "Sound effect": 0.087,
+    "Groan": 0.059,
+    "Male speech, man speaking": 0.054,
+    "Sigh": 0.03,
+    "Throat clearing": 0.019
+   }
+  },
+  {
+   "a": 5.73,
+   "b": 8.42,
+   "tags": {
+    "Burping, eructation": 0.184,
+    "Speech": 0.174,
+    "Grunt": 0.096,
+    "Male speech, man speaking": 0.069,
+    "Groan": 0.059,
+    "Sound effect": 0.05,
+    "Throat clearing": 0.019,
+    "Sigh": 0.015
+   }
+  },
+  {
+   "a": 9.43,
+   "b": 10.68,
+   "tags": {
+    "Burping, eructation": 0.509,
+    "Male speech, man speaking": 0.107,
+    "Grunt": 0.058,
+    "Sigh": 0.056,
+    "Sound effect": 0.039,
+    "Speech": 0.033,
+    "Throat clearing": 0.022,
+    "Gasp": 0.017
+   }
+  },
+  {
+   "a": 11.0,
+   "b": 11.48,
+   "tags": {
+    "Burping, eructation": 0.606,
+    "Male speech, man speaking": 0.066,
+    "Grunt": 0.053,
+    "Speech": 0.032,
+    "Sound effect": 0.021,
+    "Gasp": 0.019,
+    "Sigh": 0.017,
+    "Music": 0.013
+   }
+  },
+  {
+   "a": 12.01,
+   "b": 13.38,
+   "tags": {
+    "Burping, eructation": 0.39,
+    "Male speech, man speaking": 0.083,
+    "Speech": 0.07,
+    "Groan": 0.064,
+    "Grunt": 0.052,
+    "Sound effect": 0.045,
+    "Sigh": 0.04,
+    "Wail, moan": 0.015
+   }
+  }
+ ],
+ "brute_outbid_0.mp3": [
+  {
+   "a": 0.14,
+   "b": 1.8,
+   "tags": {
+    "Speech": 0.523,
+    "Groan": 0.264,
+    "Grunt": 0.091,
+    "Male speech, man speaking": 0.08,
+    "Sound effect": 0.056,
+    "Sigh": 0.043,
+    "Yell": 0.027,
+    "Whoop": 0.019
+   }
+  },
+  {
+   "a": 2.14,
+   "b": 4.18,
+   "tags": {
+    "Speech": 0.315,
+    "Groan": 0.233,
+    "Grunt": 0.108,
+    "Male speech, man speaking": 0.068,
+    "Sound effect": 0.051,
+    "Sigh": 0.047,
+    "Yell": 0.034,
+    "Whoop": 0.026
+   }
+  },
+  {
+   "a": 4.95,
+   "b": 5.89,
+   "tags": {
+    "Grunt": 0.518,
+    "Speech": 0.175,
+    "Sound effect": 0.146,
+    "Groan": 0.08,
+    "Burping, eructation": 0.069,
+    "Male speech, man speaking": 0.063,
+    "Gasp": 0.039,
+    "Wail, moan": 0.032
+   }
+  },
+  {
+   "a": 6.24,
+   "b": 7.37,
+   "tags": {
+    "Burping, eructation": 0.604,
+    "Speech": 0.086,
+    "Grunt": 0.052,
+    "Male speech, man speaking": 0.039,
+    "Sound effect": 0.027,
+    "Music": 0.014,
+    "Sigh": 0.01,
+    "Gasp": 0.008
+   }
+  },
+  {
+   "a": 8.2,
+   "b": 9.96,
+   "tags": {
+    "Speech": 0.657,
+    "Grunt": 0.378,
+    "Groan": 0.207,
+    "Male speech, man speaking": 0.124,
+    "Sigh": 0.049,
+    "Sound effect": 0.041,
+    "Whoop": 0.023,
+    "Yell": 0.022
+   }
+  },
+  {
+   "a": 10.87,
+   "b": 12.32,
+   "tags": {
+    "Speech": 0.611,
+    "Grunt": 0.541,
+    "Burping, eructation": 0.173,
+    "Male speech, man speaking": 0.13,
+    "Sound effect": 0.088,
+    "Groan": 0.042,
+    "Sigh": 0.037,
+    "Music": 0.027
+   }
+  },
+  {
+   "a": 12.89,
+   "b": 13.23,
+   "tags": {
+    "Speech": 0.34,
+    "Frog": 0.074,
+    "Burping, eructation": 0.068,
+    "Grunt": 0.058,
+    "Throat clearing": 0.047,
+    "Oink": 0.036,
+    "Croak": 0.035,
+    "Male speech, man speaking": 0.029
+   }
+  }
+ ],
+ "brute_outbid_1.mp3": [
+  {
+   "a": 0.12,
+   "b": 1.89,
+   "tags": {
+    "Speech": 0.241,
+    "Groan": 0.224,
+    "Grunt": 0.158,
+    "Male speech, man speaking": 0.079,
+    "Sound effect": 0.066,
+    "Sigh": 0.044,
+    "Wail, moan": 0.021,
+    "Yell": 0.021
+   }
+  },
+  {
+   "a": 2.44,
+   "b": 3.99,
+   "tags": {
+    "Speech": 0.305,
+    "Sigh": 0.195,
+    "Grunt": 0.116,
+    "Male speech, man speaking": 0.116,
+    "Groan": 0.114,
+    "Sound effect": 0.062,
+    "Gasp": 0.043,
+    "Music": 0.011
+   }
+  },
+  {
+   "a": 4.74,
+   "b": 6.6,
+   "tags": {
+    "Speech": 0.26,
+    "Grunt": 0.225,
+    "Sigh": 0.127,
+    "Groan": 0.083,
+    "Male speech, man speaking": 0.08,
+    "Sound effect": 0.064,
+    "Gasp": 0.06,
+    "Wail, moan": 0.029
+   }
+  },
+  {
+   "a": 7.54,
+   "b": 9.4,
+   "tags": {
+    "Speech": 0.356,
+    "Grunt": 0.264,
+    "Groan": 0.203,
+    "Male speech, man speaking": 0.079,
+    "Sound effect": 0.077,
+    "Sigh": 0.046,
+    "Yell": 0.04,
+    "Bellow": 0.029
+   }
+  },
+  {
+   "a": 10.07,
+   "b": 11.08,
+   "tags": {
+    "Speech": 0.702,
+    "Grunt": 0.336,
+    "Male speech, man speaking": 0.257,
+    "Sound effect": 0.064,
+    "Sigh": 0.062,
+    "Narration, monologue": 0.032,
+    "Burping, eructation": 0.027,
+    "Gasp": 0.026
+   }
+  },
+  {
+   "a": 11.48,
+   "b": 11.72,
+   "tags": {
+    "Speech": 0.641,
+    "Grunt": 0.357,
+    "Male speech, man speaking": 0.103,
+    "Oink": 0.07,
+    "Sound effect": 0.058,
+    "Burping, eructation": 0.043,
+    "Boing": 0.022,
+    "Narration, monologue": 0.02
+   }
+  }
+ ],
+ "brute_outbid_2.mp3": [
+  {
+   "a": 0.12,
+   "b": 1.5,
+   "tags": {
+    "Grunt": 0.277,
+    "Burping, eructation": 0.102,
+    "Groan": 0.101,
+    "Sound effect": 0.087,
+    "Speech": 0.086,
+    "Male speech, man speaking": 0.079,
+    "Sigh": 0.061,
+    "Gasp": 0.041
+   }
+  },
+  {
+   "a": 1.81,
+   "b": 5.79,
+   "tags": {
+    "Speech": 0.519,
+    "Grunt": 0.338,
+    "Groan": 0.194,
+    "Male speech, man speaking": 0.075,
+    "Wail, moan": 0.053,
+    "Sound effect": 0.048,
+    "Burping, eructation": 0.045,
+    "Sigh": 0.037
+   }
+  },
+  {
+   "a": 6.14,
+   "b": 7.81,
+   "tags": {
+    "Speech": 0.483,
+    "Groan": 0.29,
+    "Grunt": 0.154,
+    "Sigh": 0.08,
+    "Male speech, man speaking": 0.068,
+    "Yell": 0.05,
+    "Sound effect": 0.035,
+    "Whoop": 0.023
+   }
+  },
+  {
+   "a": 8.14,
+   "b": 10.04,
+   "tags": {
+    "Speech": 0.511,
+    "Burping, eructation": 0.099,
+    "Grunt": 0.09,
+    "Male speech, man speaking": 0.078,
+    "Groan": 0.03,
+    "Sound effect": 0.022,
+    "Hiccup": 0.016,
+    "Sigh": 0.015
+   }
+  }
+ ],
+ "brute_rage_0.mp3": [
+  {
+   "a": 0.13,
+   "b": 3.27,
+   "tags": {
+    "Groan": 0.653,
+    "Grunt": 0.106,
+    "Sigh": 0.102,
+    "Sound effect": 0.085,
+    "Wail, moan": 0.06,
+    "Speech": 0.049,
+    "Gasp": 0.018,
+    "Male speech, man speaking": 0.011
+   }
+  },
+  {
+   "a": 3.74,
+   "b": 6.25,
+   "tags": {
+    "Grunt": 0.343,
+    "Groan": 0.216,
+    "Sound effect": 0.094,
+    "Speech": 0.045,
+    "Sigh": 0.031,
+    "Burping, eructation": 0.031,
+    "Male speech, man speaking": 0.025,
+    "Wail, moan": 0.024
+   }
+  },
+  {
+   "a": 6.72,
+   "b": 7.77,
+   "tags": {
+    "Groan": 0.278,
+    "Grunt": 0.27,
+    "Sigh": 0.092,
+    "Sound effect": 0.057,
+    "Speech": 0.053,
+    "Gasp": 0.036,
+    "Male speech, man speaking": 0.022,
+    "Burping, eructation": 0.019
+   }
+  }
+ ],
+ "brute_rage_1.mp3": [
+  {
+   "a": 0.13,
+   "b": 1.1,
+   "tags": {
+    "Grunt": 0.367,
+    "Sound effect": 0.123,
+    "Groan": 0.091,
+    "Gasp": 0.036,
+    "Burping, eructation": 0.033,
+    "Roar": 0.031,
+    "Sigh": 0.027,
+    "Speech": 0.026
+   }
+  },
+  {
+   "a": 2.28,
+   "b": 4.53,
+   "tags": {
+    "Grunt": 0.495,
+    "Sound effect": 0.272,
+    "Groan": 0.073,
+    "Speech": 0.069,
+    "Burping, eructation": 0.02,
+    "Bellow": 0.018,
+    "Music": 0.017,
+    "Screaming": 0.014
+   }
+  },
+  {
+   "a": 5.42,
+   "b": 6.16,
+   "tags": {
+    "Grunt": 0.086,
+    "Gasp": 0.082,
+    "Groan": 0.068,
+    "Sound effect": 0.05,
+    "Sigh": 0.048,
+    "Male speech, man speaking": 0.035,
+    "Speech": 0.031,
+    "Wail, moan": 0.025
+   }
+  },
+  {
+   "a": 7.1,
+   "b": 8.75,
+   "tags": {
+    "Grunt": 0.528,
+    "Sound effect": 0.19,
+    "Burping, eructation": 0.141,
+    "Groan": 0.117,
+    "Sigh": 0.028,
+    "Speech": 0.024,
+    "Male speech, man speaking": 0.017,
+    "Roar": 0.008
+   }
+  },
+  {
+   "a": 9.48,
+   "b": 10.85,
+   "tags": {
+    "Grunt": 0.317,
+    "Groan": 0.186,
+    "Sigh": 0.166,
+    "Sound effect": 0.161,
+    "Gasp": 0.09,
+    "Speech": 0.027,
+    "Burping, eructation": 0.024,
+    "Screaming": 0.019
+   }
+  }
+ ],
+ "brute_rage_2.mp3": [
+  {
+   "a": 0.13,
+   "b": 1.52,
+   "tags": {
+    "Sigh": 0.304,
+    "Gasp": 0.174,
+    "Music": 0.074,
+    "Sound effect": 0.073,
+    "Male speech, man speaking": 0.046,
+    "Speech": 0.029,
+    "Groan": 0.028,
+    "Burping, eructation": 0.028
+   }
+  },
+  {
+   "a": 2.22,
+   "b": 3.8,
+   "tags": {
+    "Grunt": 0.526,
+    "Sound effect": 0.294,
+    "Groan": 0.163,
+    "Speech": 0.085,
+    "Gasp": 0.05,
+    "Sigh": 0.046,
+    "Male speech, man speaking": 0.027,
+    "Music": 0.017
+   }
+  },
+  {
+   "a": 4.5,
+   "b": 5.57,
+   "tags": {
+    "Grunt": 0.22,
+    "Gasp": 0.198,
+    "Sigh": 0.172,
+    "Sound effect": 0.097,
+    "Groan": 0.068,
+    "Male speech, man speaking": 0.06,
+    "Burping, eructation": 0.042,
+    "Speech": 0.026
+   }
+  },
+  {
+   "a": 6.39,
+   "b": 7.57,
+   "tags": {
+    "Grunt": 0.593,
+    "Groan": 0.264,
+    "Sound effect": 0.223,
+    "Screaming": 0.068,
+    "Speech": 0.041,
+    "Sigh": 0.03,
+    "Bleat": 0.027,
+    "Sheep": 0.026
+   }
+  },
+  {
+   "a": 8.07,
+   "b": 9.46,
+   "tags": {
+    "Grunt": 0.46,
+    "Groan": 0.104,
+    "Sound effect": 0.099,
+    "Screaming": 0.051,
+    "Speech": 0.05,
+    "Gasp": 0.031,
+    "Sigh": 0.028,
+    "Male speech, man speaking": 0.021
+   }
+  }
+ ],
+ "brute_scream_0.mp3": [
+  {
+   "a": 0.11,
+   "b": 1.34,
+   "tags": {
+    "Groan": 0.448,
+    "Grunt": 0.186,
+    "Speech": 0.064,
+    "Sound effect": 0.05,
+    "Sigh": 0.046,
+    "Screaming": 0.043,
+    "Gasp": 0.038,
+    "Male speech, man speaking": 0.019
+   }
+  },
+  {
+   "a": 1.78,
+   "b": 2.96,
+   "tags": {
+    "Sigh": 0.28,
+    "Gasp": 0.262,
+    "Groan": 0.207,
+    "Throat clearing": 0.033,
+    "Male speech, man speaking": 0.028,
+    "Grunt": 0.025,
+    "Speech": 0.024,
+    "Sound effect": 0.023
+   }
+  },
+  {
+   "a": 3.49,
+   "b": 4.5,
+   "tags": {
+    "Groan": 0.377,
+    "Sigh": 0.262,
+    "Gasp": 0.111,
+    "Screaming": 0.085,
+    "Speech": 0.067,
+    "Grunt": 0.06,
+    "Sound effect": 0.03,
+    "Yell": 0.016
+   }
+  },
+  {
+   "a": 5.08,
+   "b": 5.95,
+   "tags": {
+    "Groan": 0.28,
+    "Grunt": 0.219,
+    "Sigh": 0.205,
+    "Speech": 0.198,
+    "Sound effect": 0.061,
+    "Gasp": 0.047,
+    "Screaming": 0.039,
+    "Male speech, man speaking": 0.024
+   }
+  },
+  {
+   "a": 6.49,
+   "b": 7.49,
+   "tags": {
+    "Grunt": 0.473,
+    "Sound effect": 0.264,
+    "Groan": 0.089,
+    "Screaming": 0.071,
+    "Gasp": 0.056,
+    "Speech": 0.036,
+    "Sigh": 0.03,
+    "Male speech, man speaking": 0.024
+   }
+  },
+  {
+   "a": 7.79,
+   "b": 8.94,
+   "tags": {
+    "Sigh": 0.26,
+    "Groan": 0.236,
+    "Gasp": 0.196,
+    "Sound effect": 0.038,
+    "Male speech, man speaking": 0.034,
+    "Speech": 0.021,
+    "Throat clearing": 0.02,
+    "Grunt": 0.018
+   }
+  }
+ ],
+ "brute_scream_1.mp3": [
+  {
+   "a": 0.11,
+   "b": 2.11,
+   "tags": {
+    "Grunt": 0.446,
+    "Groan": 0.231,
+    "Screaming": 0.13,
+    "Sound effect": 0.129,
+    "Wail, moan": 0.029,
+    "Yell": 0.022,
+    "Speech": 0.022,
+    "Bellow": 0.014
+   }
+  },
+  {
+   "a": 2.68,
+   "b": 2.91,
+   "tags": {
+    "Gasp": 0.655,
+    "Sigh": 0.092,
+    "Throat clearing": 0.044,
+    "Sound effect": 0.041,
+    "Groan": 0.034,
+    "Male speech, man speaking": 0.023,
+    "Speech": 0.015,
+    "Grunt": 0.01
+   }
+  },
+  {
+   "a": 3.47,
+   "b": 4.1,
+   "tags": {
+    "Groan": 0.477,
+    "Sigh": 0.12,
+    "Speech": 0.101,
+    "Gasp": 0.097,
+    "Grunt": 0.066,
+    "Bleat": 0.027,
+    "Sound effect": 0.025,
+    "Sheep": 0.013
+   }
+  },
+  {
+   "a": 5.04,
+   "b": 6.24,
+   "tags": {
+    "Groan": 0.451,
+    "Speech": 0.198,
+    "Grunt": 0.112,
+    "Sigh": 0.106,
+    "Gasp": 0.062,
+    "Sound effect": 0.039,
+    "Yell": 0.029,
+    "Screaming": 0.023
+   }
+  },
+  {
+   "a": 7.18,
+   "b": 7.92,
+   "tags": {
+    "Grunt": 0.367,
+    "Groan": 0.265,
+    "Speech": 0.202,
+    "Sound effect": 0.066,
+    "Bleat": 0.041,
+    "Gasp": 0.04,
+    "Sigh": 0.039,
+    "Music": 0.037
+   }
+  },
+  {
+   "a": 8.99,
+   "b": 10.42,
+   "tags": {
+    "Grunt": 0.267,
+    "Groan": 0.161,
+    "Screaming": 0.126,
+    "Sound effect": 0.074,
+    "Speech": 0.054,
+    "Yell": 0.03,
+    "Sigh": 0.027,
+    "Gasp": 0.022
+   }
+  },
+  {
+   "a": 10.93,
+   "b": 11.12,
+   "tags": {
+    "Gasp": 0.674,
+    "Sigh": 0.103,
+    "Throat clearing": 0.057,
+    "Groan": 0.019,
+    "Whimper": 0.017,
+    "Sound effect": 0.015,
+    "Speech": 0.015,
+    "Male speech, man speaking": 0.014
+   }
+  },
+  {
+   "a": 11.61,
+   "b": 12.33,
+   "tags": {
+    "Groan": 0.319,
+    "Speech": 0.315,
+    "Grunt": 0.163,
+    "Sigh": 0.149,
+    "Gasp": 0.082,
+    "Male speech, man speaking": 0.054,
+    "Sound effect": 0.048,
+    "Wail, moan": 0.02
+   }
+  }
+ ],
+ "brute_scream_2.mp3": [
+  {
+   "a": 0.11,
+   "b": 2.24,
+   "tags": {
+    "Grunt": 0.479,
+    "Sound effect": 0.198,
+    "Groan": 0.171,
+    "Burping, eructation": 0.119,
+    "Sigh": 0.052,
+    "Speech": 0.04,
+    "Male speech, man speaking": 0.04,
+    "Gasp": 0.01
+   }
+  },
+  {
+   "a": 2.67,
+   "b": 4.15,
+   "tags": {
+    "Sigh": 0.339,
+    "Groan": 0.177,
+    "Gasp": 0.114,
+    "Grunt": 0.106,
+    "Sound effect": 0.075,
+    "Male speech, man speaking": 0.051,
+    "Speech": 0.029,
+    "Wail, moan": 0.009
+   }
+  },
+  {
+   "a": 5.06,
+   "b": 6.6,
+   "tags": {
+    "Sigh": 0.26,
+    "Grunt": 0.176,
+    "Groan": 0.129,
+    "Sound effect": 0.086,
+    "Burping, eructation": 0.055,
+    "Gasp": 0.036,
+    "Screaming": 0.028,
+    "Speech": 0.027
+   }
+  },
+  {
+   "a": 7.0,
+   "b": 7.88,
+   "tags": {
+    "Grunt": 0.413,
+    "Groan": 0.118,
+    "Sigh": 0.098,
+    "Sound effect": 0.086,
+    "Male speech, man speaking": 0.067,
+    "Burping, eructation": 0.058,
+    "Gasp": 0.056,
+    "Speech": 0.055
+   }
+  },
+  {
+   "a": 8.64,
+   "b": 10.88,
+   "tags": {
+    "Groan": 0.156,
+    "Sigh": 0.156,
+    "Speech": 0.091,
+    "Grunt": 0.064,
+    "Gasp": 0.028,
+    "Burping, eructation": 0.028,
+    "Male speech, man speaking": 0.027,
+    "Sound effect": 0.021
+   }
+  }
+ ],
+ "brute_smug_0.mp3": [
+  {
+   "a": 0.2,
+   "b": 1.39,
+   "tags": {
+    "Burping, eructation": 0.477,
+    "Grunt": 0.436,
+    "Speech": 0.076,
+    "Sound effect": 0.04,
+    "Male speech, man speaking": 0.037,
+    "Oink": 0.019,
+    "Groan": 0.013,
+    "Gasp": 0.01
+   }
+  },
+  {
+   "a": 2.01,
+   "b": 3.12,
+   "tags": {
+    "Grunt": 0.433,
+    "Speech": 0.38,
+    "Male speech, man speaking": 0.112,
+    "Sound effect": 0.094,
+    "Sigh": 0.064,
+    "Burping, eructation": 0.058,
+    "Groan": 0.024,
+    "Gasp": 0.018
+   }
+  },
+  {
+   "a": 3.74,
+   "b": 5.11,
+   "tags": {
+    "Grunt": 0.325,
+    "Groan": 0.06,
+    "Speech": 0.058,
+    "Gasp": 0.053,
+    "Sound effect": 0.051,
+    "Sigh": 0.045,
+    "Male speech, man speaking": 0.033,
+    "Burping, eructation": 0.032
+   }
+  },
+  {
+   "a": 5.61,
+   "b": 7.73,
+   "tags": {
+    "Speech": 0.439,
+    "Groan": 0.113,
+    "Grunt": 0.073,
+    "Wail, moan": 0.06,
+    "Sound effect": 0.049,
+    "Male speech, man speaking": 0.042,
+    "Gasp": 0.037,
+    "Music": 0.018
+   }
+  },
+  {
+   "a": 8.05,
+   "b": 8.88,
+   "tags": {
+    "Burping, eructation": 0.598,
+    "Grunt": 0.434,
+    "Speech": 0.125,
+    "Sound effect": 0.051,
+    "Male speech, man speaking": 0.034,
+    "Oink": 0.02,
+    "Music": 0.015,
+    "Groan": 0.014
+   }
+  },
+  {
+   "a": 9.46,
+   "b": 10.02,
+   "tags": {
+    "Burping, eructation": 0.464,
+    "Speech": 0.053,
+    "Male speech, man speaking": 0.047,
+    "Grunt": 0.028,
+    "Throat clearing": 0.026,
+    "Sound effect": 0.016,
+    "Gasp": 0.014,
+    "Music": 0.008
+   }
+  }
+ ],
+ "brute_smug_1.mp3": [
+  {
+   "a": 0.19,
+   "b": 1.3,
+   "tags": {
+    "Burping, eructation": 0.553,
+    "Grunt": 0.203,
+    "Speech": 0.077,
+    "Sound effect": 0.038,
+    "Oink": 0.031,
+    "Male speech, man speaking": 0.022,
+    "Animal": 0.019,
+    "Gasp": 0.013
+   }
+  },
+  {
+   "a": 1.85,
+   "b": 2.94,
+   "tags": {
+    "Grunt": 0.341,
+    "Sound effect": 0.145,
+    "Speech": 0.069,
+    "Oink": 0.051,
+    "Male speech, man speaking": 0.035,
+    "Snicker": 0.033,
+    "Music": 0.019,
+    "Chuckle, chortle": 0.017
+   }
+  },
+  {
+   "a": 3.72,
+   "b": 4.98,
+   "tags": {
+    "Grunt": 0.417,
+    "Sound effect": 0.103,
+    "Burping, eructation": 0.074,
+    "Snoring": 0.06,
+    "Groan": 0.047,
+    "Speech": 0.037,
+    "Music": 0.036,
+    "Sigh": 0.031
+   }
+  },
+  {
+   "a": 5.6,
+   "b": 7.73,
+   "tags": {
+    "Speech": 0.347,
+    "Groan": 0.224,
+    "Sigh": 0.113,
+    "Grunt": 0.07,
+    "Male speech, man speaking": 0.065,
+    "Gasp": 0.053,
+    "Wail, moan": 0.035,
+    "Sound effect": 0.021
+   }
+  },
+  {
+   "a": 8.31,
+   "b": 9.12,
+   "tags": {
+    "Burping, eructation": 0.378,
+    "Grunt": 0.223,
+    "Speech": 0.172,
+    "Male speech, man speaking": 0.046,
+    "Sound effect": 0.036,
+    "Oink": 0.026,
+    "Throat clearing": 0.026,
+    "Gasp": 0.016
+   }
+  },
+  {
+   "a": 9.82,
+   "b": 10.27,
+   "tags": {
+    "Speech": 0.403,
+    "Male speech, man speaking": 0.282,
+    "Throat clearing": 0.193,
+    "Sigh": 0.16,
+    "Gasp": 0.14,
+    "Grunt": 0.091,
+    "Sound effect": 0.049,
+    "Groan": 0.036
+   }
+  }
+ ],
+ "brute_smug_2.mp3": [
+  {
+   "a": 0.19,
+   "b": 1.46,
+   "tags": {
+    "Burping, eructation": 0.466,
+    "Grunt": 0.17,
+    "Sound effect": 0.057,
+    "Speech": 0.039,
+    "Male speech, man speaking": 0.032,
+    "Groan": 0.022,
+    "Gasp": 0.014,
+    "Throat clearing": 0.011
+   }
+  },
+  {
+   "a": 2.01,
+   "b": 3.11,
+   "tags": {
+    "Grunt": 0.387,
+    "Sound effect": 0.279,
+    "Speech": 0.034,
+    "Quack": 0.027,
+    "Music": 0.019,
+    "Frog": 0.016,
+    "Male speech, man speaking": 0.01,
+    "Musical instrument": 0.009
+   }
+  },
+  {
+   "a": 3.76,
+   "b": 4.98,
+   "tags": {
+    "Grunt": 0.458,
+    "Sound effect": 0.161,
+    "Frog": 0.15,
+    "Croak": 0.097,
+    "Gasp": 0.064,
+    "Snort": 0.059,
+    "Animal": 0.039,
+    "Snoring": 0.035
+   }
+  },
+  {
+   "a": 5.38,
+   "b": 7.1,
+   "tags": {
+    "Speech": 0.439,
+    "Groan": 0.177,
+    "Gasp": 0.126,
+    "Male speech, man speaking": 0.078,
+    "Grunt": 0.068,
+    "Sigh": 0.065,
+    "Sound effect": 0.043,
+    "Wail, moan": 0.039
+   }
+  },
+  {
+   "a": 7.78,
+   "b": 8.65,
+   "tags": {
+    "Burping, eructation": 0.381,
+    "Grunt": 0.306,
+    "Speech": 0.13,
+    "Male speech, man speaking": 0.047,
+    "Sound effect": 0.03,
+    "Music": 0.022,
+    "Gasp": 0.02,
+    "Groan": 0.013
+   }
+  },
+  {
+   "a": 9.54,
+   "b": 9.89,
+   "tags": {
+    "Grunt": 0.498,
+    "Speech": 0.388,
+    "Burping, eructation": 0.098,
+    "Male speech, man speaking": 0.067,
+    "Sound effect": 0.052,
+    "Gasp": 0.036,
+    "Oink": 0.019,
+    "Sigh": 0.018
+   }
+  }
+ ],
+ "brute_sob_0.mp3": [
+  {
+   "a": 0.1,
+   "b": 3.17,
+   "tags": {
+    "Groan": 0.168,
+    "Grunt": 0.109,
+    "Speech": 0.09,
+    "Throat clearing": 0.045,
+    "Sound effect": 0.039,
+    "Male speech, man speaking": 0.024,
+    "Burping, eructation": 0.02,
+    "Screaming": 0.02
+   }
+  },
+  {
+   "a": 3.54,
+   "b": 5.38,
+   "tags": {
+    "Throat clearing": 0.307,
+    "Speech": 0.09,
+    "Male speech, man speaking": 0.069,
+    "Groan": 0.05,
+    "Sigh": 0.036,
+    "Sound effect": 0.034,
+    "Gasp": 0.029,
+    "Grunt": 0.028
+   }
+  },
+  {
+   "a": 5.85,
+   "b": 9.6,
+   "tags": {
+    "Grunt": 0.08,
+    "Throat clearing": 0.072,
+    "Groan": 0.067,
+    "Burping, eructation": 0.061,
+    "Sigh": 0.051,
+    "Speech": 0.042,
+    "Sound effect": 0.039,
+    "Male speech, man speaking": 0.018
+   }
+  },
+  {
+   "a": 9.97,
+   "b": 11.64,
+   "tags": {
+    "Grunt": 0.258,
+    "Speech": 0.225,
+    "Male speech, man speaking": 0.114,
+    "Sound effect": 0.082,
+    "Burping, eructation": 0.04,
+    "Snicker": 0.028,
+    "Throat clearing": 0.026,
+    "Sigh": 0.026
+   }
+  }
+ ],
+ "brute_sob_1.mp3": [
+  {
+   "a": 0.11,
+   "b": 5.03,
+   "tags": {
+    "Grunt": 0.206,
+    "Burping, eructation": 0.104,
+    "Speech": 0.071,
+    "Groan": 0.065,
+    "Sound effect": 0.053,
+    "Throat clearing": 0.018,
+    "Sigh": 0.016,
+    "Male speech, man speaking": 0.015
+   }
+  },
+  {
+   "a": 5.39,
+   "b": 10.3,
+   "tags": {
+    "Grunt": 0.101,
+    "Groan": 0.097,
+    "Sigh": 0.069,
+    "Sound effect": 0.062,
+    "Burping, eructation": 0.062,
+    "Speech": 0.032,
+    "Throat clearing": 0.019,
+    "Male speech, man speaking": 0.013
+   }
+  }
+ ],
+ "brute_sob_2.mp3": [
+  {
+   "a": 0.11,
+   "b": 9.97,
+   "tags": {
+    "Grunt": 0.751,
+    "Groan": 0.242,
+    "Speech": 0.071,
+    "Burping, eructation": 0.047,
+    "Sound effect": 0.046,
+    "Sigh": 0.025,
+    "Male speech, man speaking": 0.008,
+    "Gasp": 0.005
+   }
+  }
+ ],
+ "brute_yawn_0.mp3": [
+  {
+   "a": 0.1,
+   "b": 2.93,
+   "tags": {
+    "Burping, eructation": 0.292,
+    "Groan": 0.162,
+    "Grunt": 0.139,
+    "Sound effect": 0.082,
+    "Male speech, man speaking": 0.051,
+    "Speech": 0.039,
+    "Sigh": 0.03,
+    "Gasp": 0.026
+   }
+  },
+  {
+   "a": 3.4,
+   "b": 4.42,
+   "tags": {
+    "Burping, eructation": 0.356,
+    "Male speech, man speaking": 0.091,
+    "Grunt": 0.058,
+    "Speech": 0.049,
+    "Sigh": 0.049,
+    "Gasp": 0.042,
+    "Sound effect": 0.029,
+    "Snort": 0.018
+   }
+  },
+  {
+   "a": 6.07,
+   "b": 7.57,
+   "tags": {
+    "Burping, eructation": 0.165,
+    "Sound effect": 0.117,
+    "Grunt": 0.106,
+    "Male speech, man speaking": 0.105,
+    "Speech": 0.071,
+    "Groan": 0.064,
+    "Sigh": 0.043,
+    "Gasp": 0.015
+   }
+  },
+  {
+   "a": 8.22,
+   "b": 10.67,
+   "tags": {
+    "Burping, eructation": 0.211,
+    "Sound effect": 0.087,
+    "Grunt": 0.072,
+    "Sigh": 0.069,
+    "Groan": 0.052,
+    "Male speech, man speaking": 0.042,
+    "Speech": 0.028,
+    "Gasp": 0.015
+   }
+  },
+  {
+   "a": 11.13,
+   "b": 12.09,
+   "tags": {
+    "Sigh": 0.299,
+    "Gasp": 0.197,
+    "Grunt": 0.101,
+    "Burping, eructation": 0.081,
+    "Male speech, man speaking": 0.064,
+    "Sound effect": 0.061,
+    "Snort": 0.032,
+    "Groan": 0.026
+   }
+  },
+  {
+   "a": 13.57,
+   "b": 15.05,
+   "tags": {
+    "Sigh": 0.185,
+    "Male speech, man speaking": 0.115,
+    "Burping, eructation": 0.09,
+    "Groan": 0.09,
+    "Sound effect": 0.087,
+    "Grunt": 0.06,
+    "Speech": 0.048,
+    "Gasp": 0.031
+   }
+  }
+ ],
+ "brute_yawn_1.mp3": [
+  {
+   "a": 0.08,
+   "b": 2.64,
+   "tags": {
+    "Burping, eructation": 0.517,
+    "Speech": 0.085,
+    "Grunt": 0.083,
+    "Sound effect": 0.047,
+    "Male speech, man speaking": 0.036,
+    "Groan": 0.026,
+    "Sigh": 0.022,
+    "Gasp": 0.017
+   }
+  },
+  {
+   "a": 3.0,
+   "b": 4.08,
+   "tags": {
+    "Sigh": 0.311,
+    "Gasp": 0.074,
+    "Sound effect": 0.056,
+    "Groan": 0.05,
+    "Male speech, man speaking": 0.047,
+    "Grunt": 0.032,
+    "Speech": 0.023,
+    "Snort": 0.016
+   }
+  },
+  {
+   "a": 5.55,
+   "b": 7.4,
+   "tags": {
+    "Sigh": 0.154,
+    "Groan": 0.097,
+    "Gasp": 0.094,
+    "Male speech, man speaking": 0.092,
+    "Grunt": 0.079,
+    "Burping, eructation": 0.072,
+    "Sound effect": 0.069,
+    "Speech": 0.05
+   }
+  },
+  {
+   "a": 8.43,
+   "b": 10.48,
+   "tags": {
+    "Burping, eructation": 0.539,
+    "Grunt": 0.141,
+    "Sound effect": 0.071,
+    "Groan": 0.065,
+    "Speech": 0.063,
+    "Male speech, man speaking": 0.052,
+    "Sigh": 0.05,
+    "Gasp": 0.041
+   }
+  },
+  {
+   "a": 10.86,
+   "b": 11.83,
+   "tags": {
+    "Sigh": 0.541,
+    "Male speech, man speaking": 0.119,
+    "Gasp": 0.11,
+    "Sound effect": 0.059,
+    "Speech": 0.041,
+    "Grunt": 0.035,
+    "Burping, eructation": 0.035,
+    "Groan": 0.024
+   }
+  },
+  {
+   "a": 13.36,
+   "b": 14.98,
+   "tags": {
+    "Groan": 0.196,
+    "Burping, eructation": 0.155,
+    "Grunt": 0.138,
+    "Speech": 0.089,
+    "Sound effect": 0.083,
+    "Male speech, man speaking": 0.074,
+    "Sigh": 0.066,
+    "Gasp": 0.054
+   }
+  }
+ ],
+ "brute_yawn_2.mp3": [
+  {
+   "a": 0.1,
+   "b": 3.41,
+   "tags": {
+    "Grunt": 0.524,
+    "Burping, eructation": 0.281,
+    "Sound effect": 0.124,
+    "Groan": 0.102,
+    "Speech": 0.044,
+    "Sigh": 0.036,
+    "Roar": 0.028,
+    "Male speech, man speaking": 0.024
+   }
+  },
+  {
+   "a": 3.98,
+   "b": 4.99,
+   "tags": {
+    "Sigh": 0.354,
+    "Gasp": 0.317,
+    "Sound effect": 0.069,
+    "Grunt": 0.064,
+    "Male speech, man speaking": 0.063,
+    "Groan": 0.041,
+    "Snort": 0.039,
+    "Speech": 0.032
+   }
+  },
+  {
+   "a": 6.06,
+   "b": 8.92,
+   "tags": {
+    "Speech": 0.304,
+    "Grunt": 0.253,
+    "Burping, eructation": 0.249,
+    "Male speech, man speaking": 0.069,
+    "Sound effect": 0.064,
+    "Groan": 0.03,
+    "Gasp": 0.02,
+    "Sigh": 0.017
+   }
+  },
+  {
+   "a": 9.86,
+   "b": 10.7,
+   "tags": {
+    "Grunt": 0.271,
+    "Sigh": 0.236,
+    "Sound effect": 0.105,
+    "Male speech, man speaking": 0.092,
+    "Groan": 0.065,
+    "Gasp": 0.043,
+    "Speech": 0.04,
+    "Burping, eructation": 0.024
+   }
+  },
+  {
+   "a": 12.27,
+   "b": 14.91,
+   "tags": {
+    "Speech": 0.213,
+    "Burping, eructation": 0.157,
+    "Male speech, man speaking": 0.091,
+    "Grunt": 0.078,
+    "Sound effect": 0.05,
+    "Sigh": 0.044,
+    "Groan": 0.03,
+    "Gasp": 0.021
+   }
+  }
+ ],
+ "cool_groan_0.mp3": [
+  {
+   "a": 0.22,
+   "b": 1.35,
+   "tags": {
+    "Gasp": 0.357,
+    "Sigh": 0.214,
+    "Speech": 0.162,
+    "Sound effect": 0.125,
+    "Male speech, man speaking": 0.099,
+    "Groan": 0.062,
+    "Snort": 0.056,
+    "Grunt": 0.024
+   }
+  },
+  {
+   "a": 2.34,
+   "b": 4.04,
+   "tags": {
+    "Speech": 0.689,
+    "Male speech, man speaking": 0.092,
+    "Grunt": 0.092,
+    "Sound effect": 0.084,
+    "Groan": 0.083,
+    "Gasp": 0.04,
+    "Wail, moan": 0.025,
+    "Yell": 0.025
+   }
+  },
+  {
+   "a": 5.0,
+   "b": 5.85,
+   "tags": {
+    "Sigh": 0.677,
+    "Speech": 0.341,
+    "Gasp": 0.192,
+    "Male speech, man speaking": 0.166,
+    "Groan": 0.041,
+    "Sound effect": 0.023,
+    "Grunt": 0.018,
+    "Burping, eructation": 0.012
+   }
+  },
+  {
+   "a": 6.82,
+   "b": 8.07,
+   "tags": {
+    "Speech": 0.627,
+    "Grunt": 0.12,
+    "Groan": 0.107,
+    "Male speech, man speaking": 0.104,
+    "Gasp": 0.099,
+    "Sigh": 0.076,
+    "Sound effect": 0.059,
+    "Wail, moan": 0.021
+   }
+  },
+  {
+   "a": 9.28,
+   "b": 10.31,
+   "tags": {
+    "Gasp": 0.204,
+    "Sigh": 0.151,
+    "Burping, eructation": 0.114,
+    "Groan": 0.108,
+    "Grunt": 0.107,
+    "Male speech, man speaking": 0.098,
+    "Sound effect": 0.069,
+    "Speech": 0.065
+   }
+  }
+ ],
+ "cool_groan_1.mp3": [
+  {
+   "a": 0.22,
+   "b": 1.38,
+   "tags": {
+    "Sigh": 0.499,
+    "Gasp": 0.278,
+    "Sound effect": 0.162,
+    "Groan": 0.144,
+    "Speech": 0.059,
+    "Male speech, man speaking": 0.058,
+    "Grunt": 0.045,
+    "Wail, moan": 0.036
+   }
+  },
+  {
+   "a": 2.08,
+   "b": 3.79,
+   "tags": {
+    "Groan": 0.388,
+    "Speech": 0.182,
+    "Grunt": 0.165,
+    "Sound effect": 0.099,
+    "Wail, moan": 0.092,
+    "Gasp": 0.041,
+    "Male speech, man speaking": 0.039,
+    "Yell": 0.024
+   }
+  },
+  {
+   "a": 5.1,
+   "b": 6.11,
+   "tags": {
+    "Sigh": 0.474,
+    "Groan": 0.185,
+    "Gasp": 0.164,
+    "Male speech, man speaking": 0.13,
+    "Speech": 0.085,
+    "Grunt": 0.064,
+    "Sound effect": 0.047,
+    "Wail, moan": 0.012
+   }
+  },
+  {
+   "a": 7.04,
+   "b": 8.19,
+   "tags": {
+    "Speech": 0.641,
+    "Grunt": 0.444,
+    "Male speech, man speaking": 0.107,
+    "Sound effect": 0.083,
+    "Gasp": 0.03,
+    "Groan": 0.027,
+    "Burping, eructation": 0.019,
+    "Music": 0.015
+   }
+  },
+  {
+   "a": 9.4,
+   "b": 10.3,
+   "tags": {
+    "Sigh": 0.252,
+    "Groan": 0.171,
+    "Speech": 0.154,
+    "Burping, eructation": 0.122,
+    "Grunt": 0.12,
+    "Male speech, man speaking": 0.115,
+    "Gasp": 0.054,
+    "Sound effect": 0.051
+   }
+  }
+ ],
+ "cool_groan_2.mp3": [
+  {
+   "a": 0.21,
+   "b": 1.36,
+   "tags": {
+    "Sigh": 0.514,
+    "Groan": 0.141,
+    "Male speech, man speaking": 0.081,
+    "Speech": 0.077,
+    "Grunt": 0.068,
+    "Gasp": 0.066,
+    "Sound effect": 0.046,
+    "Wail, moan": 0.013
+   }
+  },
+  {
+   "a": 1.74,
+   "b": 3.47,
+   "tags": {
+    "Groan": 0.458,
+    "Speech": 0.374,
+    "Grunt": 0.263,
+    "Wail, moan": 0.102,
+    "Sound effect": 0.093,
+    "Gasp": 0.079,
+    "Male speech, man speaking": 0.04,
+    "Yell": 0.039
+   }
+  },
+  {
+   "a": 5.5,
+   "b": 7.66,
+   "tags": {
+    "Speech": 0.275,
+    "Sigh": 0.245,
+    "Gasp": 0.187,
+    "Groan": 0.184,
+    "Male speech, man speaking": 0.105,
+    "Grunt": 0.077,
+    "Sound effect": 0.051,
+    "Wail, moan": 0.019
+   }
+  },
+  {
+   "a": 8.89,
+   "b": 9.96,
+   "tags": {
+    "Groan": 0.243,
+    "Speech": 0.192,
+    "Grunt": 0.169,
+    "Sigh": 0.126,
+    "Burping, eructation": 0.085,
+    "Male speech, man speaking": 0.075,
+    "Sound effect": 0.043,
+    "Gasp": 0.037
+   }
+  }
+ ],
+ "cool_kiss_0.mp3": [
+  {
+   "a": 0.12,
+   "b": 1.66,
+   "tags": {
+    "Speech": 0.262,
+    "Groan": 0.249,
+    "Yell": 0.09,
+    "Gasp": 0.07,
+    "Sigh": 0.07,
+    "Bellow": 0.051,
+    "Grunt": 0.032,
+    "Whoop": 0.029
+   }
+  },
+  {
+   "a": 3.1,
+   "b": 4.02,
+   "tags": {
+    "Speech": 0.403,
+    "Sigh": 0.314,
+    "Grunt": 0.215,
+    "Burping, eructation": 0.086,
+    "Male speech, man speaking": 0.064,
+    "Gasp": 0.044,
+    "Groan": 0.019,
+    "Sound effect": 0.018
+   }
+  },
+  {
+   "a": 4.87,
+   "b": 6.19,
+   "tags": {
+    "Sigh": 0.26,
+    "Groan": 0.252,
+    "Grunt": 0.169,
+    "Speech": 0.097,
+    "Cattle, bovinae": 0.088,
+    "Livestock, farm animals, working animals": 0.044,
+    "Moo": 0.032,
+    "Gasp": 0.021
+   }
+  },
+  {
+   "a": 7.14,
+   "b": 8.86,
+   "tags": {
+    "Speech": 0.329,
+    "Yell": 0.149,
+    "Groan": 0.092,
+    "Bellow": 0.068,
+    "Sigh": 0.052,
+    "Whoop": 0.039,
+    "Grunt": 0.023,
+    "Sound effect": 0.021
+   }
+  },
+  {
+   "a": 10.02,
+   "b": 10.74,
+   "tags": {
+    "Speech": 0.589,
+    "Grunt": 0.535,
+    "Burping, eructation": 0.113,
+    "Sigh": 0.104,
+    "Male speech, man speaking": 0.099,
+    "Sound effect": 0.056,
+    "Groan": 0.031,
+    "Music": 0.02
+   }
+  }
+ ],
+ "cool_kiss_1.mp3": [
+  {
+   "a": 0.11,
+   "b": 1.69,
+   "tags": {
+    "Speech": 0.271,
+    "Groan": 0.172,
+    "Sigh": 0.119,
+    "Grunt": 0.038,
+    "Yell": 0.034,
+    "Burping, eructation": 0.029,
+    "Gasp": 0.027,
+    "Male speech, man speaking": 0.022
+   }
+  },
+  {
+   "a": 2.75,
+   "b": 3.73,
+   "tags": {
+    "Speech": 0.176,
+    "Sigh": 0.086,
+    "Groan": 0.059,
+    "Grunt": 0.058,
+    "Burping, eructation": 0.025,
+    "Male speech, man speaking": 0.012,
+    "Sound effect": 0.011,
+    "Boing": 0.01
+   }
+  },
+  {
+   "a": 4.77,
+   "b": 6.14,
+   "tags": {
+    "Groan": 0.249,
+    "Speech": 0.224,
+    "Sigh": 0.147,
+    "Grunt": 0.1,
+    "Burping, eructation": 0.059,
+    "Gasp": 0.048,
+    "Male speech, man speaking": 0.029,
+    "Yell": 0.017
+   }
+  },
+  {
+   "a": 7.34,
+   "b": 9.63,
+   "tags": {
+    "Groan": 0.449,
+    "Speech": 0.193,
+    "Grunt": 0.179,
+    "Yell": 0.11,
+    "Bellow": 0.063,
+    "Sigh": 0.057,
+    "Screaming": 0.041,
+    "Sound effect": 0.031
+   }
+  },
+  {
+   "a": 10.73,
+   "b": 11.55,
+   "tags": {
+    "Groan": 0.234,
+    "Grunt": 0.207,
+    "Speech": 0.196,
+    "Sigh": 0.075,
+    "Burping, eructation": 0.023,
+    "Gasp": 0.016,
+    "Sound effect": 0.014,
+    "Music": 0.01
+   }
+  }
+ ],
+ "cool_kiss_2.mp3": [
+  {
+   "a": 0.12,
+   "b": 1.62,
+   "tags": {
+    "Speech": 0.4,
+    "Groan": 0.345,
+    "Sigh": 0.197,
+    "Grunt": 0.193,
+    "Male speech, man speaking": 0.071,
+    "Gasp": 0.063,
+    "Sound effect": 0.058,
+    "Yell": 0.028
+   }
+  },
+  {
+   "a": 2.45,
+   "b": 4.7,
+   "tags": {
+    "Speech": 0.457,
+    "Groan": 0.266,
+    "Sigh": 0.104,
+    "Grunt": 0.067,
+    "Male speech, man speaking": 0.036,
+    "Gasp": 0.023,
+    "Sound effect": 0.014,
+    "Yell": 0.012
+   }
+  },
+  {
+   "a": 5.33,
+   "b": 7.02,
+   "tags": {
+    "Sigh": 0.243,
+    "Speech": 0.237,
+    "Groan": 0.221,
+    "Gasp": 0.082,
+    "Male speech, man speaking": 0.066,
+    "Grunt": 0.064,
+    "Yell": 0.033,
+    "Sound effect": 0.029
+   }
+  },
+  {
+   "a": 7.46,
+   "b": 8.04,
+   "tags": {
+    "Speech": 0.456,
+    "Grunt": 0.35,
+    "Sigh": 0.284,
+    "Male speech, man speaking": 0.251,
+    "Gasp": 0.06,
+    "Groan": 0.057,
+    "Sound effect": 0.05,
+    "Burping, eructation": 0.036
+   }
+  }
+ ],
+ "cool_laugh_0.mp3": [
+  {
+   "a": 0.12,
+   "b": 1.18,
+   "tags": {
+    "Snicker": 0.376,
+    "Chuckle, chortle": 0.179,
+    "Giggle": 0.104,
+    "Laughter": 0.084,
+    "Sound effect": 0.058,
+    "Speech": 0.042,
+    "Quack": 0.024,
+    "Throat clearing": 0.016
+   }
+  },
+  {
+   "a": 2.16,
+   "b": 3.23,
+   "tags": {
+    "Speech": 0.1,
+    "Sound effect": 0.084,
+    "Snicker": 0.084,
+    "Giggle": 0.034,
+    "Music": 0.03,
+    "Chuckle, chortle": 0.027,
+    "Laughter": 0.016,
+    "Throat clearing": 0.016
+   }
+  },
+  {
+   "a": 4.0,
+   "b": 5.54,
+   "tags": {
+    "Speech": 0.213,
+    "Giggle": 0.05,
+    "Whoop": 0.04,
+    "Sound effect": 0.039,
+    "Snicker": 0.031,
+    "Yell": 0.029,
+    "Bellow": 0.029,
+    "Baby cry, infant cry": 0.022
+   }
+  },
+  {
+   "a": 6.17,
+   "b": 7.92,
+   "tags": {
+    "Giggle": 0.19,
+    "Snicker": 0.143,
+    "Sound effect": 0.137,
+    "Speech": 0.068,
+    "Chuckle, chortle": 0.036,
+    "Laughter": 0.035,
+    "Baby laughter": 0.019,
+    "Music": 0.018
+   }
+  },
+  {
+   "a": 8.28,
+   "b": 8.78,
+   "tags": {
+    "Speech": 0.146,
+    "Snicker": 0.132,
+    "Chuckle, chortle": 0.07,
+    "Giggle": 0.063,
+    "Sound effect": 0.043,
+    "Gasp": 0.042,
+    "Throat clearing": 0.035,
+    "Male speech, man speaking": 0.023
+   }
+  },
+  {
+   "a": 9.2,
+   "b": 9.57,
+   "tags": {
+    "Speech": 0.667,
+    "Gasp": 0.131,
+    "Sound effect": 0.04,
+    "Male speech, man speaking": 0.036,
+    "Sigh": 0.021,
+    "Slap, smack": 0.02,
+    "Snort": 0.019,
+    "Music": 0.019
+   }
+  },
+  {
+   "a": 10.1,
+   "b": 10.51,
+   "tags": {
+    "Speech": 0.523,
+    "Sigh": 0.186,
+    "Gasp": 0.113,
+    "Grunt": 0.079,
+    "Male speech, man speaking": 0.068,
+    "Throat clearing": 0.031,
+    "Sound effect": 0.025,
+    "Quack": 0.019
+   }
+  },
+  {
+   "a": 11.28,
+   "b": 12.18,
+   "tags": {
+    "Speech": 0.272,
+    "Burping, eructation": 0.225,
+    "Grunt": 0.164,
+    "Sigh": 0.032,
+    "Music": 0.027,
+    "Groan": 0.02,
+    "Oink": 0.012,
+    "Baby cry, infant cry": 0.012
+   }
+  }
+ ],
+ "cool_laugh_1.mp3": [
+  {
+   "a": 0.11,
+   "b": 6.11,
+   "tags": {
+    "Snicker": 0.129,
+    "Giggle": 0.047,
+    "Gasp": 0.033,
+    "Laughter": 0.032,
+    "Chuckle, chortle": 0.025,
+    "Sound effect": 0.024,
+    "Speech": 0.014,
+    "Sigh": 0.01
+   }
+  },
+  {
+   "a": 9.08,
+   "b": 9.46,
+   "tags": {
+    "Grunt": 0.191,
+    "Burping, eructation": 0.117,
+    "Sheep": 0.09,
+    "Bleat": 0.077,
+    "Speech": 0.066,
+    "Sound effect": 0.059,
+    "Male speech, man speaking": 0.038,
+    "Throat clearing": 0.037
+   }
+  },
+  {
+   "a": 10.19,
+   "b": 11.27,
+   "tags": {
+    "Sigh": 0.145,
+    "Groan": 0.137,
+    "Speech": 0.09,
+    "Grunt": 0.047,
+    "Yell": 0.032,
+    "Burping, eructation": 0.029,
+    "Gasp": 0.026,
+    "Male speech, man speaking": 0.022
+   }
+  }
+ ],
+ "cool_laugh_2.mp3": [
+  {
+   "a": 0.12,
+   "b": 1.96,
+   "tags": {
+    "Grunt": 0.078,
+    "Sound effect": 0.07,
+    "Snicker": 0.068,
+    "Throat clearing": 0.056,
+    "Speech": 0.048,
+    "Groan": 0.044,
+    "Sigh": 0.043,
+    "Male speech, man speaking": 0.037
+   }
+  },
+  {
+   "a": 2.56,
+   "b": 3.95,
+   "tags": {
+    "Speech": 0.169,
+    "Sound effect": 0.071,
+    "Snicker": 0.059,
+    "Giggle": 0.029,
+    "Quack": 0.027,
+    "Gasp": 0.027,
+    "Grunt": 0.022,
+    "Sigh": 0.017
+   }
+  },
+  {
+   "a": 4.29,
+   "b": 6.39,
+   "tags": {
+    "Snicker": 0.351,
+    "Giggle": 0.157,
+    "Chuckle, chortle": 0.107,
+    "Laughter": 0.058,
+    "Sound effect": 0.046,
+    "Speech": 0.044,
+    "Gasp": 0.036,
+    "Groan": 0.017
+   }
+  },
+  {
+   "a": 7.36,
+   "b": 7.74,
+   "tags": {
+    "Speech": 0.396,
+    "Grunt": 0.379,
+    "Sound effect": 0.124,
+    "Male speech, man speaking": 0.123,
+    "Oink": 0.099,
+    "Gasp": 0.027,
+    "Narration, monologue": 0.014,
+    "Music": 0.013
+   }
+  },
+  {
+   "a": 9.21,
+   "b": 10.12,
+   "tags": {
+    "Sigh": 0.423,
+    "Speech": 0.105,
+    "Gasp": 0.049,
+    "Grunt": 0.041,
+    "Groan": 0.029,
+    "Yell": 0.024,
+    "Male speech, man speaking": 0.023,
+    "Sound effect": 0.019
+   }
+  }
+ ],
+ "cool_outbid_0.mp3": [
+  {
+   "a": 0.11,
+   "b": 0.97,
+   "tags": {
+    "Speech": 0.676,
+    "Grunt": 0.12,
+    "Male speech, man speaking": 0.107,
+    "Sound effect": 0.055,
+    "Groan": 0.053,
+    "Sigh": 0.044,
+    "Bellow": 0.028,
+    "Whoop": 0.026
+   }
+  },
+  {
+   "a": 1.41,
+   "b": 2.26,
+   "tags": {
+    "Speech": 0.627,
+    "Grunt": 0.12,
+    "Sound effect": 0.058,
+    "Male speech, man speaking": 0.049,
+    "Sigh": 0.034,
+    "Groan": 0.028,
+    "Whoop": 0.026,
+    "Quack": 0.023
+   }
+  },
+  {
+   "a": 2.79,
+   "b": 4.04,
+   "tags": {
+    "Speech": 0.533,
+    "Grunt": 0.489,
+    "Male speech, man speaking": 0.259,
+    "Sound effect": 0.1,
+    "Sigh": 0.099,
+    "Groan": 0.076,
+    "Gasp": 0.038,
+    "Speech synthesizer": 0.03
+   }
+  },
+  {
+   "a": 4.68,
+   "b": 5.99,
+   "tags": {
+    "Speech": 0.642,
+    "Groan": 0.096,
+    "Grunt": 0.071,
+    "Male speech, man speaking": 0.047,
+    "Yell": 0.043,
+    "Sound effect": 0.04,
+    "Whoop": 0.034,
+    "Bellow": 0.033
+   }
+  },
+  {
+   "a": 6.34,
+   "b": 6.7,
+   "tags": {
+    "Speech": 0.696,
+    "Grunt": 0.293,
+    "Male speech, man speaking": 0.145,
+    "Sound effect": 0.097,
+    "Speech synthesizer": 0.052,
+    "Narration, monologue": 0.035,
+    "Groan": 0.033,
+    "Gasp": 0.017
+   }
+  },
+  {
+   "a": 7.05,
+   "b": 7.5,
+   "tags": {
+    "Speech": 0.363,
+    "Grunt": 0.307,
+    "Male speech, man speaking": 0.185,
+    "Sigh": 0.107,
+    "Burping, eructation": 0.08,
+    "Sound effect": 0.052,
+    "Narration, monologue": 0.011,
+    "Groan": 0.01
+   }
+  },
+  {
+   "a": 7.91,
+   "b": 8.12,
+   "tags": {
+    "Speech": 0.202,
+    "Grunt": 0.193,
+    "Throat clearing": 0.111,
+    "Male speech, man speaking": 0.082,
+    "Gasp": 0.078,
+    "Sigh": 0.066,
+    "Groan": 0.049,
+    "Sound effect": 0.046
+   }
+  }
+ ],
+ "cool_outbid_1.mp3": [
+  {
+   "a": 0.1,
+   "b": 0.96,
+   "tags": {
+    "Speech": 0.799,
+    "Male speech, man speaking": 0.175,
+    "Grunt": 0.049,
+    "Sound effect": 0.045,
+    "Narration, monologue": 0.039,
+    "Speech synthesizer": 0.033,
+    "Music": 0.023,
+    "Bellow": 0.016
+   }
+  },
+  {
+   "a": 1.4,
+   "b": 2.38,
+   "tags": {
+    "Speech": 0.615,
+    "Grunt": 0.165,
+    "Male speech, man speaking": 0.125,
+    "Sigh": 0.088,
+    "Sound effect": 0.065,
+    "Groan": 0.061,
+    "Bellow": 0.018,
+    "Speech synthesizer": 0.018
+   }
+  },
+  {
+   "a": 2.79,
+   "b": 4.18,
+   "tags": {
+    "Speech": 0.583,
+    "Grunt": 0.358,
+    "Male speech, man speaking": 0.152,
+    "Sigh": 0.142,
+    "Sound effect": 0.078,
+    "Groan": 0.06,
+    "Gasp": 0.035,
+    "Speech synthesizer": 0.023
+   }
+  },
+  {
+   "a": 4.78,
+   "b": 6.12,
+   "tags": {
+    "Speech": 0.612,
+    "Male speech, man speaking": 0.15,
+    "Grunt": 0.073,
+    "Groan": 0.063,
+    "Sound effect": 0.051,
+    "Bellow": 0.042,
+    "Speech synthesizer": 0.042,
+    "Whoop": 0.029
+   }
+  },
+  {
+   "a": 6.54,
+   "b": 7.63,
+   "tags": {
+    "Speech": 0.683,
+    "Grunt": 0.454,
+    "Male speech, man speaking": 0.201,
+    "Sigh": 0.15,
+    "Sound effect": 0.09,
+    "Groan": 0.05,
+    "Narration, monologue": 0.03,
+    "Gasp": 0.024
+   }
+  },
+  {
+   "a": 8.05,
+   "b": 8.31,
+   "tags": {
+    "Speech": 0.444,
+    "Grunt": 0.218,
+    "Male speech, man speaking": 0.161,
+    "Sigh": 0.14,
+    "Gasp": 0.113,
+    "Throat clearing": 0.064,
+    "Sound effect": 0.061,
+    "Groan": 0.045
+   }
+  }
+ ],
+ "cool_outbid_2.mp3": [
+  {
+   "a": 0.1,
+   "b": 1.06,
+   "tags": {
+    "Speech": 0.742,
+    "Grunt": 0.161,
+    "Male speech, man speaking": 0.122,
+    "Sound effect": 0.049,
+    "Groan": 0.033,
+    "Sigh": 0.029,
+    "Speech synthesizer": 0.028,
+    "Narration, monologue": 0.023
+   }
+  },
+  {
+   "a": 1.68,
+   "b": 2.59,
+   "tags": {
+    "Speech": 0.776,
+    "Grunt": 0.183,
+    "Male speech, man speaking": 0.077,
+    "Groan": 0.05,
+    "Sound effect": 0.044,
+    "Sigh": 0.043,
+    "Speech synthesizer": 0.027,
+    "Gasp": 0.019
+   }
+  },
+  {
+   "a": 3.2,
+   "b": 4.57,
+   "tags": {
+    "Grunt": 0.559,
+    "Speech": 0.538,
+    "Sigh": 0.199,
+    "Male speech, man speaking": 0.139,
+    "Groan": 0.122,
+    "Burping, eructation": 0.069,
+    "Sound effect": 0.043,
+    "Music": 0.01
+   }
+  },
+  {
+   "a": 5.2,
+   "b": 6.43,
+   "tags": {
+    "Speech": 0.712,
+    "Grunt": 0.095,
+    "Male speech, man speaking": 0.071,
+    "Sound effect": 0.046,
+    "Groan": 0.041,
+    "Bellow": 0.034,
+    "Whoop": 0.032,
+    "Yell": 0.03
+   }
+  },
+  {
+   "a": 7.05,
+   "b": 7.89,
+   "tags": {
+    "Speech": 0.771,
+    "Male speech, man speaking": 0.164,
+    "Grunt": 0.138,
+    "Sound effect": 0.058,
+    "Narration, monologue": 0.029,
+    "Gasp": 0.025,
+    "Speech synthesizer": 0.022,
+    "Sigh": 0.019
+   }
+  },
+  {
+   "a": 8.32,
+   "b": 8.54,
+   "tags": {
+    "Speech": 0.593,
+    "Male speech, man speaking": 0.194,
+    "Grunt": 0.127,
+    "Gasp": 0.107,
+    "Sound effect": 0.087,
+    "Throat clearing": 0.083,
+    "Sigh": 0.024,
+    "Narration, monologue": 0.02
+   }
+  }
+ ],
+ "cool_rage_0.mp3": [
+  {
+   "a": 0.16,
+   "b": 2.2,
+   "tags": {
+    "Groan": 0.335,
+    "Grunt": 0.254,
+    "Cattle, bovinae": 0.187,
+    "Livestock, farm animals, working animals": 0.112,
+    "Sound effect": 0.1,
+    "Moo": 0.073,
+    "Roar": 0.031,
+    "Sigh": 0.023
+   }
+  },
+  {
+   "a": 2.55,
+   "b": 3.81,
+   "tags": {
+    "Groan": 0.207,
+    "Sigh": 0.183,
+    "Grunt": 0.128,
+    "Speech": 0.111,
+    "Gasp": 0.071,
+    "Yell": 0.041,
+    "Sound effect": 0.031,
+    "Screaming": 0.028
+   }
+  },
+  {
+   "a": 4.97,
+   "b": 6.8,
+   "tags": {
+    "Grunt": 0.445,
+    "Cattle, bovinae": 0.435,
+    "Moo": 0.271,
+    "Livestock, farm animals, working animals": 0.25,
+    "Groan": 0.113,
+    "Sound effect": 0.106,
+    "Speech": 0.023,
+    "Animal": 0.017
+   }
+  },
+  {
+   "a": 7.2,
+   "b": 8.52,
+   "tags": {
+    "Groan": 0.688,
+    "Grunt": 0.188,
+    "Speech": 0.101,
+    "Sound effect": 0.055,
+    "Sigh": 0.051,
+    "Gasp": 0.036,
+    "Screaming": 0.023,
+    "Male speech, man speaking": 0.014
+   }
+  },
+  {
+   "a": 9.27,
+   "b": 10.19,
+   "tags": {
+    "Groan": 0.267,
+    "Grunt": 0.225,
+    "Sigh": 0.182,
+    "Speech": 0.169,
+    "Sound effect": 0.029,
+    "Gasp": 0.026,
+    "Yell": 0.024,
+    "Male speech, man speaking": 0.024
+   }
+  }
+ ],
+ "cool_rage_1.mp3": [
+  {
+   "a": 0.16,
+   "b": 2.82,
+   "tags": {
+    "Groan": 0.673,
+    "Sigh": 0.108,
+    "Grunt": 0.076,
+    "Speech": 0.072,
+    "Sound effect": 0.062,
+    "Gasp": 0.031,
+    "Male speech, man speaking": 0.013,
+    "Screaming": 0.012
+   }
+  },
+  {
+   "a": 3.86,
+   "b": 5.42,
+   "tags": {
+    "Grunt": 0.573,
+    "Groan": 0.114,
+    "Sound effect": 0.087,
+    "Speech": 0.085,
+    "Gasp": 0.066,
+    "Burping, eructation": 0.042,
+    "Male speech, man speaking": 0.039,
+    "Sigh": 0.03
+   }
+  },
+  {
+   "a": 5.76,
+   "b": 7.43,
+   "tags": {
+    "Groan": 0.397,
+    "Sigh": 0.163,
+    "Grunt": 0.089,
+    "Gasp": 0.06,
+    "Sound effect": 0.041,
+    "Livestock, farm animals, working animals": 0.026,
+    "Speech": 0.025,
+    "Cattle, bovinae": 0.023
+   }
+  },
+  {
+   "a": 8.24,
+   "b": 9.16,
+   "tags": {
+    "Groan": 0.324,
+    "Grunt": 0.167,
+    "Speech": 0.134,
+    "Sigh": 0.116,
+    "Yell": 0.042,
+    "Whoop": 0.03,
+    "Sound effect": 0.03,
+    "Bellow": 0.023
+   }
+  }
+ ],
+ "cool_rage_2.mp3": [
+  {
+   "a": 0.15,
+   "b": 2.3,
+   "tags": {
+    "Groan": 0.377,
+    "Grunt": 0.164,
+    "Sound effect": 0.087,
+    "Sigh": 0.073,
+    "Gasp": 0.047,
+    "Livestock, farm animals, working animals": 0.022,
+    "Cattle, bovinae": 0.019,
+    "Speech": 0.017
+   }
+  },
+  {
+   "a": 2.63,
+   "b": 3.55,
+   "tags": {
+    "Sigh": 0.338,
+    "Groan": 0.317,
+    "Grunt": 0.163,
+    "Gasp": 0.092,
+    "Speech": 0.074,
+    "Sound effect": 0.043,
+    "Male speech, man speaking": 0.031,
+    "Screaming": 0.01
+   }
+  },
+  {
+   "a": 4.39,
+   "b": 6.48,
+   "tags": {
+    "Groan": 0.371,
+    "Grunt": 0.255,
+    "Cattle, bovinae": 0.181,
+    "Livestock, farm animals, working animals": 0.139,
+    "Moo": 0.106,
+    "Sound effect": 0.083,
+    "Gasp": 0.036,
+    "Sigh": 0.022
+   }
+  },
+  {
+   "a": 6.87,
+   "b": 7.88,
+   "tags": {
+    "Groan": 0.355,
+    "Grunt": 0.142,
+    "Gasp": 0.078,
+    "Cattle, bovinae": 0.067,
+    "Sound effect": 0.053,
+    "Sigh": 0.049,
+    "Livestock, farm animals, working animals": 0.047,
+    "Moo": 0.04
+   }
+  },
+  {
+   "a": 8.23,
+   "b": 9.15,
+   "tags": {
+    "Groan": 0.402,
+    "Speech": 0.161,
+    "Sigh": 0.15,
+    "Grunt": 0.085,
+    "Gasp": 0.043,
+    "Sound effect": 0.033,
+    "Wail, moan": 0.028,
+    "Male speech, man speaking": 0.018
+   }
+  }
+ ],
+ "cool_scream_0.mp3": [
+  {
+   "a": 0.15,
+   "b": 0.59,
+   "tags": {
+    "Gasp": 0.172,
+    "Sigh": 0.12,
+    "Speech": 0.11,
+    "Groan": 0.041,
+    "Male speech, man speaking": 0.028,
+    "Sound effect": 0.022,
+    "Caw": 0.021,
+    "Yell": 0.016
+   }
+  },
+  {
+   "a": 0.92,
+   "b": 1.54,
+   "tags": {
+    "Sigh": 0.163,
+    "Gasp": 0.134,
+    "Throat clearing": 0.096,
+    "Speech": 0.081,
+    "Groan": 0.06,
+    "Male speech, man speaking": 0.023,
+    "Sound effect": 0.011,
+    "Music": 0.008
+   }
+  },
+  {
+   "a": 1.88,
+   "b": 2.36,
+   "tags": {
+    "Speech": 0.294,
+    "Throat clearing": 0.115,
+    "Gasp": 0.06,
+    "Male speech, man speaking": 0.027,
+    "Giggle": 0.023,
+    "Music": 0.023,
+    "Groan": 0.017,
+    "Whimper": 0.014
+   }
+  },
+  {
+   "a": 2.87,
+   "b": 3.54,
+   "tags": {
+    "Speech": 0.17,
+    "Throat clearing": 0.065,
+    "Gasp": 0.059,
+    "Baby cry, infant cry": 0.038,
+    "Babbling": 0.024,
+    "Whimper": 0.01,
+    "Wail, moan": 0.01,
+    "Crying, sobbing": 0.009
+   }
+  },
+  {
+   "a": 4.21,
+   "b": 4.81,
+   "tags": {
+    "Speech": 0.503,
+    "Gasp": 0.212,
+    "Groan": 0.064,
+    "Sigh": 0.064,
+    "Yell": 0.058,
+    "Grunt": 0.051,
+    "Bleat": 0.043,
+    "Whoop": 0.029
+   }
+  },
+  {
+   "a": 5.48,
+   "b": 6.11,
+   "tags": {
+    "Throat clearing": 0.379,
+    "Baby cry, infant cry": 0.066,
+    "Speech": 0.038,
+    "Cough": 0.023,
+    "Crying, sobbing": 0.019,
+    "Gasp": 0.017,
+    "Whimper": 0.016,
+    "Wail, moan": 0.007
+   }
+  },
+  {
+   "a": 6.48,
+   "b": 6.99,
+   "tags": {
+    "Speech": 0.273,
+    "Throat clearing": 0.188,
+    "Gasp": 0.094,
+    "Groan": 0.045,
+    "Male speech, man speaking": 0.036,
+    "Sigh": 0.031,
+    "Whoop": 0.018,
+    "Sound effect": 0.014
+   }
+  }
+ ],
+ "cool_scream_1.mp3": [
+  {
+   "a": 0.14,
+   "b": 0.75,
+   "tags": {
+    "Sigh": 0.269,
+    "Gasp": 0.107,
+    "Speech": 0.069,
+    "Groan": 0.063,
+    "Yell": 0.027,
+    "Grunt": 0.021,
+    "Sound effect": 0.015,
+    "Male speech, man speaking": 0.014
+   }
+  },
+  {
+   "a": 1.4,
+   "b": 1.63,
+   "tags": {
+    "Gasp": 0.811,
+    "Sigh": 0.144,
+    "Snort": 0.04,
+    "Throat clearing": 0.021,
+    "Speech": 0.02,
+    "Male speech, man speaking": 0.013,
+    "Sound effect": 0.012,
+    "Music": 0.008
+   }
+  },
+  {
+   "a": 2.01,
+   "b": 2.36,
+   "tags": {
+    "Sigh": 0.507,
+    "Gasp": 0.324,
+    "Speech": 0.216,
+    "Male speech, man speaking": 0.062,
+    "Groan": 0.044,
+    "Grunt": 0.028,
+    "Sound effect": 0.014,
+    "Throat clearing": 0.012
+   }
+  },
+  {
+   "a": 3.12,
+   "b": 3.75,
+   "tags": {
+    "Speech": 0.248,
+    "Sigh": 0.174,
+    "Gasp": 0.152,
+    "Groan": 0.114,
+    "Grunt": 0.03,
+    "Yell": 0.029,
+    "Sound effect": 0.026,
+    "Male speech, man speaking": 0.022
+   }
+  },
+  {
+   "a": 4.53,
+   "b": 5.01,
+   "tags": {
+    "Gasp": 0.505,
+    "Sigh": 0.276,
+    "Speech": 0.135,
+    "Groan": 0.11,
+    "Grunt": 0.06,
+    "Male speech, man speaking": 0.035,
+    "Throat clearing": 0.03,
+    "Sound effect": 0.025
+   }
+  },
+  {
+   "a": 5.91,
+   "b": 6.7,
+   "tags": {
+    "Speech": 0.224,
+    "Sigh": 0.046,
+    "Groan": 0.041,
+    "Caw": 0.04,
+    "Yell": 0.029,
+    "Gasp": 0.025,
+    "Bleat": 0.023,
+    "Crow": 0.022
+   }
+  },
+  {
+   "a": 7.23,
+   "b": 7.45,
+   "tags": {
+    "Gasp": 0.837,
+    "Sigh": 0.117,
+    "Snort": 0.033,
+    "Throat clearing": 0.025,
+    "Speech": 0.019,
+    "Male speech, man speaking": 0.012,
+    "Sound effect": 0.012,
+    "Sneeze": 0.011
+   }
+  },
+  {
+   "a": 7.94,
+   "b": 8.29,
+   "tags": {
+    "Speech": 0.463,
+    "Gasp": 0.459,
+    "Sigh": 0.444,
+    "Groan": 0.095,
+    "Grunt": 0.075,
+    "Male speech, man speaking": 0.067,
+    "Sound effect": 0.021,
+    "Quack": 0.006
+   }
+  }
+ ],
+ "cool_scream_2.mp3": [
+  {
+   "a": 0.15,
+   "b": 1.31,
+   "tags": {
+    "Speech": 0.072,
+    "Groan": 0.067,
+    "Gasp": 0.062,
+    "Sigh": 0.051,
+    "Screaming": 0.033,
+    "Yell": 0.03,
+    "Wail, moan": 0.021,
+    "Baby cry, infant cry": 0.016
+   }
+  },
+  {
+   "a": 2.08,
+   "b": 3.07,
+   "tags": {
+    "Gasp": 0.751,
+    "Sigh": 0.224,
+    "Sound effect": 0.047,
+    "Groan": 0.046,
+    "Throat clearing": 0.029,
+    "Snort": 0.02,
+    "Grunt": 0.018,
+    "Male speech, man speaking": 0.009
+   }
+  },
+  {
+   "a": 3.98,
+   "b": 4.91,
+   "tags": {
+    "Speech": 0.217,
+    "Yell": 0.096,
+    "Gasp": 0.075,
+    "Sigh": 0.06,
+    "Groan": 0.059,
+    "Bellow": 0.047,
+    "Whoop": 0.035,
+    "Sound effect": 0.018
+   }
+  },
+  {
+   "a": 5.68,
+   "b": 6.38,
+   "tags": {
+    "Speech": 0.427,
+    "Sigh": 0.238,
+    "Gasp": 0.168,
+    "Grunt": 0.102,
+    "Groan": 0.057,
+    "Male speech, man speaking": 0.033,
+    "Sound effect": 0.032,
+    "Music": 0.007
+   }
+  },
+  {
+   "a": 7.4,
+   "b": 8.59,
+   "tags": {
+    "Speech": 0.086,
+    "Groan": 0.083,
+    "Gasp": 0.065,
+    "Sigh": 0.059,
+    "Yell": 0.058,
+    "Bellow": 0.038,
+    "Screaming": 0.032,
+    "Whoop": 0.022
+   }
+  },
+  {
+   "a": 9.84,
+   "b": 10.34,
+   "tags": {
+    "Sigh": 0.233,
+    "Speech": 0.162,
+    "Gasp": 0.159,
+    "Groan": 0.062,
+    "Wail, moan": 0.04,
+    "Grunt": 0.025,
+    "Baby cry, infant cry": 0.018,
+    "Crying, sobbing": 0.016
+   }
+  }
+ ],
+ "cool_smug_0.mp3": [
+  {
+   "a": 0.38,
+   "b": 0.85,
+   "tags": {
+    "Snicker": 0.15,
+    "Chuckle, chortle": 0.141,
+    "Grunt": 0.14,
+    "Sound effect": 0.094,
+    "Speech": 0.064,
+    "Laughter": 0.037,
+    "Giggle": 0.033,
+    "Throat clearing": 0.027
+   }
+  },
+  {
+   "a": 1.62,
+   "b": 2.02,
+   "tags": {
+    "Speech": 0.399,
+    "Sound effect": 0.162,
+    "Grunt": 0.14,
+    "Male speech, man speaking": 0.054,
+    "Speech synthesizer": 0.037,
+    "Music": 0.028,
+    "Narration, monologue": 0.021,
+    "Bang": 0.009
+   }
+  },
+  {
+   "a": 2.89,
+   "b": 3.63,
+   "tags": {
+    "Sound effect": 0.159,
+    "Mantra": 0.13,
+    "Grunt": 0.071,
+    "Speech": 0.049,
+    "Gasp": 0.04,
+    "Male singing": 0.037,
+    "Male speech, man speaking": 0.021,
+    "Music": 0.011
+   }
+  },
+  {
+   "a": 4.66,
+   "b": 6.63,
+   "tags": {
+    "Speech": 0.703,
+    "Groan": 0.116,
+    "Male speech, man speaking": 0.052,
+    "Yell": 0.039,
+    "Bellow": 0.037,
+    "Sound effect": 0.032,
+    "Whoop": 0.03,
+    "Gasp": 0.025
+   }
+  },
+  {
+   "a": 7.44,
+   "b": 7.81,
+   "tags": {
+    "Grunt": 0.413,
+    "Sound effect": 0.218,
+    "Oink": 0.105,
+    "Speech": 0.063,
+    "Male speech, man speaking": 0.041,
+    "Burping, eructation": 0.024,
+    "Gasp": 0.019,
+    "Chuckle, chortle": 0.016
+   }
+  }
+ ],
+ "cool_smug_1.mp3": [
+  {
+   "a": 0.15,
+   "b": 0.73,
+   "tags": {
+    "Snicker": 0.229,
+    "Chuckle, chortle": 0.159,
+    "Grunt": 0.072,
+    "Sound effect": 0.063,
+    "Laughter": 0.057,
+    "Throat clearing": 0.042,
+    "Speech": 0.039,
+    "Giggle": 0.027
+   }
+  },
+  {
+   "a": 1.3,
+   "b": 1.81,
+   "tags": {
+    "Speech": 0.465,
+    "Sound effect": 0.167,
+    "Grunt": 0.125,
+    "Male speech, man speaking": 0.099,
+    "Gasp": 0.034,
+    "Narration, monologue": 0.032,
+    "Speech synthesizer": 0.026,
+    "Music": 0.013
+   }
+  },
+  {
+   "a": 2.48,
+   "b": 3.45,
+   "tags": {
+    "Sound effect": 0.201,
+    "Grunt": 0.115,
+    "Gasp": 0.09,
+    "Mantra": 0.081,
+    "Speech": 0.043,
+    "Male singing": 0.028,
+    "Male speech, man speaking": 0.022,
+    "Groan": 0.015
+   }
+  },
+  {
+   "a": 4.19,
+   "b": 5.97,
+   "tags": {
+    "Speech": 0.679,
+    "Grunt": 0.128,
+    "Sound effect": 0.085,
+    "Male speech, man speaking": 0.079,
+    "Groan": 0.05,
+    "Gasp": 0.036,
+    "Speech synthesizer": 0.033,
+    "Quack": 0.014
+   }
+  },
+  {
+   "a": 6.67,
+   "b": 6.96,
+   "tags": {
+    "Throat clearing": 0.138,
+    "Grunt": 0.137,
+    "Sound effect": 0.111,
+    "Snicker": 0.073,
+    "Chuckle, chortle": 0.072,
+    "Male speech, man speaking": 0.044,
+    "Speech": 0.041,
+    "Laughter": 0.026
+   }
+  }
+ ],
+ "cool_smug_2.mp3": [
+  {
+   "a": 0.16,
+   "b": 2.28,
+   "tags": {
+    "Speech": 0.284,
+    "Sigh": 0.162,
+    "Male speech, man speaking": 0.132,
+    "Gasp": 0.118,
+    "Sound effect": 0.039,
+    "Throat clearing": 0.039,
+    "Narration, monologue": 0.029,
+    "Grunt": 0.029
+   }
+  },
+  {
+   "a": 2.91,
+   "b": 3.57,
+   "tags": {
+    "Grunt": 0.182,
+    "Sound effect": 0.16,
+    "Speech": 0.133,
+    "Mantra": 0.077,
+    "Gasp": 0.05,
+    "Male speech, man speaking": 0.048,
+    "Male singing": 0.022,
+    "Sigh": 0.019
+   }
+  },
+  {
+   "a": 4.76,
+   "b": 6.8,
+   "tags": {
+    "Speech": 0.742,
+    "Male speech, man speaking": 0.093,
+    "Groan": 0.063,
+    "Sound effect": 0.059,
+    "Grunt": 0.042,
+    "Gasp": 0.028,
+    "Yell": 0.023,
+    "Speech synthesizer": 0.019
+   }
+  },
+  {
+   "a": 8.24,
+   "b": 8.54,
+   "tags": {
+    "Sound effect": 0.285,
+    "Grunt": 0.202,
+    "Speech": 0.051,
+    "Male speech, man speaking": 0.038,
+    "Oink": 0.025,
+    "Music": 0.024,
+    "Sigh": 0.013,
+    "Gasp": 0.013
+   }
+  },
+  {
+   "a": 10.07,
+   "b": 10.26,
+   "tags": {
+    "Speech": 0.269,
+    "Grunt": 0.21,
+    "Sound effect": 0.102,
+    "Male speech, man speaking": 0.088,
+    "Throat clearing": 0.073,
+    "Oink": 0.058,
+    "Gasp": 0.033,
+    "Burping, eructation": 0.019
+   }
+  }
+ ],
+ "cool_sob_0.mp3": [
+  {
+   "a": 0.17,
+   "b": 2.54,
+   "tags": {
+    "Giggle": 0.158,
+    "Speech": 0.067,
+    "Baby cry, infant cry": 0.045,
+    "Sound effect": 0.033,
+    "Snicker": 0.027,
+    "Throat clearing": 0.025,
+    "Laughter": 0.023,
+    "Whoop": 0.022
+   }
+  },
+  {
+   "a": 3.03,
+   "b": 4.51,
+   "tags": {
+    "Throat clearing": 0.175,
+    "Speech": 0.129,
+    "Giggle": 0.09,
+    "Sound effect": 0.08,
+    "Snicker": 0.026,
+    "Sigh": 0.021,
+    "Gasp": 0.018,
+    "Groan": 0.018
+   }
+  },
+  {
+   "a": 5.09,
+   "b": 8.31,
+   "tags": {
+    "Speech": 0.158,
+    "Baby cry, infant cry": 0.071,
+    "Whimper": 0.038,
+    "Groan": 0.038,
+    "Giggle": 0.031,
+    "Wail, moan": 0.021,
+    "Sound effect": 0.018,
+    "Crying, sobbing": 0.015
+   }
+  },
+  {
+   "a": 8.86,
+   "b": 10.11,
+   "tags": {
+    "Speech": 0.262,
+    "Sound effect": 0.087,
+    "Giggle": 0.077,
+    "Groan": 0.073,
+    "Grunt": 0.051,
+    "Burping, eructation": 0.028,
+    "Music": 0.022,
+    "Laughter": 0.014
+   }
+  }
+ ],
+ "cool_sob_1.mp3": [
+  {
+   "a": 0.08,
+   "b": 4.2,
+   "tags": {
+    "Speech": 0.213,
+    "Sigh": 0.062,
+    "Groan": 0.059,
+    "Grunt": 0.045,
+    "Sound effect": 0.042,
+    "Whoop": 0.038,
+    "Yell": 0.036,
+    "Bellow": 0.033
+   }
+  },
+  {
+   "a": 4.77,
+   "b": 9.06,
+   "tags": {
+    "Speech": 0.138,
+    "Grunt": 0.107,
+    "Sigh": 0.102,
+    "Groan": 0.069,
+    "Throat clearing": 0.062,
+    "Sound effect": 0.053,
+    "Burping, eructation": 0.03,
+    "Giggle": 0.024
+   }
+  }
+ ],
+ "cool_sob_2.mp3": [
+  {
+   "a": 0.11,
+   "b": 3.26,
+   "tags": {
+    "Speech": 0.207,
+    "Groan": 0.141,
+    "Whoop": 0.054,
+    "Yell": 0.045,
+    "Bellow": 0.043,
+    "Throat clearing": 0.041,
+    "Sound effect": 0.034,
+    "Grunt": 0.026
+   }
+  },
+  {
+   "a": 3.77,
+   "b": 4.93,
+   "tags": {
+    "Speech": 0.163,
+    "Burping, eructation": 0.108,
+    "Sound effect": 0.065,
+    "Grunt": 0.046,
+    "Sigh": 0.035,
+    "Throat clearing": 0.028,
+    "Male speech, man speaking": 0.023,
+    "Giggle": 0.016
+   }
+  },
+  {
+   "a": 5.64,
+   "b": 6.99,
+   "tags": {
+    "Grunt": 0.416,
+    "Speech": 0.351,
+    "Groan": 0.137,
+    "Sound effect": 0.092,
+    "Sigh": 0.069,
+    "Burping, eructation": 0.05,
+    "Yell": 0.042,
+    "Gasp": 0.033
+   }
+  },
+  {
+   "a": 7.4,
+   "b": 8.83,
+   "tags": {
+    "Speech": 0.195,
+    "Sound effect": 0.101,
+    "Throat clearing": 0.082,
+    "Male speech, man speaking": 0.045,
+    "Sigh": 0.04,
+    "Gasp": 0.022,
+    "Grunt": 0.02,
+    "Whoop": 0.019
+   }
+  },
+  {
+   "a": 9.4,
+   "b": 10.62,
+   "tags": {
+    "Speech": 0.31,
+    "Grunt": 0.097,
+    "Sound effect": 0.095,
+    "Burping, eructation": 0.039,
+    "Sigh": 0.035,
+    "Male speech, man speaking": 0.032,
+    "Groan": 0.032,
+    "Throat clearing": 0.031
+   }
+  }
+ ],
+ "cool_yawn_0.mp3": [
+  {
+   "a": 0.1,
+   "b": 1.95,
+   "tags": {
+    "Sigh": 0.455,
+    "Groan": 0.212,
+    "Speech": 0.127,
+    "Gasp": 0.08,
+    "Wail, moan": 0.043,
+    "Male speech, man speaking": 0.035,
+    "Sound effect": 0.03,
+    "Grunt": 0.021
+   }
+  },
+  {
+   "a": 2.43,
+   "b": 3.0,
+   "tags": {
+    "Speech": 0.414,
+    "Sigh": 0.175,
+    "Male speech, man speaking": 0.154,
+    "Gasp": 0.067,
+    "Sound effect": 0.053,
+    "Grunt": 0.045,
+    "Groan": 0.034,
+    "Burping, eructation": 0.021
+   }
+  },
+  {
+   "a": 4.51,
+   "b": 5.85,
+   "tags": {
+    "Sigh": 0.3,
+    "Speech": 0.268,
+    "Sound effect": 0.22,
+    "Grunt": 0.155,
+    "Male speech, man speaking": 0.149,
+    "Groan": 0.051,
+    "Gasp": 0.036,
+    "Music": 0.035
+   }
+  },
+  {
+   "a": 6.82,
+   "b": 8.39,
+   "tags": {
+    "Sigh": 0.645,
+    "Sound effect": 0.137,
+    "Gasp": 0.128,
+    "Groan": 0.126,
+    "Speech": 0.107,
+    "Grunt": 0.098,
+    "Male speech, man speaking": 0.068,
+    "Music": 0.014
+   }
+  },
+  {
+   "a": 9.03,
+   "b": 9.63,
+   "tags": {
+    "Speech": 0.175,
+    "Gasp": 0.115,
+    "Sound effect": 0.103,
+    "Male speech, man speaking": 0.085,
+    "Sigh": 0.074,
+    "Groan": 0.043,
+    "Fowl": 0.041,
+    "Grunt": 0.035
+   }
+  },
+  {
+   "a": 11.52,
+   "b": 12.67,
+   "tags": {
+    "Sound effect": 0.235,
+    "Speech": 0.23,
+    "Sigh": 0.075,
+    "Grunt": 0.05,
+    "Sonar": 0.036,
+    "Groan": 0.034,
+    "Music": 0.033,
+    "Frog": 0.019
+   }
+  }
+ ],
+ "cool_yawn_1.mp3": [
+  {
+   "a": 0.1,
+   "b": 3.05,
+   "tags": {
+    "Groan": 0.392,
+    "Sigh": 0.255,
+    "Wail, moan": 0.091,
+    "Speech": 0.075,
+    "Gasp": 0.047,
+    "Sound effect": 0.04,
+    "Male speech, man speaking": 0.026,
+    "Grunt": 0.018
+   }
+  },
+  {
+   "a": 4.06,
+   "b": 5.1,
+   "tags": {
+    "Sigh": 0.312,
+    "Speech": 0.141,
+    "Groan": 0.118,
+    "Male speech, man speaking": 0.108,
+    "Gasp": 0.077,
+    "Burping, eructation": 0.065,
+    "Grunt": 0.064,
+    "Sound effect": 0.06
+   }
+  },
+  {
+   "a": 6.39,
+   "b": 8.84,
+   "tags": {
+    "Sigh": 0.251,
+    "Groan": 0.153,
+    "Gasp": 0.096,
+    "Sound effect": 0.059,
+    "Male speech, man speaking": 0.049,
+    "Grunt": 0.035,
+    "Burping, eructation": 0.033,
+    "Speech": 0.029
+   }
+  },
+  {
+   "a": 10.6,
+   "b": 11.47,
+   "tags": {
+    "Groan": 0.283,
+    "Sound effect": 0.187,
+    "Grunt": 0.164,
+    "Speech": 0.109,
+    "Burping, eructation": 0.047,
+    "Music": 0.046,
+    "Frog": 0.041,
+    "Sigh": 0.038
+   }
+  }
+ ],
+ "cool_yawn_2.mp3": [
+  {
+   "a": 0.1,
+   "b": 3.47,
+   "tags": {
+    "Groan": 0.534,
+    "Wail, moan": 0.147,
+    "Grunt": 0.1,
+    "Sigh": 0.094,
+    "Sound effect": 0.071,
+    "Speech": 0.051,
+    "Gasp": 0.031,
+    "Male speech, man speaking": 0.02
+   }
+  },
+  {
+   "a": 4.48,
+   "b": 5.64,
+   "tags": {
+    "Sigh": 0.333,
+    "Gasp": 0.303,
+    "Groan": 0.202,
+    "Male speech, man speaking": 0.084,
+    "Speech": 0.082,
+    "Sound effect": 0.068,
+    "Grunt": 0.05,
+    "Wail, moan": 0.028
+   }
+  },
+  {
+   "a": 6.67,
+   "b": 9.11,
+   "tags": {
+    "Sigh": 0.222,
+    "Groan": 0.193,
+    "Sound effect": 0.128,
+    "Grunt": 0.092,
+    "Male speech, man speaking": 0.088,
+    "Gasp": 0.04,
+    "Wail, moan": 0.039,
+    "Speech": 0.039
+   }
+  },
+  {
+   "a": 10.46,
+   "b": 11.41,
+   "tags": {
+    "Sigh": 0.457,
+    "Gasp": 0.17,
+    "Speech": 0.155,
+    "Groan": 0.138,
+    "Male speech, man speaking": 0.128,
+    "Grunt": 0.058,
+    "Sound effect": 0.052,
+    "Snort": 0.026
+   }
+  }
+ ],
+ "sfx_groan_0.mp3": [
+  {
+   "a": 0.03,
+   "b": 1.22,
+   "tags": {
+    "Groan": 0.212,
+    "Wail, moan": 0.175,
+    "Gasp": 0.137,
+    "Sigh": 0.111,
+    "Speech": 0.093,
+    "Sound effect": 0.066,
+    "Male speech, man speaking": 0.039,
+    "Throat clearing": 0.026
+   }
+  }
+ ],
+ "sfx_groan_1.mp3": [
+  {
+   "a": 0.06,
+   "b": 1.38,
+   "tags": {
+    "Groan": 0.378,
+    "Wail, moan": 0.274,
+    "Sigh": 0.25,
+    "Gasp": 0.109,
+    "Sound effect": 0.103,
+    "Grunt": 0.081,
+    "Speech": 0.074,
+    "Male speech, man speaking": 0.066
+   }
+  }
+ ],
+ "sfx_groan_2.mp3": [
+  {
+   "a": 0.03,
+   "b": 1.12,
+   "tags": {
+    "Sigh": 0.22,
+    "Wail, moan": 0.131,
+    "Groan": 0.127,
+    "Sound effect": 0.123,
+    "Speech": 0.098,
+    "Grunt": 0.079,
+    "Gasp": 0.074,
+    "Male speech, man speaking": 0.062
+   }
+  }
+ ],
+ "sfx_groan_3.mp3": [
+  {
+   "a": 0.08,
+   "b": 1.11,
+   "tags": {
+    "Groan": 0.184,
+    "Sigh": 0.164,
+    "Speech": 0.092,
+    "Wail, moan": 0.069,
+    "Throat clearing": 0.051,
+    "Sound effect": 0.049,
+    "Gasp": 0.03,
+    "Male speech, man speaking": 0.028
+   }
+  }
+ ],
+ "sfx_kiss_0.mp3": [
+  {
+   "a": 0.16,
+   "b": 0.43,
+   "tags": {
+    "Speech": 0.3,
+    "Finger snapping": 0.075,
+    "Slap, smack": 0.039,
+    "Door": 0.038,
+    "Coin (dropping)": 0.022,
+    "Inside, small room": 0.019,
+    "Music": 0.015,
+    "Sound effect": 0.014
+   }
+  }
+ ],
+ "sfx_kiss_3.mp3": [
+  {
+   "a": 0.0,
+   "b": 0.2,
+   "tags": {
+    "Speech": 0.065,
+    "Shuffling cards": 0.042,
+    "Slap, smack": 0.024,
+    "Door": 0.023,
+    "Zipper (clothing)": 0.018,
+    "Single-lens reflex camera": 0.013,
+    "Finger snapping": 0.012,
+    "Sneeze": 0.012
+   }
+  }
+ ],
+ "sfx_laugh_0.mp3": [
+  {
+   "a": 0.15,
+   "b": 2.22,
+   "tags": {
+    "Gasp": 0.155,
+    "Throat clearing": 0.14,
+    "Snicker": 0.051,
+    "Sound effect": 0.042,
+    "Groan": 0.038,
+    "Chuckle, chortle": 0.02,
+    "Speech": 0.018,
+    "Grunt": 0.011
+   }
+  }
+ ],
+ "sfx_laugh_1.mp3": [
+  {
+   "a": 0.08,
+   "b": 2.06,
+   "tags": {
+    "Sawing": 0.22,
+    "Gasp": 0.078,
+    "Sound effect": 0.066,
+    "Rub": 0.033,
+    "Wood": 0.032,
+    "Snicker": 0.029,
+    "Chuckle, chortle": 0.022,
+    "Snort": 0.021
+   }
+  }
+ ],
+ "sfx_laugh_2.mp3": [
+  {
+   "a": 0.09,
+   "b": 2.17,
+   "tags": {
+    "Gasp": 0.131,
+    "Throat clearing": 0.07,
+    "Snicker": 0.049,
+    "Sound effect": 0.044,
+    "Chuckle, chortle": 0.031,
+    "Groan": 0.017,
+    "Sigh": 0.015,
+    "Speech": 0.014
+   }
+  }
+ ],
+ "sfx_laugh_3.mp3": [
+  {
+   "a": 0.15,
+   "b": 2.18,
+   "tags": {
+    "Snicker": 0.154,
+    "Gasp": 0.081,
+    "Chuckle, chortle": 0.073,
+    "Throat clearing": 0.04,
+    "Sound effect": 0.033,
+    "Groan": 0.03,
+    "Laughter": 0.026,
+    "Speech": 0.021
+   }
+  }
+ ],
+ "sfx_rage_0.mp3": [
+  {
+   "a": 0.06,
+   "b": 1.36,
+   "tags": {
+    "Groan": 0.329,
+    "Sigh": 0.2,
+    "Speech": 0.14,
+    "Grunt": 0.084,
+    "Male speech, man speaking": 0.071,
+    "Gasp": 0.063,
+    "Sound effect": 0.054,
+    "Wail, moan": 0.025
+   }
+  }
+ ],
+ "sfx_rage_1.mp3": [
+  {
+   "a": 0.03,
+   "b": 1.26,
+   "tags": {
+    "Groan": 0.377,
+    "Grunt": 0.096,
+    "Sigh": 0.078,
+    "Sound effect": 0.074,
+    "Male speech, man speaking": 0.073,
+    "Speech": 0.069,
+    "Gasp": 0.054,
+    "Wail, moan": 0.019
+   }
+  }
+ ],
+ "sfx_rage_2.mp3": [
+  {
+   "a": 0.04,
+   "b": 1.31,
+   "tags": {
+    "Groan": 0.281,
+    "Gasp": 0.138,
+    "Sigh": 0.129,
+    "Speech": 0.101,
+    "Male speech, man speaking": 0.062,
+    "Grunt": 0.052,
+    "Sound effect": 0.03,
+    "Throat clearing": 0.015
+   }
+  }
+ ],
+ "sfx_rage_3.mp3": [
+  {
+   "a": 0.07,
+   "b": 1.09,
+   "tags": {
+    "Sigh": 0.145,
+    "Male speech, man speaking": 0.139,
+    "Gasp": 0.104,
+    "Groan": 0.084,
+    "Speech": 0.066,
+    "Sound effect": 0.039,
+    "Throat clearing": 0.036,
+    "Snort": 0.02
+   }
+  }
+ ],
+ "sfx_scream_0.mp3": [
+  {
+   "a": 0.03,
+   "b": 1.14,
+   "tags": {
+    "Groan": 0.405,
+    "Screaming": 0.134,
+    "Grunt": 0.126,
+    "Speech": 0.089,
+    "Gasp": 0.057,
+    "Sound effect": 0.028,
+    "Yell": 0.021,
+    "Sigh": 0.019
+   }
+  }
+ ],
+ "sfx_scream_1.mp3": [
+  {
+   "a": 0.03,
+   "b": 1.2,
+   "tags": {
+    "Screaming": 0.304,
+    "Groan": 0.25,
+    "Speech": 0.084,
+    "Grunt": 0.066,
+    "Sigh": 0.062,
+    "Yell": 0.048,
+    "Gasp": 0.042,
+    "Bellow": 0.028
+   }
+  }
+ ],
+ "sfx_scream_2.mp3": [
+  {
+   "a": 0.04,
+   "b": 1.15,
+   "tags": {
+    "Groan": 0.315,
+    "Grunt": 0.112,
+    "Sigh": 0.076,
+    "Screaming": 0.062,
+    "Sound effect": 0.055,
+    "Gasp": 0.05,
+    "Speech": 0.041,
+    "Yell": 0.022
+   }
+  }
+ ],
+ "sfx_scream_3.mp3": [
+  {
+   "a": 0.04,
+   "b": 1.08,
+   "tags": {
+    "Gasp": 0.578,
+    "Sigh": 0.222,
+    "Groan": 0.088,
+    "Sound effect": 0.032,
+    "Speech": 0.024,
+    "Male speech, man speaking": 0.02,
+    "Throat clearing": 0.015,
+    "Screaming": 0.015
+   }
+  }
+ ],
+ "sfx_sob_0.mp3": [
+  {
+   "a": 0.13,
+   "b": 1.85,
+   "tags": {
+    "Throat clearing": 0.294,
+    "Speech": 0.145,
+    "Male speech, man speaking": 0.049,
+    "Grunt": 0.046,
+    "Sound effect": 0.036,
+    "Groan": 0.033,
+    "Snicker": 0.021,
+    "Gasp": 0.013
+   }
+  }
+ ],
+ "sfx_sob_1.mp3": [
+  {
+   "a": 0.08,
+   "b": 1.83,
+   "tags": {
+    "Speech": 0.352,
+    "Grunt": 0.35,
+    "Sound effect": 0.067,
+    "Groan": 0.06,
+    "Male speech, man speaking": 0.054,
+    "Screaming": 0.03,
+    "Whoop": 0.02,
+    "Bellow": 0.017
+   }
+  }
+ ],
+ "sfx_sob_2.mp3": [
+  {
+   "a": 0.16,
+   "b": 1.84,
+   "tags": {
+    "Grunt": 0.142,
+    "Sound effect": 0.117,
+    "Throat clearing": 0.087,
+    "Speech": 0.072,
+    "Male speech, man speaking": 0.035,
+    "Snicker": 0.02,
+    "Groan": 0.017,
+    "Sigh": 0.011
+   }
+  }
+ ],
+ "sfx_sob_3.mp3": [
+  {
+   "a": 0.13,
+   "b": 1.87,
+   "tags": {
+    "Throat clearing": 0.487,
+    "Speech": 0.113,
+    "Sound effect": 0.047,
+    "Grunt": 0.04,
+    "Groan": 0.033,
+    "Male speech, man speaking": 0.032,
+    "Cough": 0.022,
+    "Whoop": 0.02
+   }
+  }
+ ],
+ "sfx_yawn_0.mp3": [
+  {
+   "a": 0.09,
+   "b": 1.38,
+   "tags": {
+    "Sigh": 0.873,
+    "Gasp": 0.165,
+    "Speech": 0.147,
+    "Male speech, man speaking": 0.103,
+    "Sound effect": 0.083,
+    "Groan": 0.058,
+    "Grunt": 0.024,
+    "Music": 0.017
+   }
+  }
+ ],
+ "sfx_yawn_1.mp3": [
+  {
+   "a": 0.09,
+   "b": 1.48,
+   "tags": {
+    "Sigh": 0.447,
+    "Groan": 0.329,
+    "Wail, moan": 0.211,
+    "Gasp": 0.152,
+    "Speech": 0.096,
+    "Sound effect": 0.089,
+    "Grunt": 0.043,
+    "Male speech, man speaking": 0.021
+   }
+  }
+ ],
+ "sfx_yawn_2.mp3": [
+  {
+   "a": 0.05,
+   "b": 1.35,
+   "tags": {
+    "Sigh": 0.714,
+    "Speech": 0.208,
+    "Sound effect": 0.146,
+    "Groan": 0.129,
+    "Gasp": 0.085,
+    "Wail, moan": 0.065,
+    "Male speech, man speaking": 0.055,
+    "Grunt": 0.044
+   }
+  }
+ ],
+ "sfx_yawn_3.mp3": [
+  {
+   "a": 0.08,
+   "b": 1.42,
+   "tags": {
+    "Sigh": 0.469,
+    "Speech": 0.2,
+    "Gasp": 0.126,
+    "Groan": 0.112,
+    "Sound effect": 0.092,
+    "Wail, moan": 0.083,
+    "Grunt": 0.031,
+    "Male speech, man speaking": 0.025
+   }
+  }
+ ],
+ "sly_groan_0.mp3": [
+  {
+   "a": 0.17,
+   "b": 0.99,
+   "tags": {
+    "Snort": 0.287,
+    "Gasp": 0.149,
+    "Snoring": 0.103,
+    "Speech": 0.075,
+    "Grunt": 0.041,
+    "Wheeze": 0.036,
+    "Groan": 0.027,
+    "Music": 0.023
+   }
+  },
+  {
+   "a": 2.07,
+   "b": 3.78,
+   "tags": {
+    "Speech": 0.763,
+    "Groan": 0.371,
+    "Grunt": 0.098,
+    "Wail, moan": 0.097,
+    "Gasp": 0.06,
+    "Male speech, man speaking": 0.036,
+    "Yell": 0.035,
+    "Bellow": 0.034
+   }
+  },
+  {
+   "a": 4.98,
+   "b": 5.94,
+   "tags": {
+    "Gasp": 0.276,
+    "Sigh": 0.268,
+    "Groan": 0.153,
+    "Speech": 0.09,
+    "Male speech, man speaking": 0.074,
+    "Sound effect": 0.057,
+    "Wail, moan": 0.035,
+    "Grunt": 0.032
+   }
+  },
+  {
+   "a": 6.96,
+   "b": 8.29,
+   "tags": {
+    "Speech": 0.717,
+    "Sigh": 0.218,
+    "Grunt": 0.131,
+    "Gasp": 0.117,
+    "Groan": 0.096,
+    "Male speech, man speaking": 0.085,
+    "Wail, moan": 0.026,
+    "Sound effect": 0.025
+   }
+  },
+  {
+   "a": 9.76,
+   "b": 11.21,
+   "tags": {
+    "Groan": 0.518,
+    "Sigh": 0.2,
+    "Gasp": 0.07,
+    "Sound effect": 0.047,
+    "Grunt": 0.043,
+    "Wail, moan": 0.033,
+    "Screaming": 0.017,
+    "Speech": 0.017
+   }
+  }
+ ],
+ "sly_groan_1.mp3": [
+  {
+   "a": 0.12,
+   "b": 1.21,
+   "tags": {
+    "Sigh": 0.74,
+    "Gasp": 0.274,
+    "Groan": 0.136,
+    "Male speech, man speaking": 0.057,
+    "Speech": 0.041,
+    "Sound effect": 0.036,
+    "Snort": 0.02,
+    "Grunt": 0.016
+   }
+  },
+  {
+   "a": 2.0,
+   "b": 3.47,
+   "tags": {
+    "Speech": 0.517,
+    "Grunt": 0.295,
+    "Sound effect": 0.175,
+    "Male speech, man speaking": 0.143,
+    "Groan": 0.107,
+    "Sigh": 0.043,
+    "Wail, moan": 0.034,
+    "Gasp": 0.031
+   }
+  },
+  {
+   "a": 4.49,
+   "b": 7.24,
+   "tags": {
+    "Speech": 0.335,
+    "Groan": 0.273,
+    "Sigh": 0.168,
+    "Gasp": 0.048,
+    "Grunt": 0.045,
+    "Wail, moan": 0.031,
+    "Male speech, man speaking": 0.028,
+    "Sound effect": 0.024
+   }
+  },
+  {
+   "a": 8.63,
+   "b": 9.8,
+   "tags": {
+    "Sigh": 0.254,
+    "Groan": 0.232,
+    "Speech": 0.123,
+    "Grunt": 0.066,
+    "Sound effect": 0.064,
+    "Male speech, man speaking": 0.047,
+    "Burping, eructation": 0.036,
+    "Gasp": 0.035
+   }
+  }
+ ],
+ "sly_groan_2.mp3": [
+  {
+   "a": 0.11,
+   "b": 1.35,
+   "tags": {
+    "Sigh": 0.644,
+    "Groan": 0.19,
+    "Speech": 0.154,
+    "Male speech, man speaking": 0.097,
+    "Gasp": 0.084,
+    "Sound effect": 0.062,
+    "Grunt": 0.036,
+    "Snort": 0.012
+   }
+  },
+  {
+   "a": 2.72,
+   "b": 4.46,
+   "tags": {
+    "Speech": 0.638,
+    "Groan": 0.085,
+    "Meow": 0.036,
+    "Gasp": 0.031,
+    "Child speech, kid speaking": 0.026,
+    "Grunt": 0.021,
+    "Male speech, man speaking": 0.018,
+    "Sigh": 0.018
+   }
+  },
+  {
+   "a": 5.24,
+   "b": 6.36,
+   "tags": {
+    "Sigh": 0.731,
+    "Groan": 0.112,
+    "Speech": 0.073,
+    "Sound effect": 0.058,
+    "Gasp": 0.043,
+    "Male speech, man speaking": 0.036,
+    "Grunt": 0.014,
+    "Wail, moan": 0.008
+   }
+  },
+  {
+   "a": 6.94,
+   "b": 8.41,
+   "tags": {
+    "Speech": 0.502,
+    "Groan": 0.19,
+    "Grunt": 0.152,
+    "Sigh": 0.042,
+    "Music": 0.033,
+    "Boing": 0.033,
+    "Sound effect": 0.028,
+    "Male speech, man speaking": 0.019
+   }
+  },
+  {
+   "a": 9.33,
+   "b": 10.22,
+   "tags": {
+    "Sigh": 0.827,
+    "Gasp": 0.121,
+    "Groan": 0.119,
+    "Speech": 0.053,
+    "Male speech, man speaking": 0.034,
+    "Grunt": 0.029,
+    "Sound effect": 0.018,
+    "Music": 0.008
+   }
+  }
+ ],
+ "sly_kiss_0.mp3": [
+  {
+   "a": 0.14,
+   "b": 2.05,
+   "tags": {
+    "Groan": 0.439,
+    "Grunt": 0.232,
+    "Speech": 0.051,
+    "Screaming": 0.045,
+    "Sound effect": 0.034,
+    "Throat clearing": 0.033,
+    "Wail, moan": 0.03,
+    "Sneeze": 0.028
+   }
+  },
+  {
+   "a": 2.66,
+   "b": 3.69,
+   "tags": {
+    "Speech": 0.419,
+    "Gasp": 0.137,
+    "Groan": 0.116,
+    "Wail, moan": 0.111,
+    "Sigh": 0.099,
+    "Male speech, man speaking": 0.047,
+    "Yell": 0.043,
+    "Whoop": 0.026
+   }
+  },
+  {
+   "a": 4.34,
+   "b": 5.52,
+   "tags": {
+    "Throat clearing": 0.321,
+    "Speech": 0.235,
+    "Gasp": 0.111,
+    "Male speech, man speaking": 0.065,
+    "Hiccup": 0.044,
+    "Sigh": 0.021,
+    "Sneeze": 0.018,
+    "Groan": 0.011
+   }
+  },
+  {
+   "a": 6.26,
+   "b": 9.1,
+   "tags": {
+    "Groan": 0.514,
+    "Grunt": 0.113,
+    "Sigh": 0.062,
+    "Screaming": 0.052,
+    "Cattle, bovinae": 0.051,
+    "Livestock, farm animals, working animals": 0.048,
+    "Speech": 0.043,
+    "Sound effect": 0.039
+   }
+  },
+  {
+   "a": 10.08,
+   "b": 11.0,
+   "tags": {
+    "Wail, moan": 0.253,
+    "Speech": 0.24,
+    "Groan": 0.182,
+    "Fart": 0.09,
+    "Grunt": 0.067,
+    "Sound effect": 0.029,
+    "Baby cry, infant cry": 0.024,
+    "Inside, small room": 0.02
+   }
+  }
+ ],
+ "sly_kiss_1.mp3": [
+  {
+   "a": 0.13,
+   "b": 1.54,
+   "tags": {
+    "Sneeze": 0.173,
+    "Groan": 0.17,
+    "Cattle, bovinae": 0.077,
+    "Livestock, farm animals, working animals": 0.046,
+    "Moo": 0.043,
+    "Speech": 0.035,
+    "Gasp": 0.032,
+    "Screaming": 0.03
+   }
+  },
+  {
+   "a": 2.78,
+   "b": 3.63,
+   "tags": {
+    "Sigh": 0.205,
+    "Gasp": 0.143,
+    "Speech": 0.134,
+    "Groan": 0.119,
+    "Yell": 0.038,
+    "Sneeze": 0.026,
+    "Sound effect": 0.021,
+    "Bellow": 0.014
+   }
+  },
+  {
+   "a": 4.06,
+   "b": 5.29,
+   "tags": {
+    "Groan": 0.38,
+    "Sigh": 0.125,
+    "Speech": 0.052,
+    "Gasp": 0.04,
+    "Sneeze": 0.025,
+    "Wail, moan": 0.025,
+    "Yell": 0.015,
+    "Grunt": 0.014
+   }
+  },
+  {
+   "a": 5.76,
+   "b": 7.64,
+   "tags": {
+    "Speech": 0.131,
+    "Groan": 0.116,
+    "Sneeze": 0.049,
+    "Gasp": 0.044,
+    "Screaming": 0.035,
+    "Bellow": 0.03,
+    "Yell": 0.029,
+    "Sigh": 0.021
+   }
+  },
+  {
+   "a": 8.2,
+   "b": 8.7,
+   "tags": {
+    "Speech": 0.365,
+    "Sigh": 0.131,
+    "Groan": 0.131,
+    "Grunt": 0.084,
+    "Gasp": 0.075,
+    "Male speech, man speaking": 0.023,
+    "Sneeze": 0.018,
+    "Sound effect": 0.014
+   }
+  }
+ ],
+ "sly_kiss_2.mp3": [
+  {
+   "a": 0.14,
+   "b": 2.46,
+   "tags": {
+    "Groan": 0.305,
+    "Grunt": 0.166,
+    "Speech": 0.052,
+    "Sound effect": 0.05,
+    "Sigh": 0.039,
+    "Screaming": 0.032,
+    "Wail, moan": 0.022,
+    "Bellow": 0.02
+   }
+  },
+  {
+   "a": 4.04,
+   "b": 5.08,
+   "tags": {
+    "Speech": 0.219,
+    "Wail, moan": 0.077,
+    "Groan": 0.075,
+    "Sigh": 0.054,
+    "Music": 0.02,
+    "Gasp": 0.019,
+    "Baby cry, infant cry": 0.018,
+    "Sound effect": 0.015
+   }
+  },
+  {
+   "a": 6.06,
+   "b": 8.11,
+   "tags": {
+    "Groan": 0.147,
+    "Fart": 0.096,
+    "Grunt": 0.048,
+    "Speech": 0.044,
+    "Cattle, bovinae": 0.036,
+    "Sound effect": 0.034,
+    "Livestock, farm animals, working animals": 0.03,
+    "Screaming": 0.026
+   }
+  },
+  {
+   "a": 8.96,
+   "b": 11.73,
+   "tags": {
+    "Groan": 0.118,
+    "Sound effect": 0.097,
+    "Grunt": 0.081,
+    "Screaming": 0.074,
+    "Speech": 0.036,
+    "Meow": 0.023,
+    "Music": 0.021,
+    "Boing": 0.02
+   }
+  },
+  {
+   "a": 13.09,
+   "b": 13.65,
+   "tags": {
+    "Speech": 0.599,
+    "Sigh": 0.25,
+    "Gasp": 0.095,
+    "Groan": 0.052,
+    "Male speech, man speaking": 0.044,
+    "Yell": 0.028,
+    "Whoop": 0.017,
+    "Bellow": 0.016
+   }
+  }
+ ],
+ "sly_laugh_0.mp3": [
+  {
+   "a": 0.11,
+   "b": 1.62,
+   "tags": {
+    "Snicker": 0.275,
+    "Throat clearing": 0.115,
+    "Speech": 0.113,
+    "Chuckle, chortle": 0.064,
+    "Gasp": 0.045,
+    "Giggle": 0.035,
+    "Laughter": 0.027,
+    "Sound effect": 0.023
+   }
+  },
+  {
+   "a": 1.92,
+   "b": 3.72,
+   "tags": {
+    "Speech": 0.263,
+    "Snicker": 0.148,
+    "Giggle": 0.052,
+    "Music": 0.047,
+    "Gasp": 0.043,
+    "Groan": 0.041,
+    "Slap, smack": 0.029,
+    "Laughter": 0.026
+   }
+  },
+  {
+   "a": 4.02,
+   "b": 6.49,
+   "tags": {
+    "Snicker": 0.467,
+    "Giggle": 0.208,
+    "Chuckle, chortle": 0.13,
+    "Laughter": 0.086,
+    "Fowl": 0.061,
+    "Speech": 0.035,
+    "Quack": 0.019,
+    "Sound effect": 0.017
+   }
+  },
+  {
+   "a": 11.13,
+   "b": 12.35,
+   "tags": {
+    "Speech": 0.341,
+    "Sigh": 0.279,
+    "Grunt": 0.145,
+    "Burping, eructation": 0.097,
+    "Groan": 0.094,
+    "Male speech, man speaking": 0.067,
+    "Sound effect": 0.028,
+    "Gasp": 0.027
+   }
+  }
+ ],
+ "sly_laugh_1.mp3": [
+  {
+   "a": 0.16,
+   "b": 0.71,
+   "tags": {
+    "Gasp": 0.206,
+    "Throat clearing": 0.12,
+    "Speech": 0.037,
+    "Groan": 0.028,
+    "Caw": 0.013,
+    "Male speech, man speaking": 0.011,
+    "Cough": 0.01,
+    "Sigh": 0.009
+   }
+  },
+  {
+   "a": 1.02,
+   "b": 2.48,
+   "tags": {
+    "Snicker": 0.242,
+    "Giggle": 0.162,
+    "Speech": 0.161,
+    "Chuckle, chortle": 0.077,
+    "Fowl": 0.076,
+    "Laughter": 0.048,
+    "Throat clearing": 0.033,
+    "Chicken, rooster": 0.032
+   }
+  },
+  {
+   "a": 2.93,
+   "b": 4.91,
+   "tags": {
+    "Speech": 0.251,
+    "Giggle": 0.126,
+    "Snicker": 0.075,
+    "Baby cry, infant cry": 0.05,
+    "Gasp": 0.032,
+    "Whoop": 0.03,
+    "Bellow": 0.026,
+    "Sound effect": 0.024
+   }
+  },
+  {
+   "a": 5.44,
+   "b": 7.3,
+   "tags": {
+    "Snicker": 0.45,
+    "Giggle": 0.153,
+    "Chuckle, chortle": 0.135,
+    "Laughter": 0.115,
+    "Speech": 0.087,
+    "Sound effect": 0.024,
+    "Gasp": 0.015,
+    "Quack": 0.013
+   }
+  },
+  {
+   "a": 11.13,
+   "b": 12.2,
+   "tags": {
+    "Speech": 0.286,
+    "Sigh": 0.199,
+    "Groan": 0.125,
+    "Gasp": 0.123,
+    "Yell": 0.032,
+    "Grunt": 0.029,
+    "Male speech, man speaking": 0.021,
+    "Whoop": 0.019
+   }
+  }
+ ],
+ "sly_laugh_2.mp3": [
+  {
+   "a": 0.15,
+   "b": 0.52,
+   "tags": {
+    "Gasp": 0.084,
+    "Speech": 0.041,
+    "Groan": 0.034,
+    "Sound effect": 0.024,
+    "Caw": 0.019,
+    "Animal": 0.016,
+    "Screaming": 0.012,
+    "Sneeze": 0.01
+   }
+  },
+  {
+   "a": 0.83,
+   "b": 1.93,
+   "tags": {
+    "Snicker": 0.489,
+    "Chuckle, chortle": 0.115,
+    "Speech": 0.09,
+    "Giggle": 0.076,
+    "Quack": 0.07,
+    "Laughter": 0.047,
+    "Sound effect": 0.041,
+    "Slap, smack": 0.03
+   }
+  },
+  {
+   "a": 2.31,
+   "b": 3.98,
+   "tags": {
+    "Speech": 0.18,
+    "Quack": 0.088,
+    "Sound effect": 0.06,
+    "Snicker": 0.053,
+    "Animal": 0.026,
+    "Duck": 0.026,
+    "Bellow": 0.023,
+    "Yell": 0.016
+   }
+  },
+  {
+   "a": 4.32,
+   "b": 5.38,
+   "tags": {
+    "Snicker": 0.276,
+    "Chuckle, chortle": 0.057,
+    "Giggle": 0.052,
+    "Speech": 0.052,
+    "Laughter": 0.037,
+    "Gasp": 0.035,
+    "Throat clearing": 0.022,
+    "Sound effect": 0.021
+   }
+  },
+  {
+   "a": 5.69,
+   "b": 7.04,
+   "tags": {
+    "Snicker": 0.197,
+    "Giggle": 0.084,
+    "Speech": 0.06,
+    "Sound effect": 0.06,
+    "Chuckle, chortle": 0.041,
+    "Gasp": 0.032,
+    "Groan": 0.028,
+    "Laughter": 0.026
+   }
+  },
+  {
+   "a": 11.5,
+   "b": 12.45,
+   "tags": {
+    "Groan": 0.081,
+    "Grunt": 0.048,
+    "Sigh": 0.046,
+    "Speech": 0.042,
+    "Sound effect": 0.041,
+    "Caw": 0.038,
+    "Gasp": 0.034,
+    "Crow": 0.017
+   }
+  }
+ ],
+ "sly_outbid_0.mp3": [
+  {
+   "a": 0.14,
+   "b": 2.23,
+   "tags": {
+    "Speech": 0.74,
+    "Grunt": 0.279,
+    "Groan": 0.197,
+    "Sigh": 0.076,
+    "Male speech, man speaking": 0.059,
+    "Sound effect": 0.047,
+    "Quack": 0.031,
+    "Speech synthesizer": 0.03
+   }
+  },
+  {
+   "a": 2.79,
+   "b": 3.27,
+   "tags": {
+    "Speech": 0.708,
+    "Male speech, man speaking": 0.127,
+    "Speech synthesizer": 0.075,
+    "Grunt": 0.07,
+    "Sound effect": 0.068,
+    "Gasp": 0.054,
+    "Narration, monologue": 0.041,
+    "Sigh": 0.024
+   }
+  },
+  {
+   "a": 3.69,
+   "b": 3.95,
+   "tags": {
+    "Speech": 0.327,
+    "Gasp": 0.217,
+    "Grunt": 0.146,
+    "Sigh": 0.116,
+    "Male speech, man speaking": 0.112,
+    "Sound effect": 0.066,
+    "Music": 0.021,
+    "Groan": 0.017
+   }
+  },
+  {
+   "a": 5.07,
+   "b": 6.39,
+   "tags": {
+    "Speech": 0.449,
+    "Groan": 0.319,
+    "Grunt": 0.137,
+    "Sigh": 0.1,
+    "Gasp": 0.037,
+    "Male speech, man speaking": 0.022,
+    "Sound effect": 0.02,
+    "Screaming": 0.011
+   }
+  },
+  {
+   "a": 7.14,
+   "b": 7.95,
+   "tags": {
+    "Speech": 0.721,
+    "Male speech, man speaking": 0.168,
+    "Grunt": 0.108,
+    "Speech synthesizer": 0.091,
+    "Sound effect": 0.068,
+    "Narration, monologue": 0.045,
+    "Gasp": 0.019,
+    "Sigh": 0.015
+   }
+  },
+  {
+   "a": 8.34,
+   "b": 8.66,
+   "tags": {
+    "Speech": 0.286,
+    "Gasp": 0.094,
+    "Throat clearing": 0.077,
+    "Groan": 0.056,
+    "Male speech, man speaking": 0.03,
+    "Quack": 0.028,
+    "Whoop": 0.023,
+    "Bellow": 0.019
+   }
+  }
+ ],
+ "sly_outbid_1.mp3": [
+  {
+   "a": 0.13,
+   "b": 1.28,
+   "tags": {
+    "Speech": 0.408,
+    "Groan": 0.204,
+    "Sigh": 0.133,
+    "Grunt": 0.07,
+    "Yell": 0.04,
+    "Gasp": 0.039,
+    "Sound effect": 0.029,
+    "Whoop": 0.029
+   }
+  },
+  {
+   "a": 1.75,
+   "b": 3.04,
+   "tags": {
+    "Speech": 0.623,
+    "Groan": 0.181,
+    "Sigh": 0.053,
+    "Grunt": 0.035,
+    "Gasp": 0.026,
+    "Male speech, man speaking": 0.015,
+    "Yell": 0.014,
+    "Child speech, kid speaking": 0.013
+   }
+  },
+  {
+   "a": 3.87,
+   "b": 4.54,
+   "tags": {
+    "Speech": 0.51,
+    "Grunt": 0.187,
+    "Groan": 0.127,
+    "Male speech, man speaking": 0.061,
+    "Sound effect": 0.04,
+    "Yell": 0.038,
+    "Gasp": 0.034,
+    "Meow": 0.027
+   }
+  },
+  {
+   "a": 5.29,
+   "b": 5.69,
+   "tags": {
+    "Speech": 0.508,
+    "Sigh": 0.252,
+    "Male speech, man speaking": 0.167,
+    "Sound effect": 0.085,
+    "Grunt": 0.067,
+    "Groan": 0.038,
+    "Music": 0.033,
+    "Gasp": 0.022
+   }
+  },
+  {
+   "a": 7.14,
+   "b": 8.62,
+   "tags": {
+    "Speech": 0.502,
+    "Groan": 0.334,
+    "Grunt": 0.123,
+    "Sigh": 0.083,
+    "Yell": 0.03,
+    "Gasp": 0.028,
+    "Whoop": 0.019,
+    "Screaming": 0.016
+   }
+  },
+  {
+   "a": 9.54,
+   "b": 10.37,
+   "tags": {
+    "Speech": 0.594,
+    "Grunt": 0.377,
+    "Sigh": 0.165,
+    "Male speech, man speaking": 0.165,
+    "Groan": 0.119,
+    "Sound effect": 0.063,
+    "Speech synthesizer": 0.039,
+    "Gasp": 0.031
+   }
+  },
+  {
+   "a": 11.15,
+   "b": 11.48,
+   "tags": {
+    "Groan": 0.112,
+    "Caw": 0.081,
+    "Gasp": 0.058,
+    "Crow": 0.055,
+    "Speech": 0.047,
+    "Sigh": 0.024,
+    "Grunt": 0.021,
+    "Sound effect": 0.016
+   }
+  }
+ ],
+ "sly_outbid_2.mp3": [
+  {
+   "a": 0.13,
+   "b": 0.79,
+   "tags": {
+    "Speech": 0.428,
+    "Groan": 0.198,
+    "Grunt": 0.155,
+    "Male speech, man speaking": 0.109,
+    "Sigh": 0.067,
+    "Sound effect": 0.039,
+    "Bellow": 0.025,
+    "Yell": 0.023
+   }
+  },
+  {
+   "a": 1.26,
+   "b": 2.46,
+   "tags": {
+    "Speech": 0.511,
+    "Sigh": 0.091,
+    "Grunt": 0.065,
+    "Groan": 0.055,
+    "Yell": 0.05,
+    "Sound effect": 0.044,
+    "Gasp": 0.043,
+    "Whoop": 0.037
+   }
+  },
+  {
+   "a": 3.11,
+   "b": 3.54,
+   "tags": {
+    "Speech": 0.736,
+    "Grunt": 0.187,
+    "Male speech, man speaking": 0.099,
+    "Sound effect": 0.076,
+    "Gasp": 0.058,
+    "Groan": 0.038,
+    "Speech synthesizer": 0.029,
+    "Narration, monologue": 0.019
+   }
+  },
+  {
+   "a": 4.14,
+   "b": 4.37,
+   "tags": {
+    "Speech": 0.472,
+    "Grunt": 0.18,
+    "Male speech, man speaking": 0.136,
+    "Sigh": 0.116,
+    "Sound effect": 0.072,
+    "Gasp": 0.047,
+    "Music": 0.031,
+    "Groan": 0.025
+   }
+  },
+  {
+   "a": 5.31,
+   "b": 6.88,
+   "tags": {
+    "Speech": 0.481,
+    "Grunt": 0.144,
+    "Groan": 0.088,
+    "Yell": 0.055,
+    "Sigh": 0.05,
+    "Bellow": 0.046,
+    "Sound effect": 0.044,
+    "Whoop": 0.043
+   }
+  },
+  {
+   "a": 7.5,
+   "b": 8.3,
+   "tags": {
+    "Speech": 0.764,
+    "Quack": 0.138,
+    "Male speech, man speaking": 0.126,
+    "Speech synthesizer": 0.124,
+    "Grunt": 0.081,
+    "Sound effect": 0.078,
+    "Narration, monologue": 0.042,
+    "Groan": 0.02
+   }
+  },
+  {
+   "a": 8.66,
+   "b": 8.92,
+   "tags": {
+    "Gasp": 0.072,
+    "Speech": 0.071,
+    "Caw": 0.069,
+    "Crow": 0.039,
+    "Groan": 0.035,
+    "Throat clearing": 0.019,
+    "Grunt": 0.014,
+    "Sound effect": 0.013
+   }
+  }
+ ],
+ "sly_rage_0.mp3": [
+  {
+   "a": 0.38,
+   "b": 1.48,
+   "tags": {
+    "Snoring": 0.321,
+    "Snort": 0.116,
+    "Sound effect": 0.09,
+    "Grunt": 0.061,
+    "Speech": 0.038,
+    "Sigh": 0.035,
+    "Vehicle": 0.027,
+    "Burping, eructation": 0.022
+   }
+  },
+  {
+   "a": 2.2,
+   "b": 3.97,
+   "tags": {
+    "Groan": 0.327,
+    "Sigh": 0.188,
+    "Grunt": 0.139,
+    "Gasp": 0.062,
+    "Sound effect": 0.057,
+    "Speech": 0.035,
+    "Screaming": 0.02,
+    "Male speech, man speaking": 0.011
+   }
+  },
+  {
+   "a": 5.27,
+   "b": 6.1,
+   "tags": {
+    "Snort": 0.153,
+    "Animal": 0.063,
+    "Speech": 0.055,
+    "Snoring": 0.042,
+    "Frog": 0.037,
+    "Hiss": 0.024,
+    "Breathing": 0.024,
+    "Snake": 0.023
+   }
+  },
+  {
+   "a": 7.04,
+   "b": 8.9,
+   "tags": {
+    "Groan": 0.311,
+    "Grunt": 0.078,
+    "Sound effect": 0.055,
+    "Gasp": 0.054,
+    "Sigh": 0.047,
+    "Speech": 0.03,
+    "Screaming": 0.023,
+    "Male speech, man speaking": 0.013
+   }
+  },
+  {
+   "a": 9.78,
+   "b": 11.1,
+   "tags": {
+    "Groan": 0.245,
+    "Sigh": 0.225,
+    "Grunt": 0.112,
+    "Speech": 0.053,
+    "Sound effect": 0.039,
+    "Screaming": 0.029,
+    "Gasp": 0.022,
+    "Yell": 0.013
+   }
+  }
+ ],
+ "sly_rage_1.mp3": [
+  {
+   "a": 0.51,
+   "b": 1.77,
+   "tags": {
+    "Grunt": 0.238,
+    "Roar": 0.132,
+    "Sound effect": 0.097,
+    "Snoring": 0.082,
+    "Burping, eructation": 0.043,
+    "Speech": 0.034,
+    "Snort": 0.033,
+    "Music": 0.029
+   }
+  },
+  {
+   "a": 3.0,
+   "b": 4.54,
+   "tags": {
+    "Groan": 0.322,
+    "Grunt": 0.15,
+    "Sigh": 0.121,
+    "Screaming": 0.07,
+    "Speech": 0.054,
+    "Sound effect": 0.046,
+    "Gasp": 0.028,
+    "Yell": 0.023
+   }
+  },
+  {
+   "a": 5.17,
+   "b": 8.23,
+   "tags": {
+    "Groan": 0.497,
+    "Gasp": 0.175,
+    "Sigh": 0.051,
+    "Grunt": 0.049,
+    "Speech": 0.033,
+    "Sound effect": 0.016,
+    "Screaming": 0.013,
+    "Snort": 0.008
+   }
+  },
+  {
+   "a": 8.78,
+   "b": 10.11,
+   "tags": {
+    "Groan": 0.295,
+    "Grunt": 0.213,
+    "Sigh": 0.093,
+    "Speech": 0.061,
+    "Sound effect": 0.052,
+    "Screaming": 0.024,
+    "Burping, eructation": 0.016,
+    "Male speech, man speaking": 0.011
+   }
+  }
+ ],
+ "sly_rage_2.mp3": [
+  {
+   "a": 0.35,
+   "b": 1.44,
+   "tags": {
+    "Sound effect": 0.146,
+    "Music": 0.079,
+    "Telephone bell ringing": 0.054,
+    "Squeal": 0.036,
+    "Speech": 0.033,
+    "Grunt": 0.019,
+    "Cacophony": 0.018,
+    "Sigh": 0.017
+   }
+  },
+  {
+   "a": 2.27,
+   "b": 3.94,
+   "tags": {
+    "Grunt": 0.543,
+    "Sound effect": 0.191,
+    "Groan": 0.17,
+    "Sigh": 0.08,
+    "Screaming": 0.033,
+    "Speech": 0.031,
+    "Gasp": 0.023,
+    "Burping, eructation": 0.019
+   }
+  },
+  {
+   "a": 4.49,
+   "b": 5.78,
+   "tags": {
+    "Snoring": 0.201,
+    "Snort": 0.113,
+    "Grunt": 0.094,
+    "Gasp": 0.035,
+    "Sound effect": 0.032,
+    "Speech": 0.022,
+    "Groan": 0.021,
+    "Burping, eructation": 0.017
+   }
+  },
+  {
+   "a": 6.57,
+   "b": 8.04,
+   "tags": {
+    "Groan": 0.347,
+    "Grunt": 0.227,
+    "Sigh": 0.101,
+    "Speech": 0.092,
+    "Screaming": 0.056,
+    "Gasp": 0.044,
+    "Yell": 0.037,
+    "Sound effect": 0.032
+   }
+  },
+  {
+   "a": 8.42,
+   "b": 9.52,
+   "tags": {
+    "Sigh": 0.233,
+    "Groan": 0.179,
+    "Grunt": 0.063,
+    "Speech": 0.042,
+    "Gasp": 0.038,
+    "Sound effect": 0.028,
+    "Screaming": 0.024,
+    "Yell": 0.022
+   }
+  }
+ ],
+ "sly_scream_0.mp3": [
+  {
+   "a": 0.12,
+   "b": 1.27,
+   "tags": {
+    "Gasp": 0.377,
+    "Sigh": 0.283,
+    "Groan": 0.097,
+    "Grunt": 0.033,
+    "Sound effect": 0.028,
+    "Speech": 0.02,
+    "Screaming": 0.008,
+    "Male speech, man speaking": 0.007
+   }
+  },
+  {
+   "a": 1.8,
+   "b": 2.08,
+   "tags": {
+    "Sigh": 0.317,
+    "Gasp": 0.21,
+    "Groan": 0.14,
+    "Grunt": 0.12,
+    "Speech": 0.085,
+    "Throat clearing": 0.076,
+    "Male speech, man speaking": 0.046,
+    "Sound effect": 0.023
+   }
+  },
+  {
+   "a": 2.53,
+   "b": 3.08,
+   "tags": {
+    "Sigh": 0.32,
+    "Gasp": 0.299,
+    "Groan": 0.246,
+    "Speech": 0.172,
+    "Grunt": 0.064,
+    "Male speech, man speaking": 0.026,
+    "Sound effect": 0.024,
+    "Quack": 0.01
+   }
+  },
+  {
+   "a": 4.37,
+   "b": 4.89,
+   "tags": {
+    "Speech": 0.358,
+    "Grunt": 0.242,
+    "Sigh": 0.207,
+    "Groan": 0.097,
+    "Gasp": 0.059,
+    "Sound effect": 0.033,
+    "Caw": 0.024,
+    "Male speech, man speaking": 0.02
+   }
+  },
+  {
+   "a": 5.86,
+   "b": 6.48,
+   "tags": {
+    "Gasp": 0.328,
+    "Sigh": 0.153,
+    "Speech": 0.138,
+    "Groan": 0.137,
+    "Grunt": 0.045,
+    "Yell": 0.041,
+    "Screaming": 0.02,
+    "Wail, moan": 0.016
+   }
+  },
+  {
+   "a": 7.41,
+   "b": 8.76,
+   "tags": {
+    "Sigh": 0.31,
+    "Speech": 0.167,
+    "Groan": 0.116,
+    "Grunt": 0.1,
+    "Gasp": 0.085,
+    "Sound effect": 0.034,
+    "Yell": 0.03,
+    "Bellow": 0.016
+   }
+  }
+ ],
+ "sly_scream_1.mp3": [
+  {
+   "a": 0.1,
+   "b": 1.93,
+   "tags": {
+    "Gasp": 0.646,
+    "Groan": 0.077,
+    "Speech": 0.067,
+    "Baby cry, infant cry": 0.056,
+    "Whimper": 0.047,
+    "Wail, moan": 0.03,
+    "Crying, sobbing": 0.025,
+    "Snort": 0.024
+   }
+  },
+  {
+   "a": 2.52,
+   "b": 3.08,
+   "tags": {
+    "Groan": 0.155,
+    "Gasp": 0.107,
+    "Speech": 0.101,
+    "Sound effect": 0.091,
+    "Bleat": 0.041,
+    "Grunt": 0.035,
+    "Screaming": 0.03,
+    "Sigh": 0.025
+   }
+  },
+  {
+   "a": 3.73,
+   "b": 8.19,
+   "tags": {
+    "Speech": 0.271,
+    "Groan": 0.256,
+    "Sigh": 0.25,
+    "Gasp": 0.171,
+    "Grunt": 0.063,
+    "Yell": 0.04,
+    "Sound effect": 0.026,
+    "Screaming": 0.017
+   }
+  }
+ ],
+ "sly_scream_2.mp3": [
+  {
+   "a": 0.1,
+   "b": 1.4,
+   "tags": {
+    "Gasp": 0.624,
+    "Groan": 0.073,
+    "Speech": 0.055,
+    "Whimper": 0.038,
+    "Sigh": 0.03,
+    "Baby cry, infant cry": 0.026,
+    "Screaming": 0.019,
+    "Crying, sobbing": 0.014
+   }
+  },
+  {
+   "a": 1.7,
+   "b": 2.21,
+   "tags": {
+    "Speech": 0.167,
+    "Bleat": 0.141,
+    "Gasp": 0.109,
+    "Groan": 0.086,
+    "Sigh": 0.054,
+    "Sheep": 0.037,
+    "Throat clearing": 0.028,
+    "Whimper": 0.016
+   }
+  },
+  {
+   "a": 2.81,
+   "b": 3.6,
+   "tags": {
+    "Speech": 0.148,
+    "Grunt": 0.103,
+    "Groan": 0.096,
+    "Yell": 0.085,
+    "Screaming": 0.072,
+    "Sigh": 0.046,
+    "Gasp": 0.042,
+    "Bellow": 0.04
+   }
+  },
+  {
+   "a": 4.5,
+   "b": 5.21,
+   "tags": {
+    "Speech": 0.43,
+    "Gasp": 0.256,
+    "Groan": 0.138,
+    "Whimper": 0.052,
+    "Grunt": 0.038,
+    "Wail, moan": 0.034,
+    "Sigh": 0.033,
+    "Baby cry, infant cry": 0.024
+   }
+  },
+  {
+   "a": 6.74,
+   "b": 8.58,
+   "tags": {
+    "Speech": 0.639,
+    "Sigh": 0.066,
+    "Gasp": 0.053,
+    "Caw": 0.036,
+    "Groan": 0.03,
+    "Whimper": 0.021,
+    "Bleat": 0.019,
+    "Yell": 0.016
+   }
+  }
+ ],
+ "sly_smug_0.mp3": [
+  {
+   "a": 0.12,
+   "b": 1.25,
+   "tags": {
+    "Snicker": 0.1,
+    "Throat clearing": 0.092,
+    "Chuckle, chortle": 0.076,
+    "Gasp": 0.062,
+    "Snort": 0.037,
+    "Speech": 0.029,
+    "Laughter": 0.027,
+    "Giggle": 0.027
+   }
+  },
+  {
+   "a": 1.62,
+   "b": 2.36,
+   "tags": {
+    "Grunt": 0.262,
+    "Sigh": 0.207,
+    "Speech": 0.078,
+    "Sound effect": 0.065,
+    "Groan": 0.063,
+    "Gasp": 0.035,
+    "Male speech, man speaking": 0.034,
+    "Quack": 0.009
+   }
+  },
+  {
+   "a": 3.34,
+   "b": 4.52,
+   "tags": {
+    "Grunt": 0.186,
+    "Sigh": 0.094,
+    "Sound effect": 0.081,
+    "Gasp": 0.066,
+    "Burping, eructation": 0.058,
+    "Groan": 0.056,
+    "Male speech, man speaking": 0.056,
+    "Speech": 0.037
+   }
+  },
+  {
+   "a": 5.46,
+   "b": 7.22,
+   "tags": {
+    "Speech": 0.484,
+    "Grunt": 0.352,
+    "Sigh": 0.276,
+    "Groan": 0.133,
+    "Male speech, man speaking": 0.109,
+    "Gasp": 0.107,
+    "Sound effect": 0.081,
+    "Music": 0.04
+   }
+  },
+  {
+   "a": 8.21,
+   "b": 8.88,
+   "tags": {
+    "Sigh": 0.189,
+    "Male speech, man speaking": 0.138,
+    "Gasp": 0.108,
+    "Speech": 0.102,
+    "Sound effect": 0.09,
+    "Grunt": 0.079,
+    "Burping, eructation": 0.038,
+    "Throat clearing": 0.019
+   }
+  },
+  {
+   "a": 9.36,
+   "b": 9.8,
+   "tags": {
+    "Speech": 0.363,
+    "Sigh": 0.237,
+    "Gasp": 0.202,
+    "Male speech, man speaking": 0.13,
+    "Burping, eructation": 0.072,
+    "Snort": 0.026,
+    "Music": 0.025,
+    "Throat clearing": 0.024
+   }
+  }
+ ],
+ "sly_smug_1.mp3": [
+  {
+   "a": 0.13,
+   "b": 1.28,
+   "tags": {
+    "Gasp": 0.197,
+    "Throat clearing": 0.159,
+    "Sigh": 0.058,
+    "Male speech, man speaking": 0.043,
+    "Speech": 0.023,
+    "Snort": 0.015,
+    "Whimper": 0.013,
+    "Chuckle, chortle": 0.012
+   }
+  },
+  {
+   "a": 1.78,
+   "b": 2.79,
+   "tags": {
+    "Sigh": 0.351,
+    "Grunt": 0.123,
+    "Groan": 0.08,
+    "Male speech, man speaking": 0.068,
+    "Sound effect": 0.053,
+    "Gasp": 0.046,
+    "Speech": 0.035,
+    "Fart": 0.021
+   }
+  },
+  {
+   "a": 3.18,
+   "b": 4.3,
+   "tags": {
+    "Speech": 0.243,
+    "Sigh": 0.23,
+    "Grunt": 0.16,
+    "Groan": 0.093,
+    "Sound effect": 0.032,
+    "Gasp": 0.026,
+    "Male speech, man speaking": 0.021,
+    "Quack": 0.009
+   }
+  },
+  {
+   "a": 4.7,
+   "b": 6.09,
+   "tags": {
+    "Speech": 0.774,
+    "Groan": 0.263,
+    "Sigh": 0.246,
+    "Gasp": 0.075,
+    "Male speech, man speaking": 0.075,
+    "Grunt": 0.074,
+    "Sound effect": 0.016,
+    "Music": 0.012
+   }
+  },
+  {
+   "a": 6.87,
+   "b": 7.46,
+   "tags": {
+    "Sound effect": 0.182,
+    "Grunt": 0.095,
+    "Speech": 0.051,
+    "Sigh": 0.036,
+    "Scratch": 0.034,
+    "Male speech, man speaking": 0.033,
+    "Gasp": 0.032,
+    "Music": 0.028
+   }
+  },
+  {
+   "a": 8.17,
+   "b": 8.62,
+   "tags": {
+    "Speech": 0.264,
+    "Gasp": 0.162,
+    "Sigh": 0.116,
+    "Male speech, man speaking": 0.103,
+    "Burping, eructation": 0.037,
+    "Snort": 0.03,
+    "Grunt": 0.029,
+    "Throat clearing": 0.016
+   }
+  }
+ ],
+ "sly_smug_2.mp3": [
+  {
+   "a": 0.15,
+   "b": 0.95,
+   "tags": {
+    "Grunt": 0.259,
+    "Speech": 0.145,
+    "Oink": 0.098,
+    "Sound effect": 0.048,
+    "Burping, eructation": 0.044,
+    "Sigh": 0.037,
+    "Male speech, man speaking": 0.023,
+    "Gasp": 0.016
+   }
+  },
+  {
+   "a": 2.2,
+   "b": 2.8,
+   "tags": {
+    "Grunt": 0.199,
+    "Sound effect": 0.08,
+    "Speech": 0.063,
+    "Oink": 0.036,
+    "Frog": 0.021,
+    "Croak": 0.017,
+    "Music": 0.016,
+    "Burping, eructation": 0.016
+   }
+  },
+  {
+   "a": 3.62,
+   "b": 4.83,
+   "tags": {
+    "Speech": 0.126,
+    "Male singing": 0.111,
+    "Sound effect": 0.078,
+    "Mantra": 0.053,
+    "Gasp": 0.035,
+    "Grunt": 0.033,
+    "Groan": 0.026,
+    "Yell": 0.024
+   }
+  },
+  {
+   "a": 5.23,
+   "b": 8.21,
+   "tags": {
+    "Speech": 0.517,
+    "Sigh": 0.333,
+    "Groan": 0.159,
+    "Grunt": 0.073,
+    "Gasp": 0.046,
+    "Male speech, man speaking": 0.023,
+    "Whoop": 0.011,
+    "Sound effect": 0.009
+   }
+  },
+  {
+   "a": 8.85,
+   "b": 9.52,
+   "tags": {
+    "Sigh": 0.606,
+    "Speech": 0.277,
+    "Male speech, man speaking": 0.135,
+    "Burping, eructation": 0.13,
+    "Grunt": 0.093,
+    "Gasp": 0.061,
+    "Groan": 0.032,
+    "Sound effect": 0.021
+   }
+  }
+ ],
+ "sly_sob_0.mp3": [
+  {
+   "a": 0.09,
+   "b": 2.51,
+   "tags": {
+    "Speech": 0.277,
+    "Groan": 0.136,
+    "Screaming": 0.088,
+    "Yell": 0.051,
+    "Bellow": 0.049,
+    "Snicker": 0.045,
+    "Grunt": 0.042,
+    "Gasp": 0.038
+   }
+  },
+  {
+   "a": 3.24,
+   "b": 4.44,
+   "tags": {
+    "Throat clearing": 0.557,
+    "Giggle": 0.036,
+    "Cough": 0.033,
+    "Whimper": 0.022,
+    "Sound effect": 0.022,
+    "Speech": 0.021,
+    "Laughter": 0.016,
+    "Snicker": 0.014
+   }
+  },
+  {
+   "a": 5.82,
+   "b": 9.81,
+   "tags": {
+    "Speech": 0.196,
+    "Groan": 0.092,
+    "Yell": 0.049,
+    "Sigh": 0.045,
+    "Bellow": 0.032,
+    "Whoop": 0.027,
+    "Bleat": 0.026,
+    "Screaming": 0.016
+   }
+  },
+  {
+   "a": 10.75,
+   "b": 11.96,
+   "tags": {
+    "Grunt": 0.142,
+    "Groan": 0.126,
+    "Speech": 0.118,
+    "Burping, eructation": 0.052,
+    "Throat clearing": 0.046,
+    "Sound effect": 0.036,
+    "Giggle": 0.02,
+    "Wail, moan": 0.019
+   }
+  }
+ ],
+ "sly_sob_1.mp3": [
+  {
+   "a": 0.08,
+   "b": 4.11,
+   "tags": {
+    "Gasp": 0.247,
+    "Sigh": 0.097,
+    "Speech": 0.065,
+    "Groan": 0.046,
+    "Throat clearing": 0.028,
+    "Snicker": 0.016,
+    "Sound effect": 0.01,
+    "Male speech, man speaking": 0.01
+   }
+  },
+  {
+   "a": 4.44,
+   "b": 5.77,
+   "tags": {
+    "Groan": 0.186,
+    "Speech": 0.111,
+    "Sigh": 0.073,
+    "Gasp": 0.06,
+    "Yell": 0.057,
+    "Screaming": 0.033,
+    "Grunt": 0.031,
+    "Sound effect": 0.029
+   }
+  },
+  {
+   "a": 6.17,
+   "b": 7.62,
+   "tags": {
+    "Throat clearing": 0.226,
+    "Speech": 0.148,
+    "Sound effect": 0.06,
+    "Giggle": 0.035,
+    "Cough": 0.024,
+    "Snicker": 0.023,
+    "Whoop": 0.019,
+    "Male speech, man speaking": 0.016
+   }
+  },
+  {
+   "a": 7.98,
+   "b": 9.88,
+   "tags": {
+    "Sigh": 0.136,
+    "Speech": 0.131,
+    "Throat clearing": 0.091,
+    "Gasp": 0.056,
+    "Sound effect": 0.034,
+    "Bellow": 0.03,
+    "Whoop": 0.029,
+    "Groan": 0.022
+   }
+  }
+ ],
+ "sly_sob_2.mp3": [
+  {
+   "a": 0.09,
+   "b": 2.07,
+   "tags": {
+    "Music": 0.11,
+    "Speech": 0.085,
+    "Snicker": 0.063,
+    "Giggle": 0.038,
+    "Groan": 0.033,
+    "Sound effect": 0.026,
+    "Bellow": 0.025,
+    "Laughter": 0.023
+   }
+  },
+  {
+   "a": 2.8,
+   "b": 3.95,
+   "tags": {
+    "Speech": 0.334,
+    "Giggle": 0.097,
+    "Snicker": 0.055,
+    "Sound effect": 0.044,
+    "Throat clearing": 0.031,
+    "Chuckle, chortle": 0.027,
+    "Whoop": 0.024,
+    "Laughter": 0.019
+   }
+  },
+  {
+   "a": 4.43,
+   "b": 5.88,
+   "tags": {
+    "Speech": 0.069,
+    "Groan": 0.064,
+    "Yell": 0.056,
+    "Baby cry, infant cry": 0.053,
+    "Screaming": 0.046,
+    "Bellow": 0.038,
+    "Wail, moan": 0.038,
+    "Sound effect": 0.037
+   }
+  },
+  {
+   "a": 6.21,
+   "b": 7.64,
+   "tags": {
+    "Speech": 0.403,
+    "Sound effect": 0.086,
+    "Throat clearing": 0.049,
+    "Male speech, man speaking": 0.035,
+    "Sigh": 0.033,
+    "Grunt": 0.033,
+    "Giggle": 0.029,
+    "Whoop": 0.027
+   }
+  },
+  {
+   "a": 8.09,
+   "b": 9.3,
+   "tags": {
+    "Speech": 0.409,
+    "Grunt": 0.075,
+    "Sound effect": 0.071,
+    "Giggle": 0.027,
+    "Boing": 0.025,
+    "Burping, eructation": 0.022,
+    "Groan": 0.022,
+    "Oink": 0.02
+   }
+  }
+ ],
+ "sly_yawn_0.mp3": [
+  {
+   "a": 0.1,
+   "b": 3.11,
+   "tags": {
+    "Groan": 0.406,
+    "Sigh": 0.241,
+    "Speech": 0.065,
+    "Gasp": 0.056,
+    "Wail, moan": 0.042,
+    "Grunt": 0.034,
+    "Sound effect": 0.03,
+    "Male speech, man speaking": 0.013
+   }
+  },
+  {
+   "a": 3.55,
+   "b": 4.0,
+   "tags": {
+    "Grunt": 0.25,
+    "Sigh": 0.201,
+    "Male speech, man speaking": 0.128,
+    "Sound effect": 0.098,
+    "Groan": 0.072,
+    "Speech": 0.065,
+    "Gasp": 0.062,
+    "Music": 0.017
+   }
+  },
+  {
+   "a": 5.65,
+   "b": 7.07,
+   "tags": {
+    "Groan": 0.436,
+    "Speech": 0.268,
+    "Sigh": 0.148,
+    "Grunt": 0.142,
+    "Gasp": 0.048,
+    "Sound effect": 0.044,
+    "Wail, moan": 0.042,
+    "Male speech, man speaking": 0.041
+   }
+  },
+  {
+   "a": 7.7,
+   "b": 8.8,
+   "tags": {
+    "Grunt": 0.377,
+    "Groan": 0.15,
+    "Sound effect": 0.112,
+    "Sigh": 0.054,
+    "Speech": 0.052,
+    "Gasp": 0.051,
+    "Male speech, man speaking": 0.045,
+    "Burping, eructation": 0.027
+   }
+  },
+  {
+   "a": 9.11,
+   "b": 9.97,
+   "tags": {
+    "Speech": 0.422,
+    "Sigh": 0.183,
+    "Burping, eructation": 0.149,
+    "Male speech, man speaking": 0.144,
+    "Grunt": 0.083,
+    "Groan": 0.051,
+    "Gasp": 0.044,
+    "Sound effect": 0.04
+   }
+  },
+  {
+   "a": 10.58,
+   "b": 10.86,
+   "tags": {
+    "Grunt": 0.14,
+    "Male speech, man speaking": 0.08,
+    "Sound effect": 0.079,
+    "Gasp": 0.063,
+    "Speech": 0.042,
+    "Groan": 0.03,
+    "Fart": 0.026,
+    "Burping, eructation": 0.024
+   }
+  },
+  {
+   "a": 12.82,
+   "b": 13.95,
+   "tags": {
+    "Sigh": 0.463,
+    "Speech": 0.338,
+    "Groan": 0.108,
+    "Caw": 0.069,
+    "Grunt": 0.053,
+    "Crow": 0.043,
+    "Male speech, man speaking": 0.042,
+    "Sound effect": 0.039
+   }
+  }
+ ],
+ "sly_yawn_1.mp3": [
+  {
+   "a": 0.1,
+   "b": 2.35,
+   "tags": {
+    "Sigh": 0.374,
+    "Groan": 0.213,
+    "Speech": 0.075,
+    "Gasp": 0.059,
+    "Sound effect": 0.037,
+    "Wail, moan": 0.032,
+    "Grunt": 0.024,
+    "Male speech, man speaking": 0.017
+   }
+  },
+  {
+   "a": 2.69,
+   "b": 3.09,
+   "tags": {
+    "Groan": 0.287,
+    "Wail, moan": 0.117,
+    "Grunt": 0.074,
+    "Speech": 0.067,
+    "Sound effect": 0.049,
+    "Sigh": 0.042,
+    "Fart": 0.029,
+    "Gasp": 0.026
+   }
+  },
+  {
+   "a": 4.63,
+   "b": 8.88,
+   "tags": {
+    "Speech": 0.107,
+    "Groan": 0.062,
+    "Sigh": 0.047,
+    "Burping, eructation": 0.041,
+    "Wail, moan": 0.037,
+    "Baby cry, infant cry": 0.02,
+    "Grunt": 0.019,
+    "Sound effect": 0.015
+   }
+  },
+  {
+   "a": 9.23,
+   "b": 9.68,
+   "tags": {
+    "Speech": 0.174,
+    "Sound effect": 0.165,
+    "Grunt": 0.131,
+    "Male speech, man speaking": 0.075,
+    "Groan": 0.075,
+    "Fart": 0.029,
+    "Wail, moan": 0.027,
+    "Sigh": 0.023
+   }
+  },
+  {
+   "a": 11.87,
+   "b": 13.04,
+   "tags": {
+    "Sigh": 0.643,
+    "Speech": 0.1,
+    "Gasp": 0.082,
+    "Groan": 0.069,
+    "Male speech, man speaking": 0.065,
+    "Grunt": 0.039,
+    "Sound effect": 0.027,
+    "Burping, eructation": 0.013
+   }
+  }
+ ],
+ "sly_yawn_2.mp3": [
+  {
+   "a": 0.16,
+   "b": 3.08,
+   "tags": {
+    "Sigh": 0.402,
+    "Groan": 0.307,
+    "Speech": 0.088,
+    "Grunt": 0.057,
+    "Sound effect": 0.054,
+    "Wail, moan": 0.045,
+    "Screaming": 0.013,
+    "Gasp": 0.012
+   }
+  },
+  {
+   "a": 4.19,
+   "b": 5.95,
+   "tags": {
+    "Sigh": 0.493,
+    "Groan": 0.159,
+    "Sound effect": 0.107,
+    "Gasp": 0.071,
+    "Speech": 0.07,
+    "Wail, moan": 0.051,
+    "Grunt": 0.047,
+    "Male speech, man speaking": 0.014
+   }
+  },
+  {
+   "a": 6.41,
+   "b": 8.05,
+   "tags": {
+    "Sigh": 0.539,
+    "Groan": 0.18,
+    "Grunt": 0.071,
+    "Speech": 0.067,
+    "Gasp": 0.046,
+    "Burping, eructation": 0.046,
+    "Sound effect": 0.036,
+    "Music": 0.021
+   }
+  },
+  {
+   "a": 8.46,
+   "b": 8.86,
+   "tags": {
+    "Fart": 0.336,
+    "Grunt": 0.134,
+    "Speech": 0.112,
+    "Boing": 0.109,
+    "Sound effect": 0.073,
+    "Male speech, man speaking": 0.022,
+    "Groan": 0.02,
+    "Sigh": 0.015
+   }
+  },
+  {
+   "a": 10.31,
+   "b": 11.52,
+   "tags": {
+    "Sigh": 0.333,
+    "Groan": 0.153,
+    "Grunt": 0.086,
+    "Speech": 0.081,
+    "Wail, moan": 0.078,
+    "Sound effect": 0.072,
+    "Gasp": 0.033,
+    "Music": 0.014
+   }
+  }
+ ]
+}

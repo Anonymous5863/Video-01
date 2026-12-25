@@ -1,0 +1,2301 @@
+{
+ "blow_0.mp3": {
+  "want": 0.25,
+  "neg": 0.115,
+  "cartoon": -0.205,
+  "rank": 2,
+  "top": [
+   "a cork pop",
+   "a mouth pop",
+   "a pop and steam hissing"
+  ]
+ },
+ "blow_1.mp3": {
+  "want": 0.204,
+  "neg": 0.135,
+  "cartoon": -0.222,
+  "rank": 2,
+  "top": [
+   "a cork pop",
+   "a burst of steam",
+   "a pop and steam hissing"
+  ]
+ },
+ "blow_2.mp3": {
+  "want": 0.195,
+  "neg": 0.027,
+  "cartoon": -0.251,
+  "rank": 2,
+  "top": [
+   "a cork pop",
+   "a small bell ting",
+   "a pop and steam hissing"
+  ]
+ },
+ "blow_3.mp3": {
+  "want": 0.136,
+  "neg": 0.133,
+  "cartoon": -0.072,
+  "rank": 3,
+  "top": [
+   "a mouth pop",
+   "a cork pop",
+   "a burst of steam"
+  ]
+ },
+ "blow_4.mp3": {
+  "want": 0.111,
+  "neg": -0.079,
+  "cartoon": 0.068,
+  "rank": 3,
+  "top": [
+   "a cork pop",
+   "a mouth pop",
+   "a wooden gavel hitting a block hard"
+  ]
+ },
+ "boom_0.mp3": {
+  "want": 0.075,
+  "neg": 0.198,
+  "cartoon": -0.195,
+  "rank": 7,
+  "top": [
+   "silence",
+   "a man humming mm-hmm in agreement",
+   "a heartbeat"
+  ]
+ },
+ "boom_1.mp3": {
+  "want": 0.078,
+  "neg": 0.129,
+  "cartoon": -0.202,
+  "rank": 3,
+  "top": [
+   "silence",
+   "a man humming mm-hmm in agreement",
+   "a heartbeat"
+  ]
+ },
+ "boom_2.mp3": {
+  "want": 0.069,
+  "neg": 0.128,
+  "cartoon": -0.174,
+  "rank": 2,
+  "top": [
+   "a man humming mm-hmm in agreement",
+   "silence",
+   "a cork pop"
+  ]
+ },
+ "boom_3.mp3": {
+  "want": 0.163,
+  "neg": 0.203,
+  "cartoon": -0.152,
+  "rank": 1,
+  "top": [
+   "silence",
+   "a dull thud",
+   "a deep bass impact"
+  ]
+ },
+ "boom_4.mp3": {
+  "want": 0.051,
+  "neg": 0.106,
+  "cartoon": -0.154,
+  "rank": 4,
+  "top": [
+   "a man humming mm-hmm in agreement",
+   "a cork pop",
+   "silence"
+  ]
+ },
+ "bubbles_0.mp3": {
+  "want": 0.229,
+  "neg": 0.067,
+  "cartoon": 0.129,
+  "rank": 2,
+  "top": [
+   "a mouth pop",
+   "a cork pop",
+   "bubbles popping"
+  ]
+ },
+ "bubbles_1.mp3": {
+  "want": 0.22,
+  "neg": 0.183,
+  "cartoon": -0.062,
+  "rank": 2,
+  "top": [
+   "a cork pop",
+   "a mouth pop",
+   "bubbles popping"
+  ]
+ },
+ "bubbles_2.mp3": {
+  "want": 0.259,
+  "neg": 0.029,
+  "cartoon": 0.105,
+  "rank": 2,
+  "top": [
+   "a mouth pop",
+   "a cork pop",
+   "bubbles popping"
+  ]
+ },
+ "cards_0.mp3": {
+  "want": 0.343,
+  "neg": 0.008,
+  "cartoon": -0.082,
+  "rank": 0,
+  "top": [
+   "playing cards being shuffled",
+   "a deck of cards being riffled",
+   "a soft rustle"
+  ]
+ },
+ "cards_1.mp3": {
+  "want": 0.384,
+  "neg": 0.067,
+  "cartoon": 0.02,
+  "rank": 0,
+  "top": [
+   "playing cards being shuffled",
+   "a deck of cards being riffled",
+   "someone blowing a raspberry with their tongue"
+  ]
+ },
+ "cards_2.mp3": {
+  "want": 0.275,
+  "neg": 0.08,
+  "cartoon": -0.059,
+  "rank": 1,
+  "top": [
+   "a deck of cards being riffled",
+   "playing cards being shuffled",
+   "someone blowing a raspberry with their tongue"
+  ]
+ },
+ "cards_3.mp3": {
+  "want": 0.313,
+  "neg": 0.094,
+  "cartoon": -0.089,
+  "rank": 0,
+  "top": [
+   "playing cards being shuffled",
+   "a deck of cards being riffled",
+   "a hand slap"
+  ]
+ },
+ "chimeb_0.mp3": {
+  "want": 0.339,
+  "neg": 0.039,
+  "cartoon": -0.048,
+  "rank": 0,
+  "top": [
+   "a magical chime sparkle",
+   "a small bell ting",
+   "a cork pop"
+  ]
+ },
+ "chimeb_1.mp3": {
+  "want": 0.202,
+  "neg": 0.046,
+  "cartoon": -0.093,
+  "rank": 1,
+  "top": [
+   "a small bell ting",
+   "a magical chime sparkle",
+   "a cork pop"
+  ]
+ },
+ "chimeb_2.mp3": {
+  "want": 0.135,
+  "neg": -0.062,
+  "cartoon": -0.036,
+  "rank": 3,
+  "top": [
+   "a small bell ting",
+   "bubbles popping",
+   "a cork pop"
+  ]
+ },
+ "chimeb_3.mp3": {
+  "want": 0.37,
+  "neg": 0.056,
+  "cartoon": -0.044,
+  "rank": 0,
+  "top": [
+   "a magical chime sparkle",
+   "a small bell ting",
+   "a cork pop"
+  ]
+ },
+ "chuckle_0.mp3": {
+  "want": 0.023,
+  "neg": 0.014,
+  "cartoon": 0.218,
+  "rank": 9,
+  "top": [
+   "a cartoon character taunting nyeh nyeh",
+   "a funny cartoon character voice",
+   "a man laughing in a mean mocking evil way"
+  ]
+ },
+ "chuckle_1.mp3": {
+  "want": 0.052,
+  "neg": -0.04,
+  "cartoon": 0.281,
+  "rank": 10,
+  "top": [
+   "a funny cartoon character voice",
+   "an angry man growling",
+   "a cartoon character taunting nyeh nyeh"
+  ]
+ },
+ "chuckle_2.mp3": {
+  "want": 0.141,
+  "neg": 0.009,
+  "cartoon": 0.342,
+  "rank": 4,
+  "top": [
+   "a funny cartoon character voice",
+   "a man laughing in a mean mocking evil way",
+   "a cartoon character taunting nyeh nyeh"
+  ]
+ },
+ "chuckle_3.mp3": {
+  "want": 0.092,
+  "neg": -0.056,
+  "cartoon": 0.284,
+  "rank": 3,
+  "top": [
+   "a cartoon character taunting nyeh nyeh",
+   "a funny cartoon character voice",
+   "a man laughing in a mean mocking evil way"
+  ]
+ },
+ "chuckle_4.mp3": {
+  "want": 0.101,
+  "neg": -0.052,
+  "cartoon": 0.322,
+  "rank": 5,
+  "top": [
+   "a funny cartoon character voice",
+   "a man laughing in a mean mocking evil way",
+   "a cartoon character taunting nyeh nyeh"
+  ]
+ },
+ "clothhand_0.mp3": {
+  "want": 0.212,
+  "neg": 0.164,
+  "cartoon": -0.147,
+  "rank": 2,
+  "top": [
+   "a clock ticking",
+   "a hand slap",
+   "a soft rustle"
+  ]
+ },
+ "clothhand_1.mp3": {
+  "want": 0.217,
+  "neg": 0.14,
+  "cartoon": -0.098,
+  "rank": 0,
+  "top": [
+   "a soft rustle",
+   "a whoosh",
+   "a dull thud"
+  ]
+ },
+ "drop_0.mp3": {
+  "want": 0.215,
+  "neg": 0.115,
+  "cartoon": -0.158,
+  "rank": 4,
+  "top": [
+   "a hand slap",
+   "a wooden gavel hitting a block hard",
+   "a loud slap"
+  ]
+ },
+ "drop_1.mp3": {
+  "want": 0.112,
+  "neg": 0.168,
+  "cartoon": -0.141,
+  "rank": 9,
+  "top": [
+   "a clock ticking loudly",
+   "a clock ticking",
+   "a wooden gavel hitting a block hard"
+  ]
+ },
+ "drop_2.mp3": {
+  "want": 0.155,
+  "neg": 0.095,
+  "cartoon": -0.138,
+  "rank": 5,
+  "top": [
+   "a hand slap",
+   "a cork pop",
+   "a loud slap"
+  ]
+ },
+ "drop_3.mp3": {
+  "want": 0.105,
+  "neg": 0.179,
+  "cartoon": -0.199,
+  "rank": 8,
+  "top": [
+   "a hand slap",
+   "a loud slap",
+   "a wooden gavel hitting a block hard"
+  ]
+ },
+ "drop_4.mp3": {
+  "want": 0.111,
+  "neg": 0.14,
+  "cartoon": -0.114,
+  "rank": 11,
+  "top": [
+   "a hand slap",
+   "a wooden gavel hitting a block hard",
+   "a mouth pop"
+  ]
+ },
+ "drop_5.mp3": {
+  "want": 0.02,
+  "neg": 0.094,
+  "cartoon": -0.221,
+  "rank": 11,
+  "top": [
+   "a wooden gavel hitting a block hard",
+   "a cork pop",
+   "a hand slap"
+  ]
+ },
+ "gavel_0.mp3": {
+  "want": 0.273,
+  "neg": 0.079,
+  "cartoon": -0.218,
+  "rank": 0,
+  "top": [
+   "a wooden gavel hitting a block hard",
+   "a hand slap",
+   "a loud slap"
+  ]
+ },
+ "gavel_1.mp3": {
+  "want": 0.235,
+  "neg": 0.038,
+  "cartoon": -0.175,
+  "rank": 3,
+  "top": [
+   "a loud slap",
+   "a hand slap",
+   "a cork pop"
+  ]
+ },
+ "gavel_2.mp3": {
+  "want": 0.222,
+  "neg": 0.168,
+  "cartoon": -0.203,
+  "rank": 1,
+  "top": [
+   "a hand slap",
+   "a wooden gavel hitting a block hard",
+   "a loud slap"
+  ]
+ },
+ "gavel_3.mp3": {
+  "want": 0.239,
+  "neg": 0.149,
+  "cartoon": -0.211,
+  "rank": 0,
+  "top": [
+   "a wooden gavel hitting a block hard",
+   "a hand slap",
+   "a loud slap"
+  ]
+ },
+ "gavel_4.mp3": {
+  "want": 0.262,
+  "neg": 0.218,
+  "cartoon": -0.18,
+  "rank": 0,
+  "top": [
+   "a wooden gavel hitting a block hard",
+   "a hand slap",
+   "silence"
+  ]
+ },
+ "gavel_5.mp3": {
+  "want": 0.223,
+  "neg": 0.112,
+  "cartoon": -0.209,
+  "rank": 0,
+  "top": [
+   "a wooden gavel hitting a block hard",
+   "a hand slap",
+   "a loud slap"
+  ]
+ },
+ "groan_0.mp3": {
+  "want": 0.261,
+  "neg": 0.022,
+  "cartoon": 0.189,
+  "rank": 1,
+  "top": [
+   "an angry man growling",
+   "a man groaning in annoyance",
+   "a person groaning in disappointment"
+  ]
+ },
+ "groan_1.mp3": {
+  "want": 0.277,
+  "neg": 0.024,
+  "cartoon": 0.232,
+  "rank": 2,
+  "top": [
+   "an angry man growling",
+   "a person groaning in disappointment",
+   "a man groaning in annoyance"
+  ]
+ },
+ "groan_2.mp3": {
+  "want": 0.281,
+  "neg": 0.107,
+  "cartoon": 0.203,
+  "rank": 2,
+  "top": [
+   "an angry man growling",
+   "a person groaning in disappointment",
+   "a man groaning in annoyance"
+  ]
+ },
+ "groan_3.mp3": {
+  "want": 0.191,
+  "neg": -0.022,
+  "cartoon": 0.19,
+  "rank": 2,
+  "top": [
+   "an angry man growling",
+   "a person groaning in disappointment",
+   "a man groaning in annoyance"
+  ]
+ },
+ "groan_4.mp3": {
+  "want": 0.294,
+  "neg": 0.083,
+  "cartoon": 0.163,
+  "rank": 2,
+  "top": [
+   "an angry man growling",
+   "a person groaning in disappointment",
+   "a man groaning in annoyance"
+  ]
+ },
+ "groan_5.mp3": {
+  "want": 0.298,
+  "neg": 0.036,
+  "cartoon": 0.19,
+  "rank": 1,
+  "top": [
+   "an angry man growling",
+   "a man groaning in annoyance",
+   "a person groaning in disappointment"
+  ]
+ },
+ "groan_6.mp3": {
+  "want": 0.26,
+  "neg": -0.022,
+  "cartoon": 0.229,
+  "rank": 2,
+  "top": [
+   "an angry man growling",
+   "a person groaning in disappointment",
+   "a man groaning in annoyance"
+  ]
+ },
+ "groanb_0.mp3": {
+  "want": 0.253,
+  "neg": -0.013,
+  "cartoon": 0.343,
+  "rank": 1,
+  "top": [
+   "a funny cartoon character voice",
+   "a cartoon character taunting nyeh nyeh",
+   "a person groaning in disappointment"
+  ]
+ },
+ "groanb_1.mp3": {
+  "want": 0.28,
+  "neg": 0.072,
+  "cartoon": 0.342,
+  "rank": 2,
+  "top": [
+   "an angry man growling",
+   "a cartoon character taunting nyeh nyeh",
+   "a funny cartoon character voice"
+  ]
+ },
+ "groanb_2.mp3": {
+  "want": 0.288,
+  "neg": 0.028,
+  "cartoon": 0.253,
+  "rank": 0,
+  "top": [
+   "a person groaning in disappointment",
+   "a funny cartoon character voice",
+   "a cartoon character taunting nyeh nyeh"
+  ]
+ },
+ "groanb_3.mp3": {
+  "want": 0.275,
+  "neg": 0.157,
+  "cartoon": 0.255,
+  "rank": 0,
+  "top": [
+   "a person groaning in disappointment",
+   "a funny cartoon character voice",
+   "a man groaning in annoyance"
+  ]
+ },
+ "groanb_4.mp3": {
+  "want": 0.132,
+  "neg": 0.029,
+  "cartoon": 0.284,
+  "rank": 3,
+  "top": [
+   "a funny cartoon character voice",
+   "an angry man growling",
+   "a cartoon character taunting nyeh nyeh"
+  ]
+ },
+ "groanb_5.mp3": {
+  "want": 0.327,
+  "neg": 0.029,
+  "cartoon": 0.298,
+  "rank": 0,
+  "top": [
+   "a person groaning in disappointment",
+   "an angry man growling",
+   "a funny cartoon character voice"
+  ]
+ },
+ "growl_0.mp3": {
+  "want": 0.375,
+  "neg": -0.094,
+  "cartoon": 0.219,
+  "rank": 0,
+  "top": [
+   "an angry man growling",
+   "someone blowing a raspberry with their tongue",
+   "a person groaning in disappointment"
+  ]
+ },
+ "growl_1.mp3": {
+  "want": 0.394,
+  "neg": -0.023,
+  "cartoon": 0.271,
+  "rank": 0,
+  "top": [
+   "an angry man growling",
+   "a person groaning in disappointment",
+   "a man groaning in annoyance"
+  ]
+ },
+ "growl_2.mp3": {
+  "want": 0.337,
+  "neg": -0.055,
+  "cartoon": 0.292,
+  "rank": 0,
+  "top": [
+   "an angry man growling",
+   "a funny cartoon character voice",
+   "a man groaning in annoyance"
+  ]
+ },
+ "growl_3.mp3": {
+  "want": 0.318,
+  "neg": -0.018,
+  "cartoon": 0.38,
+  "rank": 1,
+  "top": [
+   "a funny cartoon character voice",
+   "someone blowing a raspberry with their tongue",
+   "an angry man growling"
+  ]
+ },
+ "growl_4.mp3": {
+  "want": 0.324,
+  "neg": -0.03,
+  "cartoon": 0.339,
+  "rank": 0,
+  "top": [
+   "a funny cartoon character voice",
+   "an angry man growling",
+   "someone blowing a raspberry with their tongue"
+  ]
+ },
+ "growl_5.mp3": {
+  "want": 0.291,
+  "neg": 0.012,
+  "cartoon": 0.236,
+  "rank": 1,
+  "top": [
+   "someone blowing a raspberry with their tongue",
+   "an angry man growling",
+   "a funny cartoon character voice"
+  ]
+ },
+ "growl_6.mp3": {
+  "want": 0.329,
+  "neg": -0.037,
+  "cartoon": 0.265,
+  "rank": 0,
+  "top": [
+   "an angry man growling",
+   "a funny cartoon character voice",
+   "someone blowing a raspberry with their tongue"
+  ]
+ },
+ "heart_0.mp3": {
+  "want": 0.221,
+  "neg": 0.073,
+  "cartoon": -0.037,
+  "rank": 1,
+  "top": [
+   "cloth swishing",
+   "a heartbeat",
+   "a whoosh"
+  ]
+ },
+ "heart_1.mp3": {
+  "want": 0.225,
+  "neg": 0.119,
+  "cartoon": -0.041,
+  "rank": 2,
+  "top": [
+   "a whoosh",
+   "cloth swishing",
+   "a heartbeat"
+  ]
+ },
+ "heart_2.mp3": {
+  "want": 0.226,
+  "neg": 0.137,
+  "cartoon": -0.018,
+  "rank": 0,
+  "top": [
+   "a heartbeat",
+   "cloth swishing",
+   "a deep bass impact"
+  ]
+ },
+ "heart_3.mp3": {
+  "want": 0.245,
+  "neg": 0.141,
+  "cartoon": -0.034,
+  "rank": 0,
+  "top": [
+   "a heartbeat",
+   "cloth swishing",
+   "a whoosh"
+  ]
+ },
+ "horns_0.mp3": {
+  "want": 0.229,
+  "neg": -0.045,
+  "cartoon": -0.135,
+  "rank": 0,
+  "top": [
+   "a trumpet fanfare",
+   "a magical chime sparkle",
+   "a short brass and drum hit"
+  ]
+ },
+ "horns_1.mp3": {
+  "want": 0.216,
+  "neg": -0.057,
+  "cartoon": -0.149,
+  "rank": 0,
+  "top": [
+   "a trumpet fanfare",
+   "a short brass and drum hit",
+   "a magical chime sparkle"
+  ]
+ },
+ "horns_2.mp3": {
+  "want": 0.087,
+  "neg": -0.033,
+  "cartoon": -0.105,
+  "rank": 7,
+  "top": [
+   "a cork pop",
+   "a mouth pop",
+   "a hand slap"
+  ]
+ },
+ "horns_3.mp3": {
+  "want": 0.288,
+  "neg": -0.009,
+  "cartoon": -0.073,
+  "rank": 0,
+  "top": [
+   "a trumpet fanfare",
+   "a short brass and drum hit",
+   "a cork pop"
+  ]
+ },
+ "horns_4.mp3": {
+  "want": 0.142,
+  "neg": -0.027,
+  "cartoon": -0.157,
+  "rank": 1,
+  "top": [
+   "a magical chime sparkle",
+   "a trumpet fanfare",
+   "a cork pop"
+  ]
+ },
+ "horns_5.mp3": {
+  "want": 0.118,
+  "neg": -0.042,
+  "cartoon": -0.127,
+  "rank": 1,
+  "top": [
+   "a cork pop",
+   "a trumpet fanfare",
+   "a magical chime sparkle"
+  ]
+ },
+ "kiss_0.mp3": {
+  "want": 0.229,
+  "neg": 0.032,
+  "cartoon": 0.267,
+  "rank": 2,
+  "top": [
+   "a funny cartoon character voice",
+   "a mouth pop",
+   "a cartoon character taunting nyeh nyeh"
+  ]
+ },
+ "kiss_1.mp3": {
+  "want": 0.167,
+  "neg": -0.006,
+  "cartoon": 0.347,
+  "rank": 10,
+  "top": [
+   "a funny cartoon character voice",
+   "a person groaning in disappointment",
+   "someone blowing a raspberry with their tongue"
+  ]
+ },
+ "kiss_2.mp3": {
+  "want": 0.256,
+  "neg": -0.001,
+  "cartoon": 0.244,
+  "rank": 1,
+  "top": [
+   "someone blowing a raspberry with their tongue",
+   "a loud kiss",
+   "a loud smooch kiss"
+  ]
+ },
+ "kiss_3.mp3": {
+  "want": 0.141,
+  "neg": -0.039,
+  "cartoon": 0.335,
+  "rank": 8,
+  "top": [
+   "a funny cartoon character voice",
+   "someone blowing a raspberry with their tongue",
+   "an angry man growling"
+  ]
+ },
+ "kiss_4.mp3": {
+  "want": 0.215,
+  "neg": -0.091,
+  "cartoon": 0.229,
+  "rank": 2,
+  "top": [
+   "a mouth pop",
+   "someone blowing a raspberry with their tongue",
+   "a funny cartoon character voice"
+  ]
+ },
+ "kiss_5.mp3": {
+  "want": 0.075,
+  "neg": 0.012,
+  "cartoon": 0.248,
+  "rank": 12,
+  "top": [
+   "an angry man growling",
+   "a funny cartoon character voice",
+   "a person groaning in disappointment"
+  ]
+ },
+ "kiss_6.mp3": {
+  "want": 0.256,
+  "neg": -0.01,
+  "cartoon": 0.337,
+  "rank": 3,
+  "top": [
+   "a mouth pop",
+   "a funny cartoon character voice",
+   "someone blowing a raspberry with their tongue"
+  ]
+ },
+ "kiss_7.mp3": {
+  "want": 0.248,
+  "neg": -0.028,
+  "cartoon": 0.287,
+  "rank": 3,
+  "top": [
+   "someone blowing a raspberry with their tongue",
+   "a funny cartoon character voice",
+   "a mouth pop"
+  ]
+ },
+ "kissb_0.mp3": {
+  "want": 0.275,
+  "neg": -0.05,
+  "cartoon": 0.215,
+  "rank": 1,
+  "top": [
+   "someone blowing a raspberry with their tongue",
+   "a loud smooch kiss",
+   "a funny cartoon character voice"
+  ]
+ },
+ "kissb_1.mp3": {
+  "want": 0.211,
+  "neg": -0.037,
+  "cartoon": 0.146,
+  "rank": 1,
+  "top": [
+   "someone blowing a raspberry with their tongue",
+   "a loud smooch kiss",
+   "a loud kiss"
+  ]
+ },
+ "kissb_2.mp3": {
+  "want": 0.211,
+  "neg": -0.013,
+  "cartoon": 0.084,
+  "rank": 1,
+  "top": [
+   "someone blowing a raspberry with their tongue",
+   "a loud smooch kiss",
+   "a mouth pop"
+  ]
+ },
+ "kissb_3.mp3": {
+  "want": 0.279,
+  "neg": -0.036,
+  "cartoon": 0.183,
+  "rank": 1,
+  "top": [
+   "someone blowing a raspberry with their tongue",
+   "a loud smooch kiss",
+   "a funny cartoon character voice"
+  ]
+ },
+ "kissb_4.mp3": {
+  "want": 0.262,
+  "neg": -0.043,
+  "cartoon": 0.178,
+  "rank": 1,
+  "top": [
+   "someone blowing a raspberry with their tongue",
+   "a loud smooch kiss",
+   "a funny cartoon character voice"
+  ]
+ },
+ "kissb_5.mp3": {
+  "want": 0.235,
+  "neg": 0.048,
+  "cartoon": 0.147,
+  "rank": 2,
+  "top": [
+   "a pop and steam hissing",
+   "someone blowing a raspberry with their tongue",
+   "a loud smooch kiss"
+  ]
+ },
+ "laugh_0.mp3": {
+  "want": 0.234,
+  "neg": -0.115,
+  "cartoon": 0.355,
+  "rank": 1,
+  "top": [
+   "a funny cartoon character voice",
+   "a cartoon character taunting nyeh nyeh",
+   "a man laughing in a mean mocking evil way"
+  ]
+ },
+ "laugh_1.mp3": {
+  "want": 0.322,
+  "neg": -0.129,
+  "cartoon": 0.47,
+  "rank": 1,
+  "top": [
+   "a funny cartoon character voice",
+   "a cartoon character taunting nyeh nyeh",
+   "a man laughing in a mean mocking evil way"
+  ]
+ },
+ "laugh_2.mp3": {
+  "want": 0.314,
+  "neg": -0.036,
+  "cartoon": 0.41,
+  "rank": 0,
+  "top": [
+   "a funny cartoon character voice",
+   "a man laughing in a mean mocking evil way",
+   "a cartoon character taunting nyeh nyeh"
+  ]
+ },
+ "laugh_3.mp3": {
+  "want": 0.35,
+  "neg": -0.144,
+  "cartoon": 0.45,
+  "rank": 1,
+  "top": [
+   "a funny cartoon character voice",
+   "a cartoon character taunting nyeh nyeh",
+   "a man laughing in a mean mocking evil way"
+  ]
+ },
+ "laugh_4.mp3": {
+  "want": 0.24,
+  "neg": -0.051,
+  "cartoon": 0.358,
+  "rank": 1,
+  "top": [
+   "a funny cartoon character voice",
+   "a cartoon character taunting nyeh nyeh",
+   "a man laughing in a mean mocking evil way"
+  ]
+ },
+ "laugh_5.mp3": {
+  "want": 0.277,
+  "neg": -0.082,
+  "cartoon": 0.455,
+  "rank": 1,
+  "top": [
+   "a funny cartoon character voice",
+   "a cartoon character taunting nyeh nyeh",
+   "a man laughing in a mean mocking evil way"
+  ]
+ },
+ "laugh_6.mp3": {
+  "want": 0.218,
+  "neg": -0.016,
+  "cartoon": 0.259,
+  "rank": 1,
+  "top": [
+   "a cartoon character taunting nyeh nyeh",
+   "a funny cartoon character voice",
+   "a man laughing in a mean mocking evil way"
+  ]
+ },
+ "laugh_7.mp3": {
+  "want": 0.276,
+  "neg": -0.059,
+  "cartoon": 0.357,
+  "rank": 1,
+  "top": [
+   "a funny cartoon character voice",
+   "a cartoon character taunting nyeh nyeh",
+   "a man laughing in a mean mocking evil way"
+  ]
+ },
+ "laugh_8.mp3": {
+  "want": 0.187,
+  "neg": -0.043,
+  "cartoon": 0.365,
+  "rank": 2,
+  "top": [
+   "a funny cartoon character voice",
+   "a cartoon character taunting nyeh nyeh",
+   "an angry man growling"
+  ]
+ },
+ "mmhm_0.mp3": {
+  "want": 0.157,
+  "neg": -0.016,
+  "cartoon": 0.38,
+  "rank": 6,
+  "top": [
+   "a funny cartoon character voice",
+   "a man laughing in a mean mocking evil way",
+   "an angry man growling"
+  ]
+ },
+ "mmhm_1.mp3": {
+  "want": 0.172,
+  "neg": -0.033,
+  "cartoon": 0.352,
+  "rank": 4,
+  "top": [
+   "a cartoon character taunting nyeh nyeh",
+   "an angry man growling",
+   "a funny cartoon character voice"
+  ]
+ },
+ "mmhm_2.mp3": {
+  "want": 0.165,
+  "neg": -0.036,
+  "cartoon": 0.298,
+  "rank": 6,
+  "top": [
+   "an angry man growling",
+   "a man laughing in a mean mocking evil way",
+   "a funny cartoon character voice"
+  ]
+ },
+ "mmhm_3.mp3": {
+  "want": 0.187,
+  "neg": -0.047,
+  "cartoon": 0.31,
+  "rank": 3,
+  "top": [
+   "a funny cartoon character voice",
+   "a man laughing in a mean mocking evil way",
+   "an angry man growling"
+  ]
+ },
+ "mmhm_4.mp3": {
+  "want": 0.145,
+  "neg": 0.047,
+  "cartoon": 0.28,
+  "rank": 6,
+  "top": [
+   "an angry man growling",
+   "a man laughing in a mean mocking evil way",
+   "a cartoon character taunting nyeh nyeh"
+  ]
+ },
+ "mmhm_5.mp3": {
+  "want": 0.168,
+  "neg": -0.027,
+  "cartoon": 0.217,
+  "rank": 5,
+  "top": [
+   "an angry man growling",
+   "someone blowing a raspberry with their tongue",
+   "a cartoon character taunting nyeh nyeh"
+  ]
+ },
+ "nyeh_0.mp3": {
+  "want": 0.276,
+  "neg": -0.029,
+  "cartoon": 0.34,
+  "rank": 1,
+  "top": [
+   "a funny cartoon character voice",
+   "an angry man growling",
+   "a cartoon character taunting nyeh nyeh"
+  ]
+ },
+ "nyeh_1.mp3": {
+  "want": 0.278,
+  "neg": -0.062,
+  "cartoon": 0.414,
+  "rank": 1,
+  "top": [
+   "a funny cartoon character voice",
+   "an angry man growling",
+   "a cartoon character taunting nyeh nyeh"
+  ]
+ },
+ "nyeh_2.mp3": {
+  "want": 0.293,
+  "neg": -0.033,
+  "cartoon": 0.325,
+  "rank": 1,
+  "top": [
+   "a funny cartoon character voice",
+   "an angry man growling",
+   "a cartoon character taunting nyeh nyeh"
+  ]
+ },
+ "nyeh_3.mp3": {
+  "want": 0.279,
+  "neg": -0.057,
+  "cartoon": 0.381,
+  "rank": 1,
+  "top": [
+   "an angry man growling",
+   "a funny cartoon character voice",
+   "a cartoon character taunting nyeh nyeh"
+  ]
+ },
+ "nyeh_4.mp3": {
+  "want": 0.322,
+  "neg": -0.026,
+  "cartoon": 0.387,
+  "rank": 0,
+  "top": [
+   "a funny cartoon character voice",
+   "a cartoon character taunting nyeh nyeh",
+   "an angry man growling"
+  ]
+ },
+ "nyeh_5.mp3": {
+  "want": 0.192,
+  "neg": 0.038,
+  "cartoon": 0.28,
+  "rank": 6,
+  "top": [
+   "an angry man growling",
+   "a man groaning in annoyance",
+   "a funny cartoon character voice"
+  ]
+ },
+ "pop_0.mp3": {
+  "want": 0.145,
+  "neg": 0.206,
+  "cartoon": -0.098,
+  "rank": 13,
+  "top": [
+   "a soft rustle",
+   "a dull thud",
+   "a clock ticking"
+  ]
+ },
+ "pop_1.mp3": {
+  "want": 0.261,
+  "neg": 0.304,
+  "cartoon": 0.011,
+  "rank": 1,
+  "top": [
+   "silence",
+   "a soft rustle",
+   "a cork pop"
+  ]
+ },
+ "pop_2.mp3": {
+  "want": 0.206,
+  "neg": 0.305,
+  "cartoon": 0.035,
+  "rank": 0,
+  "top": [
+   "silence",
+   "a cork pop",
+   "a mouth pop"
+  ]
+ },
+ "pop_3.mp3": {
+  "want": 0.137,
+  "neg": 0.243,
+  "cartoon": -0.056,
+  "rank": 16,
+  "top": [
+   "a burst of steam",
+   "a soft rustle",
+   "a loud smooch kiss"
+  ]
+ },
+ "popb_0.mp3": {
+  "want": 0.566,
+  "neg": 0.037,
+  "cartoon": 0.174,
+  "rank": 0,
+  "top": [
+   "a mouth pop",
+   "a cork pop",
+   "a loud kiss"
+  ]
+ },
+ "popb_1.mp3": {
+  "want": 0.56,
+  "neg": 0.045,
+  "cartoon": 0.202,
+  "rank": 0,
+  "top": [
+   "a mouth pop",
+   "a cork pop",
+   "a loud kiss"
+  ]
+ },
+ "popb_2.mp3": {
+  "want": 0.533,
+  "neg": -0.019,
+  "cartoon": 0.22,
+  "rank": 0,
+  "top": [
+   "a mouth pop",
+   "a cork pop",
+   "someone blowing a raspberry with their tongue"
+  ]
+ },
+ "popb_3.mp3": {
+  "want": 0.497,
+  "neg": -0.045,
+  "cartoon": 0.161,
+  "rank": 0,
+  "top": [
+   "a mouth pop",
+   "a cork pop",
+   "a loud kiss"
+  ]
+ },
+ "popb_4.mp3": {
+  "want": 0.555,
+  "neg": 0.03,
+  "cartoon": 0.175,
+  "rank": 0,
+  "top": [
+   "a mouth pop",
+   "a cork pop",
+   "someone blowing a raspberry with their tongue"
+  ]
+ },
+ "rasp_0.mp3": {
+  "want": 0.395,
+  "neg": 0.004,
+  "cartoon": 0.175,
+  "rank": 0,
+  "top": [
+   "someone blowing a raspberry with their tongue",
+   "bubbles popping",
+   "a mouth pop"
+  ]
+ },
+ "rasp_1.mp3": {
+  "want": 0.35,
+  "neg": 0.212,
+  "cartoon": 0.178,
+  "rank": 0,
+  "top": [
+   "someone blowing a raspberry with their tongue",
+   "bubbles popping",
+   "static noise and distortion"
+  ]
+ },
+ "rasp_2.mp3": {
+  "want": 0.378,
+  "neg": 0.143,
+  "cartoon": 0.074,
+  "rank": 0,
+  "top": [
+   "someone blowing a raspberry with their tongue",
+   "a loud smooch kiss",
+   "a mouth pop"
+  ]
+ },
+ "rasp_3.mp3": {
+  "want": 0.393,
+  "neg": 0.099,
+  "cartoon": 0.19,
+  "rank": 0,
+  "top": [
+   "someone blowing a raspberry with their tongue",
+   "a mouth pop",
+   "a funny cartoon character voice"
+  ]
+ },
+ "rasp_4.mp3": {
+  "want": 0.252,
+  "neg": 0.223,
+  "cartoon": 0.015,
+  "rank": 0,
+  "top": [
+   "someone blowing a raspberry with their tongue",
+   "bubbles popping",
+   "a pop and steam hissing"
+  ]
+ },
+ "rasp_5.mp3": {
+  "want": 0.357,
+  "neg": -0.021,
+  "cartoon": 0.203,
+  "rank": 0,
+  "top": [
+   "someone blowing a raspberry with their tongue",
+   "a funny cartoon character voice",
+   "a mouth pop"
+  ]
+ },
+ "rasp_6.mp3": {
+  "want": 0.325,
+  "neg": 0.018,
+  "cartoon": 0.099,
+  "rank": 0,
+  "top": [
+   "someone blowing a raspberry with their tongue",
+   "a funny cartoon character voice",
+   "bubbles popping"
+  ]
+ },
+ "riffle_0.mp3": {
+  "want": 0.233,
+  "neg": 0.031,
+  "cartoon": -0.061,
+  "rank": 1,
+  "top": [
+   "playing cards being shuffled",
+   "a deck of cards being riffled",
+   "a cork pop"
+  ]
+ },
+ "riffle_1.mp3": {
+  "want": 0.188,
+  "neg": -0.058,
+  "cartoon": -0.15,
+  "rank": 1,
+  "top": [
+   "playing cards being shuffled",
+   "a deck of cards being riffled",
+   "a magical chime sparkle"
+  ]
+ },
+ "riffle_2.mp3": {
+  "want": 0.232,
+  "neg": 0.037,
+  "cartoon": -0.052,
+  "rank": 1,
+  "top": [
+   "playing cards being shuffled",
+   "a deck of cards being riffled",
+   "a burst of steam"
+  ]
+ },
+ "riffle_3.mp3": {
+  "want": 0.274,
+  "neg": -0.008,
+  "cartoon": -0.017,
+  "rank": 1,
+  "top": [
+   "playing cards being shuffled",
+   "a deck of cards being riffled",
+   "a loud smooch kiss"
+  ]
+ },
+ "riffle_4.mp3": {
+  "want": 0.268,
+  "neg": 0.003,
+  "cartoon": -0.097,
+  "rank": 1,
+  "top": [
+   "playing cards being shuffled",
+   "a deck of cards being riffled",
+   "cloth swishing"
+  ]
+ },
+ "scream_0.mp3": {
+  "want": 0.311,
+  "neg": -0.008,
+  "cartoon": 0.199,
+  "rank": 1,
+  "top": [
+   "an angry man growling",
+   "a man screaming in panic",
+   "a funny cartoon character voice"
+  ]
+ },
+ "scream_1.mp3": {
+  "want": 0.34,
+  "neg": -0.021,
+  "cartoon": 0.239,
+  "rank": 0,
+  "top": [
+   "a man screaming in panic",
+   "an angry man growling",
+   "a funny cartoon character voice"
+  ]
+ },
+ "scream_2.mp3": {
+  "want": 0.25,
+  "neg": -0.057,
+  "cartoon": 0.178,
+  "rank": 1,
+  "top": [
+   "an angry man growling",
+   "a man screaming in panic",
+   "a funny cartoon character voice"
+  ]
+ },
+ "scream_3.mp3": {
+  "want": 0.275,
+  "neg": -0.035,
+  "cartoon": 0.236,
+  "rank": 1,
+  "top": [
+   "an angry man growling",
+   "a man screaming in panic",
+   "a funny cartoon character voice"
+  ]
+ },
+ "scream_4.mp3": {
+  "want": 0.322,
+  "neg": -0.078,
+  "cartoon": 0.292,
+  "rank": 1,
+  "top": [
+   "an angry man growling",
+   "a man screaming in panic",
+   "a funny cartoon character voice"
+  ]
+ },
+ "scream_5.mp3": {
+  "want": 0.27,
+  "neg": -0.068,
+  "cartoon": 0.265,
+  "rank": 1,
+  "top": [
+   "an angry man growling",
+   "a man screaming in panic",
+   "a funny cartoon character voice"
+  ]
+ },
+ "scream_6.mp3": {
+  "want": 0.293,
+  "neg": 0.018,
+  "cartoon": 0.207,
+  "rank": 1,
+  "top": [
+   "an angry man growling",
+   "a man screaming in panic",
+   "a funny cartoon character voice"
+  ]
+ },
+ "slap_0.mp3": {
+  "want": 0.116,
+  "neg": 0.154,
+  "cartoon": -0.05,
+  "rank": 13,
+  "top": [
+   "a small bell ting",
+   "a clock ticking",
+   "a cork pop"
+  ]
+ },
+ "slap_1.mp3": {
+  "want": 0.121,
+  "neg": 0.141,
+  "cartoon": -0.064,
+  "rank": 8,
+  "top": [
+   "a soft rustle",
+   "a clock ticking",
+   "a small bell ting"
+  ]
+ },
+ "slap_2.mp3": {
+  "want": 0.093,
+  "neg": 0.2,
+  "cartoon": -0.097,
+  "rank": 15,
+  "top": [
+   "a clock ticking",
+   "a small bell ting",
+   "a clock ticking loudly"
+  ]
+ },
+ "slap_3.mp3": {
+  "want": 0.292,
+  "neg": 0.112,
+  "cartoon": -0.031,
+  "rank": 0,
+  "top": [
+   "a hand slap",
+   "a deck of cards being riffled",
+   "playing cards being shuffled"
+  ]
+ },
+ "slap_4.mp3": {
+  "want": 0.188,
+  "neg": 0.083,
+  "cartoon": -0.123,
+  "rank": 4,
+  "top": [
+   "a deck of cards being riffled",
+   "playing cards being shuffled",
+   "a cork pop"
+  ]
+ },
+ "slapb_0.mp3": {
+  "want": 0.171,
+  "neg": 0.025,
+  "cartoon": -0.029,
+  "rank": 1,
+  "top": [
+   "a hand slap",
+   "a loud slap",
+   "playing cards being shuffled"
+  ]
+ },
+ "slapb_1.mp3": {
+  "want": 0.186,
+  "neg": 0.032,
+  "cartoon": 0.025,
+  "rank": 1,
+  "top": [
+   "a hand slap",
+   "a loud slap",
+   "a loud kiss"
+  ]
+ },
+ "slapb_2.mp3": {
+  "want": 0.166,
+  "neg": 0.033,
+  "cartoon": -0.062,
+  "rank": 2,
+  "top": [
+   "a hand slap",
+   "playing cards being shuffled",
+   "a loud slap"
+  ]
+ },
+ "slapb_3.mp3": {
+  "want": 0.157,
+  "neg": 0.058,
+  "cartoon": 0.026,
+  "rank": 2,
+  "top": [
+   "a hand slap",
+   "a loud smooch kiss",
+   "a loud slap"
+  ]
+ },
+ "slapb_4.mp3": {
+  "want": 0.196,
+  "neg": 0.049,
+  "cartoon": -0.031,
+  "rank": 1,
+  "top": [
+   "a hand slap",
+   "a loud slap",
+   "a deck of cards being riffled"
+  ]
+ },
+ "slapb_5.mp3": {
+  "want": 0.079,
+  "neg": 0.011,
+  "cartoon": 0.051,
+  "rank": 10,
+  "top": [
+   "playing cards being shuffled",
+   "a deck of cards being riffled",
+   "a mouth pop"
+  ]
+ },
+ "sob_0.mp3": {
+  "want": 0.137,
+  "neg": -0.094,
+  "cartoon": 0.349,
+  "rank": 5,
+  "top": [
+   "a funny cartoon character voice",
+   "a man laughing in a mean mocking evil way",
+   "an angry man growling"
+  ]
+ },
+ "sob_1.mp3": {
+  "want": 0.083,
+  "neg": -0.136,
+  "cartoon": 0.375,
+  "rank": 4,
+  "top": [
+   "a funny cartoon character voice",
+   "a cartoon character taunting nyeh nyeh",
+   "a man laughing in a mean mocking evil way"
+  ]
+ },
+ "sob_2.mp3": {
+  "want": 0.187,
+  "neg": -0.158,
+  "cartoon": 0.342,
+  "rank": 3,
+  "top": [
+   "a funny cartoon character voice",
+   "a cartoon character taunting nyeh nyeh",
+   "an angry man growling"
+  ]
+ },
+ "sob_3.mp3": {
+  "want": 0.134,
+  "neg": -0.136,
+  "cartoon": 0.323,
+  "rank": 3,
+  "top": [
+   "a funny cartoon character voice",
+   "a man laughing in a mean mocking evil way",
+   "a cartoon character taunting nyeh nyeh"
+  ]
+ },
+ "sob_4.mp3": {
+  "want": 0.161,
+  "neg": -0.092,
+  "cartoon": 0.41,
+  "rank": 3,
+  "top": [
+   "a funny cartoon character voice",
+   "a cartoon character taunting nyeh nyeh",
+   "a man laughing in a mean mocking evil way"
+  ]
+ },
+ "sob_5.mp3": {
+  "want": 0.068,
+  "neg": -0.095,
+  "cartoon": 0.342,
+  "rank": 7,
+  "top": [
+   "a funny cartoon character voice",
+   "an angry man growling",
+   "a cartoon character taunting nyeh nyeh"
+  ]
+ },
+ "sob_6.mp3": {
+  "want": 0.147,
+  "neg": -0.105,
+  "cartoon": 0.413,
+  "rank": 5,
+  "top": [
+   "a funny cartoon character voice",
+   "a man laughing in a mean mocking evil way",
+   "a cartoon character taunting nyeh nyeh"
+  ]
+ },
+ "sobb_0.mp3": {
+  "want": 0.17,
+  "neg": -0.138,
+  "cartoon": 0.252,
+  "rank": 2,
+  "top": [
+   "a funny cartoon character voice",
+   "a man laughing in a mean mocking evil way",
+   "a cartoon character taunting nyeh nyeh"
+  ]
+ },
+ "sobb_1.mp3": {
+  "want": 0.105,
+  "neg": -0.175,
+  "cartoon": 0.302,
+  "rank": 3,
+  "top": [
+   "a funny cartoon character voice",
+   "a cartoon character taunting nyeh nyeh",
+   "a man laughing in a mean mocking evil way"
+  ]
+ },
+ "sobb_2.mp3": {
+  "want": 0.101,
+  "neg": -0.134,
+  "cartoon": 0.206,
+  "rank": 3,
+  "top": [
+   "a funny cartoon character voice",
+   "a cartoon character taunting nyeh nyeh",
+   "a man screaming in panic"
+  ]
+ },
+ "sobb_3.mp3": {
+  "want": 0.123,
+  "neg": -0.161,
+  "cartoon": 0.333,
+  "rank": 2,
+  "top": [
+   "a funny cartoon character voice",
+   "a man laughing in a mean mocking evil way",
+   "a cartoon character taunting nyeh nyeh"
+  ]
+ },
+ "sobb_4.mp3": {
+  "want": 0.192,
+  "neg": -0.136,
+  "cartoon": 0.259,
+  "rank": 2,
+  "top": [
+   "a funny cartoon character voice",
+   "a cartoon character taunting nyeh nyeh",
+   "a man screaming in panic"
+  ]
+ },
+ "sobb_5.mp3": {
+  "want": 0.178,
+  "neg": -0.06,
+  "cartoon": 0.371,
+  "rank": 3,
+  "top": [
+   "a funny cartoon character voice",
+   "a man laughing in a mean mocking evil way",
+   "a cartoon character taunting nyeh nyeh"
+  ]
+ },
+ "sobb_6.mp3": {
+  "want": 0.095,
+  "neg": -0.148,
+  "cartoon": 0.29,
+  "rank": 2,
+  "top": [
+   "a funny cartoon character voice",
+   "a man laughing in a mean mocking evil way",
+   "a cartoon character taunting nyeh nyeh"
+  ]
+ },
+ "sobb_7.mp3": {
+  "want": 0.131,
+  "neg": -0.142,
+  "cartoon": 0.309,
+  "rank": 2,
+  "top": [
+   "a funny cartoon character voice",
+   "a cartoon character taunting nyeh nyeh",
+   "a man laughing in a mean mocking evil way"
+  ]
+ },
+ "stab_0.mp3": {
+  "want": 0.182,
+  "neg": 0.084,
+  "cartoon": -0.156,
+  "rank": 1,
+  "top": [
+   "a deep bass impact",
+   "a short brass and drum hit",
+   "a hand slap"
+  ]
+ },
+ "stab_1.mp3": {
+  "want": 0.104,
+  "neg": 0.057,
+  "cartoon": -0.185,
+  "rank": 5,
+  "top": [
+   "a cork pop",
+   "a mouth pop",
+   "a deep bass impact"
+  ]
+ },
+ "stab_2.mp3": {
+  "want": 0.105,
+  "neg": 0.15,
+  "cartoon": -0.212,
+  "rank": 6,
+  "top": [
+   "a wooden gavel hitting a block hard",
+   "a cork pop",
+   "silence"
+  ]
+ },
+ "stab_3.mp3": {
+  "want": 0.168,
+  "neg": 0.17,
+  "cartoon": -0.16,
+  "rank": 3,
+  "top": [
+   "a hand slap",
+   "a cork pop",
+   "silence"
+  ]
+ },
+ "stab_4.mp3": {
+  "want": 0.141,
+  "neg": 0.008,
+  "cartoon": -0.189,
+  "rank": 3,
+  "top": [
+   "a cork pop",
+   "a hand slap",
+   "a deep bass impact"
+  ]
+ },
+ "steam_0.mp3": {
+  "want": 0.314,
+  "neg": 0.025,
+  "cartoon": 0.128,
+  "rank": 0,
+  "top": [
+   "a burst of steam",
+   "a pop and steam hissing",
+   "a trumpet fanfare"
+  ]
+ },
+ "steam_1.mp3": {
+  "want": 0.385,
+  "neg": 0.042,
+  "cartoon": 0.048,
+  "rank": 0,
+  "top": [
+   "a burst of steam",
+   "a pop and steam hissing",
+   "a trumpet fanfare"
+  ]
+ },
+ "steam_2.mp3": {
+  "want": 0.378,
+  "neg": 0.055,
+  "cartoon": 0.062,
+  "rank": 0,
+  "top": [
+   "a burst of steam",
+   "a pop and steam hissing",
+   "a man screaming in panic"
+  ]
+ },
+ "steam_3.mp3": {
+  "want": 0.33,
+  "neg": 0.048,
+  "cartoon": 0.029,
+  "rank": 0,
+  "top": [
+   "a burst of steam",
+   "a pop and steam hissing",
+   "a trumpet fanfare"
+  ]
+ },
+ "steam_4.mp3": {
+  "want": 0.318,
+  "neg": 0.026,
+  "cartoon": 0.115,
+  "rank": 0,
+  "top": [
+   "a burst of steam",
+   "a pop and steam hissing",
+   "a magical chime sparkle"
+  ]
+ },
+ "swish_0.mp3": {
+  "want": 0.295,
+  "neg": 0.094,
+  "cartoon": -0.009,
+  "rank": 0,
+  "top": [
+   "cloth swishing",
+   "a whoosh",
+   "a dull thud"
+  ]
+ },
+ "swish_1.mp3": {
+  "want": 0.296,
+  "neg": 0.006,
+  "cartoon": -0.077,
+  "rank": 0,
+  "top": [
+   "cloth swishing",
+   "a whoosh",
+   "a dull thud"
+  ]
+ },
+ "swish_2.mp3": {
+  "want": 0.172,
+  "neg": 0.082,
+  "cartoon": -0.02,
+  "rank": 2,
+  "top": [
+   "someone blowing a raspberry with their tongue",
+   "a soft rustle",
+   "cloth swishing"
+  ]
+ },
+ "thump_0.mp3": {
+  "want": 0.295,
+  "neg": 0.266,
+  "cartoon": -0.12,
+  "rank": 1,
+  "top": [
+   "a clock ticking",
+   "a dull thud",
+   "a clock ticking loudly"
+  ]
+ },
+ "thump_1.mp3": {
+  "want": 0.154,
+  "neg": 0.143,
+  "cartoon": -0.004,
+  "rank": 5,
+  "top": [
+   "cloth swishing",
+   "a whoosh",
+   "a heartbeat"
+  ]
+ },
+ "thump_2.mp3": {
+  "want": 0.143,
+  "neg": 0.231,
+  "cartoon": -0.111,
+  "rank": 6,
+  "top": [
+   "a clock ticking",
+   "a mouth pop",
+   "silence"
+  ]
+ },
+ "tick_0.mp3": {
+  "want": 0.099,
+  "neg": 0.028,
+  "cartoon": -0.037,
+  "rank": 2,
+  "top": [
+   "a mouth pop",
+   "a cork pop",
+   "a clock ticking"
+  ]
+ },
+ "tick_1.mp3": {
+  "want": 0.161,
+  "neg": 0.036,
+  "cartoon": 0.006,
+  "rank": 4,
+  "top": [
+   "a mouth pop",
+   "a cork pop",
+   "a loud kiss"
+  ]
+ },
+ "tick_2.mp3": {
+  "want": 0.17,
+  "neg": 0.033,
+  "cartoon": -0.024,
+  "rank": 0,
+  "top": [
+   "a clock ticking",
+   "a mouth pop",
+   "a cork pop"
+  ]
+ },
+ "tick_3.mp3": {
+  "want": 0.163,
+  "neg": 0.047,
+  "cartoon": -0.04,
+  "rank": 0,
+  "top": [
+   "a clock ticking",
+   "a mouth pop",
+   "a cork pop"
+  ]
+ },
+ "tickb_0.mp3": {
+  "want": 0.258,
+  "neg": 0.102,
+  "cartoon": -0.113,
+  "rank": 0,
+  "top": [
+   "a clock ticking loudly",
+   "a clock ticking",
+   "silence"
+  ]
+ },
+ "tickb_1.mp3": {
+  "want": 0.344,
+  "neg": 0.154,
+  "cartoon": -0.181,
+  "rank": 0,
+  "top": [
+   "a clock ticking loudly",
+   "a clock ticking",
+   "silence"
+  ]
+ },
+ "tickb_2.mp3": {
+  "want": 0.298,
+  "neg": 0.173,
+  "cartoon": -0.199,
+  "rank": 0,
+  "top": [
+   "a clock ticking loudly",
+   "a clock ticking",
+   "silence"
+  ]
+ },
+ "tickb_3.mp3": {
+  "want": 0.317,
+  "neg": 0.131,
+  "cartoon": -0.134,
+  "rank": 0,
+  "top": [
+   "a clock ticking loudly",
+   "a clock ticking",
+   "silence"
+  ]
+ },
+ "ting_0.mp3": {
+  "want": 0.295,
+  "neg": 0.127,
+  "cartoon": -0.066,
+  "rank": 0,
+  "top": [
+   "a small bell ting",
+   "a magical chime sparkle",
+   "a cork pop"
+  ]
+ },
+ "ting_1.mp3": {
+  "want": 0.362,
+  "neg": 0.07,
+  "cartoon": -0.099,
+  "rank": 0,
+  "top": [
+   "a small bell ting",
+   "a magical chime sparkle",
+   "a cork pop"
+  ]
+ },
+ "ting_2.mp3": {
+  "want": 0.422,
+  "neg": 0.163,
+  "cartoon": 0.003,
+  "rank": 0,
+  "top": [
+   "a small bell ting",
+   "a magical chime sparkle",
+   "a cork pop"
+  ]
+ },
+ "ting_3.mp3": {
+  "want": 0.358,
+  "neg": 0.136,
+  "cartoon": -0.068,
+  "rank": 1,
+  "top": [
+   "a magical chime sparkle",
+   "a small bell ting",
+   "bubbles popping"
+  ]
+ },
+ "water_0.mp3": {
+  "want": 0.294,
+  "neg": -0.036,
+  "cartoon": -0.013,
+  "rank": 0,
+  "top": [
+   "water pouring",
+   "cloth swishing",
+   "a magical chime sparkle"
+  ]
+ },
+ "water_1.mp3": {
+  "want": 0.329,
+  "neg": 0.011,
+  "cartoon": 0.027,
+  "rank": 0,
+  "top": [
+   "water pouring",
+   "bubbles popping",
+   "cloth swishing"
+  ]
+ },
+ "water_2.mp3": {
+  "want": 0.295,
+  "neg": 0.06,
+  "cartoon": -0.059,
+  "rank": 0,
+  "top": [
+   "water pouring",
+   "a soft rustle",
+   "bubbles popping"
+  ]
+ },
+ "windup_0.mp3": {
+  "want": -0.094,
+  "neg": 0.004,
+  "cartoon": -0.062,
+  "rank": 27,
+  "top": [
+   "a cork pop",
+   "a small bell ting",
+   "a mouth pop"
+  ]
+ },
+ "windup_1.mp3": {
+  "want": 0.181,
+  "neg": -0.019,
+  "cartoon": 0.048,
+  "rank": 0,
+  "top": [
+   "a whoosh",
+   "cloth swishing",
+   "an angry man growling"
+  ]
+ },
+ "windup_2.mp3": {
+  "want": 0.133,
+  "neg": -0.052,
+  "cartoon": 0.065,
+  "rank": 1,
+  "top": [
+   "cloth swishing",
+   "a whoosh",
+   "someone blowing a raspberry with their tongue"
+  ]
+ },
+ "windup_3.mp3": {
+  "want": 0.178,
+  "neg": -0.039,
+  "cartoon": 0.049,
+  "rank": 1,
+  "top": [
+   "a cork pop",
+   "a whoosh",
+   "a mouth pop"
+  ]
+ },
+ "yawn_0.mp3": {
+  "want": 0.168,
+  "neg": -0.043,
+  "cartoon": 0.324,
+  "rank": 5,
+  "top": [
+   "a funny cartoon character voice",
+   "an angry man growling",
+   "a person groaning in disappointment"
+  ]
+ },
+ "yawn_1.mp3": {
+  "want": 0.277,
+  "neg": -0.001,
+  "cartoon": 0.285,
+  "rank": 3,
+  "top": [
+   "an angry man growling",
+   "a funny cartoon character voice",
+   "a man groaning in annoyance"
+  ]
+ },
+ "yawn_2.mp3": {
+  "want": 0.251,
+  "neg": 0.004,
+  "cartoon": 0.338,
+  "rank": 4,
+  "top": [
+   "a funny cartoon character voice",
+   "an angry man growling",
+   "a person groaning in disappointment"
+  ]
+ },
+ "yawn_3.mp3": {
+  "want": 0.258,
+  "neg": -0.041,
+  "cartoon": 0.368,
+  "rank": 5,
+  "top": [
+   "an angry man growling",
+   "a funny cartoon character voice",
+   "a person groaning in disappointment"
+  ]
+ },
+ "yawn_4.mp3": {
+  "want": 0.305,
+  "neg": 0.074,
+  "cartoon": 0.278,
+  "rank": 3,
+  "top": [
+   "an angry man growling",
+   "a person groaning in disappointment",
+   "a man groaning in annoyance"
+  ]
+ },
+ "yawn_5.mp3": {
+  "want": 0.28,
+  "neg": 0.019,
+  "cartoon": 0.214,
+  "rank": 2,
+  "top": [
+   "an angry man growling",
+   "a person groaning in disappointment",
+   "a man yawning loudly"
+  ]
+ },
+ "yawn_6.mp3": {
+  "want": 0.335,
+  "neg": 0.061,
+  "cartoon": 0.254,
+  "rank": 3,
+  "top": [
+   "an angry man growling",
+   "a man groaning in annoyance",
+   "a person groaning in disappointment"
+  ]
+ },
+ "yawnb_0.mp3": {
+  "want": 0.123,
+  "neg": 0.004,
+  "cartoon": 0.277,
+  "rank": 6,
+  "top": [
+   "a cartoon character taunting nyeh nyeh",
+   "a funny cartoon character voice",
+   "a person groaning in disappointment"
+  ]
+ },
+ "yawnb_1.mp3": {
+  "want": 0.141,
+  "neg": -0.034,
+  "cartoon": 0.289,
+  "rank": 8,
+  "top": [
+   "an angry man growling",
+   "a cartoon character taunting nyeh nyeh",
+   "a funny cartoon character voice"
+  ]
+ },
+ "yawnb_2.mp3": {
+  "want": 0.162,
+  "neg": 0.016,
+  "cartoon": 0.265,
+  "rank": 6,
+  "top": [
+   "an angry man growling",
+   "a cartoon character taunting nyeh nyeh",
+   "a person groaning in disappointment"
+  ]
+ },
+ "yawnb_3.mp3": {
+  "want": 0.193,
+  "neg": 0.008,
+  "cartoon": 0.36,
+  "rank": 7,
+  "top": [
+   "a cartoon character taunting nyeh nyeh",
+   "a funny cartoon character voice",
+   "an angry man growling"
+  ]
+ },
+ "yawnb_4.mp3": {
+  "want": 0.154,
+  "neg": -0.025,
+  "cartoon": 0.285,
+  "rank": 7,
+  "top": [
+   "an angry man growling",
+   "a funny cartoon character voice",
+   "a cartoon character taunting nyeh nyeh"
+  ]
+ },
+ "yawnb_5.mp3": {
+  "want": 0.144,
+  "neg": 0.012,
+  "cartoon": 0.256,
+  "rank": 6,
+  "top": [
+   "an angry man growling",
+   "a cartoon character taunting nyeh nyeh",
+   "a person groaning in disappointment"
+  ]
+ },
+ "yawnb_6.mp3": {
+  "want": 0.191,
+  "neg": 0.02,
+  "cartoon": 0.341,
+  "rank": 6,
+  "top": [
+   "a funny cartoon character voice",
+   "a cartoon character taunting nyeh nyeh",
+   "a person groaning in disappointment"
+  ]
+ },
+ "yawnb_7.mp3": {
+  "want": 0.161,
+  "neg": -0.044,
+  "cartoon": 0.293,
+  "rank": 6,
+  "top": [
+   "an angry man growling",
+   "a funny cartoon character voice",
+   "a person groaning in disappointment"
+  ]
+ }
+}
