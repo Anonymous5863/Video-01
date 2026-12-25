@@ -1,0 +1,1 @@
+Short human laughs used only as acting guides. All public domain (CC0) from freesound.org: man = Eneasz 119459, guy = scottemoil 263775, evil = dlovere 167571, gal = morningfrost 118487, cackle = fattirewhitey 259514

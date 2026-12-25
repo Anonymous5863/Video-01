@@ -1,146 +1,242 @@
 [
 [
-"callum_laugh0_0",
+"callum_v4laugh0_0",
 "callum",
-"eleven_v3",
-"[theatrical villain laugh] HEH! HEH! HEH! HAAAA!"
+"eleven_v4",
+"[bursts out laughing at a loser, fast and high] Hahahaha! HAHAHA!"
 ],
 [
-"callum_laugh0_1",
+"callum_v4laugh0_1",
 "callum",
-"eleven_v3",
-"[theatrical villain laugh] HEH! HEH! HEH! HAAAA!"
+"eleven_v4",
+"[bursts out laughing at a loser, fast and high] Hahahaha! HAHAHA!"
 ],
 [
-"callum_laugh1_0",
+"callum_v4laugh1_0",
 "callum",
-"eleven_v3",
-"[laughs triumphantly] He he he he HAAAW!"
+"eleven_v4",
+"[quick gleeful mocking laugh] Hehehehe! HAHA!"
 ],
 [
-"callum_laugh1_1",
+"callum_v4laugh1_1",
 "callum",
-"eleven_v3",
-"[laughs triumphantly] He he he he HAAAW!"
+"eleven_v4",
+"[quick gleeful mocking laugh] Hehehehe! HAHA!"
 ],
 [
-"harry_laugh0_0",
-"harry",
-"eleven_v3",
-"[theatrical villain laugh] HEH! HEH! HEH! HAAAA!"
+"adam_v4laugh0_0",
+"adam",
+"eleven_v4",
+"[bursts out laughing at a loser, fast and high] Hahahaha! HAHAHA!"
 ],
 [
-"harry_laugh0_1",
-"harry",
-"eleven_v3",
-"[theatrical villain laugh] HEH! HEH! HEH! HAAAA!"
+"adam_v4laugh0_1",
+"adam",
+"eleven_v4",
+"[bursts out laughing at a loser, fast and high] Hahahaha! HAHAHA!"
 ],
 [
-"harry_laugh1_0",
-"harry",
-"eleven_v3",
-"[laughs triumphantly] He he he he HAAAW!"
+"adam_v4laugh1_0",
+"adam",
+"eleven_v4",
+"[quick gleeful mocking laugh] Hehehehe! HAHA!"
 ],
 [
-"harry_laugh1_1",
-"harry",
-"eleven_v3",
-"[laughs triumphantly] He he he he HAAAW!"
+"adam_v4laugh1_1",
+"adam",
+"eleven_v4",
+"[quick gleeful mocking laugh] Hehehehe! HAHA!"
 ],
 [
-"charlie_laugh0_0",
-"charlie",
-"eleven_v3",
-"[theatrical villain laugh] HEH! HEH! HEH! HAAAA!"
+"brian_v4laugh0_0",
+"brian",
+"eleven_v4",
+"[bursts out laughing at a loser, fast and high] Hahahaha! HAHAHA!"
 ],
 [
-"charlie_laugh0_1",
-"charlie",
-"eleven_v3",
-"[theatrical villain laugh] HEH! HEH! HEH! HAAAA!"
+"brian_v4laugh0_1",
+"brian",
+"eleven_v4",
+"[bursts out laughing at a loser, fast and high] Hahahaha! HAHAHA!"
 ],
 [
-"charlie_laugh1_0",
-"charlie",
-"eleven_v3",
-"[laughs triumphantly] He he he he HAAAW!"
+"brian_v4laugh1_0",
+"brian",
+"eleven_v4",
+"[quick gleeful mocking laugh] Hehehehe! HAHA!"
 ],
 [
-"charlie_laugh1_1",
-"charlie",
-"eleven_v3",
-"[laughs triumphantly] He he he he HAAAW!"
+"brian_v4laugh1_1",
+"brian",
+"eleven_v4",
+"[quick gleeful mocking laugh] Hehehehe! HAHA!"
 ],
 [
-"george_laugh0_0",
-"george",
-"eleven_v3",
-"[theatrical villain laugh] HEH! HEH! HEH! HAAAA!"
+"callum_v4gasp_0",
+"callum",
+"eleven_v4",
+"[sharp shocked gasp, high voice] HUH?!"
 ],
 [
-"george_laugh0_1",
-"george",
-"eleven_v3",
-"[theatrical villain laugh] HEH! HEH! HEH! HAAAA!"
+"callum_v4gasp_1",
+"callum",
+"eleven_v4",
+"[sharp shocked gasp, high voice] HUH?!"
 ],
 [
-"george_laugh1_0",
-"george",
-"eleven_v3",
-"[laughs triumphantly] He he he he HAAAW!"
+"adam_v4gasp_0",
+"adam",
+"eleven_v4",
+"[sharp shocked gasp, high voice] HUH?!"
 ],
 [
-"george_laugh1_1",
-"george",
-"eleven_v3",
-"[laughs triumphantly] He he he he HAAAW!"
+"adam_v4gasp_1",
+"adam",
+"eleven_v4",
+"[sharp shocked gasp, high voice] HUH?!"
 ],
 [
-"bill_laugh0_0",
-"bill",
-"eleven_v3",
-"[theatrical villain laugh] HEH! HEH! HEH! HAAAA!"
+"brian_v4gasp_0",
+"brian",
+"eleven_v4",
+"[sharp shocked gasp, high voice] HUH?!"
 ],
 [
-"bill_laugh0_1",
-"bill",
-"eleven_v3",
-"[theatrical villain laugh] HEH! HEH! HEH! HAAAA!"
+"brian_v4gasp_1",
+"brian",
+"eleven_v4",
+"[sharp shocked gasp, high voice] HUH?!"
 ],
 [
-"bill_laugh1_0",
-"bill",
-"eleven_v3",
-"[laughs triumphantly] He he he he HAAAW!"
+"callum_v4grr_0",
+"callum",
+"eleven_v4",
+"[furious, throwing a tantrum] Grrrr! RAAAH!"
 ],
 [
-"bill_laugh1_1",
-"bill",
-"eleven_v3",
-"[laughs triumphantly] He he he he HAAAW!"
+"callum_v4grr_1",
+"callum",
+"eleven_v4",
+"[furious, throwing a tantrum] Grrrr! RAAAH!"
 ],
 [
-"liam_laugh0_0",
-"liam",
-"eleven_v3",
-"[theatrical villain laugh] HEH! HEH! HEH! HAAAA!"
+"adam_v4grr_0",
+"adam",
+"eleven_v4",
+"[furious, throwing a tantrum] Grrrr! RAAAH!"
 ],
 [
-"liam_laugh0_1",
-"liam",
-"eleven_v3",
-"[theatrical villain laugh] HEH! HEH! HEH! HAAAA!"
+"adam_v4grr_1",
+"adam",
+"eleven_v4",
+"[furious, throwing a tantrum] Grrrr! RAAAH!"
 ],
 [
-"liam_laugh1_0",
-"liam",
-"eleven_v3",
-"[laughs triumphantly] He he he he HAAAW!"
+"brian_v4grr_0",
+"brian",
+"eleven_v4",
+"[furious, throwing a tantrum] Grrrr! RAAAH!"
 ],
 [
-"liam_laugh1_1",
-"liam",
-"eleven_v3",
-"[laughs triumphantly] He he he he HAAAW!"
+"brian_v4grr_1",
+"brian",
+"eleven_v4",
+"[furious, throwing a tantrum] Grrrr! RAAAH!"
+],
+[
+"callum_v4kiss_0",
+"callum",
+"eleven_v4",
+"[big cheeky kiss] Mmmmwah!"
+],
+[
+"callum_v4kiss_1",
+"callum",
+"eleven_v4",
+"[big cheeky kiss] Mmmmwah!"
+],
+[
+"adam_v4kiss_0",
+"adam",
+"eleven_v4",
+"[big cheeky kiss] Mmmmwah!"
+],
+[
+"adam_v4kiss_1",
+"adam",
+"eleven_v4",
+"[big cheeky kiss] Mmmmwah!"
+],
+[
+"brian_v4kiss_0",
+"brian",
+"eleven_v4",
+"[big cheeky kiss] Mmmmwah!"
+],
+[
+"brian_v4kiss_1",
+"brian",
+"eleven_v4",
+"[big cheeky kiss] Mmmmwah!"
+],
+[
+"callum_stsman",
+"callum",
+"sts",
+"man"
+],
+[
+"callum_stsguy",
+"callum",
+"sts",
+"guy"
+],
+[
+"callum_stsevil",
+"callum",
+"sts",
+"evil"
+],
+[
+"callum_stsgal",
+"callum",
+"sts",
+"gal"
+],
+[
+"callum_stscackle",
+"callum",
+"sts",
+"cackle"
+],
+[
+"adam_stsman",
+"adam",
+"sts",
+"man"
+],
+[
+"adam_stsguy",
+"adam",
+"sts",
+"guy"
+],
+[
+"adam_stsevil",
+"adam",
+"sts",
+"evil"
+],
+[
+"adam_stsgal",
+"adam",
+"sts",
+"gal"
+],
+[
+"adam_stscackle",
+"adam",
+"sts",
+"cackle"
 ]
 ]
