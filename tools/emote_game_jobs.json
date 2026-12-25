@@ -78,19 +78,7 @@
 "[sharp shocked gasp, high voice] HUH?!"
 ],
 [
-"callum_v4gasp_1",
-"callum",
-"eleven_v4",
-"[sharp shocked gasp, high voice] HUH?!"
-],
-[
 "adam_v4gasp_0",
-"adam",
-"eleven_v4",
-"[sharp shocked gasp, high voice] HUH?!"
-],
-[
-"adam_v4gasp_1",
 "adam",
 "eleven_v4",
 "[sharp shocked gasp, high voice] HUH?!"
@@ -102,19 +90,7 @@
 "[sharp shocked gasp, high voice] HUH?!"
 ],
 [
-"brian_v4gasp_1",
-"brian",
-"eleven_v4",
-"[sharp shocked gasp, high voice] HUH?!"
-],
-[
 "callum_v4grr_0",
-"callum",
-"eleven_v4",
-"[furious, throwing a tantrum] Grrrr! RAAAH!"
-],
-[
-"callum_v4grr_1",
 "callum",
 "eleven_v4",
 "[furious, throwing a tantrum] Grrrr! RAAAH!"
@@ -126,19 +102,7 @@
 "[furious, throwing a tantrum] Grrrr! RAAAH!"
 ],
 [
-"adam_v4grr_1",
-"adam",
-"eleven_v4",
-"[furious, throwing a tantrum] Grrrr! RAAAH!"
-],
-[
 "brian_v4grr_0",
-"brian",
-"eleven_v4",
-"[furious, throwing a tantrum] Grrrr! RAAAH!"
-],
-[
-"brian_v4grr_1",
 "brian",
 "eleven_v4",
 "[furious, throwing a tantrum] Grrrr! RAAAH!"
@@ -198,18 +162,6 @@
 "evil"
 ],
 [
-"callum_stsgal",
-"callum",
-"sts",
-"gal"
-],
-[
-"callum_stscackle",
-"callum",
-"sts",
-"cackle"
-],
-[
 "adam_stsman",
 "adam",
 "sts",
@@ -226,17 +178,5 @@
 "adam",
 "sts",
 "evil"
-],
-[
-"adam_stsgal",
-"adam",
-"sts",
-"gal"
-],
-[
-"adam_stscackle",
-"adam",
-"sts",
-"cackle"
 ]
 ]
