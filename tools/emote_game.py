@@ -1,7 +1,7 @@
 """Outbid emotes, game voice. LAUGH round: performed "heh heh heh HAAA" by character-capable voices. Output emote_game/. Needs ELEVENLABS_API_KEY."""
 import os, sys, json, time, urllib.request, urllib.error
 from concurrent.futures import ThreadPoolExecutor
-API = 'https://api.elevenlabs.io/v1'; KEY = os.environ.get('ELEVENLABS_API_KEY', '').strip(); OUT = 'emote_game'; CAP = 2400; KEEP = 3000
+API = 'https://api.elevenlabs.io/v1'; KEY = os.environ.get('ELEVENLABS_API_KEY', '').strip(); OUT = 'emote_game'; CAP = 1700; KEEP = 3000
 VOICE = {'adam': 'pNInz6obpgDQGcFmaJgB', 'brian': 'nPczCjzI2devNBz1zQrb', 'callum': 'N2lVS1w4EtoT3dr4eOWO', 'harry': 'SOYHLrjzK2X1ezoPC6cr', 'charlie': 'IKne3meq5aSn9XLyUdCD', 'george': 'JBFqnCBsd6RMkjVDRZzb', 'bill': 'pqHfZKP75CvOlQylNhV4', 'liam': 'TX3LPaxmHKxFdv7VOQHJ'}
 JOBS = json.load(open('tools/emote_game_jobs.json'))      # [name, voice, model, text]
 def req(path, body=None):
@@ -13,7 +13,7 @@ def req(path, body=None):
             if e.code in (409, 429, 500, 503) and t < 4: time.sleep(5 + 4 * t); continue
             print('failed', path.split('?')[0], e.code, m, flush=True); return None
 if not KEY: sys.exit('no key')
-os.makedirs(OUT, exist_ok=True); s = json.loads(req('/user/subscription')); left = s['character_limit'] - s['character_count']; J = [j for j in JOBS if not os.path.exists(f'{OUT}/{j[0]}.mp3')]; est = sum(80 if j[2] == 'sfx' else 60 if j[2] == 'sts' else len(j[3]) for j in J)
+os.makedirs(OUT, exist_ok=True); s = json.loads(req('/user/subscription')); left = s['character_limit'] - s['character_count']; J = [j for j in JOBS if not os.path.exists(f'{OUT}/{j[0]}.mp3')]; est = sum(int(40 * float(j[1])) if j[2] == 'sfx' else 60 if j[2] == 'sts' else len(j[3]) for j in J)
 print('credits used', s['character_count'], 'of', s['character_limit'], '| takes', len(J), 'estimate', est, flush=True)
 if est > CAP or left - est < KEEP: sys.exit('over cap or too few credits left')
 def sts(j):
@@ -25,7 +25,7 @@ def sts(j):
 def one(j):
     if j[2] == 'sts': return sts(j)
     if j[2] == 'sfx':
-        d = req('/sound-generation?output_format=mp3_44100_192', {'text': j[3], 'duration_seconds': 2.0, 'prompt_influence': 0.4, 'model_id': 'eleven_text_to_sound_v3'})
+        d = req('/sound-generation?output_format=mp3_44100_192', {'text': j[3], 'duration_seconds': float(j[1]), 'prompt_influence': 0.4, 'model_id': 'eleven_text_to_sound_v3'})
         if d: open(f'{OUT}/{j[0]}.mp3', 'wb').write(d)
         return
     d = req(f'/text-to-speech/{VOICE[j[1]]}?output_format=mp3_44100_128', {'text': j[3], 'model_id': j[2], 'voice_settings': {'stability': 0.0 if j[2] == 'eleven_v3' else 0.3, 'similarity_boost': 0.75}})

@@ -24,7 +24,7 @@ jobs:
       - name: judge
         continue-on-error: true
         run: |
-          pip install -q torch --index-url https://download.pytorch.org/whl/cpu && pip install -q transformers librosa && (git clone -q --depth 1 --filter=blob:none --sparse https://github.com/hedgewars/hw.git /tmp/hw && git -C /tmp/hw sparse-checkout set share/hedgewars/Data/Sounds/voices); python3 tools/emote_game_judge.py emote_game/scores2.json 'emote_in/*.ogg' 'emote_game/L*.mp3' 'emote_laugh/*.mp3' 2>&1 | tail -4 | tee -a emote_game/run.txt
+          pip install -q torch --index-url https://download.pytorch.org/whl/cpu && pip install -q transformers librosa && (git clone -q --depth 1 --filter=blob:none --sparse https://github.com/hedgewars/hw.git /tmp/hw && git -C /tmp/hw sparse-checkout set share/hedgewars/Data/Sounds/voices); python3 tools/emote_game_judge.py emote_game/scores2.json 'emote_in/*.wav' 'emote_game/M*.mp3' 'emote_sfx/sob*.mp3' 'emote_sfx/yawn*.mp3' 'emote_cast/sfx_sob*.mp3' 'emote_cast/sfx_yawn*.mp3' 'emote_real/*_sob_*.mp3' 2>&1 | tail -4 | tee -a emote_game/run.txt
       - name: save
         if: always()
         run: |
